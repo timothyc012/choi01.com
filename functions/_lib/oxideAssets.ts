@@ -20,7 +20,7 @@ export async function putChunk(db: D1Like, owner: string, id: string, value: str
   // Old, unreferenced staging rows can be reclaimed. A save refreshes all its
   // chunks before validating and publishing the board, protecting in-flight saves.
   const cutoff = new Date(Date.now() - 2 * 86400_000).toISOString();
-  await db.prepare('DELETE FROM boards WHERE owner_id >= ? AND owner_id < ? AND updated_at < ? AND NOT EXISTS (SELECT 1 FROM boards AS board WHERE board.owner_id = ? AND instr(board.snapshot, substr(boards.owner_id, -64)) > 0)').bind(`oxide-asset:${owner}:`, `oxide-asset:${owner}:~`, cutoff, owner).run();
+  await db.prepare('DELETE FROM boards WHERE owner_id >= ? AND owner_id < ? AND updated_at < ? AND NOT EXISTS (SELECT 1 FROM boards AS board WHERE board.owner_id = ? AND instr(board.snapshot, substr(boards.owner_id, -64)) > 0) AND NOT EXISTS (SELECT 1 FROM page_documents AS doc WHERE doc.owner_id = ? AND instr(doc.snapshot, substr(boards.owner_id, -64)) > 0)').bind(`oxide-asset:${owner}:`, `oxide-asset:${owner}:~`, cutoff, owner, owner).run();
   const result = await db.prepare('INSERT INTO boards (id, owner_id, snapshot, title, revision, created_at, updated_at) SELECT ?, ?, ?, ?, 1, ?, ? WHERE (SELECT COUNT(*) FROM boards WHERE owner_id >= ? AND owner_id < ?) < ? ON CONFLICT(owner_id) DO UPDATE SET updated_at = excluded.updated_at WHERE boards.snapshot = excluded.snapshot').bind(crypto.randomUUID(), ownerKey(owner, id), value, metadata, stamp, stamp, `oxide-asset:${owner}:`, `oxide-asset:${owner}:~`, MAX_OWNER_CHUNKS).run();
   // Existing chunks remain reusable even at quota.
   if (result.meta.changes) return true;

@@ -351,7 +351,7 @@ export function OxideCanvasPage() {
     };
   }, [blockedMigration, downloadCurrent, editingLocked, pendingMigration, surfaceReady]);
   return <main className="oxide-host">
-    <header className="oxide-host__bar"><a href="/" className="oxide-host__home" title="Choi01 Lab 홈으로"><ArrowLeft size={18} /><span>Choi01 Lab</span></a><a className="oxide-host__classic" href="/canvas-classic/" title="기존 캔버스 및 이전 JSON 파일 열기">기존 캔버스</a><div className="oxide-host__title"><strong>Oxide 캔버스</strong><span className={`oxide-host__status is-${state}`} role="status" aria-live="polite">{statusText}</span></div><div className="oxide-host__actions">
+    <header className="oxide-host__bar"><a href="/" className="oxide-host__home" title="Choi01 Lab 홈으로"><ArrowLeft size={18} /><span>Choi01 Lab</span></a><a className="oxide-host__classic" href="/canvas-notes/" title="문서별 Page와 캔버스">Page 노트</a><a className="oxide-host__classic" href="/canvas-classic/" title="기존 캔버스 및 이전 JSON 파일 열기">기존 캔버스</a><div className="oxide-host__title"><strong>Oxide 캔버스</strong><span className={`oxide-host__status is-${state}`} role="status" aria-live="polite">{statusText}</span></div><div className="oxide-host__actions">
       <AuthControls auth={auth} persistence={{
         flush: async () => { await flush(); if (dirtyRef.current) throw new Error('현재 변경을 안전하게 저장하지 못했습니다. 오류를 해결하거나 파일로 저장해 주세요.'); },
         beforeSignIn: () => {

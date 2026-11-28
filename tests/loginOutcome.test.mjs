@@ -56,6 +56,13 @@ test('a correctly signed allowed Access identity redirects to the canvas', async
     assert.equal(res.status, 302);
     assert.equal(res.headers.get('location'), 'https://choi01.com/canvas/');
     assert.equal(res.headers.get('cache-control'), 'no-store');
+    for (const [next, destination] of [['notes', '/canvas-notes/'], ['https://example.net/', '/canvas/']]) {
+      const target = new URL(request.url);
+      target.searchParams.set('next', next);
+      const response = await onRequestGet({ request: new Request(target, { headers: { 'Cf-Access-Jwt-Assertion': token } }), env: { ...configured, ACCESS_TEAM_DOMAIN: 'signed-test.cloudflareaccess.com' } });
+      assert.equal(response.status, 302);
+      assert.equal(response.headers.get('location'), new URL(destination, request.url).href);
+    }
     const forbidden = await onRequestGet({ request: new Request(request, { headers: { 'Cf-Access-Jwt-Assertion': token } }), env: { ...configured, ACCESS_TEAM_DOMAIN: 'signed-test.cloudflareaccess.com', ALLOWED_EMAILS: 'other@example.com' } });
     assert.equal(forbidden.status, 403);
     assert.match(await forbidden.text(), /접근할 권한이 없습니다/);
