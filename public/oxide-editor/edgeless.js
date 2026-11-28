@@ -548,7 +548,7 @@ function setupCanvas(){
     snapshot();drawing=true;
     if(tool==='pen'||tool==='highlighter')draft={kind:tool==='pen'?'stroke':'highlight',color:penColor.value,width:tool==='highlighter'?Math.max(10,Number(penWidth.value)*3):Number(penWidth.value),points:[wp]};
     else if(tool==='eraser'){dragMode='erase';dragStart={wp};eraseAt(wp)}
-    else if(['rect','ellipse','diamond','triangle','roundedRect'].includes(tool))draft={kind:'shape',shape:tool,x:wp.x,y:wp.y,w:0,h:0,ox:wp.x,oy:wp.y,color:penColor.value,fill:fillColor.value,width:Number(penWidth.value)};
+    else if(['rect','ellipse','diamond','triangle','roundedRect','hexagon','star'].includes(tool))draft={kind:'shape',shape:tool,x:wp.x,y:wp.y,w:0,h:0,ox:wp.x,oy:wp.y,color:penColor.value,fill:fillColor.value,width:Number(penWidth.value)};
     else if(tool==='frame')draft={kind:'frame',x:wp.x,y:wp.y,w:0,h:0,ox:wp.x,oy:wp.y,title:'Frame'};
     else if(tool==='connector')draft={kind:'connector',x1:wp.x,y1:wp.y,x2:wp.x,y2:wp.y,color:penColor.value,width:Number(penWidth.value),connStyle:connectorCreationStyle,arrowHead:'open',lineStyle:'solid'};
     else if(tool==='text'){drawing=false;undoStack.pop();openTextOverlay(sp,wp,null);return}

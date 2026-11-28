@@ -21,6 +21,7 @@
 #canvas .canvas-popover,#canvas .canvas-context-bar{position:absolute;bottom:calc(100% + 10px);z-index:31;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 5px 20px rgba(0,0,0,.12)}
 #canvas .canvas-popover[hidden],#canvas .canvas-context-bar[hidden],#canvas .canvas-context-bar [hidden]{display:none}
 #canvas .canvas-tool-popover{left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;white-space:nowrap}
+#canvas .canvas-tool-popover .canvas-shape-labelled{width:auto;gap:4px;padding:0 7px;font-size:11px}
 #canvas .canvas-navigation-menu{left:0;transform:none}
 #canvas .canvas-connector-menu{left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;white-space:nowrap}
 #canvas .canvas-connector-menu button{width:auto;height:36px;gap:5px;padding:0 9px;font-size:12px}
