@@ -1,16 +1,23 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Download, FolderOpen, ImagePlus, LoaderCircle, Save, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, Download, FolderOpen, ImagePlus, GitBranch, LoaderCircle, Save, TriangleAlert } from 'lucide-react';
 import { AuthControls } from './canvas/AuthControls';
 import { createOxideBoardClient, OxideBoardConflictError, type OxideBoardRow } from './canvas/oxideBoardClient';
 import { useCanvasAuth } from './canvas/useCanvasAuth';
 import { emptyOxideSnapshot, migrateCanvasV1, OxideMigrationError, parseOxideSnapshot } from './canvas/oxideSnapshot';
 import { readCanvasAttachment } from './canvasAttachments';
 import './oxide-canvas.css';
+import './diagram/oxide-diagram.css';
+import { DiagramComposer } from './diagram/DiagramComposer';
+import { DiagramSourceDrawer } from './diagram/DiagramSourceDrawer';
+import { rasterMermaid } from './diagram/rasterMermaid';
 
 type HostedCanvas = {
   load(snapshot: unknown): void | Promise<void>;
   read(): unknown;
   onChange(callback: () => void): () => void;
+  setMermaidHooks(render: (source: string) => Promise<string>, edit: (id: string, source: string) => void): void;
+  addMermaid(source: string): Promise<void>;
+  updateMermaid(id: string, source: string): Promise<void>;
   addImages(images: readonly { name: string; dataUrl: string; aspectRatio: number }[]): void | Promise<void>;
 };
 type SaveState = 'guest' | 'loading' | 'ready' | 'dirty' | 'saving' | 'saved' | 'conflict' | 'error';
@@ -54,6 +61,8 @@ export function OxideCanvasPage() {
   // identity instead of the identity that happened to exist on frame load.
   ownerIdRef.current = ownerId;
   const clientRef = useRef(createOxideBoardClient(fetch, () => ownerIdRef.current));
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [diagramEdit, setDiagramEdit] = useState<{id: string; source: string; generation: number} | null>(null);
   const [surfaceReady, setSurfaceReady] = useState(false);
   const [surfaceError, setSurfaceError] = useState<string | null>(null);
   const [state, setState] = useState<SaveState>('guest');
@@ -76,6 +85,7 @@ export function OxideCanvasPage() {
     const api = apiRef.current; if (!api) return;
     // Any asynchronous file/PDF result captured before this replacement is stale.
     canvasGenerationRef.current += 1;
+    setComposerOpen(false); setDiagramEdit(null);
     ignoreChangesRef.current = true;
     try { await api.load(parseOxideSnapshot(snapshot)); }
     finally { queueMicrotask(() => { ignoreChangesRef.current = false; }); }
@@ -138,6 +148,7 @@ export function OxideCanvasPage() {
     const attempt = () => {
       const candidate = iframeRef.current?.contentWindow?.OxideHostedCanvas as HostedCanvas | undefined;
       if (candidate && typeof candidate.load === 'function' && typeof candidate.read === 'function' && typeof candidate.onChange === 'function') {
+        candidate.setMermaidHooks(rasterMermaid, (id, source) => setDiagramEdit({id, source, generation: canvasGenerationRef.current}));
         apiRef.current = candidate; unsubscribeRef.current = candidate.onChange(markDirty); setSurfaceReady(true); setSurfaceError(null); return;
       }
       if (Date.now() - started > 5000) { setSurfaceError('화이트보드 도구를 시작하지 못했습니다. 새로고침 후 다시 시도해 주세요.'); return; }
@@ -351,12 +362,15 @@ export function OxideCanvasPage() {
       }} />
       <input ref={importRef} className="oxide-host__hidden" type="file" accept=".json,application/json" onChange={handleOpen} /><button type="button" disabled={editingLocked} onClick={() => importRef.current?.click()}><FolderOpen size={17} />파일 열기</button>
       <button type="button" onClick={downloadCurrent} disabled={!surfaceReady || (editingLocked && !canExportRecovery)}><Download size={17} />파일로 저장</button>
+      <button type="button" disabled={!surfaceReady || editingLocked} onClick={() => setComposerOpen(true)}><GitBranch size={17} />다이어그램</button>
       <input ref={attachmentRef} className="oxide-host__hidden" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={attach} /><button type="button" onClick={() => attachmentRef.current?.click()} disabled={!surfaceReady || attachmentBusy || editingLocked}>{attachmentBusy ? <LoaderCircle className="spin" size={17} /> : <ImagePlus size={17} />}첨부</button>
       {auth.user && <button type="button" className="oxide-host__save" disabled={state === 'saving' || editingLocked} onClick={() => void flush()}><Save size={17} />저장</button>}
     </div></header>
     {auth.notice && <div className="oxide-host__notice" role="alert">{auth.notice}</div>}
     {surfaceError && <div className="oxide-host__overlay" role="alert"><TriangleAlert /><p>{surfaceError}</p></div>}
     <iframe ref={iframeRef} className="oxide-host__frame" src="/oxide-editor/index.html" title="Oxide infinite canvas" onLoad={bindSurface} />
+    <DiagramComposer open={composerOpen && !editingLocked} onClose={() => setComposerOpen(false)} onCreate={source => { void apiRef.current?.addMermaid(source).catch(cause => setError(String(cause))); }} />
+    {diagramEdit && !editingLocked && <DiagramSourceDrawer source={diagramEdit.source} onClose={() => setDiagramEdit(null)} onChange={source => { if (diagramEdit.generation !== canvasGenerationRef.current) return; setDiagramEdit({...diagramEdit, source}); void apiRef.current?.updateMermaid(diagramEdit.id, source).catch(cause => setError(String(cause))); }} />}
     {editingLocked && !surfaceError && <div className="oxide-host__input-lock" aria-live="polite">{auth.loading || state === 'loading' ? '보드를 확인하는 중…' : state === 'error' ? '보드를 안전하게 불러오지 못했습니다. 다시 시도하거나 기존 캔버스를 이용해 주세요.' : state === 'conflict' ? '저장 충돌을 해결하는 중…' : attachmentBusy ? '첨부 파일을 처리하는 중…' : importBusy ? '작업 파일을 여는 중…' : '마이그레이션 결정을 기다리는 중…'}</div>}
     {state === 'guest' && guestDirty && <aside className="oxide-host__guest" role="status">게스트 작업은 이 탭에서만 유지됩니다. 페이지를 닫기 전에 <b>파일로 저장</b>하세요.</aside>}
     {error && <aside className="oxide-host__error" role="alert"><span>{error}</span><button type="button" onClick={downloadCurrent} disabled={!surfaceReady}><Download size={16} />현재 작업 저장</button><button type="button" onClick={retry}>다시 시도</button></aside>}

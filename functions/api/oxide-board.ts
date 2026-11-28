@@ -1,7 +1,8 @@
 import { authorizationFromRequest, type IdentityEnv } from '../_lib/identity';
 import { error, json } from '../_lib/http';
 import { expectedOxideOwnerMatches } from '../_lib/oxideBoardIdentity';
-import { OxideBoardInputError, parseOxideSnapshotBody, sameOxideSnapshot } from '../_lib/oxideBoardInput';
+import { OxideBoardInputError, readOxideBoardJson, sameOxideSnapshot } from '../_lib/oxideBoardInput';
+import { parseStoredSnapshot } from '../_lib/oxideAssets';
 import { createOxideBoard, getOwnOxideBoard, oxideOwnerId, type OxideBoardRecord } from '../_lib/oxideBoardRepo';
 
 type Env = IdentityEnv & { DB: D1Database };
@@ -27,7 +28,11 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (authorization.kind !== 'authenticated') return authenticationError(authorization.kind);
   if (!expectedOxideOwnerMatches(request, authorization.identity)) return error(403, 'signed-in account changed; reload before accessing this board');
   const board = await getOwnOxideBoard(env.DB, await oxideOwnerId(authorization.identity.email));
-  return board ? json(publicBoard(board)) : error(404, 'no oxide board yet');
+  if (!board) return error(404, 'no oxide board yet');
+  const elements = (board.snapshot as { elements?: unknown[] } | null)?.elements;
+  const hasRefs = Array.isArray(elements) && elements.some(item => item && typeof item === 'object' && (item as { kind?: unknown }).kind === 'image' && typeof (item as { url?: unknown }).url === 'string' && ((item as { url: string }).url).startsWith('oxide-asset-v1:'));
+  if (request.headers.get('X-Oxide-Asset-Refs') !== '1' && hasRefs) return error(426, 'This board contains attachments that require a newer editor. Reload to update.');
+  return json(publicBoard(board));
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -38,7 +43,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (legacyRevision === 'invalid') return error(400, 'X-Oxide-Legacy-Revision must be a positive integer');
   let snapshot: unknown;
   try {
-    snapshot = await parseOxideSnapshotBody(request);
+    snapshot = await parseStoredSnapshot(env.DB, await oxideOwnerId(authorization.identity.email), await readOxideBoardJson(request));
   } catch (cause) {
     if (cause instanceof OxideBoardInputError) return error(cause.status, cause.message);
     throw cause;

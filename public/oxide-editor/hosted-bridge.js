@@ -14,8 +14,8 @@
   const MAX_IMAGE_URL_LENGTH = 32 * 1024 * 1024;
   const MAX_SNAPSHOT_BYTES = 48 * 1024 * 1024;
   const DATA_IMAGE = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
-  const kinds = new Set(['stroke', 'highlight', 'shape', 'connector', 'text', 'note', 'image', 'frame']);
-  const shapes = new Set(['rect', 'roundedRect', 'ellipse', 'diamond', 'triangle']);
+  const kinds = new Set(['stroke', 'highlight', 'shape', 'connector', 'text', 'note', 'image', 'frame', 'mermaid']);
+  const shapes = new Set(['rect', 'roundedRect', 'ellipse', 'diamond', 'triangle', 'hexagon', 'star']);
   const listeners = new Set();
   let silent = false;
   let notifyQueued = false;
@@ -117,9 +117,8 @@
     if (!el.id.trim()) bad(`element ${index}.id cannot be empty`);
     if (el.id && el.id.length > 512) bad(`element ${index}.id is too large`);
     if (el.gid != null) string(el.gid, `element ${index}.gid`);
-    if (el.locked === true) bad(`element ${index}.locked is not supported by the hosted editor`);
+    if (el.legacyGeometry != null && typeof el.legacyGeometry !== 'boolean') bad(`element ${index}.legacyGeometry must be a boolean`);
     if (el.locked != null && typeof el.locked !== 'boolean') bad(`element ${index}.locked must be a boolean`);
-    if (el.parentId != null) bad(`element ${index}.parentId is not supported by the hosted editor`);
     ['x','y','w','h'].forEach(key => finite(el[key], `element ${index}.${key}`));
     if (['stroke', 'highlight'].includes(el.kind)) {
       if (!Array.isArray(el.points) || el.points.length > 50000) bad(`element ${index}.points must be a bounded array`);
@@ -134,10 +133,11 @@
       ['x','y','w','h'].forEach(key => finite(el[key], `element ${index}.${key}`));
     }
     if (el.kind === 'connector') ['x1','y1','x2','y2'].forEach(key => finite(el[key], `element ${index}.${key}`));
-    ['width','size','fontSize','rotation','labelOffset'].forEach(key => { if (el[key] != null) finite(el[key], `element ${index}.${key}`); });
-    ['text','html','title','fileName','color','fill','stroke','textColor','label','connStyle','lineStyle','startId','endId','startDecoration','endDecoration','groupId','parentId','noteKind','category','cardStyle','fontFamily','textAlign','inkStyle','bend'].forEach(key => {
+    ['width','size','fontSize','rotation','labelOffset','bend'].forEach(key => { if (el[key] != null) finite(el[key], `element ${index}.${key}`); });
+    ['text','html','title','fileName','color','fill','stroke','textColor','label','connStyle','lineStyle','startId','endId','startDecoration','endDecoration','groupId','parentId','noteKind','category','cardStyle','fontFamily','textAlign','inkStyle','orthogonalVariant'].forEach(key => {
       if (el[key] != null) string(el[key], `element ${index}.${key}`);
     });
+    if (el.kind === 'mermaid') string(el.source, `element ${index}.source`);
     if (el.kind === 'image') {
       if (!DATA_IMAGE.test(string(el.url, `element ${index}.url`, '', MAX_IMAGE_URL_LENGTH))) bad(`element ${index}.url must be an embedded PNG, JPEG, or WebP data URL`);
     }
@@ -147,7 +147,9 @@
       if (el.blocks != null) validateBlocks(el.blocks);
     }
     if (el.kind === 'connector' && el.lineStyle != null && !['solid','dashed'].includes(el.lineStyle)) bad(`element ${index}.lineStyle is unsupported`);
-    if (el.bend != null) bad(`element ${index}.bend is not supported by the hosted editor`);
+    if (el.inkStyle != null && !['raw','smoothed'].includes(el.inkStyle)) bad(`element ${index}.inkStyle is unsupported`);
+    if (el.orthogonalVariant != null && !['elbow','reverse','u','zigzag'].includes(el.orthogonalVariant)) bad(`element ${index}.orthogonalVariant is unsupported`);
+    if (el.orthogonalWaypoints != null) { if (!Array.isArray(el.orthogonalWaypoints) || el.orthogonalWaypoints.length > 1000) bad(`element ${index}.orthogonalWaypoints must be a bounded array`); el.orthogonalWaypoints.forEach((p,i) => { if (!p || typeof p !== 'object') bad(`element ${index}.orthogonalWaypoints.${i} must be a point`); finite(p.x, 'waypoint.x'); finite(p.y, 'waypoint.y'); }); }
     for (const key of ['startAnchor','endAnchor']) if (el[key] != null) {
       if (!el[key] || typeof el[key] !== 'object' || Array.isArray(el[key])) bad(`element ${index}.${key} must be an object`);
       finite(el[key].x, `element ${index}.${key}.x`); finite(el[key].y, `element ${index}.${key}.y`);
@@ -172,6 +174,7 @@
     const elements = snapshot.elements.map(validateElement), ids = new Set(elements.map(element => element.id));
     if (ids.size !== elements.length) bad('element ids must be unique');
     elements.forEach((element, index) => {
+      if (element.parentId != null && (element.parentId === element.id || !ids.has(element.parentId))) bad(`element ${index}.parentId must reference another element`);
       for (const key of ['startId','endId']) if (element[key] != null && (element[key] === element.id || !ids.has(element[key]))) bad(`element ${index}.${key} must reference another element`);
     });
     return { version:'oxide-canvas-v1', elements, camera:{x:camera.x,y:camera.y,zoom:camera.zoom} };
@@ -189,6 +192,7 @@
       delete element.blocks;
       element.excerpt = element.localBlocks.map(block => (block.text || '').trim()).filter(Boolean).slice(0, 4).join('\n');
     }
+    if (element.kind === 'mermaid') { element.kind = 'image'; element._mermaidSource = element.source; delete element.source; element.url = element._preview; delete element._preview; }
     if (element.kind === 'image') { element.name = element.fileName || ''; delete element.fileName; }
     return element;
   }
@@ -232,9 +236,10 @@
       return compact({...common,kind:'note',noteKind:element.noteKind,text:hasFallback?element._oxideTextFallback:(blocks.length?undefined:(first?.text||element.text||'')),html:hasFallback?element._oxideHtmlFallback:(blocks.length?undefined:window.sanitizeHtml(first?.html||element.html||'')),blocks,category:element.category,cardStyle:element.cardStyle,color:element.color,fill:element.fill,textColor:element.textColor,fontSize:element.fontSize,fontFamily:element.fontFamily,textAlign:element.textAlign});
     }
     if(element.kind==='frame')return compact({...common,kind:'frame',title:element.title||'',color:element.color,fill:element.fill,stroke:element.stroke,textColor:element.textColor,width:element.width,lineStyle:element.lineStyle,fontSize:element.fontSize,fontFamily:element.fontFamily,textAlign:element.textAlign});
+    if(element.kind==='image' && element._mermaidSource!==undefined)return compact({...common,kind:'mermaid',source:element._mermaidSource,color:element.color,fill:element.fill,textColor:element.textColor,cardStyle:element.cardStyle});
     if(element.kind==='image')return compact({...common,kind:'image',url:element.url,fileName:element.name||''});
     if(element.kind==='stroke'||element.kind==='highlight')return compact({...common,kind:element.kind,points:element.points||[],color:element.color,fill:element.fill,stroke:element.stroke,textColor:element.textColor,width:element.width,lineStyle:element.lineStyle,inkStyle:element.inkStyle});
-    if(element.kind==='connector')return compact({...common,kind:'connector',x1:element.x1,y1:element.y1,x2:element.x2,y2:element.y2,startId:element.startId,endId:element.endId,startAnchor:element.startAnchor,endAnchor:element.endAnchor,connStyle:element.connStyle,startDecoration:element.startDecoration,endDecoration:element.endDecoration,labelOffset:element.labelOffset,label:element.label,color:element.color,fill:element.fill,stroke:element.stroke,textColor:element.textColor,width:element.width,lineStyle:element.lineStyle});
+    if(element.kind==='connector')return compact({...common,kind:'connector',x1:element.x1,y1:element.y1,x2:element.x2,y2:element.y2,startId:element.startId,endId:element.endId,startAnchor:element.startAnchor,endAnchor:element.endAnchor,connStyle:element.connStyle,startDecoration:element.startDecoration,endDecoration:element.endDecoration,labelOffset:element.labelOffset,legacyGeometry:element.legacyGeometry,bend:element.bend,orthogonalVariant:element.orthogonalVariant,orthogonalWaypoints:element.orthogonalWaypoints,label:element.label,color:element.color,fill:element.fill,stroke:element.stroke,textColor:element.textColor,width:element.width,lineStyle:element.lineStyle});
     throw new TypeError(`Unsupported renderer element ${element.kind}`);
   }
   function snapshotData() {
@@ -298,9 +303,50 @@
     } catch (error) { oxToast(error.message); }
   };
 
+  let renderMermaid = null, editMermaid = null, loadGeneration = 0;
+  const mermaidJobs = new Map();
+  function scheduleMermaidPreview(id, source) {
+    let job = mermaidJobs.get(id);
+    if (!job) { job = {source, timer: null, running: false, generation: loadGeneration}; mermaidJobs.set(id, job); }
+    job.source = source;
+    if (job.running) return;
+    clearTimeout(job.timer);
+    job.timer = setTimeout(async () => {
+      job.timer = null; job.running = true;
+      const renderedSource = job.source;
+      try { const url = await renderMermaid(renderedSource); if (job.generation === loadGeneration) window.__oxideRenderer.updateMermaid(id, renderedSource, url); }
+      catch (error) { console.error('Mermaid preview failed', error); }
+      finally {
+        job.running = false;
+        if (mermaidJobs.get(id) !== job) return;
+        if (job.source !== renderedSource) scheduleMermaidPreview(id, job.source);
+        else mermaidJobs.delete(id);
+      }
+    }, 250);
+  }
+  window.__oxideEditMermaid = (id, source) => editMermaid?.(id, source);
   window.OxideHostedCanvas = Object.freeze({
-    load(snapshot) {
+    setMermaidHooks(render, edit) { renderMermaid = render; editMermaid = edit; },
+    async addMermaid(source) {
+      if (!renderMermaid) throw new Error('Mermaid renderer unavailable');
+      const generation = loadGeneration, url = await renderMermaid(source);
+      if (generation !== loadGeneration) return;
+      const center = window.__oxideRenderer.viewportCenter();
+      const el = {kind:'image', id:`mermaid-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`, x:center.x-200,y:center.y-150,w:400,h:300,url,_mermaidSource:source};
+      validateSnapshot({...snapshotData(),elements:[...snapshotData().elements,toNativeElement(el)]});
+      window.__oxideRenderer.addImages([el]);
+    },
+    async updateMermaid(id, source) {
+      if (!renderMermaid) throw new Error('Mermaid renderer unavailable');
+      if (!window.__oxideRenderer.setMermaidSource(id, source)) return;
+      scheduleMermaidPreview(id, source);
+    },
+    async load(snapshot) {
+      const generation = ++loadGeneration;
+      mermaidJobs.forEach(job => clearTimeout(job.timer)); mermaidJobs.clear();
       const next = validateSnapshot(snapshot);
+      await Promise.all(next.elements.filter(el => el.kind === 'mermaid').map(async el => { if (!renderMermaid) throw new Error('Mermaid renderer unavailable'); el._preview = await renderMermaid(el.source); }));
+      if (generation !== loadGeneration) return;
       silent = true;
       try {
         window.__oxideRenderer.load({

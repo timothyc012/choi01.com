@@ -22,7 +22,7 @@ export const OXIDE_LIMITS = Object.freeze({
 export type OxideCamera = Readonly<{ x: number; y: number; zoom: number }>;
 type Common = Readonly<{ id: string; x: number; y: number; w: number; h: number; rotation?: number; locked?: boolean; groupId?: string; parentId?: string }>;
 type Style = Readonly<{ color?: string; fill?: string; stroke?: string; textColor?: string; width?: number; lineStyle?: 'solid' | 'dashed' | 'dotted' }>;
-export type OxideShape = Common & Style & Readonly<{ kind: 'shape'; shape: 'rect' | 'roundedRect' | 'ellipse' | 'triangle' | 'diamond'; text?: string; html?: string; fontSize?: number; fontFamily?: string; textAlign?: 'left' | 'center' | 'right' }>;
+export type OxideShape = Common & Style & Readonly<{ kind: 'shape'; shape: 'rect' | 'roundedRect' | 'ellipse' | 'triangle' | 'diamond' | 'hexagon' | 'star'; text?: string; html?: string; fontSize?: number; fontFamily?: string; textAlign?: 'left' | 'center' | 'right' }>;
 export type OxideText = Common & Readonly<{ kind: 'text'; text: string; size?: number; color?: string; fontFamily?: string; textAlign?: 'left' | 'center' | 'right' }>;
 export type OxideNoteBlockType = 'paragraph' | 'heading' | 'todo' | 'quote' | 'code' | 'bullet' | 'numbered' | 'callout' | 'table' | 'database' | 'image' | 'file' | 'embed' | 'bookmark' | 'divider';
 export type OxideNoteBlock = Readonly<{ type: OxideNoteBlockType; text?: string; html?: string; checked?: boolean; indent?: number; rows?: readonly (readonly (string | boolean)[])[]; cols?: readonly Readonly<{ name: string; type: 'text' | 'checkbox' }>[] }>;
@@ -30,8 +30,9 @@ export type OxideNote = Common & Readonly<{ kind: 'note'; noteKind: 'note' | 'ca
 export type OxideFrame = Common & Style & Readonly<{ kind: 'frame'; title?: string }>;
 export type OxideImage = Common & Readonly<{ kind: 'image'; url: string; fileName?: string }>;
 export type OxideStroke = Common & Style & Readonly<{ kind: 'stroke' | 'highlight'; points: readonly Readonly<{ x: number; y: number }>[]; inkStyle?: 'raw' | 'smoothed' }>;
-export type OxideConnector = Common & Style & Readonly<{ kind: 'connector'; x1: number; y1: number; x2: number; y2: number; startId?: string; endId?: string; startAnchor?: Readonly<{ x: number; y: number }>; endAnchor?: Readonly<{ x: number; y: number }>; connStyle?: 'straight' | 'curved' | 'elbow'; bend?: number; startDecoration?: 'none' | 'arrow' | 'triangle' | 'circle' | 'diamond'; endDecoration?: 'none' | 'arrow' | 'triangle' | 'circle' | 'diamond'; label?: string; labelOffset?: number }>;
-export type OxideElement = OxideShape | OxideText | OxideNote | OxideFrame | OxideImage | OxideStroke | OxideConnector;
+export type OxideConnector = Common & Style & Readonly<{ kind: 'connector'; x1: number; y1: number; x2: number; y2: number; startId?: string; endId?: string; startAnchor?: Readonly<{ x: number; y: number }>; endAnchor?: Readonly<{ x: number; y: number }>; connStyle?: 'straight' | 'curved' | 'elbow'; bend?: number; legacyGeometry?: boolean; orthogonalVariant?: 'elbow' | 'reverse' | 'u' | 'zigzag'; orthogonalWaypoints?: readonly Readonly<{ x: number; y: number }>[]; startDecoration?: 'none' | 'arrow' | 'triangle' | 'circle' | 'diamond'; endDecoration?: 'none' | 'arrow' | 'triangle' | 'circle' | 'diamond'; label?: string; labelOffset?: number }>;
+export type OxideMermaid = Common & Readonly<{ kind: 'mermaid'; source: string; color?: string; fill?: string; textColor?: string; cardStyle?: 'solid' | 'glass' }>;
+export type OxideElement = OxideMermaid | OxideShape | OxideText | OxideNote | OxideFrame | OxideImage | OxideStroke | OxideConnector;
 export type OxideSnapshot = Readonly<{ version: typeof OXIDE_SNAPSHOT_VERSION; elements: readonly OxideElement[]; camera: OxideCamera }>;
 
 export class OxideSnapshotValidationError extends Error {
@@ -47,7 +48,7 @@ export class OxideMigrationError extends Error {
 }
 
 const MAX_ELEMENTS = OXIDE_LIMITS.maxElements, MAX_POINTS = OXIDE_LIMITS.maxPoints, MAX_SHORT = 512, MAX_TEXT = OXIDE_LIMITS.maxText, MAX_IMAGE = OXIDE_LIMITS.maxImageDataUrlChars, MAX_NOTE_BLOCKS = 1_000, MAX_TABLE_ROWS = 1_000, MAX_TABLE_COLUMNS = 100;
-const SHAPES = new Set(['rect', 'roundedRect', 'ellipse', 'triangle', 'diamond']);
+const SHAPES = new Set(['rect', 'roundedRect', 'ellipse', 'triangle', 'diamond', 'hexagon', 'star']);
 const COLORS = new Set(['yellow', 'pink', 'purple', 'blue', 'green', 'peach', 'grey', 'brand', 'ink', 'red']);
 const COMMON = ['id', 'x', 'y', 'w', 'h', 'rotation', 'locked', 'groupId', 'parentId'];
 const STYLE = ['color', 'fill', 'stroke', 'textColor', 'width', 'lineStyle'];
@@ -68,6 +69,9 @@ export function parseOxideSnapshot(input: unknown): OxideSnapshot {
   const elements = root.elements.map((element, index) => parseElement(element, `elements[${index}]`));
   const ids = new Set<string>();
   for (const element of elements) { if (ids.has(element.id)) bad(`Duplicate element id: ${element.id}.`); ids.add(element.id); }
+  const byId = new Map(elements.map(element => [element.id, element]));
+  const checkedParents = new Set<string>();
+  for (const element of elements) { const chain = new Set<string>(); let current: OxideElement | undefined = element; while (current && !checkedParents.has(current.id)) { if (chain.has(current.id)) bad(`Element ${element.id} has a cyclic parentId reference.`); chain.add(current.id); ref(current.parentId, current.id, ids, 'parentId'); current = current.parentId === undefined ? undefined : byId.get(current.parentId); } for (const item of chain) checkedParents.add(item); }
   for (const element of elements) if (element.kind === 'connector') { ref(element.startId, element.id, ids, 'startId'); ref(element.endId, element.id, ids, 'endId'); }
   const snapshot = { version: OXIDE_SNAPSHOT_VERSION, elements, camera } as const;
   if (new TextEncoder().encode(JSON.stringify(snapshot)).byteLength > OXIDE_LIMITS.maxSnapshotBytes) bad('Snapshot exceeds the hosted storage limit.');
@@ -77,6 +81,7 @@ export function parseOxideSnapshot(input: unknown): OxideSnapshot {
 function parseElement(value: unknown, path: string): OxideElement {
   const input = obj(value, `${path} must be an object.`), kind = input.kind;
   const common = parseCommon(input, path);
+  if (kind === 'mermaid') { keys(input, [...COMMON, 'kind', 'source', 'color', 'fill', 'textColor', 'cardStyle'], path); return { ...common, kind, source: str(input.source, `${path}.source`, MAX_TEXT), color: color(input.color, `${path}.color`), fill: css(input.fill, `${path}.fill`), textColor: css(input.textColor, `${path}.textColor`), cardStyle: optOne(input.cardStyle, new Set(['solid', 'glass']), `${path}.cardStyle`) as OxideMermaid['cardStyle'] }; }
   if (kind === 'shape') {
     keys(input, [...COMMON, ...STYLE, 'kind', 'shape', 'text', 'html', 'fontSize', 'fontFamily', 'textAlign'], path);
     const style = parseStyle(input, path); if (style.lineStyle === 'dashed') bad(`${path}.lineStyle is not renderable on shapes.`);
@@ -100,19 +105,14 @@ function parseElement(value: unknown, path: string): OxideElement {
     return { ...common, kind, ...style, points, inkStyle: optOne(input.inkStyle, new Set(['raw', 'smoothed']), `${path}.inkStyle`) as OxideStroke['inkStyle'] };
   }
   if (kind === 'connector') {
-    keys(input, [...COMMON, ...STYLE, 'kind', 'x1', 'y1', 'x2', 'y2', 'startId', 'endId', 'startAnchor', 'endAnchor', 'connStyle', 'bend', 'startDecoration', 'endDecoration', 'label', 'labelOffset'], path);
-    return { ...common, kind, ...parseStyle(input, path), x1: num(input.x1, `${path}.x1`), y1: num(input.y1, `${path}.y1`), x2: num(input.x2, `${path}.x2`), y2: num(input.y2, `${path}.y2`), startId: id(input.startId, `${path}.startId`), endId: id(input.endId, `${path}.endId`), startAnchor: anchor(input.startAnchor, `${path}.startAnchor`), endAnchor: anchor(input.endAnchor, `${path}.endAnchor`), connStyle: optOne(input.connStyle, new Set(['straight', 'curved', 'elbow']), `${path}.connStyle`) as OxideConnector['connStyle'], bend: optNum(input.bend, `${path}.bend`), startDecoration: optOne(input.startDecoration, new Set(['none', 'arrow', 'triangle', 'circle', 'diamond']), `${path}.startDecoration`) as OxideConnector['startDecoration'], endDecoration: optOne(input.endDecoration, new Set(['none', 'arrow', 'triangle', 'circle', 'diamond']), `${path}.endDecoration`) as OxideConnector['endDecoration'], label: optStr(input.label, `${path}.label`, MAX_TEXT), labelOffset: fraction(input.labelOffset, `${path}.labelOffset`) };
+    keys(input, [...COMMON, ...STYLE, 'kind', 'x1', 'y1', 'x2', 'y2', 'startId', 'endId', 'startAnchor', 'endAnchor', 'connStyle', 'bend', 'legacyGeometry', 'orthogonalVariant', 'orthogonalWaypoints', 'startDecoration', 'endDecoration', 'label', 'labelOffset'], path);
+    return { ...common, kind, ...parseStyle(input, path), x1: num(input.x1, `${path}.x1`), y1: num(input.y1, `${path}.y1`), x2: num(input.x2, `${path}.x2`), y2: num(input.y2, `${path}.y2`), startId: id(input.startId, `${path}.startId`), endId: id(input.endId, `${path}.endId`), startAnchor: anchor(input.startAnchor, `${path}.startAnchor`), endAnchor: anchor(input.endAnchor, `${path}.endAnchor`), connStyle: optOne(input.connStyle, new Set(['straight', 'curved', 'elbow']), `${path}.connStyle`) as OxideConnector['connStyle'], bend: optNum(input.bend, `${path}.bend`), legacyGeometry: bool(input.legacyGeometry, `${path}.legacyGeometry`), orthogonalVariant: optOne(input.orthogonalVariant, new Set(['elbow', 'reverse', 'u', 'zigzag']), `${path}.orthogonalVariant`) as OxideConnector['orthogonalVariant'], orthogonalWaypoints: waypoints(input.orthogonalWaypoints, `${path}.orthogonalWaypoints`), startDecoration: optOne(input.startDecoration, new Set(['none', 'arrow', 'triangle', 'circle', 'diamond']), `${path}.startDecoration`) as OxideConnector['startDecoration'], endDecoration: optOne(input.endDecoration, new Set(['none', 'arrow', 'triangle', 'circle', 'diamond']), `${path}.endDecoration`) as OxideConnector['endDecoration'], label: optStr(input.label, `${path}.label`, MAX_TEXT), labelOffset: fraction(input.labelOffset, `${path}.labelOffset`) };
   }
   return bad(`${path}.kind is not supported.`);
 }
 
 function parseCommon(input: Record<string, unknown>, path: string): Common {
-  // The hosted Edgeless runtime has no lock or parent-child semantics. Keep
-  // the fields out of its public format rather than presenting an inert UI
-  // state as if it had been preserved.
-  if (input.locked !== undefined) bad(`${path}.locked is not supported by the hosted editor.`);
-  if (input.parentId !== undefined) bad(`${path}.parentId is not supported by the hosted editor.`);
-  return { id: requiredId(input.id, `${path}.id`), x: num(input.x, `${path}.x`), y: num(input.y, `${path}.y`), w: num(input.w, `${path}.w`), h: num(input.h, `${path}.h`), rotation: optNum(input.rotation, `${path}.rotation`), groupId: optStr(input.groupId, `${path}.groupId`, MAX_SHORT) };
+  return { id: requiredId(input.id, `${path}.id`), x: num(input.x, `${path}.x`), y: num(input.y, `${path}.y`), w: num(input.w, `${path}.w`), h: num(input.h, `${path}.h`), rotation: optNum(input.rotation, `${path}.rotation`), locked: bool(input.locked, `${path}.locked`), groupId: optStr(input.groupId, `${path}.groupId`, MAX_SHORT), parentId: id(input.parentId, `${path}.parentId`) };
 }
 function parseStyle(input: Record<string, unknown>, path: string): Style { const width = optNum(input.width, `${path}.width`); if (width !== undefined && (width <= 0 || width > 512)) bad(`${path}.width is invalid.`); const stroke = css(input.stroke, `${path}.stroke`); return { color: stroke ?? color(input.color, `${path}.color`), fill: css(input.fill, `${path}.fill`), stroke, textColor: css(input.textColor, `${path}.textColor`), width, lineStyle: optOne(input.lineStyle, new Set(['solid', 'dashed']), `${path}.lineStyle`) as Style['lineStyle'] }; }
 function content(input: Record<string, unknown>, path: string) { return { text: optStr(input.text, `${path}.text`, MAX_TEXT), html: html(input.html, `${path}.html`), fontSize: fontSize(input.fontSize, `${path}.fontSize`), fontFamily: font(input.fontFamily, `${path}.fontFamily`), textAlign: align(input.textAlign, `${path}.textAlign`) }; }
@@ -135,6 +135,7 @@ function fontSize(value: unknown, path: string) { const result = optNum(value, p
 function font(value: unknown, path: string) { if (value === undefined) return undefined; const result = str(value, path, 120); if (/[{};<>\\\u0000-\u001f\u007f]/.test(result) || /url\(|\/\*/i.test(result)) bad(`${path} is unsafe.`); return result; }
 function align(value: unknown, path: string) { return optOne(value, new Set(['left', 'center', 'right']), path) as 'left' | 'center' | 'right' | undefined; }
 function anchor(value: unknown, path: string): Readonly<{ x: number; y: number }> | undefined { if (value === undefined) return undefined; const result = obj(value, `${path} must be an object.`); keys(result, ['x', 'y'], path); const x = num(result.x, `${path}.x`), y = num(result.y, `${path}.y`); if (Math.abs(x) > 1 || Math.abs(y) > 1) bad(`${path} must use normalized local coordinates.`); return { x, y }; }
+function waypoints(value: unknown, path: string): OxideConnector['orthogonalWaypoints'] { if (value === undefined) return undefined; if (!Array.isArray(value) || value.length > MAX_POINTS) bad(`${path} must be bounded.`); return value.map((point, index) => { const item = obj(point, `${path}[${index}] must be an object.`); keys(item, ['x', 'y'], `${path}[${index}]`); return { x: num(item.x, `${path}[${index}].x`), y: num(item.y, `${path}[${index}].y`) }; }); }
 function fraction(value: unknown, path: string) { if (value === undefined) return undefined; const result = num(value, path); if (result < 0 || result > 1) bad(`${path} must be within [0, 1].`); return result; }
 function noteBlocks(value: unknown, path: string): readonly OxideNoteBlock[] | undefined {
   if (value === undefined) return undefined;
@@ -198,7 +199,7 @@ export function migrateCanvasV1(input: unknown): { snapshot: OxideSnapshot; warn
     if (isObject(source)) {
       const unknown = Object.keys(source).filter(key => !LEGACY_FIELDS.has(key));
       if (unknown.length) { issues.push(`${prefix}: unsupported stored fields (${unknown.join(', ')}) require legacy fallback.`); continue; }
-      const dropped = legacyDroppedFields(shape.type, source);
+      const dropped = shape.type === 'card' && shape.category?.toLowerCase() === 'diagram' ? legacyDroppedFields('diagram', source) : legacyDroppedFields(shape.type, source);
       if (dropped.length) { issues.push(`${prefix}: unsupported ${dropped.join(', ')} data requires legacy fallback.`); continue; }
     }
     // The legacy parser sanitises HTML. Refuse to relabel a sanitised hostile
@@ -207,43 +208,20 @@ export function migrateCanvasV1(input: unknown): { snapshot: OxideSnapshot; warn
     if (isObject(source) && typeof source.html === 'string' && !safeHtml(source.html)) {
       issues.push(`${prefix}: rich HTML requires legacy fallback.`); continue;
     }
-    if (shape.type === 'hexagon' || shape.type === 'star') {
-      issues.push(`${prefix}: ${shape.type} has no native Oxide renderer.`); continue;
-    }
-    // Canvas-v1 CSS stores radians; Edgeless canvas/SVG rotation uses degrees.
-    // Freehand, text and connectors have no rotation implementation in the
-    // hosted renderer, so preserving their raw value would be a silent lie.
     if (shape.rotation !== undefined && !ROTATABLE_LEGACY_TYPES.has(shape.type)) {
       issues.push(`${prefix}: rotated ${shape.type} needs legacy fallback.`); continue;
-    }
-    if (shape.locked || shape.parentId !== undefined) {
-      issues.push(`${prefix}: locked/parent-linked elements need legacy fallback.`); continue;
-    }
-    // Choi's omitted draw style deliberately means smoothed ink. The hosted
-    // renderer draws raw polylines, so only an explicitly raw stroke is
-    // faithful at this boundary.
-    if (shape.type === 'draw' && shape.inkStyle !== 'raw') {
-      issues.push(`${prefix}: smoothed ink needs legacy fallback.`); continue;
-    }
-    if (shape.type === 'arrow' && (shape.orthogonalVariant === 'reverse' || shape.orthogonalVariant === 'u' || shape.orthogonalVariant === 'zigzag' || (shape.orthogonalWaypoints?.length ?? 0) > 0)) {
-      issues.push(`${prefix}: its routed connector needs legacy fallback.`); continue;
-    }
-    // Choi's quadratic control point is data-bearing. The hosted renderer's
-    // curved route has a fixed control point, so accepting it would alter the
-    // line even though the endpoint IDs still looked correct.
-    if (shape.type === 'arrow' && shape.routing === 'curved') {
-      issues.push(`${prefix}: curved connector bend needs legacy fallback.`); continue;
     }
     if (shape.type === 'arrow' && shape.strokeStyle === 'dotted') {
       issues.push(`${prefix}: dotted connector style needs legacy fallback.`); continue;
     }
     const common = fromCommon(shape);
     switch (shape.type) {
-      case 'rect': case 'ellipse': case 'triangle': case 'diamond':
+      case 'rect': case 'ellipse': case 'triangle': case 'diamond': case 'hexagon': case 'star':
         elements.push({ ...common, kind: 'shape', shape: shape.type, ...fromStyle(shape), ...fromContent(shape) }); break;
       case 'frame':
         elements.push({ ...common, kind: 'frame', ...fromStyle(shape), title: shape.text }); break;
       case 'note': case 'card':
+        if (shape.type === 'card' && shape.category?.toLowerCase() === 'diagram') { elements.push({ ...common, kind: 'mermaid', source: shape.text ?? '', color: legacyPaint(shape, 'stroke'), fill: legacyPaint(shape, 'fill'), textColor: legacyPaint(shape, 'text'), cardStyle: shape.cardStyle }); break; }
         elements.push({ ...common, kind: 'note', noteKind: shape.type, text: shape.text, html: shape.html, category: shape.category, cardStyle: shape.cardStyle, color: legacyPaint(shape, 'stroke'), fill: legacyPaint(shape, 'fill'), textColor: legacyPaint(shape, 'text'), fontSize: shape.fontSize, fontFamily: legacyFont(shape.fontFamily, shape.customFontFamily), textAlign: shape.textAlign }); break;
       case 'text':
         elements.push({ ...common, kind: 'text', text: shape.text ?? '', size: shape.fontSize, color: legacyPaint(shape, 'text'), fontFamily: legacyFont(shape.fontFamily, shape.customFontFamily), textAlign: shape.textAlign }); break;
@@ -252,14 +230,14 @@ export function migrateCanvasV1(input: unknown): { snapshot: OxideSnapshot; warn
         else elements.push({ ...common, kind: 'image', url: shape.src, fileName: shape.fileName });
         break;
       case 'draw':
-        elements.push({ ...common, kind: shape.drawMode === 'highlighter' ? 'highlight' : 'stroke', ...fromStyle(shape), points: shape.points.map(([x, y]) => ({ x, y })), inkStyle: shape.inkStyle }); break;
+        elements.push({ ...common, kind: shape.drawMode === 'highlighter' ? 'highlight' : 'stroke', ...fromStyle(shape), points: shape.points.map(([x, y]) => ({ x, y })), inkStyle: shape.inkStyle ?? 'smoothed' }); break;
       case 'arrow':
         {
           const connector = legacyConnectorExtras(source, prefix, issues);
-          if (connector) elements.push({ ...common, kind: 'connector', ...fromStyle(shape), x1: shape.x, y1: shape.y, x2: shape.x + shape.w, y2: shape.y + shape.h, startId: shape.fromId, endId: shape.toId, connStyle: shape.routing === 'orthogonal' ? 'elbow' : shape.routing, bend: shape.bend, startDecoration: connector.startDecoration ?? fromCap(shape.arrowStart ?? 'none'), endDecoration: connector.endDecoration ?? (shape.arrowEnd === undefined ? legacyArrowHead(source) : fromCap(shape.arrowEnd)), startAnchor: connector.startAnchor, endAnchor: connector.endAnchor, labelOffset: connector.labelOffset });
+          if (connector) elements.push({ ...common, kind: 'connector', ...fromStyle(shape), x1: shape.x, y1: shape.y, x2: shape.x + shape.w, y2: shape.y + shape.h, startId: shape.fromId, endId: shape.toId, connStyle: shape.routing === 'orthogonal' ? 'elbow' : shape.routing, bend: shape.bend, legacyGeometry: true, orthogonalVariant: shape.orthogonalVariant, orthogonalWaypoints: shape.orthogonalWaypoints, startDecoration: connector.startDecoration ?? fromCap(shape.arrowStart ?? 'none'), endDecoration: connector.endDecoration ?? (shape.arrowEnd === undefined ? legacyArrowHead(source) : fromCap(shape.arrowEnd)), startAnchor: connector.startAnchor, endAnchor: connector.endAnchor, labelOffset: connector.labelOffset });
           break;
         }
-      default: issues.push(`${prefix}: unsupported shape ${shape.type}.`);
+      default: issues.push(`${prefix}: unsupported shape requires legacy fallback.`);
     }
   }
   if (issues.length) throw new OxideMigrationError(issues);
@@ -275,7 +253,7 @@ export function migrateCanvasV1(input: unknown): { snapshot: OxideSnapshot; warn
 
 function isObject(value: unknown): value is Record<string, unknown> { return typeof value === 'object' && value !== null && !Array.isArray(value); }
 function safeHtml(value: string): boolean { try { return sanitizeCanvasHtml(value) === value; } catch { return false; } }
-const ROTATABLE_LEGACY_TYPES = new Set(['note', 'card', 'image', 'frame', 'rect', 'ellipse', 'triangle', 'diamond']);
+const ROTATABLE_LEGACY_TYPES = new Set(['note', 'card', 'image', 'frame', 'rect', 'ellipse', 'triangle', 'diamond', 'hexagon', 'star']);
 function fromCommon(shape: { id: string; x: number; y: number; w: number; h: number; rotation?: number; locked?: boolean; groupId?: string; parentId?: string }): Common { return { id: shape.id, x: shape.x, y: shape.y, w: shape.w, h: shape.h, rotation: shape.rotation === undefined ? undefined : shape.rotation * 180 / Math.PI, locked: shape.locked, groupId: shape.groupId, parentId: shape.parentId }; }
 function fromStyle(shape: { color?: string; fillColor?: string; strokeColor?: string; textColor?: string; strokeWidth?: number; strokeStyle?: 'solid' | 'dashed' | 'dotted' }): Style { return { color: legacyPaint(shape, 'stroke'), fill: legacyPaint(shape, 'fill'), stroke: legacyPaint(shape, 'stroke'), textColor: legacyPaint(shape, 'text'), width: shape.strokeWidth, lineStyle: shape.strokeStyle }; }
 function fromContent(shape: { text?: string; html?: string; fontSize?: number; fontFamily?: string; customFontFamily?: string; textAlign?: 'left' | 'center' | 'right' }) { return { text: shape.text, html: shape.html, fontSize: shape.fontSize, fontFamily: legacyFont(shape.fontFamily, shape.customFontFamily), textAlign: shape.textAlign }; }
@@ -302,8 +280,9 @@ function legacyDroppedFields(type: string, source: Record<string, unknown>): str
   // These fields change legacy editing/rendering semantics and have no native
   // counterpart. false still counts: it is a persisted choice, not absence.
   const manual = drops(['manualSize']);
+  if (type === 'diagram') return [...manual, ...drops(['html', 'src', 'fileName', 'strokeStyle', 'strokeWidth', 'fontSize', 'fontFamily', 'customFontFamily', 'textAlign'])];
   if (type === 'note' || type === 'card') return [...manual, ...drops(['src', 'fileName', 'category', 'cardStyle', 'strokeStyle', 'strokeWidth', 'fontSize', 'fontFamily', 'customFontFamily', 'textAlign'])];
-  if (type === 'rect' || type === 'ellipse' || type === 'triangle' || type === 'diamond') return [...manual, ...drops(['src', 'fileName', 'category', 'cardStyle', 'html', 'fontFamily', 'customFontFamily', 'textAlign', 'strokeStyle'])];
+  if (type === 'rect' || type === 'ellipse' || type === 'triangle' || type === 'diamond' || type === 'hexagon' || type === 'star') return [...manual, ...drops(['src', 'fileName', 'category', 'cardStyle', 'html', 'fontFamily', 'customFontFamily', 'textAlign', 'strokeStyle'])];
   if (type === 'frame') return [...manual, ...drops(['html', 'src', 'fileName', 'category', 'cardStyle', 'color', 'fontSize', 'fontFamily', 'customFontFamily', 'textAlign', 'fillColor', 'strokeColor', 'textColor', 'strokeStyle', 'strokeWidth'])];
   if (type === 'text') return [...manual, ...drops(['html', 'src', 'fileName', 'category', 'cardStyle', 'fontFamily', 'customFontFamily', 'textAlign', 'fillColor', 'strokeColor', 'strokeStyle', 'strokeWidth'])];
   if (type === 'image') return [...manual, ...drops(['html', 'text', 'color', 'category', 'cardStyle', 'fontSize', 'fontFamily', 'customFontFamily', 'textAlign', 'fillColor', 'strokeColor', 'textColor', 'strokeStyle', 'strokeWidth'])];
