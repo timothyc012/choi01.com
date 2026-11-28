@@ -188,7 +188,9 @@ export function PageBlockEditor({ value, onChange, disabled }: { value: string; 
             commit(blocks.map(item => item.id === block.id ? { ...item, text } : item));
           }} />
         {menu?.id === block.id && <div role="group" className="page-block-menu" aria-label="블록 형식">
-          {kinds.map(([kind, , label], option) => <button type="button" key={kind} className={option === menu.index ? 'is-current' : ''} onClick={() => changeKind(block, kind, block.text === '/' ? '' : block.text)}>{label}</button>)}
+          {kinds.map(([kind, , label], option) => <button type="button" key={kind} className={option === menu.index ? 'is-current' : ''}
+            onPointerDown={event => event.preventDefault()}
+            onClick={() => changeKind(block, kind, block.text === '/' ? '' : block.text)}>{label}</button>)}
         </div>}
       </div>)}
     </div>}
