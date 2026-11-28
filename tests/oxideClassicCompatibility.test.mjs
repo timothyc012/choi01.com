@@ -40,3 +40,14 @@ test('migrated endpoints and routing match Classic geometry for rotated shapes',
   assert.deepEqual(value.ends,{x1:value.oracle.start.x,y1:value.oracle.start.y,x2:value.oracle.end.x,y2:value.oracle.end.y});
   assert.equal(vm.runInContext(`classicConnectorGeometry({id:'free',x1:0,y1:0,x2:20,y2:20,bend:12,legacyGeometry:true}).routing`,c),'curved');
 });
+
+test('hardware pressure produces variable-width geometry while constant pressure retains raw geometry', () => {
+  const c = harness();
+  const value = JSON.parse(vm.runInContext(`JSON.stringify((()=>{const render=window.__oxideClassicGeometry.pressureStrokeRendering; const points=Array.from({length:21},(_,i)=>({x:i*10,y:0,pressure:i<10?.1:.9})); const base={kind:'stroke',width:20,inkStyle:'raw'}; return {variable:render({...base,points}), constant:render({...base,points:points.map(p=>({...p,pressure:.5}))}), legacy:render({...base,points:points.map(({x,y})=>({x,y}))})}})())`,c));
+  assert.equal(value.variable.filled, true);
+  assert.equal(value.constant.filled, false);
+  assert.deepEqual(value.constant, value.legacy);
+  const coordinates = [...value.variable.d.matchAll(/[ML] ([\d.-]+) ([\d.-]+)/g)].map(m=>[+m[1],+m[2]]);
+  const spread = (lo, hi) => {const ys=coordinates.filter(([x])=>x>lo&&x<hi).map(([,y])=>y); return Math.max(...ys)-Math.min(...ys)};
+  assert.ok(spread(130, 180) > spread(20, 70) * 1.2);
+});
