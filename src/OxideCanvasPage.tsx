@@ -304,6 +304,31 @@ export function OxideCanvasPage() {
     setError('이전 보드는 Oxide에서 안전하게 열 수 없습니다. 기존 캔버스를 이용하거나 원본 파일을 보관해 주세요.');
     setState('error');
   };
+  // The editor lives in a same-origin iframe, so its focused document does
+  // not bubble shortcuts to the host. Bind both documents and keep the old
+  // canvas contract: Ctrl/⌘+S downloads JSON, Ctrl/⌘+O opens JSON.
+  useEffect(() => {
+    if (!surfaceReady) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.isComposing || event.keyCode === 229 || editingLocked || pendingMigration || blockedMigration) return;
+      if (!(event.metaKey || event.ctrlKey)) return;
+      const key = event.key.toLowerCase();
+      if (key === 's') {
+        event.preventDefault();
+        downloadCurrent();
+      } else if (key === 'o') {
+        event.preventDefault();
+        importRef.current?.click();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    const frameWindow = iframeRef.current?.contentWindow;
+    frameWindow?.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      frameWindow?.removeEventListener('keydown', onKeyDown);
+    };
+  }, [blockedMigration, downloadCurrent, editingLocked, pendingMigration, surfaceReady]);
   return <main className="oxide-host">
     <header className="oxide-host__bar"><a href="/" className="oxide-host__home" title="Choi01 Lab 홈으로"><ArrowLeft size={18} /><span>Choi01 Lab</span></a><a className="oxide-host__classic" href="/canvas-classic/" title="기존 캔버스 및 이전 JSON 파일 열기">기존 캔버스</a><div className="oxide-host__title"><strong>Oxide 캔버스</strong><span className={`oxide-host__status is-${state}`}>{statusText}</span></div><div className="oxide-host__actions">
       <AuthControls auth={auth} persistence={{

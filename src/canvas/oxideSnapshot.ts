@@ -210,6 +210,12 @@ export function migrateCanvasV1(input: unknown): { snapshot: OxideSnapshot; warn
     if (shape.type === 'hexagon' || shape.type === 'star') {
       issues.push(`${prefix}: ${shape.type} has no native Oxide renderer.`); continue;
     }
+    // Canvas-v1 CSS stores radians; Edgeless canvas/SVG rotation uses degrees.
+    // Freehand, text and connectors have no rotation implementation in the
+    // hosted renderer, so preserving their raw value would be a silent lie.
+    if (shape.rotation !== undefined && !ROTATABLE_LEGACY_TYPES.has(shape.type)) {
+      issues.push(`${prefix}: rotated ${shape.type} needs legacy fallback.`); continue;
+    }
     if (shape.locked || shape.parentId !== undefined) {
       issues.push(`${prefix}: locked/parent-linked elements need legacy fallback.`); continue;
     }
@@ -269,7 +275,8 @@ export function migrateCanvasV1(input: unknown): { snapshot: OxideSnapshot; warn
 
 function isObject(value: unknown): value is Record<string, unknown> { return typeof value === 'object' && value !== null && !Array.isArray(value); }
 function safeHtml(value: string): boolean { try { return sanitizeCanvasHtml(value) === value; } catch { return false; } }
-function fromCommon(shape: { id: string; x: number; y: number; w: number; h: number; rotation?: number; locked?: boolean; groupId?: string; parentId?: string }): Common { return { id: shape.id, x: shape.x, y: shape.y, w: shape.w, h: shape.h, rotation: shape.rotation, locked: shape.locked, groupId: shape.groupId, parentId: shape.parentId }; }
+const ROTATABLE_LEGACY_TYPES = new Set(['note', 'card', 'image', 'frame', 'rect', 'ellipse', 'triangle', 'diamond']);
+function fromCommon(shape: { id: string; x: number; y: number; w: number; h: number; rotation?: number; locked?: boolean; groupId?: string; parentId?: string }): Common { return { id: shape.id, x: shape.x, y: shape.y, w: shape.w, h: shape.h, rotation: shape.rotation === undefined ? undefined : shape.rotation * 180 / Math.PI, locked: shape.locked, groupId: shape.groupId, parentId: shape.parentId }; }
 function fromStyle(shape: { color?: string; fillColor?: string; strokeColor?: string; textColor?: string; strokeWidth?: number; strokeStyle?: 'solid' | 'dashed' | 'dotted' }): Style { return { color: legacyPaint(shape, 'stroke'), fill: legacyPaint(shape, 'fill'), stroke: legacyPaint(shape, 'stroke'), textColor: legacyPaint(shape, 'text'), width: shape.strokeWidth, lineStyle: shape.strokeStyle }; }
 function fromContent(shape: { text?: string; html?: string; fontSize?: number; fontFamily?: string; customFontFamily?: string; textAlign?: 'left' | 'center' | 'right' }) { return { text: shape.text, html: shape.html, fontSize: shape.fontSize, fontFamily: legacyFont(shape.fontFamily, shape.customFontFamily), textAlign: shape.textAlign }; }
 function legacyFont(fontFamily?: string, customFontFamily?: string) { return fontFamily === 'custom' ? customFontFamily : fontFamily; }

@@ -84,7 +84,7 @@ describe('canvas-v1 migration', () => {
     assert.deepEqual(snapshot.camera, { x: camera.x, y: camera.y, zoom: camera.z });
     assert.deepEqual(snapshot.elements.map(element => element.id), ['note-1', 'rect-1', 'image-1', 'draw-1', 'arrow-1']);
     const [note, rect, image, draw, connector] = snapshot.elements;
-    assert.equal(note.kind, 'note'); assert.equal(note.rotation, .2); assert.equal(note.html, '<p>first note</p>');
+    assert.equal(note.kind, 'note'); assert.equal(note.rotation, .2 * 180 / Math.PI); assert.equal(note.html, '<p>first note</p>');
     assert.equal(rect.kind, 'shape'); assert.equal(rect.shape, 'rect'); assert.equal(rect.fill, '#abc'); assert.equal(rect.color, '#112233'); assert.equal(rect.stroke, '#112233');
     assert.equal(image.kind, 'image'); assert.equal(image.url, png);
     assert.deepEqual(draw.kind === 'highlight' ? draw.points : [], [{ x: 501, y: 302 }, { x: 703, y: 505 }], 'draw points are already world coordinates, not offsets from x/y');
@@ -105,6 +105,8 @@ describe('canvas-v1 migration', () => {
     assert.throws(() => migrateCanvasV1(unsupported(base('draw', 'smooth', { points: [[1, 1]], inkStyle: 'smoothed' }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported(base('rect', 'dashed', { strokeStyle: 'dashed' }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported(base('note', 'formatted', { fontFamily: 'serif' }))), OxideMigrationError);
+    assert.throws(() => migrateCanvasV1(unsupported(base('text', 'turned', { text: 'cannot rotate here', rotation: Math.PI / 2 }))), OxideMigrationError);
+    assert.throws(() => migrateCanvasV1(unsupported(base('draw', 'turned-ink', { points: [[1, 1]], inkStyle: 'raw', rotation: Math.PI / 2 }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported(base('text', 't', { text: 'x', html: '<p>x</p>' }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported({ ...base('rect', 'r'), futureFeature: 'must not vanish' })), OxideMigrationError);
   });
@@ -126,5 +128,15 @@ describe('canvas-v1 migration', () => {
     const line = migrateCanvasV1(source).snapshot.elements[0];
     assert.equal(line.kind, 'connector');
     assert.deepEqual([line.x1, line.y1, line.x2, line.y2], [220, 180, 145, 125]);
+  });
+
+  it('converts classic radians to Edgeless degrees without changing world bounds or camera', () => {
+    const source = { version: 'canvas-v1', camera: { x: -45, y: 23, z: 1.5 }, shapes: [base('rect', 'quarter-turn', { x: 120, y: -30, w: 200, h: 80, rotation: Math.PI / 2 })] };
+    const migrated = migrateCanvasV1(source).snapshot;
+    const rectangle = migrated.elements[0];
+    assert.equal(rectangle.kind, 'shape');
+    assert.equal(rectangle.rotation, 90);
+    assert.deepEqual([rectangle.x, rectangle.y, rectangle.w, rectangle.h], [120, -30, 200, 80]);
+    assert.deepEqual(migrated.camera, { x: -45, y: 23, zoom: 1.5 });
   });
 });
