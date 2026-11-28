@@ -167,3 +167,9 @@ describe('canvas-v1 migration', () => {
     assert.deepEqual(migrated.camera, { x: -45, y: 23, zoom: 1.5 });
   });
 });
+
+it('round trips bounded optional ink pressure and rejects invalid pressure', () => {
+  const snapshot = { version:'oxide-canvas-v1', camera:{x:0,y:0,zoom:1}, elements:[{id:'ink',kind:'stroke',x:0,y:0,w:10,h:1,points:[{x:0,y:0,pressure:0.1},{x:10,y:1,pressure:0.9}]}] };
+  assert.deepEqual(parseOxideSnapshot(JSON.parse(JSON.stringify(snapshot))).elements[0].points, snapshot.elements[0].points);
+  for (const pressure of [-0.01, 1.01, '0.5', null]) assert.throws(() => parseOxideSnapshot({...snapshot,elements:[{...snapshot.elements[0],points:[{x:0,y:0,pressure}]}]}), OxideSnapshotValidationError);
+});

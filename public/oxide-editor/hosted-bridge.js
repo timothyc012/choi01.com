@@ -126,6 +126,7 @@
         if (!point || typeof point !== 'object') bad(`element ${index}.points.${pointIndex} must be an object`);
         finite(point.x, `element ${index}.points.${pointIndex}.x`);
         finite(point.y, `element ${index}.points.${pointIndex}.y`);
+        if (point.pressure !== undefined && (typeof point.pressure !== 'number' || !Number.isFinite(point.pressure) || point.pressure < 0 || point.pressure > 1)) bad(`element ${index}.points.${pointIndex}.pressure must be between 0 and 1`);
       });
     }
     if (el.kind === 'shape') {
