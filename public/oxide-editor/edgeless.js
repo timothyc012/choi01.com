@@ -742,7 +742,7 @@ window.addEventListener('keydown',e=>{
   if(!plain)return;
   const toolForKey={KeyV:'select',KeyH:'pan',KeyP:'pen',KeyE:'eraser',KeyT:'text',KeyS:'rect',KeyC:'connector',KeyF:'frame',KeyI:'image'}[code];
   if(toolForKey){e.preventDefault();setTool(toolForKey);return}
-  if(code==='KeyN'){e.preventDefault();openDocEmbedPicker()}
+  if(code==='KeyN'){e.preventDefault();createStandaloneNote()}
 });
 window.addEventListener('keyup',e=>{if(e.code==='Space')spaceDown=false});
 /* floating property bar */
@@ -786,7 +786,7 @@ function updatePropBar(){
       if(k==='connector'){
         h+='<select data-pbc="connStyle" title="연결선 모양"><option value="straight"'+(t.connStyle!=='elbow'&&t.connStyle!=='curved'?' selected':'')+'>직선</option><option value="elbow"'+(t.connStyle==='elbow'?' selected':'')+'>직각</option><option value="curved"'+(t.connStyle==='curved'?' selected':'')+'>곡선</option></select>';
         const markerOptions=(end)=>[['none','없음'],['arrow','화살표'],['triangle','삼각형'],['circle','원'],['diamond','마름모']].map(([value,label])=>'<option value="'+value+'"'+(connectorDecoration(t,end)===value?' selected':'')+'>'+label+'</option>').join('');
-        h+='<label class="pb-end-label">시작 <select data-pbc="startDecoration" title="시작 장식" aria-label="시작 장식">'+markerOptions('start')+'</select></label><button data-pb="flipDecorations" title="방향 뒤집기" aria-label="방향 뒤집기">⇄</button><label class="pb-end-label">끝 <select data-pbc="endDecoration" title="끝 장식" aria-label="끝 장식">'+markerOptions('end')+'</select></label>'; 
+        h+='<label class="pb-end-label">시작 <select data-pbc="startDecoration" title="시작 장식" aria-label="시작 장식">'+markerOptions('start')+'</select></label><button data-pb="flipDecorations" title="방향 뒤집기" aria-label="방향 뒤집기">⇄</button><label class="pb-end-label">끝 <select data-pbc="endDecoration" title="끝 장식" aria-label="끝 장식">'+markerOptions('end')+'</select></label>';
         h+='<select data-pbc="lineStyle" title="선 스타일"><option value="solid"'+(t.lineStyle!=='dashed'?' selected':'')+'>실선</option><option value="dashed"'+(t.lineStyle==='dashed'?' selected':'')+'>점선</option></select>';
       }
       if(k==='text'||k==='shape'){
@@ -1121,6 +1121,12 @@ function applyTemplate(name){if(!name)return;const c=s2w({x:board.clientWidth/2,
   drawCanvas();scheduleCanvasSave()}
 
 /* canvas doc embed */
+function createStandaloneNote(){
+  if(noteEdit){oxToast('열려 있는 노트를 먼저 저장하고 닫으세요');return}
+  const center=s2w({x:board.clientWidth/2,y:board.clientHeight/2});
+  const note=normalizeEl({kind:'doc',x:center.x-140,y:center.y-80,w:280,h:160,title:'노트',excerpt:'',fill:'#ffffff',localBlocks:[{type:'paragraph',text:'',html:'',indent:0}]});
+  snapshot();elements.push(note);selection=[elements.length-1];drawCanvas();scheduleCanvasSave();openNoteEdit(selection[0]);
+}
 function openDocEmbedPicker(){if(!docsCache.length){oxToast('문서가 없습니다');return}
   slashMenu.innerHTML=docsCache.slice(0,12).map(d=>`<button data-docpick="${esc(d.id)}"><strong>${esc(d.title||'제목 없음')}</strong><br><span>캔버스에 문서 카드 삽입</span></button>`).join('');
   slashMenu.classList.remove('hidden');const r=canvasToolbar.getBoundingClientRect();slashMenu.style.left=(r.left+10)+'px';slashMenu.style.top=(r.top-slashMenu.offsetHeight-8)+'px'}
