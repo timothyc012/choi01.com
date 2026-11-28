@@ -552,7 +552,7 @@ function setupCanvas(){
     else if(tool==='frame')draft={kind:'frame',x:wp.x,y:wp.y,w:0,h:0,ox:wp.x,oy:wp.y,title:'Frame'};
     else if(tool==='connector')draft={kind:'connector',x1:wp.x,y1:wp.y,x2:wp.x,y2:wp.y,color:penColor.value,width:Number(penWidth.value),connStyle:connectorCreationStyle,arrowHead:'open',lineStyle:'solid'};
     else if(tool==='text'){drawing=false;undoStack.pop();openTextOverlay(sp,wp,null);return}
-    else if(tool==='image'){drawing=false;undoStack.pop();canvasImageInput.dataset.x=wp.x;canvasImageInput.dataset.y=wp.y;canvasImageOrigin={workspace:activeWorkspaceId,generation:canvasGeneration,doc:canvasDocId,id:canvasDocId||canvasId.value,x:wp.x,y:wp.y};canvasImageInput.click();return}
+    else if(tool==='image'){drawing=false;undoStack.pop();canvasImageInput.dataset.x=wp.x;canvasImageInput.dataset.y=wp.y;canvasImageOrigin={workspace:activeWorkspaceId,generation:canvasGeneration,doc:canvasDocId,id:canvasDocId||canvasId.value,x:wp.x,y:wp.y};window.__oxideBeginImagePick?.({x:wp.x,y:wp.y,generation:canvasGeneration});canvasImageInput.click();return}
     drawCanvas()
   });
   board.addEventListener('pointermove',e=>{
@@ -1403,5 +1403,6 @@ window.__oxideRenderer={
   },
   setMermaidSource(id,source){const el=elements.find(item=>item.id===id&&item._mermaidSource!==undefined);if(!el)return false;snapshot();el._mermaidSource=source;scheduleCanvasSave();return true},
   updateMermaid(id,source,url){const el=elements.find(item=>item.id===id&&item._mermaidSource===source);if(!el)return false;el.url=url;const image=new Image();image.onload=drawCanvas;image.src=url;imageCache[url]=image;drawCanvas();return true},
-  viewportCenter(){return s2w({x:board.clientWidth/2,y:board.clientHeight/2})}
+  viewportCenter(){return s2w({x:board.clientWidth/2,y:board.clientHeight/2})},
+  generation(){return canvasGeneration}
 };

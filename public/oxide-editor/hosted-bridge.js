@@ -261,7 +261,7 @@
   // The renderer invokes this after every mutation; storage remains the host's job.
   window.__oxideHostNotify = notify;
 
-  async function addImages(images) {
+  async function addImages(images, position) {
     if (!Array.isArray(images)) throw new TypeError('addImages(images) requires an array');
     const center = window.__oxideRenderer.viewportCenter();
     const additions = images.map((entry, index) => {
@@ -272,7 +272,7 @@
       if (!Number.isFinite(ratio) || ratio <= 0 || ratio > 100) throw new TypeError(`Image ${index}.aspectRatio must be a positive finite number`);
       const width = Math.min(420, Math.max(100, 250 * ratio));
       const height = width / ratio;
-      return {kind:'image', id:`hosted-image-${Date.now().toString(36)}-${index}-${Math.random().toString(36).slice(2,8)}`, x:center.x - width/2 + index*18, y:center.y - height/2 + index*18, w:width, h:height, url, name:string(entry.name, `images[${index}].name`, 'image')};
+      return {kind:'image', id:`hosted-image-${Date.now().toString(36)}-${index}-${Math.random().toString(36).slice(2,8)}`, x:(position ? position.x : center.x - width/2) + index*18, y:(position ? position.y : center.y - height/2) + index*18, w:width, h:height, url, name:string(entry.name, `images[${index}].name`, 'image')};
     });
     if (!additions.length) return;
     // Fail before mutating the renderer if this import would exceed the same
@@ -285,7 +285,11 @@
     });
     window.__oxideRenderer.addImages(additions);
   }
+  let imagePickOrigin = null;
+  window.__oxideBeginImagePick = origin => { imagePickOrigin = {...origin, loadGeneration}; };
   window.__oxidePickedImages = async files => {
+    const origin = imagePickOrigin; imagePickOrigin = null;
+    if (!origin || origin.loadGeneration !== loadGeneration || origin.generation !== window.__oxideRenderer.generation()) return;
     try {
       const rows = await Promise.all(files.map(file => new Promise((resolve, reject) => {
         if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return reject(new TypeError(`${file.name || '선택한 파일'}은(는) 지원하는 이미지가 아닙니다.`));
@@ -299,8 +303,9 @@
         };
         reader.readAsDataURL(file);
       })));
-      await addImages(rows);
-    } catch (error) { oxToast(error.message); }
+      if (origin.loadGeneration !== loadGeneration || origin.generation !== window.__oxideRenderer.generation()) return;
+      await addImages(rows, origin);
+    } catch (error) { if (origin.loadGeneration === loadGeneration && origin.generation === window.__oxideRenderer.generation()) oxToast(error.message); }
   };
 
   let renderMermaid = null, editMermaid = null, loadGeneration = 0;
