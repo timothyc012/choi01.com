@@ -24,6 +24,9 @@ function downloadJson(value: unknown, name: string) {
   const link = document.createElement('a'); link.href = url; link.download = name; link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
+function sameOwner(left: string | null | undefined, right: string | null | undefined): boolean {
+  return !!left && !!right && left.trim().toLowerCase() === right.trim().toLowerCase();
+}
 
 /** Public host for the same-origin Oxide editor. It owns browser/file I/O; the iframe owns whiteboard editing. */
 export function OxideCanvasPage() {
@@ -50,12 +53,13 @@ export function OxideCanvasPage() {
   // The iframe listener is registered once. Refs keep it tied to the current
   // identity instead of the identity that happened to exist on frame load.
   ownerIdRef.current = ownerId;
-  const clientRef = useRef(createOxideBoardClient());
+  const clientRef = useRef(createOxideBoardClient(fetch, () => ownerIdRef.current));
   const [surfaceReady, setSurfaceReady] = useState(false);
   const [surfaceError, setSurfaceError] = useState<string | null>(null);
   const [state, setState] = useState<SaveState>('guest');
   const [savedAt, setSavedAt] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [recoverableError, setRecoverableError] = useState(false);
   const [pendingMigration, setPendingMigration] = useState<PendingMigration | null>(null);
   const [blockedMigration, setBlockedMigration] = useState<BlockedMigration | null>(null);
   const [attachmentBusy, setAttachmentBusy] = useState(false);
@@ -96,12 +100,12 @@ export function OxideCanvasPage() {
         boardRef.current = board; legacyRevisionRef.current = undefined; completed = true;
         setHydratedOwnerId(ownerAtStart);
         dirtyRef.current = changeVersionRef.current !== versionAtStart;
-        setSavedAt(new Date()); setError(null); setState(dirtyRef.current ? 'dirty' : 'saved');
+        setSavedAt(new Date()); setError(null); setRecoverableError(false); setState(dirtyRef.current ? 'dirty' : 'saved');
       } catch (cause) {
         if (ownerIdRef.current !== ownerAtStart || ownerGenerationRef.current !== generationAtStart) return;
         dirtyRef.current = true;
         if (cause instanceof OxideBoardConflictError) setState('conflict');
-        else { setError(cause instanceof Error ? cause.message : String(cause)); setState('error'); }
+        else { setError(cause instanceof Error ? cause.message : String(cause)); setRecoverableError(true); setState('error'); }
       } finally {
         savingRef.current = null;
         // An edit made during this request has a newer version. Queue exactly
@@ -147,7 +151,7 @@ export function OxideCanvasPage() {
     if (!surfaceReady) return;
     const token = ++loadToken.current;
     const generation = ++ownerGenerationRef.current;
-    boardRef.current = null; dirtyRef.current = false; legacyRevisionRef.current = undefined; clearTimer(); setError(null); setSavedAt(null); setPendingMigration(null); setBlockedMigration(null); setHydratedOwnerId(null);
+    boardRef.current = null; dirtyRef.current = false; legacyRevisionRef.current = undefined; clearTimer(); setError(null); setRecoverableError(false); setSavedAt(null); setPendingMigration(null); setBlockedMigration(null); setHydratedOwnerId(null);
     // Never leave a prior account's pixels visible while the next owner's
     // request is in flight or has failed.
     void load(emptyOxideSnapshot());
@@ -158,6 +162,7 @@ export function OxideCanvasPage() {
         const native = await clientRef.current.get(); if (token !== loadToken.current || generation !== ownerGenerationRef.current) return;
         if (native) { boardRef.current = { id: native.id, revision: native.revision }; await load(native.snapshot); if (token !== loadToken.current || generation !== ownerGenerationRef.current) return; setHydratedOwnerId(ownerId); setState('saved'); setSavedAt(new Date()); return; }
         const legacy = await clientRef.current.getLegacy(); if (token !== loadToken.current || generation !== ownerGenerationRef.current) return;
+        if (legacy && !sameOwner(legacy.owner_id, ownerId)) throw new Error('현재 로그인 계정과 일치하지 않는 이전 보드를 받았습니다. 다시 로그인해 주세요.');
         if (!legacy) { await load(emptyOxideSnapshot()); setHydratedOwnerId(ownerId); setState('ready'); return; }
         try {
           const migrated = migrateCanvasV1(legacy.snapshot);
@@ -168,7 +173,7 @@ export function OxideCanvasPage() {
         }
       } catch (cause) {
         if (token !== loadToken.current || generation !== ownerGenerationRef.current) return;
-        setError(cause instanceof Error ? cause.message : String(cause)); setState('error');
+        setError(cause instanceof Error ? cause.message : String(cause)); setRecoverableError(false); setState('error');
       }
     })();
   }, [auth.configured, clearTimer, load, loadAttempt, ownerId, surfaceReady]);
@@ -180,9 +185,9 @@ export function OxideCanvasPage() {
     return () => { window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onHide); };
   }, [flush]);
   useEffect(() => {
-    const beforeUnload = (event: BeforeUnloadEvent) => { if (guestDirtyRef.current || dirtyRef.current || state === 'saving' || state === 'conflict' || state === 'error') { event.preventDefault(); event.returnValue = ''; } };
+    const beforeUnload = (event: BeforeUnloadEvent) => { if (guestDirtyRef.current || dirtyRef.current || state === 'saving' || state === 'conflict' || (state === 'error' && !recoverableError)) { event.preventDefault(); event.returnValue = ''; } };
     window.addEventListener('beforeunload', beforeUnload); return () => window.removeEventListener('beforeunload', beforeUnload);
-  }, [state]);
+  }, [recoverableError, state]);
 
   const acceptMigration = useCallback(async () => {
     if (!pendingMigration) return;
@@ -233,7 +238,7 @@ export function OxideCanvasPage() {
       await apiRef.current.addImages(attachments.map(item => ({ name: item.fileName, dataUrl: item.src, aspectRatio: item.w / item.h })));
       if (canvasAtStart !== canvasGenerationRef.current) return;
       markDirty();
-    } catch (cause) { setError(cause instanceof Error ? cause.message : '파일을 읽지 못했습니다.'); setState('error'); }
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '파일을 읽지 못했습니다.'); setRecoverableError(true); setState('error'); }
     finally { setAttachmentBusy(false); }
   }, [markDirty]);
 
@@ -265,16 +270,19 @@ export function OxideCanvasPage() {
       if (dirtyRef.current) window.setTimeout(() => void saveRef.current(), 0);
     } catch (cause) {
       dirtyRef.current = true;
-      if (cause instanceof OxideBoardConflictError) setState('conflict'); else { setError(cause instanceof Error ? cause.message : String(cause)); setState('error'); }
+      if (cause instanceof OxideBoardConflictError) setState('conflict'); else { setError(cause instanceof Error ? cause.message : String(cause)); setRecoverableError(true); setState('error'); }
     }
   }, [load, read]);
 
   const reloadChangedLegacy = useCallback(async () => {
     if (!window.confirm('현재 화면의 작업을 먼저 파일로 저장했는지 확인해 주세요. 최신 구형 보드를 다시 확인할까요?')) return;
+    const ownerAtStart = ownerIdRef.current, generationAtStart = ownerGenerationRef.current;
     let original: unknown;
     try {
       const legacy = await clientRef.current.getLegacy();
+      if (ownerAtStart !== ownerIdRef.current || generationAtStart !== ownerGenerationRef.current) return;
       if (!legacy) throw new Error('구형 보드를 찾지 못했습니다.');
+      if (!sameOwner(legacy.owner_id, ownerAtStart)) throw new Error('현재 로그인 계정과 일치하지 않는 이전 보드를 받았습니다. 다시 로그인해 주세요.');
       original = legacy.snapshot;
       const migrated = migrateCanvasV1(legacy.snapshot);
       dirtyRef.current = false; legacyRevisionRef.current = undefined; boardRef.current = null;
@@ -282,12 +290,12 @@ export function OxideCanvasPage() {
       setError(null); setPendingMigration({ ...migrated, original: legacy.snapshot, source: 'server', legacyRevision: legacy.revision }); setState('ready');
     } catch (cause) {
       if (cause instanceof OxideMigrationError && original) { setBlockedMigration({ original, issues: cause.issues }); setState('ready'); }
-      else setError(cause instanceof Error ? cause.message : String(cause));
+      else { setError(cause instanceof Error ? cause.message : String(cause)); setRecoverableError(false); }
     }
   }, [load, read]);
 
   const statusText = state === 'guest' ? '게스트 · 이 탭에서만 유지' : state === 'loading' ? '불러오는 중…' : state === 'ready' ? '저장할 준비됨' : state === 'dirty' ? '변경됨 · 저장 대기' : state === 'saving' ? '저장 중…' : state === 'saved' ? `저장됨${savedAt ? ` · ${savedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : ''}` : state === 'conflict' ? '다른 기기와 충돌' : '저장 실패';
-  const editingLocked = auth.loading || (ownerId !== null && hydratedOwnerId !== ownerId) || state === 'loading' || state === 'conflict' || state === 'error' || pendingMigration !== null || blockedMigration !== null || attachmentBusy || importBusy;
+  const editingLocked = auth.loading || (ownerId !== null && hydratedOwnerId !== ownerId) || state === 'loading' || state === 'conflict' || (state === 'error' && !recoverableError) || pendingMigration !== null || blockedMigration !== null || attachmentBusy || importBusy;
   const downloadCurrent = () => {
     const snapshot = read(); if (!snapshot) return;
     downloadJson(snapshot, `choi01-oxide-${fileStamp()}.json`);
@@ -297,11 +305,13 @@ export function OxideCanvasPage() {
   const retry = () => {
     setError(null);
     if (ownerId && hydratedOwnerId !== ownerId) { setLoadAttempt(attempt => attempt + 1); return; }
-    if (ownerId) { setState('dirty'); void flush(); }
+    if (ownerId && dirtyRef.current) { setState('dirty'); void flush(); }
+    else if (ownerId) { setRecoverableError(false); setState('saved'); }
+    else { setRecoverableError(false); setState('guest'); }
   };
   const dismissBlockedMigration = () => {
     setBlockedMigration(null);
-    setError('이전 보드는 Oxide에서 안전하게 열 수 없습니다. 기존 캔버스를 이용하거나 원본 파일을 보관해 주세요.');
+    setError('이전 보드는 Oxide에서 안전하게 열 수 없습니다. 기존 캔버스를 이용하거나 원본 파일을 보관해 주세요.'); setRecoverableError(false);
     setState('error');
   };
   // The editor lives in a same-origin iframe, so its focused document does

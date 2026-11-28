@@ -1,5 +1,6 @@
 import { authorizationFromRequest, type IdentityEnv } from '../../_lib/identity';
 import { error, json } from '../../_lib/http';
+import { expectedOxideOwnerMatches } from '../../_lib/oxideBoardIdentity';
 import { OxideBoardInputError, parseOxideSnapshotValue, readOxideBoardJson } from '../../_lib/oxideBoardInput';
 import { oxideOwnerId, updateOxideBoard } from '../../_lib/oxideBoardRepo';
 
@@ -24,6 +25,7 @@ async function parseUpdate(request: Request): Promise<{ expectedRevision: number
 export const onRequestPut: PagesFunction<Env> = async ({ request, env, params }) => {
   const authorization = await authorizationFromRequest(request, env);
   if (authorization.kind !== 'authenticated') return authenticationError(authorization.kind);
+  if (!expectedOxideOwnerMatches(request, authorization.identity)) return error(403, 'signed-in account changed; reload before accessing this board');
   const id = typeof params.id === 'string' ? params.id : '';
   if (!id || id.length > 128) return error(400, 'invalid board id');
   let update: { expectedRevision: number; snapshot: unknown };

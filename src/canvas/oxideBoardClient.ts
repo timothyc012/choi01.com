@@ -2,6 +2,8 @@ export interface OxideBoardRow {
   readonly id: string;
   readonly revision: number;
   readonly snapshot: unknown;
+  /** Present only on the legacy endpoint; native responses intentionally omit it. */
+  readonly owner_id?: string;
 }
 
 export class OxideBoardConflictError extends Error {
@@ -12,10 +14,16 @@ export class OxideBoardConflictError extends Error {
 }
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
+type ExpectedOwner = () => string | null;
 
 /** The native Oxide endpoint. The old /api/board endpoint is read-only fallback data. */
-export function createOxideBoardClient(fetchImpl: FetchLike = fetch) {
-  const call = (path: string, init?: RequestInit) => fetchImpl(path, { credentials: 'same-origin', ...init });
+export function createOxideBoardClient(fetchImpl: FetchLike = fetch, expectedOwner?: ExpectedOwner) {
+  const call = (path: string, init?: RequestInit) => {
+    const headers = new Headers(init?.headers);
+    const owner = expectedOwner?.();
+    if (owner) headers.set('X-Oxide-Expected-Owner', owner);
+    return fetchImpl(path, { credentials: 'same-origin', ...init, headers });
+  };
   return {
     async get(): Promise<OxideBoardRow | null> {
       const response = await call('/api/oxide-board');

@@ -1,5 +1,6 @@
 import { authorizationFromRequest, type IdentityEnv } from '../_lib/identity';
 import { error, json } from '../_lib/http';
+import { expectedOxideOwnerMatches } from '../_lib/oxideBoardIdentity';
 import { OxideBoardInputError, parseOxideSnapshotBody, sameOxideSnapshot } from '../_lib/oxideBoardInput';
 import { createOxideBoard, getOwnOxideBoard, oxideOwnerId, type OxideBoardRecord } from '../_lib/oxideBoardRepo';
 
@@ -24,6 +25,7 @@ function expectedLegacyRevision(request: Request): number | undefined | 'invalid
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const authorization = await authorizationFromRequest(request, env);
   if (authorization.kind !== 'authenticated') return authenticationError(authorization.kind);
+  if (!expectedOxideOwnerMatches(request, authorization.identity)) return error(403, 'signed-in account changed; reload before accessing this board');
   const board = await getOwnOxideBoard(env.DB, await oxideOwnerId(authorization.identity.email));
   return board ? json(publicBoard(board)) : error(404, 'no oxide board yet');
 };
@@ -31,6 +33,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const authorization = await authorizationFromRequest(request, env);
   if (authorization.kind !== 'authenticated') return authenticationError(authorization.kind);
+  if (!expectedOxideOwnerMatches(request, authorization.identity)) return error(403, 'signed-in account changed; reload before accessing this board');
   const legacyRevision = expectedLegacyRevision(request);
   if (legacyRevision === 'invalid') return error(400, 'X-Oxide-Legacy-Revision must be a positive integer');
   let snapshot: unknown;

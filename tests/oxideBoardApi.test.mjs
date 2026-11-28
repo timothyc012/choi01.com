@@ -118,6 +118,23 @@ test('a guest cannot read or write oxide boards before reaching D1', async () =>
   assert.equal(put.status, 401);
 });
 
+test('a stale tab cannot use a newly switched Access account to touch native boards', async () => {
+  const neverDB = { prepare() { throw new Error('expected-owner mismatch must not reach D1'); } };
+  const env = envFor('bob@example.com', neverDB);
+  const headers = { 'X-Oxide-Expected-Owner': ' Alice@Example.Com ' };
+  const get = await onRequestGet({ request: request('/api/oxide-board', { headers }), env });
+  const post = await onRequestPost({ request: request('/api/oxide-board', { method: 'POST', headers, body: JSON.stringify(EMPTY) }), env });
+  const put = await onRequestPut({
+    request: request('/api/oxide-board/board-1', { method: 'PUT', headers, body: JSON.stringify({ expectedRevision: 1, snapshot: EMPTY }) }),
+    env,
+    params: { id: 'board-1' },
+  });
+
+  assert.equal(get.status, 403);
+  assert.equal(post.status, 403);
+  assert.equal(put.status, 403);
+});
+
 test('separate verified identities cannot read or overwrite each other’s oxide board', async () => {
   const DB = fakeD1();
   const alice = envFor('alice@example.com', DB);
