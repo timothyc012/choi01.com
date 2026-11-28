@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         canvas: fileURLToPath(new URL('./canvas/index.html', import.meta.url)),
+        canvasNotes: fileURLToPath(new URL('./canvas-notes/index.html', import.meta.url)),
         canvasNext: fileURLToPath(new URL('./canvas-next/index.html', import.meta.url)),
         canvasClassic: fileURLToPath(new URL('./canvas-classic/index.html', import.meta.url)),
         markdown: fileURLToPath(new URL('./markdown/index.html', import.meta.url)),

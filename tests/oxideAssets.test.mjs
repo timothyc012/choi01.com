@@ -16,6 +16,7 @@ test('owner-scoped chunk storage supports large and many small images, and prese
     const { uploadOxideAssets, downloadOxideAssets } = await server.ssrLoadModule('/src/canvas/oxideAssets.ts');
     const sql = new DatabaseSync(':memory:');
     sql.exec('CREATE TABLE boards (id TEXT PRIMARY KEY, owner_id TEXT UNIQUE NOT NULL, title TEXT NOT NULL DEFAULT "board", snapshot TEXT NOT NULL, revision INTEGER NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)');
+    sql.exec('CREATE TABLE page_documents (owner_id TEXT NOT NULL, snapshot TEXT NOT NULL)');
     const db = { prepare(query) { return { bind(...args) { const stmt = sql.prepare(query); return { async run() { return { meta: { changes: Number(stmt.run(...args).changes) } }; }, async first() { return stmt.get(...args) ?? null; }, async all() { return { results: stmt.all(...args) }; } }; } }; } };
     const image = (id, data) => ({ kind: 'image', id, x: 0, y: 0, w: 1, h: 1, url: 'data:image/png;base64,' + data });
     const snapshot = { version: 'oxide-canvas-v1', camera: { x: 0, y: 0, zoom: 1 }, elements: [image('large', realPng()), ...Array.from({ length: 8 }, (_, i) => image('small' + i, 'A'.repeat(320_000) + Buffer.from(String(i)).toString('base64')))] };

@@ -16,7 +16,8 @@ function outcome(message: string, recoveryUrl?: string): Response {
 
 /** Access protects this path; verify its assertion before returning to the canvas. */
 export const onRequestGet: PagesFunction<IdentityEnv> = async ({ request, env }) => {
-  const canvasUrl = new URL('/canvas/', request.url).toString();
+  const returnToNotes = new URL(request.url).searchParams.get('next') === 'notes';
+  const canvasUrl = new URL(returnToNotes ? '/canvas-notes/' : '/canvas/', request.url).toString();
   // Never use a development identity to make a production login appear successful.
   if (!env.ACCESS_TEAM_DOMAIN?.trim() || !env.ACCESS_AUD?.trim() || !env.ALLOWED_EMAILS?.trim()) {
     return outcome('로그인 서비스 설정이 완료되지 않았습니다. 게스트로 계속하거나 사이트 관리자에게 문의해 주세요.');
@@ -25,7 +26,7 @@ export const onRequestGet: PagesFunction<IdentityEnv> = async ({ request, env })
   if (authorization.kind === 'authenticated') {
     return new Response(null, { status: 302, headers: { location: canvasUrl, 'cache-control': 'no-store' } });
   }
-  const retryUrl = logoutUrl(env, new URL('/api/login', request.url).toString()) ?? undefined;
+  const retryUrl = logoutUrl(env, new URL(returnToNotes ? '/api/login?next=notes' : '/api/login', request.url).toString()) ?? undefined;
   if (authorization.kind === 'forbidden') {
     return outcome('이 Google 계정은 이 캔버스에 접근할 권한이 없습니다. 허용된 계정으로 다시 로그인하거나 관리자에게 문의해 주세요.', retryUrl);
   }

@@ -34,7 +34,7 @@ export function authNoticeForStatus(status: number): string | null {
  * `/api/login` is the one Access-protected path, so visiting it runs the
  * Google login and comes back with the session cookie set.
  */
-export function useCanvasAuth(): CanvasAuth {
+export function useCanvasAuth(returnTo: 'canvas' | 'notes' = 'canvas'): CanvasAuth {
   const [configured, setConfigured] = useState(false);
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<CanvasUser | null>(null);
@@ -74,8 +74,8 @@ export function useCanvasAuth(): CanvasAuth {
 
   const signIn = useCallback(async () => {
     setNotice(null);
-    window.location.assign('/api/login');
-  }, []);
+    window.location.assign(returnTo === 'notes' ? '/api/login?next=notes' : '/api/login');
+  }, [returnTo]);
 
   const signOut = useCallback(async () => {
     setUser(null);
