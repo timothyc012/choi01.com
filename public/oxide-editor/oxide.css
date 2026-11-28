@@ -1,0 +1,53 @@
+/* Standalone, browser-only adaptation of Oxide Hub's Edgeless surface. */
+:root{--line:#d9d9d4;--surface:#fff;--text:#2f2f2f;--muted:#75756f;--accent:#2f6fed;--accent-soft:#e8f0ff;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
+*{box-sizing:border-box}html,body,#canvas{width:100%;height:100%;margin:0;overflow:hidden;background:#fafaf8}.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.canvas-wrap{position:relative;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:none}.zoom-controls{position:absolute;display:flex;align-items:center;gap:2px;padding:4px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px #0002}.zoom-controls button{border:0;background:transparent;padding:4px 7px;cursor:pointer}.zoom-controls span{min-width:44px;text-align:center;font-size:12px;color:var(--muted)}#textOverlay{position:absolute;z-index:40;min-width:120px;min-height:32px;padding:3px 5px;border:1px solid var(--accent);border-radius:4px;background:#fff;resize:both;outline:0;font-family:inherit}#propBar{position:absolute;z-index:35;display:flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 4px 14px #0002}#propBar button{border:0;border-radius:4px;background:transparent;padding:4px;cursor:pointer}#propBar button:hover{background:var(--accent-soft)}#propBar input[type=color]{width:25px;height:24px;padding:0;border:0}.pb-sep{width:1px;height:18px;background:var(--line)}#noteEditOverlay{position:absolute;z-index:45;overflow:auto;padding:12px;border:1px solid var(--accent);border-radius:10px;background:#fff;box-shadow:0 8px 28px #0003}.note-edit-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}.note-edit-head .ne-title{margin-right:auto;font-weight:600}.note-edit-head button{border:1px solid var(--line);border-radius:5px;background:#fff;padding:4px 7px}.note-edit-body{display:grid;gap:5px}.note-block{min-height:25px;padding:4px 6px;border-radius:4px}.note-block .editable{min-height:20px;outline:0}.note-block .editable:focus{background:#f4f7ff}.note-empty{color:var(--muted);font-size:13px}.note-todo{margin-right:6px}.note-static{color:var(--muted);font-size:12px}.connector-label-editor{border:1px solid var(--accent);border-radius:4px;padding:3px;background:#fff;outline:0}#oxideToast{position:fixed;z-index:100;left:50%;bottom:86px;transform:translate(-50%,12px);max-width:min(420px,calc(100% - 32px));padding:8px 12px;border-radius:7px;background:#252525;color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s}#oxideToast.show{opacity:1;transform:translate(-50%,0)}#presOverlay{position:fixed;z-index:90;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#111d;color:#fff}.pres-hint,.pres-count{font-size:13px}.canvas-toolbar select{border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--text)}
+/* Full-bleed board and floating canvas controls. */
+#canvas.active{padding:0;overflow:hidden}
+#canvas .canvas-layout{display:block;width:100%;height:100%;min-height:0}
+#canvas .canvas-editor-panel,#canvas.edgeless-mode .canvas-editor-panel{position:relative;width:100%;height:100%;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+#canvas .canvas-wrap{width:100%;height:100%;min-height:0;flex:1;border:0;border-radius:0;background:#fafaf8}
+#canvas #board{border:0;border-radius:0}
+#canvas .canvas-toolbar,#canvas.edgeless-mode .canvas-toolbar{position:absolute;z-index:30;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px;width:max-content;max-width:calc(100% - 32px);height:52px;margin:0;padding:5px 7px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 4px 18px rgba(0,0,0,.12);overflow:visible}
+#canvas .canvas-toolbar button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--text);cursor:pointer}
+#canvas .canvas-toolbar button:hover{background:var(--accent-soft)}
+#canvas .canvas-toolbar button.active{background:var(--accent-soft);color:var(--accent)}
+#canvas .canvas-toolbar button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+#canvas .canvas-toolbar button:focus-visible,#canvas .canvas-toolbar select:focus-visible,#canvas .canvas-toolbar input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.canvas-dock-separator{width:1px;height:22px;margin:0 4px;background:var(--line);flex:none}
+.canvas-dock-group{position:relative;flex:none}
+.canvas-split-group{display:flex;align-items:center}
+#canvas .canvas-toolbar .canvas-caret{width:16px}
+#canvas .canvas-toolbar .canvas-caret svg{width:12px;height:12px}
+#canvas .canvas-popover,#canvas .canvas-context-bar{position:absolute;bottom:calc(100% + 10px);z-index:31;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 5px 20px rgba(0,0,0,.12)}
+#canvas .canvas-popover[hidden],#canvas .canvas-context-bar[hidden],#canvas .canvas-context-bar [hidden]{display:none}
+#canvas .canvas-tool-popover{left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;white-space:nowrap}
+#canvas .canvas-navigation-menu{left:0;transform:none}
+#canvas .canvas-connector-menu{left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;white-space:nowrap}
+#canvas .canvas-connector-menu button{width:auto;height:36px;gap:5px;padding:0 9px;font-size:12px}
+#canvas .canvas-more-menu{right:0;display:flex;flex-direction:column;align-items:stretch;gap:2px;width:190px;padding:7px}
+#canvas .canvas-more-menu label{padding:4px 8px;color:var(--muted);font-size:11px}
+#canvas .canvas-more-menu button{justify-content:flex-start;width:100%;height:auto;min-height:32px;padding:7px 8px;text-align:left;white-space:nowrap;font-size:12px}
+#canvas .canvas-more-menu button.danger{color:#b43e3e}
+#canvas .canvas-more-menu #canvasTemplate,#canvas.edgeless-mode .canvas-toolbar #canvasTemplate{display:block;width:100%;height:32px;padding:4px 7px;font-size:12px}
+#canvas .canvas-context-bar{left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:6px 10px;white-space:nowrap}
+#canvas .canvas-toolbar.menu-open .canvas-context-bar{display:none}
+#canvas .canvas-context-bar label{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px}
+#canvas .canvas-context-bar input[type=color]{width:28px;height:25px;padding:1px}
+#canvas .canvas-context-bar input[type=range]{width:70px;padding:0}
+#canvas .zoom-controls,#canvas.edgeless-mode .zoom-controls{top:auto;right:16px;bottom:24px;z-index:20;border-radius:9px}
+@media(max-width:800px){#canvas .canvas-toolbar,#canvas.edgeless-mode .canvas-toolbar{left:12px;transform:none;max-width:calc(100% - 24px)}#canvas .canvas-toolbar button{width:34px}#canvas .zoom-controls,#canvas.edgeless-mode .zoom-controls{bottom:88px}}
+@media(max-width:480px){#canvas .canvas-toolbar button{width:25px}#canvas .canvas-toolbar .canvas-caret{width:14px}.canvas-dock-separator{margin:0 2px}#canvas .canvas-connector-menu button{width:auto}}
+/* Shape quick-connect controls follow the canvas viewport. */
+.quick-connect-layer{position:absolute;inset:0;z-index:25;pointer-events:none}
+.quick-connect-arrow,.quick-chooser{pointer-events:auto;position:absolute}
+.quick-connect-arrow{transform:translate(-50%,-50%);width:24px;height:24px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:#2f6fed;box-shadow:0 2px 7px #0002;font-size:17px;line-height:20px;cursor:crosshair;touch-action:none}
+.quick-connect-arrow:hover,.quick-connect-arrow:focus-visible{background:#2f6fed;color:white;outline:2px solid #a8c4fa}
+.quick-connect-arrow[hidden]{display:none}
+.quick-chooser{display:flex;gap:3px;padding:5px;border:1px solid var(--line);border-radius:9px;background:var(--surface);box-shadow:0 6px 20px #0002}
+.quick-chooser button{width:32px;height:32px;padding:0;border:0;border-radius:5px;background:transparent;color:inherit;font-size:21px;cursor:pointer}
+.quick-chooser button:hover,.quick-chooser button:focus-visible{background:#dce9ff;outline:2px solid #82aafa}
+.quick-chooser button[data-quick-object]{width:auto;min-width:40px;padding:0 5px;font-size:12px;white-space:nowrap}
+.quick-chooser button[data-quick-same]{width:auto;min-width:40px;padding:0 5px;font-size:12px;white-space:nowrap}
+/* Quick-connect is an active pointer target.  It must sit above the selection
+   property bar, which otherwise overlaps the right arrow of common rectangles. */
+.quick-connect-layer{z-index:50}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Oxide 캔버스</title>
+  <link rel="stylesheet" href="./oxide.css">
+</head>
+<body>
+  <main id="canvas" class="active" aria-label="Oxide 무한 캔버스">
+    <div class="canvas-layout"><div class="canvas-editor-panel">
+      <input id="canvasId" type="hidden" value="hosted">
+      <input id="canvasTitle" type="hidden" value="Canvas">
+      <output id="canvasSaveStatus" class="sr-only" aria-live="polite"></output>
+      <div id="canvasToolbar" class="canvas-toolbar" aria-label="Canvas tools"></div>
+      <div id="canvasWrap" class="canvas-wrap">
+        <canvas id="board" aria-label="Infinite whiteboard"></canvas>
+        <textarea id="textOverlay" class="hidden" aria-label="Text on canvas"></textarea>
+        <div id="noteEditOverlay" class="hidden"></div>
+        <div id="propBar" class="hidden"></div>
+        <div class="zoom-controls" aria-label="Zoom controls">
+          <button type="button" id="zoomOut" title="축소" aria-label="축소">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn" title="확대" aria-label="확대">+</button><button type="button" id="zoomReset">초기화</button>
+        </div>
+      </div>
+      <input id="canvasImageInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+    </div></div>
+  </main>
+  <div id="slashMenu" class="hidden" aria-hidden="true"></div>
+  <div id="oxideToast" role="status" aria-live="polite"></div>
+  <script>
+    // The standalone surface owns its File picker.  Capture the change before
+    // the reused Hub handler so no file is ever posted to a Hub endpoint.
+    document.getElementById('canvasImageInput').addEventListener('change', event => {
+      event.stopImmediatePropagation();
+      const files = [...event.target.files];
+      event.target.value = '';
+      window.__oxidePickedImages?.(files);
+    }, true);
+  </script>
+  <script src="./canvas-ui.js"></script>
+  <script src="./edgeless.js"></script>
+  <script src="./hosted-bridge.js"></script>
+</body>
+</html>

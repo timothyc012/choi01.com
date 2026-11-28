@@ -1,8 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { GuestCanvasPage } from './GuestCanvasPage';
-import 'chois-canvas/style.css';
-import './guest-canvas.css';
+import { OxideCanvasPage } from './OxideCanvasPage';
 
 if (import.meta.env.DEV) {
   void import('react-grab');
@@ -11,6 +10,13 @@ if (import.meta.env.DEV) {
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <GuestCanvasPage />
+    {window.location.pathname.startsWith('/canvas-classic') ? <ClassicCanvas /> : <OxideCanvasPage />}
   </React.StrictMode>,
 );
+
+function ClassicCanvas() {
+  // Loaded only on the rollback page so the public Oxide host does not ship the old renderer.
+  void import('chois-canvas/style.css');
+  void import('./guest-canvas.css');
+  return <GuestCanvasPage />;
+}
