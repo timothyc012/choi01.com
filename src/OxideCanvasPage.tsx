@@ -1,16 +1,23 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Download, FolderOpen, ImagePlus, LoaderCircle, Save, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, Download, FolderOpen, ImagePlus, GitBranch, LoaderCircle, Save, TriangleAlert } from 'lucide-react';
 import { AuthControls } from './canvas/AuthControls';
 import { createOxideBoardClient, OxideBoardConflictError, type OxideBoardRow } from './canvas/oxideBoardClient';
 import { useCanvasAuth } from './canvas/useCanvasAuth';
 import { emptyOxideSnapshot, migrateCanvasV1, OxideMigrationError, parseOxideSnapshot } from './canvas/oxideSnapshot';
 import { readCanvasAttachment } from './canvasAttachments';
 import './oxide-canvas.css';
+import './diagram/oxide-diagram.css';
+import { DiagramComposer } from './diagram/DiagramComposer';
+import { DiagramSourceDrawer } from './diagram/DiagramSourceDrawer';
+import { rasterMermaid } from './diagram/rasterMermaid';
 
 type HostedCanvas = {
   load(snapshot: unknown): void | Promise<void>;
   read(): unknown;
   onChange(callback: () => void): () => void;
+  setMermaidHooks(render: (source: string) => Promise<string>, edit: (id: string, source: string) => void): void;
+  addMermaid(source: string): Promise<void>;
+  updateMermaid(id: string, source: string): Promise<void>;
   addImages(images: readonly { name: string; dataUrl: string; aspectRatio: number }[]): void | Promise<void>;
 };
 type SaveState = 'guest' | 'loading' | 'ready' | 'dirty' | 'saving' | 'saved' | 'conflict' | 'error';
@@ -54,6 +61,8 @@ export function OxideCanvasPage() {
   // identity instead of the identity that happened to exist on frame load.
   ownerIdRef.current = ownerId;
   const clientRef = useRef(createOxideBoardClient(fetch, () => ownerIdRef.current));
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [diagramEdit, setDiagramEdit] = useState<{id: string; source: string; generation: number} | null>(null);
   const [surfaceReady, setSurfaceReady] = useState(false);
   const [surfaceError, setSurfaceError] = useState<string | null>(null);
   const [state, setState] = useState<SaveState>('guest');
@@ -76,6 +85,7 @@ export function OxideCanvasPage() {
     const api = apiRef.current; if (!api) return;
     // Any asynchronous file/PDF result captured before this replacement is stale.
     canvasGenerationRef.current += 1;
+    setComposerOpen(false); setDiagramEdit(null);
     ignoreChangesRef.current = true;
     try { await api.load(parseOxideSnapshot(snapshot)); }
     finally { queueMicrotask(() => { ignoreChangesRef.current = false; }); }
@@ -138,6 +148,7 @@ export function OxideCanvasPage() {
     const attempt = () => {
       const candidate = iframeRef.current?.contentWindow?.OxideHostedCanvas as HostedCanvas | undefined;
       if (candidate && typeof candidate.load === 'function' && typeof candidate.read === 'function' && typeof candidate.onChange === 'function') {
+        candidate.setMermaidHooks(rasterMermaid, (id, source) => setDiagramEdit({id, source, generation: canvasGenerationRef.current}));
         apiRef.current = candidate; unsubscribeRef.current = candidate.onChange(markDirty); setSurfaceReady(true); setSurfaceError(null); return;
       }
       if (Date.now() - started > 5000) { setSurfaceError('화이트보드 도구를 시작하지 못했습니다. 새로고침 후 다시 시도해 주세요.'); return; }
@@ -294,7 +305,7 @@ export function OxideCanvasPage() {
     }
   }, [load, read]);
 
-  const statusText = state === 'guest' ? '게스트 · 이 탭에서만 유지' : state === 'loading' ? '불러오는 중…' : state === 'ready' ? '저장할 준비됨' : state === 'dirty' ? '변경됨 · 저장 대기' : state === 'saving' ? '저장 중…' : state === 'saved' ? `저장됨${savedAt ? ` · ${savedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : ''}` : state === 'conflict' ? '다른 기기와 충돌' : '저장 실패';
+  const statusText = state === 'guest' ? (guestDirty ? '게스트 · 닫기 전 파일로 저장' : '게스트 · 이 탭에서만 유지') : state === 'loading' ? '불러오는 중…' : state === 'ready' ? '저장할 준비됨' : state === 'dirty' ? '변경됨 · 저장 대기' : state === 'saving' ? '저장 중…' : state === 'saved' ? `저장됨${savedAt ? ` · ${savedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : ''}` : state === 'conflict' ? '다른 기기와 충돌' : '저장 실패';
   const editingLocked = auth.loading || (ownerId !== null && hydratedOwnerId !== ownerId) || state === 'loading' || state === 'conflict' || (state === 'error' && !recoverableError) || pendingMigration !== null || blockedMigration !== null || attachmentBusy || importBusy;
   const downloadCurrent = () => {
     const snapshot = read(); if (!snapshot) return;
@@ -340,7 +351,7 @@ export function OxideCanvasPage() {
     };
   }, [blockedMigration, downloadCurrent, editingLocked, pendingMigration, surfaceReady]);
   return <main className="oxide-host">
-    <header className="oxide-host__bar"><a href="/" className="oxide-host__home" title="Choi01 Lab 홈으로"><ArrowLeft size={18} /><span>Choi01 Lab</span></a><a className="oxide-host__classic" href="/canvas-classic/" title="기존 캔버스 및 이전 JSON 파일 열기">기존 캔버스</a><div className="oxide-host__title"><strong>Oxide 캔버스</strong><span className={`oxide-host__status is-${state}`}>{statusText}</span></div><div className="oxide-host__actions">
+    <header className="oxide-host__bar"><a href="/" className="oxide-host__home" title="Choi01 Lab 홈으로"><ArrowLeft size={18} /><span>Choi01 Lab</span></a><a className="oxide-host__classic" href="/canvas-classic/" title="기존 캔버스 및 이전 JSON 파일 열기">기존 캔버스</a><div className="oxide-host__title"><strong>Oxide 캔버스</strong><span className={`oxide-host__status is-${state}`} role="status" aria-live="polite">{statusText}</span></div><div className="oxide-host__actions">
       <AuthControls auth={auth} persistence={{
         flush: async () => { await flush(); if (dirtyRef.current) throw new Error('현재 변경을 안전하게 저장하지 못했습니다. 오류를 해결하거나 파일로 저장해 주세요.'); },
         beforeSignIn: () => {
@@ -351,14 +362,16 @@ export function OxideCanvasPage() {
       }} />
       <input ref={importRef} className="oxide-host__hidden" type="file" accept=".json,application/json" onChange={handleOpen} /><button type="button" disabled={editingLocked} onClick={() => importRef.current?.click()}><FolderOpen size={17} />파일 열기</button>
       <button type="button" onClick={downloadCurrent} disabled={!surfaceReady || (editingLocked && !canExportRecovery)}><Download size={17} />파일로 저장</button>
+      <button type="button" disabled={!surfaceReady || editingLocked} onClick={() => setComposerOpen(true)}><GitBranch size={17} />다이어그램</button>
       <input ref={attachmentRef} className="oxide-host__hidden" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={attach} /><button type="button" onClick={() => attachmentRef.current?.click()} disabled={!surfaceReady || attachmentBusy || editingLocked}>{attachmentBusy ? <LoaderCircle className="spin" size={17} /> : <ImagePlus size={17} />}첨부</button>
       {auth.user && <button type="button" className="oxide-host__save" disabled={state === 'saving' || editingLocked} onClick={() => void flush()}><Save size={17} />저장</button>}
     </div></header>
     {auth.notice && <div className="oxide-host__notice" role="alert">{auth.notice}</div>}
     {surfaceError && <div className="oxide-host__overlay" role="alert"><TriangleAlert /><p>{surfaceError}</p></div>}
     <iframe ref={iframeRef} className="oxide-host__frame" src="/oxide-editor/index.html" title="Oxide infinite canvas" onLoad={bindSurface} />
+    <DiagramComposer open={composerOpen && !editingLocked} onClose={() => setComposerOpen(false)} onCreate={source => { void apiRef.current?.addMermaid(source).catch(cause => setError(String(cause))); }} />
+    {diagramEdit && !editingLocked && <DiagramSourceDrawer source={diagramEdit.source} onClose={() => setDiagramEdit(null)} onChange={source => { if (diagramEdit.generation !== canvasGenerationRef.current) return; setDiagramEdit({...diagramEdit, source}); void apiRef.current?.updateMermaid(diagramEdit.id, source).catch(cause => setError(String(cause))); }} />}
     {editingLocked && !surfaceError && <div className="oxide-host__input-lock" aria-live="polite">{auth.loading || state === 'loading' ? '보드를 확인하는 중…' : state === 'error' ? '보드를 안전하게 불러오지 못했습니다. 다시 시도하거나 기존 캔버스를 이용해 주세요.' : state === 'conflict' ? '저장 충돌을 해결하는 중…' : attachmentBusy ? '첨부 파일을 처리하는 중…' : importBusy ? '작업 파일을 여는 중…' : '마이그레이션 결정을 기다리는 중…'}</div>}
-    {state === 'guest' && guestDirty && <aside className="oxide-host__guest" role="status">게스트 작업은 이 탭에서만 유지됩니다. 페이지를 닫기 전에 <b>파일로 저장</b>하세요.</aside>}
     {error && <aside className="oxide-host__error" role="alert"><span>{error}</span><button type="button" onClick={downloadCurrent} disabled={!surfaceReady}><Download size={16} />현재 작업 저장</button><button type="button" onClick={retry}>다시 시도</button></aside>}
     {state === 'conflict' && <div className="oxide-host__modal" role="alertdialog" aria-label="저장 충돌"><section><h2>다른 기기에서 저장된 내용이 있습니다</h2><p>현재 화면의 변경은 유지됩니다. 어느 버전을 사용할지 선택해 주세요.</p><div>{legacyRevisionRef.current !== undefined && !boardRef.current ? <><button type="button" onClick={downloadCurrent}>현재 작업 파일로 저장</button><button type="button" onClick={() => void reloadChangedLegacy()}>최신 구형 보드 다시 확인</button></> : <><button type="button" onClick={downloadCurrent}>현재 작업 파일로 저장</button><button type="button" onClick={() => void resolveConflict('reload')}>다른 기기 내용 불러오기</button><button type="button" className="oxide-host__save" onClick={() => void resolveConflict('overwrite')}>내 내용으로 덮어쓰기</button></>}</div></section></div>}
     {pendingMigration && <div className="oxide-host__modal" role="dialog" aria-label="구형 보드 가져오기"><section><h2>구형 캔버스 파일입니다</h2><p>원본은 보존됩니다. Oxide에서 지원되는 요소만 새 보드로 복사합니다.</p>{pendingMigration.warnings.length > 0 && <ul>{pendingMigration.warnings.map((warning, index) => <li key={`${index}-${warning}`}>{warning}</li>)}</ul>}<div><button type="button" onClick={() => downloadJson(pendingMigration.original, `choi01-classic-original-${fileStamp()}.json`)}>원본 다운로드</button><a href="/canvas-classic/" target="_blank" rel="noreferrer">기존 캔버스에서 열기</a><button type="button" className="oxide-host__save" onClick={() => void acceptMigration()}>Oxide로 가져오기</button></div></section></div>}

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "test": "node --test tests/*.test.mjs",
-    "build": "npm run verify:canvas-vendor && vite build",
+    "build": "npm run verify:canvas-vendor && npm run build:oxide-geometry && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "meal:release": "node scripts/mohemeokji-weekly-release.mjs",
@@ -14,7 +14,10 @@
     "meal:flyer-evidence": "node scripts/collect-meal-flyer-evidence.mjs",
     "meal:store-evidence": "node scripts/collect-store-source-evidence.mjs",
     "doctor": "react-doctor --no-supply-chain --no-dead-code --no-lint .",
-    "verify:canvas-vendor": "node scripts/verify-canvas-vendor.mjs packages/canvas"
+    "verify:canvas-vendor": "node scripts/verify-canvas-vendor.mjs packages/canvas",
+    "build:oxide-geometry": "node scripts/build-oxide-classic-geometry.mjs",
+    "predev": "npm run build:oxide-geometry",
+    "pretest": "npm run build:oxide-geometry"
   },
   "dependencies": {
     "chois-canvas": "file:packages/canvas",
@@ -38,6 +41,7 @@
     "react-scan": "^0.5.7",
     "typescript": "~5.8.2",
     "vite": "^6.2.0",
-    "wrangler": "^4.129.1"
+    "wrangler": "^4.129.1",
+    "esbuild": "0.25.12"
   }
 }

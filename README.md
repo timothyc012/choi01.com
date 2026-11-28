@@ -48,6 +48,11 @@ npm run build      # emits dist/ for both pages
 npm run typecheck
 ```
 
+The hosted editor’s `public/oxide-editor/classic-geometry.js` is generated from
+the vendored canvas source. `npm run dev`, `npm test`, and `npm run build`
+regenerate it automatically; run `npm run build:oxide-geometry` when serving
+the public directory directly. The generated file is ignored by Git.
+
 For the Cloudflare Functions/D1 local path, copy `.dev.vars.example` to
 `.dev.vars` and use `wrangler pages dev`; normal `npm run dev` remains guest
 mode by design.

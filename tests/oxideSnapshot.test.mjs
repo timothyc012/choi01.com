@@ -49,7 +49,7 @@ describe('Oxide hosted snapshot boundary', () => {
     assert.throws(() => parseOxideSnapshot({ ...valid, elements: [{ ...valid.elements[0], kind: 'image', url: 'https://example.test/a.png' }] }), OxideSnapshotValidationError);
     assert.throws(() => parseOxideSnapshot({ ...valid, elements: [{ ...valid.elements[0], kind: 'image', url: 'data:image/svg+xml;base64,PHN2Zz4=' }] }), OxideSnapshotValidationError);
     assert.throws(() => parseOxideSnapshot({ ...valid, elements: [{ ...valid.elements[0], id: '   ' }] }), OxideSnapshotValidationError);
-    assert.throws(() => parseOxideSnapshot({ ...valid, elements: [{ ...valid.elements[0], locked: true }] }), OxideSnapshotValidationError);
+    assert.throws(() => parseOxideSnapshot({ ...valid, elements: [{ ...valid.elements[0], locked: 'yes' }] }), OxideSnapshotValidationError);
     assert.throws(() => parseOxideSnapshot({ ...valid, elements: [{ ...valid.elements[0], parentId: 'missing' }] }), OxideSnapshotValidationError);
     assert.throws(() => parseOxideSnapshot({ ...valid, elements: [{ id: 'line', kind: 'connector', x: 0, y: 0, w: 1, h: 1, x1: 0, y1: 0, x2: 1, y2: 1, startAnchor: { x: 2, y: 0 } }] }), OxideSnapshotValidationError);
     assert.throws(() => parseOxideSnapshot({ ...valid, elements: [{ ...valid.elements[0], blocks: [{ type: 'paragraph', text: 'x', checked: true }] }] }), OxideSnapshotValidationError);
@@ -96,19 +96,46 @@ describe('canvas-v1 migration', () => {
 
   it('requires legacy fallback for unsupported visual or route variants, instead of changing their appearance', () => {
     const unsupported = shape => ({ version: 'canvas-v1', camera: { x: 0, y: 0, z: 1 }, shapes: [shape] });
-    assert.throws(() => migrateCanvasV1(unsupported(base('hexagon', 'h'))), OxideMigrationError);
-    assert.throws(() => migrateCanvasV1(unsupported(base('star', 's'))), OxideMigrationError);
-    assert.throws(() => migrateCanvasV1(unsupported(base('arrow', 'a', { routing: 'orthogonal', orthogonalVariant: 'zigzag' }))), OxideMigrationError);
-    assert.throws(() => migrateCanvasV1(unsupported(base('arrow', 'curve', { routing: 'curved', bend: 75 }))), OxideMigrationError);
-    assert.throws(() => migrateCanvasV1(unsupported(base('rect', 'locked', { locked: true }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported(base('draw', 'child', { parentId: 'missing', points: [[1, 1]], inkStyle: 'raw' }))), OxideMigrationError);
-    assert.throws(() => migrateCanvasV1(unsupported(base('draw', 'smooth', { points: [[1, 1]], inkStyle: 'smoothed' }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported(base('rect', 'dashed', { strokeStyle: 'dashed' }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported(base('note', 'formatted', { fontFamily: 'serif' }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported(base('text', 'turned', { text: 'cannot rotate here', rotation: Math.PI / 2 }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported(base('draw', 'turned-ink', { points: [[1, 1]], inkStyle: 'raw', rotation: Math.PI / 2 }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported(base('text', 't', { text: 'x', html: '<p>x</p>' }))), OxideMigrationError);
     assert.throws(() => migrateCanvasV1(unsupported({ ...base('rect', 'r'), futureFeature: 'must not vanish' })), OxideMigrationError);
+  });
+
+  it('preserves classic shapes, locking, parents, smooth ink, routes, and editable Mermaid', () => {
+    const source = { version: 'canvas-v1', camera: { x: 0, y: 0, z: 1 }, shapes: [
+      base('frame', 'frame'), base('hexagon', 'hex', { locked: true, parentId: 'frame' }), base('star', 'star'),
+      base('draw', 'ink', { points: [[1, 2], [3, 4]] }),
+      base('arrow', 'route', { routing: 'orthogonal', orthogonalVariant: 'zigzag', orthogonalWaypoints: [{ x: 12, y: 13 }] }),
+      base('arrow', 'curve', { routing: 'curved', bend: 75 }),
+      base('card', 'diagram', { category: 'diagram', cardStyle: 'solid', color: 'blue', text: 'graph TD; A-->B' }),
+    ] };
+    const elements = migrateCanvasV1(source).snapshot.elements;
+    assert.equal(elements[1].shape, 'hexagon'); assert.equal(elements[1].locked, true); assert.equal(elements[1].parentId, 'frame');
+    assert.equal(elements[2].shape, 'star'); assert.equal(elements[3].inkStyle, 'smoothed');
+    assert.equal(elements[4].orthogonalVariant, 'zigzag'); assert.deepEqual(elements[4].orthogonalWaypoints, [{ x: 12, y: 13 }]);
+    assert.equal(elements[5].bend, 75); assert.equal(elements[6].kind, 'mermaid'); assert.equal(elements[6].source, 'graph TD; A-->B');
+    assert.throws(() => parseOxideSnapshot({ version: 'oxide-canvas-v1', camera: { x: 0, y: 0, zoom: 1 }, elements: [{ ...elements[1], parentId: 'star' }, { ...elements[2], parentId: 'hex' }] }), OxideSnapshotValidationError);
+  });
+
+  it('marks classic connector geometry and preserves routing defaults, bindings and explicit anchors', () => {
+    const source = { version: 'canvas-v1', camera: { x: 0, y: 0, z: 1 }, shapes: [
+      base('hexagon', 'hex', { rotation: Math.PI / 3 }), base('star', 'star', { x: 350 }),
+      base('arrow', 'bound', { fromId: 'hex', toId: 'star', startAnchor: { x: .5, y: 0 }, endAnchor: { x: -.5, y: 0 } }),
+      base('arrow', 'unbound', { bend: 40 }),
+    ] };
+    const snapshot = migrateCanvasV1(source).snapshot;
+    assert.ok(Math.abs(snapshot.elements[0].rotation - 60) < 1e-10);
+    const bound = snapshot.elements[2];
+    assert.equal(bound.legacyGeometry, true); assert.equal(bound.connStyle, undefined);
+    assert.deepEqual([bound.startId, bound.endId], ['hex', 'star']);
+    assert.deepEqual(bound.startAnchor, { x: .5, y: 0 }); assert.deepEqual(bound.endAnchor, { x: -.5, y: 0 });
+    assert.equal(snapshot.elements[3].legacyGeometry, true); assert.equal(snapshot.elements[3].bend, 40);
+    assert.equal(parseOxideSnapshot(JSON.parse(JSON.stringify(snapshot))).elements[2].legacyGeometry, true);
+    assert.equal(parseOxideSnapshot({ ...snapshot, elements: [{ ...bound, legacyGeometry: undefined, startId: undefined, endId: undefined }] }).elements[0].legacyGeometry, undefined);
   });
 
   it('maps a legacy connector arrowHead while preserving safe endpoint anchors', () => {
