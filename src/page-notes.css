@@ -4,3 +4,25 @@
 @media (max-width: 700px) {
   .notes-sidebar { top: 117px; }
 }
+
+.notes-content, .notes-editor { background: #fff; }
+.page-block-editor { margin-top: 28px; }
+.page-block-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; color: #506058; font-size: 13px; }
+.page-block-tools button, .page-block-menu button, .page-block-add { border: 0; border-radius: 6px; background: #edf2ee; padding: 5px 9px; color: #214637; }
+.page-block-tools button[aria-pressed=true] { background: #dcece2; }
+.page-block { position: relative; display: flex; align-items: flex-start; gap: 6px; margin: 3px 0; }
+.page-block-marker { display: flex; align-items: center; gap: 3px; min-width: 29px; padding-top: 5px; color: #466254; }
+.notes-editor .page-block-marker input { width: 16px; height: 16px; accent-color: #285e48; }
+.notes-editor .page-block textarea { margin: 0; min-width: 0; min-height: 32px; padding: 3px 5px; border: 0; border-radius: 4px; resize: none; overflow: hidden; line-height: 1.5; }
+.notes-editor .page-block textarea:focus-visible { outline: 1px solid #b5cdbe; }
+.page-block-add { padding: 1px 4px; background: transparent; }
+.page-block-add:hover, .page-block-add:focus-visible { background: #dcece2; }
+.page-block-h1 textarea { font-size: 29px; font-weight: 730; }
+.page-block-h2 textarea { font-size: 23px; font-weight: 700; }
+.page-block-h3 textarea { font-size: 19px; font-weight: 650; }
+.notes-editor .page-block-quote textarea { border-left: 3px solid #91ad99; padding-left: 12px; }
+.notes-editor .page-block-code textarea { background: #eff3f0; font-family: ui-monospace, monospace; padding: 8px; }
+.page-block-menu { position: absolute; top: 100%; left: 30px; z-index: 5; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 8px; border: 1px solid #d9e1dc; border-radius: 10px; box-shadow: 0 8px 24px #293c3020; background: white; }
+.page-block-menu button { text-align: left; background: transparent; }
+.page-block-menu button:hover, .page-block-menu button.is-current { background: #e5f0e8; }
+.notes-editor .page-block-source { font-family: ui-monospace, monospace; }
