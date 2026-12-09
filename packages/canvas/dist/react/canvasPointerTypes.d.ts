@@ -57,6 +57,12 @@ export type Interaction = {
     startAngle: number;
     startRotation: number;
 } | {
+    kind: 'rotate-selection';
+    ids: string[];
+    pivot: PointerPosition;
+    startAngle: number;
+    start: CanvasShape[];
+} | {
     kind: 'creating';
     id: string;
     startX: number;

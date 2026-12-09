@@ -89,6 +89,21 @@ export const GuestCanvasPage: React.FC = () => {
   const [drawStrokeWidth, setDrawStrokeWidth] = useState<CanvasStrokeWidth>(4);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const [ocrNotice, setOcrNotice] = useState<string | null>(null);
+  // On-device handwriting OCR. The model and ONNX Runtime load on first use only;
+  // failures are shown here because the canvas only announces them to screen readers.
+  const recognizeInk = useCallback(async (image: Blob): Promise<string> => {
+    setOcrNotice('손글씨 인식 중… 처음 한 번은 인식 모델(약 15MB)을 받습니다.');
+    try {
+      const { recognizeHandwriting } = await import('./canvas/handwritingRecognizer');
+      const text = await recognizeHandwriting(image);
+      setOcrNotice(text ? null : '인식된 글자가 없습니다.');
+      return text;
+    } catch (error) {
+      setOcrNotice(error instanceof Error && error.message ? error.message : '손글씨를 인식하지 못했습니다.');
+      throw error;
+    }
+  }, []);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [showNotice, setShowNotice] = useState(true);
   const [toolMenu, setToolMenu] = useState<string | null>(null);
@@ -288,6 +303,12 @@ export const GuestCanvasPage: React.FC = () => {
   return (
     <div className={`gc-root${isDarkMode ? ' dark' : ''}`}>
       {auth.notice && <div className="gc-auth-notice" role="alert">{auth.notice}</div>}
+      {ocrNotice && !auth.notice && (
+        <div className="gc-auth-notice" role="status">
+          {ocrNotice}{' '}
+          <button type="button" className="gc-button" aria-label="알림 닫기" onClick={() => setOcrNotice(null)}>×</button>
+        </div>
+      )}
 
       <div className="gc-stage">
         {isPenDebugEnabled(window.location.search) && <PenDebugOverlay />}
@@ -302,6 +323,7 @@ export const GuestCanvasPage: React.FC = () => {
           onZoomChange={setZoom}
           onSelectionChange={handleSelectionChange}
           renderDiagram={renderDiagram}
+          onRecognizeHandwriting={recognizeInk}
         />
 
         {/* Floating chrome: board identity (top-left) */}

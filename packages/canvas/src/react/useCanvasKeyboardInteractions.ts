@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react';
+import { clipboardDataContent } from './canvasClipboardMedia';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
 import type { CanvasShapeType, CanvasTool } from '../core/index.ts';
 import { historyShortcutFromKeyboardEvent, toolShortcutFromKeyboardEvent } from './keyboardShortcuts';
@@ -157,11 +158,9 @@ export function useCanvasKeyboardInteractions({
         selectionActions.copySelected();
         return;
       }
-      if (mod && e.key.toLowerCase() === 'v') {
-        e.preventDefault();
-        void selectionActions.pasteClipboard();
-        return;
-      }
+      // Cmd/Ctrl+V is left to the browser: its `paste` event (below) carries
+      // screenshots, photos and text from other apps, which a keydown cannot.
+      if (mod && e.key.toLowerCase() === 'v') return;
       if (mod && e.key.toLowerCase() === 'd') {
         e.preventDefault();
         selectionActions.duplicateSelected();
@@ -300,11 +299,29 @@ export function useCanvasKeyboardInteractions({
       if (e.code === 'Space') setIsSpaceDown(false);
     };
 
+    const onPaste = (e: ClipboardEvent) => {
+      const canvas = containerRef.current;
+      if (!canvas) return;
+      const activeElement = document.activeElement;
+      const focusInsideCanvas = activeElement === canvas || canvas.contains(activeElement);
+      const eventInsideCanvas = e.target instanceof Node && canvas.contains(e.target);
+      if (!focusInsideCanvas && !eventInsideCanvas) return;
+      // Text editors and inspector fields paste into themselves.
+      if (isTypingTarget(e.target) || isTypingTarget(activeElement) || isInteractiveControl(e.target)) return;
+      const content = clipboardDataContent(e.clipboardData);
+      e.preventDefault();
+      void selectionActions.pasteContent(content).then(pasted => {
+        if (!pasted) setAnnouncement('붙여넣을 내용이 없습니다');
+      });
+    };
+
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    document.addEventListener('paste', onPaste);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      document.removeEventListener('paste', onPaste);
     };
   }, [commit, containerRef, createId, deleteSelection, editingIdRef, editorRef, future, nudge, onDirty,
     onToolChange, past, selectNow, selectedRef, setAnnouncement, setEditingId, setIsSpaceDown, setShapes,

@@ -58,6 +58,10 @@ export interface CanvasEditorState {
     drawColor: CanvasColorKey;
     setDrawColor: (color: CanvasColorKey) => void;
     drawColorRef: RefObject<CanvasColorKey>;
+    /** Colour-wheel colour of the active pen or highlighter; overrides `drawColor`. */
+    drawCustomColor: string | undefined;
+    setDrawCustomColor: (color: string | undefined) => void;
+    drawCustomColorRef: RefObject<string | undefined>;
     installedFontFamilies: readonly string[];
     pointers: RefObject<Map<number, PointerPosition>>;
     past: RefObject<CanvasShape[][]>;

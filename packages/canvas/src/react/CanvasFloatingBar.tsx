@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowUp, Copy, Group, Lock, LockOpen, MoreHorizontal,
-  AlignCenter, AlignLeft, AlignRight,
+  AlignCenter, AlignLeft, AlignRight, ScanText,
 } from 'lucide-react';
 import { CANVAS_COLORS, CANVAS_COLOR_KEYS } from '../core/index.ts';
 import type { CanvasColorKey, CanvasStrokeWidth } from '../core/index.ts';
@@ -24,6 +24,9 @@ interface CanvasFloatingBarProps {
   setActiveColor: (color: CanvasColorKey) => void;
   patchSelected: (patch: Partial<CanvasShape>) => void;
   onOpenInspector: () => void;
+  /** Present when the host can recognize handwriting: turns the selected ink into text. */
+  onConvertInk?: () => void;
+  convertingInk?: boolean;
 }
 
 const STROKE_WIDTHS = [2, 4, 6, 8] as const satisfies readonly CanvasStrokeWidth[];
@@ -67,7 +70,7 @@ function barSupportsStrokeWidth(shape: CanvasShape): shape is StrokeWidthShape {
  */
 export function CanvasFloatingBar({
   selection, selectionActions, camera, canvasSize, isDarkMode,
-  setActiveColor, patchSelected, onOpenInspector,
+  setActiveColor, patchSelected, onOpenInspector, onConvertInk, convertingInk,
 }: CanvasFloatingBarProps) {
   const barRef = useRef<HTMLDivElement>(null);
   const [barSize, setBarSize] = useState({ width: 320, height: 44 });
@@ -287,6 +290,8 @@ export function CanvasFloatingBar({
             </>
           )}
           {strokeWidthControls}
+          {onConvertInk && selection.length > 0 && selection.every(shape => shape.type === 'draw')
+            && iconBtn(convertingInk ? '글자로 변환 중…' : '글자로 변환', onConvertInk, ScanText, { disabled: convertingInk })}
           {iconBtn(allLocked ? '잠금 해제' : '잠금', selectionActions.toggleLocked, allLocked ? LockOpen : Lock)}
           {iconBtn('복제', selectionActions.duplicateSelected, Copy)}
           {iconBtn('앞으로', () => selectionActions.reorderSelected('forward'), ArrowUp)}

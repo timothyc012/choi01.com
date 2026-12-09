@@ -15,6 +15,7 @@ import {
   shouldEnterPenMode,
 } from './canvasPenMode';
 import { paintLiveStrokes } from './liveStrokeCanvas';
+import { rotationPivot } from './canvasLayerActions';
 import type { CanvasDrawingHandlers } from './useCanvasDrawing';
 import {
   bounds,
@@ -50,6 +51,7 @@ interface PointerDownOptions {
   penModeRef: RefObject<boolean>;
   activeColorRef: RefObject<CanvasColorKey>;
   drawColorRef: RefObject<CanvasColorKey>;
+  drawCustomColorRef: RefObject<string | undefined>;
   drawStrokeWidth: CanvasStrokeWidth;
   drawInkStyle: CanvasInkStyle;
   camera: Camera;
@@ -78,6 +80,8 @@ export interface PointerDownHandlers {
   onPointerDown: (event: ReactPointerEvent) => void;
   onResizeHandleDown: (event: ReactPointerEvent, shape: CanvasShape, handle: string) => void;
   onRotateHandleDown: (event: ReactPointerEvent, shape: CanvasShape) => void;
+  /** Turn every selected shape, ink included, about the selection's centre. */
+  onSelectionRotateHandleDown: (event: ReactPointerEvent) => void;
   onConnectHandleDown: (event: ReactPointerEvent, shape: CanvasShape) => void;
   onBendHandleDown: (event: ReactPointerEvent, shape: CanvasShape) => void;
   onOrthogonalSegmentHandleDown: (event: ReactPointerEvent, shape: CanvasShape, segmentIndex: number) => void;
@@ -98,6 +102,7 @@ export function useCanvasPointerDown({
   penModeRef,
   activeColorRef,
   drawColorRef,
+  drawCustomColorRef,
   drawStrokeWidth,
   drawInkStyle,
   camera,
@@ -295,6 +300,7 @@ export function useCanvasPointerDown({
         h: 0,
         points: [[p.x, p.y]],
         color: drawColorRef.current,
+        ...(drawCustomColorRef.current ? { strokeColor: drawCustomColorRef.current } : {}),
         strokeWidth: drawStrokeWidth,
         inkStyle: drawInkStyle,
         drawMode: activeTool === 'highlighter' ? 'highlighter' : 'pen',
@@ -446,6 +452,20 @@ export function useCanvasPointerDown({
     });
   };
 
+  const onSelectionRotateHandleDown = (e: ReactPointerEvent) => {
+    e.stopPropagation();
+    if (e.cancelable) e.preventDefault();
+    const shapes = shapesRef.current;
+    const ids = [...selectedRef.current].filter(id => shapes.some(shape => shape.id === id && !shape.locked));
+    const pivot = rotationPivot(shapes, new Set(ids));
+    if (!pivot) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { (e.currentTarget as Element).setPointerCapture(e.pointerId); } catch { /* capture is optional */ }
+    const p = toPage(e.clientX, e.clientY);
+    beginHistory();
+    applyInteraction({ kind: 'rotate-selection', ids, pivot, startAngle: Math.atan2(p.y - pivot.y, p.x - pivot.x), start: shapes });
+  };
+
   /** Drag out of a `+` handle to connect to, or create, another node. */
   const onConnectHandleDown = (e: ReactPointerEvent, shape: CanvasShape) => {
     e.stopPropagation();
@@ -479,5 +499,5 @@ export function useCanvasPointerDown({
     applyInteraction({ kind: 'arrow-endpoint', id: shape.id, endpoint, hoverId: null });
   };
 
-  return { onPointerDown, onResizeHandleDown, onRotateHandleDown, onConnectHandleDown, onBendHandleDown, onOrthogonalSegmentHandleDown, onArrowEndpointDown };
+  return { onPointerDown, onResizeHandleDown, onRotateHandleDown, onSelectionRotateHandleDown, onConnectHandleDown, onBendHandleDown, onOrthogonalSegmentHandleDown, onArrowEndpointDown };
 }

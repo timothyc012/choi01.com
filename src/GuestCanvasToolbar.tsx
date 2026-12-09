@@ -3,7 +3,7 @@ import {
   MousePointer, Hand, StickyNote, RectangleHorizontal, Circle, Triangle, Diamond, Hexagon, Star,
   Frame, Type, GitCommit, PenTool, Eraser,
   Highlighter,
-  Undo2, Redo2,
+  Undo2, Redo2, ClipboardPaste,
   FileCode, GripHorizontal,
 } from 'lucide-react';
 import { CANVAS_COLORS, type InfiniteCanvasHandle, type CanvasTool, type CanvasColorKey } from 'chois-canvas/react';
@@ -305,6 +305,11 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, drawSt
 
           {/* 올리기 — PDF·이미지 첨부 */}
           <CanvasAttachmentButton canvasRef={canvasRef} />
+
+          {/* 붙여넣기 — iPad에는 Ctrl+V가 없으니 복사한 스크린샷·사진·글을 버튼으로 */}
+          <button type="button" onClick={() => { void canvasRef.current?.pasteClipboard(); }} className="gc-tool" title="붙여넣기 — 복사한 스크린샷·사진·글 (Ctrl/⌘+V)" aria-label="붙여넣기">
+            <ClipboardPaste className="gc-icon" />
+          </button>
 
           <div className="gc-toolbar-divider" />
 

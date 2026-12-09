@@ -32,9 +32,10 @@ interface CanvasObjectLayerProps {
     onArrowEndpointDown: (event: React.PointerEvent, shape: CanvasShape, endpoint: 'start' | 'end') => void;
     onResizeHandleDown: (event: React.PointerEvent, shape: CanvasShape, handle: 'nw' | 'ne' | 'sw' | 'se') => void;
     onRotateHandleDown: (event: React.PointerEvent, shape: CanvasShape) => void;
+    onSelectionRotateHandleDown: (event: React.PointerEvent) => void;
     onConnectHandleDown: (event: React.PointerEvent, shape: CanvasShape) => void;
 }
 /** DOM layer for editable shapes and remote cursors; vectors stay in SVG. */
-export declare function CanvasObjectLayer({ visiblePaintOrder, selected, editingId, camera, shapeById, allShapes, peerCursors, hoveredShapeId, dotsEnabled, isDarkMode, renderEditor, renderShapeBody, setEditingId, onBendHandleDown, onOrthogonalSegmentHandleDown, onResizeHandleDown, onRotateHandleDown, onConnectHandleDown, onArrowEndpointDown, }: CanvasObjectLayerProps): React.JSX.Element;
+export declare function CanvasObjectLayer({ visiblePaintOrder, selected, editingId, camera, shapeById, allShapes, peerCursors, hoveredShapeId, dotsEnabled, isDarkMode, renderEditor, renderShapeBody, setEditingId, onBendHandleDown, onOrthogonalSegmentHandleDown, onResizeHandleDown, onRotateHandleDown, onSelectionRotateHandleDown, onConnectHandleDown, onArrowEndpointDown, }: CanvasObjectLayerProps): React.JSX.Element;
 export {};
 //# sourceMappingURL=CanvasObjectLayer.d.ts.map

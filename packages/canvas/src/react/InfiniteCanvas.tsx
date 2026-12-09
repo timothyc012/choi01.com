@@ -69,6 +69,7 @@ import {
 } from './canvasView';
 import type { CanvasViewActions } from './useCanvasKeyboardInteractions';
 import { bounds } from './canvasGeometry';
+import { buildSelectionCanvasSvg, exportCanvasPng } from './canvasExport';
 
 /**
  * Self-contained infinite canvas engine.
@@ -245,6 +246,22 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
   /** Called on every pointer move in page space so the outer layer can broadcast. */
   onLocalCursor?: (page: { x: number; y: number } | null) => void;
   renderDiagram?: (shape: CanvasShape) => React.ReactNode;
+  /**
+   * Handwriting recognizer supplied by the host (for example an OCR service).
+   * Receives a PNG of the selected ink and resolves to the recognized text.
+   * When set, the floating bar offers "글자로 변환" for ink-only selections.
+   */
+  onRecognizeHandwriting?: (image: Blob) => Promise<string>;
+}
+
+/** Where recognized text replaces ink: the ink's box, at least one text line tall. */
+export function inkTextBox(ink: readonly CanvasShape[], text: string): { x: number; y: number; w: number; h: number } {
+  const minX = Math.min(...ink.map(shape => shape.x));
+  const minY = Math.min(...ink.map(shape => shape.y));
+  const maxX = Math.max(...ink.map(shape => shape.x + shape.w));
+  const maxY = Math.max(...ink.map(shape => shape.y + shape.h));
+  const lines = Math.max(1, text.split('\n').length);
+  return { x: minX, y: minY, w: Math.max(120, maxX - minX), h: Math.max(44, Math.min(maxY - minY, lines * 40)) };
 }
 
 function uid(prefix = 's'): string {
@@ -253,7 +270,7 @@ function uid(prefix = 's'): string {
 
 export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasProps>(function InfiniteCanvas(
   { boardIdentity = 'standalone', isDarkMode, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, drawStrokeWidth: propDrawStrokeWidth = 4, onToolChange, onDirty, onZoomChange, onSelectionChange,
-    shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram,
+    shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting,
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange, objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
     showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange }, ref
 ) {
@@ -304,6 +321,9 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     drawColor,
     setDrawColor,
     drawColorRef,
+    drawCustomColorRef,
+    drawCustomColor,
+    setDrawCustomColor,
     installedFontFamilies,
     pointers,
     past,
@@ -475,6 +495,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     selectNow,
     setAnnouncement,
     createId: uid,
+    viewportCentre,
   });
   const {
     selectionInfo,
@@ -527,14 +548,51 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         .map(shape => shape.id),
     );
     if (targetIds.size > 0) {
-      commit(prev => applySelectedDrawStyle(prev, targetIds, { color }));
+      // Clearing `strokeColor` lets the palette colour show again.
+      commit(prev => applySelectedDrawStyle(prev, targetIds, { color, strokeColor: undefined }));
     }
   }, [commit, selectedRef, setDrawColor, shapesRef]);
+  const selectPenCustomColor = React.useCallback((strokeColor: string) => {
+    setDrawCustomColor(strokeColor);
+    const targetIds = new Set(
+      shapesRef.current
+        .filter(shape => shape.type === 'draw' && selectedRef.current.has(shape.id))
+        .map(shape => shape.id),
+    );
+    if (targetIds.size > 0) commit(prev => applySelectedDrawStyle(prev, targetIds, { strokeColor }));
+  }, [commit, selectedRef, setDrawCustomColor, shapesRef]);
+  const [recognizingInk, setRecognizingInk] = React.useState(false);
+  /** Selected ink → host recognizer → one text shape in the ink's place. */
+  const convertSelectedInk = React.useCallback(async () => {
+    if (!onRecognizeHandwriting || recognizingInk) return;
+    const ids = new Set(shapesRef.current
+      .filter(shape => shape.type === 'draw' && !shape.locked && selectedRef.current.has(shape.id))
+      .map(shape => shape.id));
+    if (ids.size === 0) return;
+    const ink = shapesRef.current.filter(shape => ids.has(shape.id));
+    setRecognizingInk(true);
+    setAnnouncement('손글씨 인식 중…');
+    try {
+      const png = await exportCanvasPng(() => buildSelectionCanvasSvg(shapesRef.current, ids, false));
+      if (!png) { setAnnouncement('손글씨 이미지를 만들지 못했습니다'); return; }
+      const text = (await onRecognizeHandwriting(png)).trim();
+      if (!text) { setAnnouncement('인식된 글자가 없습니다'); return; }
+      const created: CanvasShape = { id: uid(), type: 'text', ...inkTextBox(ink, text), text };
+      commit(prev => [...prev.filter(shape => !ids.has(shape.id)), created]);
+      selectNow(new Set([created.id]));
+      setAnnouncement('글자로 변환됨');
+    } catch {
+      setAnnouncement('손글씨를 인식하지 못했습니다');
+    } finally {
+      setRecognizingInk(false);
+    }
+  }, [commit, onRecognizeHandwriting, recognizingInk, selectNow, selectedRef, setAnnouncement, shapesRef]);
 
   const {
     onPointerDown,
     onResizeHandleDown,
     onRotateHandleDown,
+    onSelectionRotateHandleDown,
     onConnectHandleDown,
     onBendHandleDown,
     onOrthogonalSegmentHandleDown,
@@ -552,6 +610,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     penModeRef,
     activeColorRef,
     drawColorRef,
+    drawCustomColorRef,
     setDrawColor,
     setActiveColor,
     drawStrokeWidth,
@@ -622,11 +681,11 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     if (allDraw && drawStyleKeys) {
       const color = 'color' in patch ? patch.color : undefined;
       const strokeWidth = 'strokeWidth' in patch ? patch.strokeWidth : undefined;
-      const strokeColor = 'strokeColor' in patch ? patch.strokeColor : undefined;
       commit(prev => applySelectedDrawStyle(prev, targetIds, {
         ...(color !== undefined ? { color } : {}),
         ...(strokeWidth !== undefined ? { strokeWidth } : {}),
-        ...(strokeColor !== undefined ? { strokeColor } : {}),
+        // An explicit `strokeColor: undefined` clears the wheel colour.
+        ...('strokeColor' in patch ? { strokeColor: patch.strokeColor } : {}),
       }));
       return;
     }
@@ -804,6 +863,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         onOrthogonalSegmentHandleDown={onOrthogonalSegmentHandleDown}
         onResizeHandleDown={onResizeHandleDown}
         onRotateHandleDown={onRotateHandleDown}
+        onSelectionRotateHandleDown={onSelectionRotateHandleDown}
         onConnectHandleDown={onConnectHandleDown}
         onArrowEndpointDown={onArrowEndpointDown}
       />
@@ -841,6 +901,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         <CanvasFloatingBar
           selection={inspectorSelection}
           selectionActions={selectionActions}
+          onConvertInk={onRecognizeHandwriting ? convertSelectedInk : undefined}
+          convertingInk={recognizingInk}
           camera={camera}
           canvasSize={{ width: containerRef.current?.clientWidth ?? 380, height: containerRef.current?.clientHeight ?? 190 }}
           isDarkMode={isDarkMode}
@@ -857,6 +919,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
       <CanvasPenPalette
         tool={tool}
         activeColor={drawColor}
+        customColor={drawCustomColor}
+        onSelectCustomColor={selectPenCustomColor}
         drawStrokeWidth={drawStrokeWidth}
         drawInkStyle={drawInkStyle}
         objectSnapEnabled={objectSnapEnabled}

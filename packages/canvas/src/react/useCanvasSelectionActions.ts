@@ -3,6 +3,8 @@ import { useMemo } from 'react';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
 import { parseCanvasShape } from '../core/index.ts';
 import type { CanvasShape } from './InfiniteCanvas';
+import { blobToPastedImage, readSystemClipboard, type SystemClipboardContent } from './canvasClipboardMedia';
+import { sanitizeShapeForCanvas } from './canvasGeometry';
 
 type ShapeUpdater = CanvasShape[] | ((prev: CanvasShape[]) => CanvasShape[]);
 
@@ -16,12 +18,16 @@ interface SelectionActionOptions {
   selectNow: (selection: Set<string>) => void;
   setAnnouncement: Dispatch<SetStateAction<string>>;
   createId: (prefix?: string) => string;
+  /** Page point at the centre of the visible board; pasted media lands there. */
+  viewportCentre?: () => { x: number; y: number };
 }
 
 /** Selection-wide commands shared by the imperative handle and the inspector. */
 export interface CanvasSelectionActions {
   copySelected: () => void;
   pasteClipboard: () => Promise<void>;
+  /** Paste already-read clipboard content (a native `paste` event). Returns false when there was nothing to use. */
+  pasteContent: (content: SystemClipboardContent) => Promise<boolean>;
   deleteSelected: () => void;
   duplicateSelected: () => void;
   rotateSelected: (deltaRadians: number) => void;
@@ -71,8 +77,94 @@ export function useCanvasSelectionActions({
   selectNow,
   setAnnouncement,
   createId,
+  viewportCentre,
 }: SelectionActionOptions): CanvasSelectionActions {
-  return useMemo(() => ({
+  return useMemo(() => {
+  const centre = () => viewportCentre?.() ?? { x: 0, y: 0 };
+  const insertShapes = (created: CanvasShape[], message: string) => {
+    commit(previous => [...previous, ...created]);
+    shapesRef.current = [...shapesRef.current, ...created];
+    selectNow(new Set(created.map(shape => shape.id)));
+    setAnnouncement(message);
+  };
+  const pasteImages = async (images: readonly Blob[]) => {
+    const decoded = await Promise.all(images.map(image => blobToPastedImage(image).catch(() => null)));
+    const point = centre();
+    let y = point.y;
+    const created: CanvasShape[] = [];
+    for (const image of decoded) {
+      if (!image) continue;
+      const shape = sanitizeShapeForCanvas({ id: createId(), type: 'image', ...image, x: point.x - image.w / 2, y: y - (created.length === 0 ? image.h / 2 : 0) });
+      if (!shape) continue;
+      created.push(shape);
+      y = shape.y + image.h + 32;
+    }
+    if (created.length === 0) {
+      setAnnouncement('이미지를 붙여넣지 못했습니다');
+      return false;
+    }
+    insertShapes(created, String(created.length) + '개 이미지 붙여넣음');
+    return true;
+  };
+  const pasteText = (text: string) => {
+    const lines = text.replace(/\r\n?/g, '\n').split('\n');
+    const longest = Math.max(...lines.map(line => line.length));
+    const w = Math.min(480, Math.max(120, longest * 9 + 24));
+    const h = Math.max(44, lines.length * 24 + 20);
+    const point = centre();
+    const shape = sanitizeShapeForCanvas({ id: createId(), type: 'text', x: point.x - w / 2, y: point.y - h / 2, w, h, text });
+    if (!shape) return false;
+    insertShapes([shape], '텍스트 붙여넣음');
+    return true;
+  };
+  const pasteShapes = (source: CanvasShape[]) => {
+    const idRemap = new Map(source.map(shape => [shape.id, createId()]));
+    const groupRemap = new Map<string, string>();
+    const copies = source.map(shape => {
+      let groupId = shape.groupId;
+      if (groupId) {
+        if (!groupRemap.has(groupId)) groupRemap.set(groupId, createId('g'));
+        groupId = groupRemap.get(groupId);
+      }
+      return {
+        ...copyShapeData(shape),
+        id: idRemap.get(shape.id) ?? createId(),
+        parentId: shape.parentId ? idRemap.get(shape.parentId) ?? shape.parentId : undefined,
+        fromId: shape.fromId ? idRemap.get(shape.fromId) ?? shape.fromId : undefined,
+        toId: shape.toId ? idRemap.get(shape.toId) ?? shape.toId : undefined,
+        x: shape.x + DUPLICATE_OFFSET,
+        y: shape.y + DUPLICATE_OFFSET,
+        groupId,
+        locked: undefined,
+        points: shape.points?.map(([x, y]) => [x + DUPLICATE_OFFSET, y + DUPLICATE_OFFSET] as [number, number]),
+        orthogonalWaypoints: shape.type === 'arrow' && shape.orthogonalWaypoints
+          ? shape.orthogonalWaypoints.map(point => ({ x: point.x + DUPLICATE_OFFSET, y: point.y + DUPLICATE_OFFSET }))
+          : undefined,
+      };
+    });
+    commit(previous => [...previous, ...copies]);
+    selectNow(new Set(copies.map(shape => shape.id)));
+    setAnnouncement(String(copies.length) + '개 붙여넣음');
+  };
+  /** System content first: a screenshot or text copied after the last canvas copy wins. */
+  const pasteContent = async (content: SystemClipboardContent) => {
+    if (content.images.length > 0) return pasteImages(content.images);
+    const shapes = content.text ? parseClipboardText(content.text) : null;
+    if (shapes && shapes.length > 0) { pasteShapes(shapes); return true; }
+    if (content.text && content.text.trim()) return pasteText(content.text);
+    const internal = clipboardRef.current;
+    if (internal && internal.length > 0) { pasteShapes(internal); return true; }
+    return false;
+  };
+  return {
+    pasteContent,
+    pasteClipboard: async () => {
+      const system = await readSystemClipboard();
+      if (system && await pasteContent(system)) return;
+      const internal = clipboardRef.current;
+      if (internal && internal.length > 0) { pasteShapes(internal); return; }
+      setAnnouncement('붙여넣을 내용이 없습니다');
+    },
     copySelected: () => {
       const selected = withNoteChildren(shapesRef.current, selectedRef.current);
       const copied = shapesRef.current.filter(shape => selected.has(shape.id)).map(copyShapeData);
@@ -82,43 +174,6 @@ export function useCanvasSelectionActions({
         void navigator.clipboard.writeText(JSON.stringify({ marker: CLIPBOARD_MARKER, shapes: copied })).catch(() => {});
       }
       setAnnouncement(String(copied.length) + '개 복사됨');
-    },
-    pasteClipboard: async () => {
-      let source = clipboardRef.current;
-      if (!source && typeof navigator !== 'undefined' && navigator.clipboard?.readText) {
-        try { source = parseClipboardText(await navigator.clipboard.readText()); } catch { source = null; }
-      }
-      if (!source || source.length === 0) {
-        setAnnouncement('붙여넣을 개체가 없습니다');
-        return;
-      }
-      const idRemap = new Map(source.map(shape => [shape.id, createId()]));
-      const groupRemap = new Map<string, string>();
-      const copies = source.map(shape => {
-        let groupId = shape.groupId;
-        if (groupId) {
-          if (!groupRemap.has(groupId)) groupRemap.set(groupId, createId('g'));
-          groupId = groupRemap.get(groupId);
-        }
-        return {
-          ...copyShapeData(shape),
-          id: idRemap.get(shape.id) ?? createId(),
-          parentId: shape.parentId ? idRemap.get(shape.parentId) ?? shape.parentId : undefined,
-          fromId: shape.fromId ? idRemap.get(shape.fromId) ?? shape.fromId : undefined,
-          toId: shape.toId ? idRemap.get(shape.toId) ?? shape.toId : undefined,
-          x: shape.x + DUPLICATE_OFFSET,
-          y: shape.y + DUPLICATE_OFFSET,
-          groupId,
-          locked: undefined,
-          points: shape.points?.map(([x, y]) => [x + DUPLICATE_OFFSET, y + DUPLICATE_OFFSET] as [number, number]),
-          orthogonalWaypoints: shape.type === 'arrow' && shape.orthogonalWaypoints
-            ? shape.orthogonalWaypoints.map(point => ({ x: point.x + DUPLICATE_OFFSET, y: point.y + DUPLICATE_OFFSET }))
-            : undefined,
-        };
-      });
-      commit(previous => [...previous, ...copies]);
-      selectNow(new Set(copies.map(shape => shape.id)));
-      setAnnouncement(String(copies.length) + '개 붙여넣음');
     },
     rotateSelected: deltaRadians => {
       const ids = selectedRef.current;
@@ -195,5 +250,6 @@ export function useCanvasSelectionActions({
       setAnnouncement('그룹 해제됨');
       containerRef.current?.focus();
     },
-  }), [clipboardRef, commit, containerRef, createId, deleteSelection, selectNow, selectedRef, setAnnouncement, shapesRef]);
+  };
+  }, [clipboardRef, commit, containerRef, createId, deleteSelection, selectNow, selectedRef, setAnnouncement, shapesRef, viewportCentre]);
 }

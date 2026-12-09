@@ -17,6 +17,7 @@ interface PointerDownOptions {
     penModeRef: RefObject<boolean>;
     activeColorRef: RefObject<CanvasColorKey>;
     drawColorRef: RefObject<CanvasColorKey>;
+    drawCustomColorRef: RefObject<string | undefined>;
     drawStrokeWidth: CanvasStrokeWidth;
     drawInkStyle: CanvasInkStyle;
     camera: Camera;
@@ -47,11 +48,13 @@ export interface PointerDownHandlers {
     onPointerDown: (event: ReactPointerEvent) => void;
     onResizeHandleDown: (event: ReactPointerEvent, shape: CanvasShape, handle: string) => void;
     onRotateHandleDown: (event: ReactPointerEvent, shape: CanvasShape) => void;
+    /** Turn every selected shape, ink included, about the selection's centre. */
+    onSelectionRotateHandleDown: (event: ReactPointerEvent) => void;
     onConnectHandleDown: (event: ReactPointerEvent, shape: CanvasShape) => void;
     onBendHandleDown: (event: ReactPointerEvent, shape: CanvasShape) => void;
     onOrthogonalSegmentHandleDown: (event: ReactPointerEvent, shape: CanvasShape, segmentIndex: number) => void;
     onArrowEndpointDown: (event: ReactPointerEvent, shape: CanvasShape, endpoint: 'start' | 'end') => void;
 }
-export declare function useCanvasPointerDown({ drawing, containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawStrokeWidth, drawInkStyle, camera, shapes, selected, isSpaceDown, textualTypes, setShapes, setEditingId, applyInteraction, selectNow, beginHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, setIsPenMode, }: PointerDownOptions): PointerDownHandlers;
+export declare function useCanvasPointerDown({ drawing, containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, camera, shapes, selected, isSpaceDown, textualTypes, setShapes, setEditingId, applyInteraction, selectNow, beginHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, setIsPenMode, }: PointerDownOptions): PointerDownHandlers;
 export {};
 //# sourceMappingURL=useCanvasPointerDown.d.ts.map
