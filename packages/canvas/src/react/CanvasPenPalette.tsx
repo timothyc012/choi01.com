@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { CanvasColorWheel } from './CanvasColorWheel';
 import { CANVAS_COLORS, CANVAS_COLOR_KEYS } from '../core/index.ts';
 import type { CanvasColorKey, CanvasInkStyle, CanvasStrokeWidth } from '../core/index.ts';
 import type { CanvasTool } from './InfiniteCanvas';
@@ -6,6 +7,9 @@ import type { CanvasTool } from './InfiniteCanvas';
 interface CanvasPenPaletteProps {
   tool: CanvasTool;
   activeColor: CanvasColorKey;
+  /** Colour-wheel colour in use; when set it, not `activeColor`, is the pen colour. */
+  customColor?: string;
+  onSelectCustomColor?: (color: string) => void;
   drawStrokeWidth: CanvasStrokeWidth;
   drawInkStyle: CanvasInkStyle;
   objectSnapEnabled: boolean;
@@ -21,6 +25,8 @@ const STROKE_WIDTHS = [2, 4, 6, 8] as const satisfies readonly CanvasStrokeWidth
 export function CanvasPenPalette({
   tool,
   activeColor,
+  customColor,
+  onSelectCustomColor,
   drawStrokeWidth,
   drawInkStyle,
   objectSnapEnabled,
@@ -45,7 +51,9 @@ export function CanvasPenPalette({
       onClick={() => onSelectObjectSnap(!objectSnapEnabled)}
     >개체 정렬 {objectSnapEnabled ? '켬' : '끔'}</button>
   );
+  const [showWheel, setShowWheel] = useState(false);
   if (!isDrawing) return null;
+  const currentColor = customColor ?? CANVAS_COLORS[activeColor].border;
 
   const isHighlighter = tool === 'highlighter';
 
@@ -65,7 +73,7 @@ export function CanvasPenPalette({
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }} role="radiogroup" aria-label="펜 색상 선택">
         {CANVAS_COLOR_KEYS.map(key => {
           const colorDef = CANVAS_COLORS[key];
-          const isSelected = activeColor === key;
+          const isSelected = !customColor && activeColor === key;
           return (
             <button
               key={key}
@@ -91,7 +99,39 @@ export function CanvasPenPalette({
             </button>
           );
         })}
+        {onSelectCustomColor && (
+          <button
+            type="button"
+            role="radio"
+            aria-checked={Boolean(customColor)}
+            aria-expanded={showWheel}
+            title="직접 색상 고르기"
+            aria-label="직접 색상"
+            data-canvas-pen-custom-color="true"
+            onClick={() => setShowWheel(open => !open)}
+            className={`relative w-6 h-6 rounded-full transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${customColor ? 'scale-110 ring-2 ring-blue-500 ring-offset-2' : 'hover:scale-105'}`}
+            style={{ background: 'conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899, #ef4444)' }}
+          >
+            {customColor && (
+              <span className="absolute inset-1 rounded-full border-2 border-white" style={{ background: customColor }} />
+            )}
+          </button>
+        )}
       </div>
+      <div className="flex items-center gap-1.5" aria-live="polite">
+        <span className={`text-xs font-semibold ${isDarkMode ? 'text-slate-300' : 'text-slate-500'}`}>현재 색</span>
+        <span
+          data-canvas-pen-current-color={currentColor}
+          className="inline-block rounded-full border"
+          style={{ width: 28, height: 10, background: currentColor, borderColor: isDarkMode ? '#475569' : '#cbd5e1', opacity: isHighlighter ? 0.6 : 1 }}
+          aria-label={`현재 색 ${customColor ? customColor.toUpperCase() : CANVAS_COLORS[activeColor].label}`}
+        />
+      </div>
+      {showWheel && onSelectCustomColor && (
+        <div data-canvas-pen-color-wheel="true" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+          <CanvasColorWheel value={currentColor} onChange={onSelectCustomColor} />
+        </div>
+      )}
 
       <div className="flex items-center gap-1">
         <span className={`mr-1 text-xs font-semibold ${isDarkMode ? 'text-slate-300' : 'text-slate-500'}`}>두께</span>

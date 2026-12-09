@@ -31,6 +31,7 @@ interface PointerInteractionOptions {
   penModeRef: RefObject<boolean>;
   activeColorRef: RefObject<CanvasColorKey>;
   drawColorRef: RefObject<CanvasColorKey>;
+  drawCustomColorRef: RefObject<string | undefined>;
   drawStrokeWidth: CanvasStrokeWidth;
   drawInkStyle: CanvasInkStyle;
   objectSnapEnabled: boolean;
@@ -81,6 +82,7 @@ export function useCanvasPointerInteractions({
   penModeRef,
   activeColorRef,
   drawColorRef,
+  drawCustomColorRef,
   drawStrokeWidth,
   drawInkStyle,
   objectSnapEnabled,
@@ -131,6 +133,7 @@ export function useCanvasPointerInteractions({
     penModeRef,
     activeColorRef,
     drawColorRef,
+    drawCustomColorRef,
     drawStrokeWidth,
     drawInkStyle,
     camera,

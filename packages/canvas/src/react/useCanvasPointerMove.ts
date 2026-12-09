@@ -12,6 +12,7 @@ import {
   toLocal,
 } from './canvasGeometry';
 import { moveOrthogonalSegment } from './canvasRouting';
+import { rotateShapesAbout } from './canvasLayerActions';
 import {
   CONNECTABLE,
   ERASER_RADIUS,
@@ -306,6 +307,20 @@ export function useCanvasPointerMove({
         // Shift snaps to 15° increments.
         if (e.shiftKey) rotation = Math.round(rotation / (Math.PI / 12)) * (Math.PI / 12);
         setShapes(prev => prev.map(s => (s.id === interaction.id ? { ...s, rotation } : s)));
+        return;
+      }
+
+      if (interaction.kind === 'rotate-selection') {
+        const { pivot } = interaction;
+        let delta = Math.atan2(p.y - pivot.y, p.x - pivot.x) - interaction.startAngle;
+        // Shift snaps to 15° increments.
+        if (e.shiftKey) delta = Math.round(delta / (Math.PI / 12)) * (Math.PI / 12);
+        const ids = new Set(interaction.ids);
+        // Only the turned shapes are written back; others keep their live state.
+        const rotated = new Map(rotateShapesAbout(interaction.start, ids, delta, pivot)
+          .filter((shape, index) => shape !== interaction.start[index])
+          .map(shape => [shape.id, shape]));
+        setShapes(prev => prev.map(shape => rotated.get(shape.id) ?? shape));
         return;
       }
 

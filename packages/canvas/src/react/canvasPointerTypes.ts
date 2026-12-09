@@ -19,6 +19,7 @@ export type Interaction =
   | { kind: 'move'; startX: number; startY: number; origin: Map<string, CanvasShape>; editOnReleaseId?: string }
   | { kind: 'resize'; id: string; handle: string; start: CanvasShape }
   | { kind: 'rotate'; id: string; startAngle: number; startRotation: number }
+  | { kind: 'rotate-selection'; ids: string[]; pivot: PointerPosition; startAngle: number; start: CanvasShape[] }
   | { kind: 'creating'; id: string; startX: number; startY: number }
   | { kind: 'drawing'; id: string; pointerId: number }
   | { kind: 'connect'; fromId: string; toX: number; toY: number; hoverId: string | null }

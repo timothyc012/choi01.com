@@ -34,23 +34,55 @@ interface CanvasVectorLayerProps {
 
 const ERASER_RADIUS = 14;
 
-/** SVG-only scene for freehand strokes, connectors and transient guides. */
+const isVectorShape = (shape: CanvasShape) => shape.type === 'draw' || shape.type === 'arrow';
+
+/**
+ * Consecutive vector shapes in paint order, each with the stacking level of its
+ * first member. DOM shapes use `index + 1` for their level, so a run slots in
+ * between them and a stroke drawn over a box stays above that box.
+ */
+export function vectorRuns(paintOrder: readonly CanvasShape[]): { zIndex: number; shapes: CanvasShape[] }[] {
+  const runs: { zIndex: number; shapes: CanvasShape[] }[] = [];
+  let current: { zIndex: number; shapes: CanvasShape[] } | null = null;
+  paintOrder.forEach((shape, index) => {
+    if (!isVectorShape(shape)) { current = null; return; }
+    if (!current) { current = { zIndex: index + 1, shapes: [] }; runs.push(current); }
+    current.shapes.push(shape);
+  });
+  return runs;
+}
+
+/** SVG scenes for freehand strokes and connectors, interleaved with DOM shapes, plus transient guides on top. */
 export function CanvasVectorLayer({
   visiblePaintOrder, selected, shapeById, allShapes, camera, interaction,
   eraserPos, guides, marquee, lasso, strokeColorOf,
 }: CanvasVectorLayerProps) {
-  return (
-    <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
-      <g transform={`scale(${camera.z}) translate(${-camera.x}, ${-camera.y})`}>
-        {visiblePaintOrder.map(s => {
+  const sceneTransform = `scale(${camera.z}) translate(${-camera.x}, ${-camera.y})`;
+  const renderShape = (s: CanvasShape) => {
           if (s.type === 'draw' && s.points) {
             const drawMode = s.drawMode ?? 'pen';
             const documentStrokeWidth = s.strokeWidth ?? 3;
-            const color = selected.has(s.id) ? CANVAS_UI_COLORS.blue : strokeColorOf(s);
+            // Selected ink keeps its own colour so a colour change is visible
+            // at once; a soft blue halo underneath marks the selection.
+            const color = strokeColorOf(s);
             const rendering = shapeStrokeRendering(s, camera.z);
-            return (
+            const halo = selected.has(s.id) && (
               <path
-                key={s.id}
+                key={`${s.id}-halo`}
+                data-canvas-selection-halo={s.id}
+                d={rendering.d}
+                fill="none"
+                stroke={CANVAS_UI_COLORS.blue}
+                strokeOpacity={0.35}
+                strokeWidth={(rendering.filled ? 0 : rendering.width) + 6 / camera.z}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            );
+            return (
+              <React.Fragment key={s.id}>
+              {halo}
+              <path
                 data-canvas-vector-shape-id={s.id}
                 data-canvas-vector-shape-type="draw"
                 data-canvas-draw-mode={drawMode}
@@ -65,6 +97,7 @@ export function CanvasVectorLayer({
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
+              </React.Fragment>
             );
           }
           if (s.type !== 'arrow') return null;
@@ -115,8 +148,16 @@ export function CanvasVectorLayer({
               {capAt(s.arrowStart ?? 'none', geometry.start.x, geometry.start.y, startAngle + Math.PI)}
             </g>
           );
-        })}
-
+  };
+  return (
+    <>
+      {vectorRuns(visiblePaintOrder).map(run => (
+        <svg key={`run-${run.shapes[0].id}`} data-canvas-vector-run="true" className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" style={{ zIndex: run.zIndex }}>
+          <g transform={sceneTransform}>{run.shapes.map(renderShape)}</g>
+        </svg>
+      ))}
+    <svg data-canvas-vector-overlay="true" className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" style={{ zIndex: visiblePaintOrder.length + 2 }}>
+      <g transform={sceneTransform}>
         {interaction.kind === 'connect' && interaction.fromId !== undefined && interaction.toX !== undefined && interaction.toY !== undefined && (() => {
           const source = shapeById.get(interaction.fromId!);
           if (!source) return null;
@@ -149,5 +190,6 @@ export function CanvasVectorLayer({
         )}
       </g>
     </svg>
+    </>
   );
 }

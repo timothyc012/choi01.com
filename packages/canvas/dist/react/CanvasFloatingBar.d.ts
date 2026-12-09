@@ -20,12 +20,15 @@ interface CanvasFloatingBarProps {
     setActiveColor: (color: CanvasColorKey) => void;
     patchSelected: (patch: Partial<CanvasShape>) => void;
     onOpenInspector: () => void;
+    /** Present when the host can recognize handwriting: turns the selected ink into text. */
+    onConvertInk?: () => void;
+    convertingInk?: boolean;
 }
 /**
  * Compact action strip that floats over the selection in screen space. It
  * shares the inspector's action surface (`patchSelected` and the selection
  * actions) so the two can never disagree about a command.
  */
-export declare function CanvasFloatingBar({ selection, selectionActions, camera, canvasSize, isDarkMode, setActiveColor, patchSelected, onOpenInspector, }: CanvasFloatingBarProps): React.JSX.Element;
+export declare function CanvasFloatingBar({ selection, selectionActions, camera, canvasSize, isDarkMode, setActiveColor, patchSelected, onOpenInspector, onConvertInk, convertingInk, }: CanvasFloatingBarProps): React.JSX.Element;
 export {};
 //# sourceMappingURL=CanvasFloatingBar.d.ts.map

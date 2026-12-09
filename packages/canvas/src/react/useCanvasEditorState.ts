@@ -61,6 +61,10 @@ export interface CanvasEditorState {
   drawColor: CanvasColorKey;
   setDrawColor: (color: CanvasColorKey) => void;
   drawColorRef: RefObject<CanvasColorKey>;
+  /** Colour-wheel colour of the active pen or highlighter; overrides `drawColor`. */
+  drawCustomColor: string | undefined;
+  setDrawCustomColor: (color: string | undefined) => void;
+  drawCustomColorRef: RefObject<string | undefined>;
   installedFontFamilies: readonly string[];
   pointers: RefObject<Map<number, PointerPosition>>;
   past: RefObject<CanvasShape[][]>;
@@ -184,9 +188,19 @@ export function useCanvasEditorState({
   const drawColor = tool === 'highlighter' ? highlighterColor : penColor;
   const drawColorRef = useRef(drawColor);
   drawColorRef.current = drawColor;
+  const [penCustomColor, setPenCustomColor] = useState<string | undefined>(undefined);
+  const [highlighterCustomColor, setHighlighterCustomColor] = useState<string | undefined>(undefined);
+  const drawCustomColor = tool === 'highlighter' ? highlighterCustomColor : penCustomColor;
+  const drawCustomColorRef = useRef(drawCustomColor);
+  drawCustomColorRef.current = drawCustomColor;
+  // A palette colour replaces a wheel colour, and the other way round.
   const setDrawColor = useCallback((color: CanvasColorKey) => {
-    if (toolRef.current === 'highlighter') setHighlighterColor(color);
-    else setPenColor(color);
+    if (toolRef.current === 'highlighter') { setHighlighterColor(color); setHighlighterCustomColor(undefined); }
+    else { setPenColor(color); setPenCustomColor(undefined); }
+  }, []);
+  const setDrawCustomColor = useCallback((color: string | undefined) => {
+    if (toolRef.current === 'highlighter') setHighlighterCustomColor(color);
+    else setPenCustomColor(color);
   }, []);
 
   const interactionRef = useRef<Interaction>({ kind: 'none' });
@@ -362,7 +376,7 @@ export function useCanvasEditorState({
     editingIdRef, interaction, interactionRef, applyInteraction, isSpaceDown, setIsSpaceDown,
     guides, setGuides, announcement, setAnnouncement, showInspectorPalette, setShowInspectorPalette,
     eraserPos, setEraserPos, isPenMode, setIsPenMode, penModeRef,
-    activeColor, setActiveColor, activeColorRef, drawColor, setDrawColor, drawColorRef, installedFontFamilies,
+    activeColor, setActiveColor, activeColorRef, drawColor, setDrawColor, drawColorRef, drawCustomColor, setDrawCustomColor, drawCustomColorRef, installedFontFamilies,
     pointers, past, future, selectNow, commit, deleteSelection, beginHistory, endHistory, cancelHistory,
     toPage, viewportCentre, expandToGroups, toolRef, shapesRef,
     liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch,

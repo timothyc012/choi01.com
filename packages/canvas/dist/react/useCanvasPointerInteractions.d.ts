@@ -18,6 +18,7 @@ interface PointerInteractionOptions {
     penModeRef: RefObject<boolean>;
     activeColorRef: RefObject<CanvasColorKey>;
     drawColorRef: RefObject<CanvasColorKey>;
+    drawCustomColorRef: RefObject<string | undefined>;
     drawStrokeWidth: CanvasStrokeWidth;
     drawInkStyle: CanvasInkStyle;
     objectSnapEnabled: boolean;
@@ -59,5 +60,5 @@ export interface PointerInteractionHandlers extends PointerDownHandlers {
     onPointerDown: (event: ReactPointerEvent) => void;
 }
 /** Composes pointer-start and global drag lifecycle handlers. */
-export declare function useCanvasPointerInteractions({ containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawStrokeWidth, drawInkStyle, objectSnapEnabled, camera, shapes, selected, isSpaceDown, textualTypes, setCamera, setShapes, setEditingId, setEraserPos, setGuides, setAnnouncement, applyInteraction, selectNow, beginHistory, endHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch, setIsPenMode, }: PointerInteractionOptions): PointerInteractionHandlers;
+export declare function useCanvasPointerInteractions({ containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, objectSnapEnabled, camera, shapes, selected, isSpaceDown, textualTypes, setCamera, setShapes, setEditingId, setEraserPos, setGuides, setAnnouncement, applyInteraction, selectNow, beginHistory, endHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch, setIsPenMode, }: PointerInteractionOptions): PointerInteractionHandlers;
 //# sourceMappingURL=useCanvasPointerInteractions.d.ts.map

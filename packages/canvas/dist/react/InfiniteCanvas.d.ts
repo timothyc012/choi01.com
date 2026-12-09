@@ -139,6 +139,19 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
         y: number;
     } | null) => void;
     renderDiagram?: (shape: CanvasShape) => React.ReactNode;
+    /**
+     * Handwriting recognizer supplied by the host (for example an OCR service).
+     * Receives a PNG of the selected ink and resolves to the recognized text.
+     * When set, the floating bar offers "글자로 변환" for ink-only selections.
+     */
+    onRecognizeHandwriting?: (image: Blob) => Promise<string>;
 }
+/** Where recognized text replaces ink: the ink's box, at least one text line tall. */
+export declare function inkTextBox(ink: readonly CanvasShape[], text: string): {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+};
 export declare const InfiniteCanvas: React.ForwardRefExoticComponent<InfiniteCanvasProps & React.RefAttributes<InfiniteCanvasHandle>>;
 //# sourceMappingURL=InfiniteCanvas.d.ts.map
