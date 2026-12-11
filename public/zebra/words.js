@@ -74,7 +74,7 @@ window.ZEBRA_DATA = {
     { w: "Haus", s: ["Haus"], a: "das", e: "🏠", anlaut: "H", level: 2, rhyme: "aus" },
     { w: "Laus", s: ["Laus"], a: "die", e: "🦟", anlaut: "L", level: 2, rhyme: "aus" },
     { w: "Baum", s: ["Baum"], a: "der", e: "🌳", anlaut: "B", level: 2 },
-    { w: "Ball", s: ["Ball"], a: "der", e: "⚽", anlaut: "B", level: 2, rhyme: "all" },
+    { w: "Ball", s: ["Ball"], a: "der", e: "⚽", anlaut: "B", level: 2 },
     { w: "Kind", s: ["Kind"], a: "das", e: "🧒", anlaut: "K", level: 2 },
     { w: "Fisch", s: ["Fisch"], a: "der", e: "🐟", anlaut: "F", level: 2 },
     { w: "Vogel", s: ["Vo", "gel"], a: "der", e: "🐦", anlaut: "V", level: 2 },

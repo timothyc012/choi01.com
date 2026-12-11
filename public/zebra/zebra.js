@@ -93,6 +93,7 @@
 
   levels.forEach((lv) => {
     const b = document.createElement("button");
+    b.type = "button";
     b.className = "level-btn" + (lv === currentLevel ? " active" : "");
     b.textContent = "Stufe " + lv;
     b.addEventListener("click", () => {
@@ -131,6 +132,7 @@
         sylRow.className = "syl-row";
         word.s.forEach((s, i) => {
           const syl = document.createElement("button");
+          syl.type = "button";
           syl.className = "syl " + sylTone(i);
           syl.textContent = s;
           syl.addEventListener("click", () => {
@@ -145,12 +147,14 @@
         actions.className = "word-actions";
 
         const playBtn = document.createElement("button");
+        playBtn.type = "button";
         playBtn.className = "btn primary";
         playBtn.textContent = "🔊 Wort";
         playBtn.addEventListener("click", () => speak(word.w));
         actions.appendChild(playBtn);
 
         const swingBtn = document.createElement("button");
+        swingBtn.type = "button";
         swingBtn.className = "btn";
         swingBtn.textContent = "🦓 Silben";
         swingBtn.title = "Silbenschwingen: Silben nacheinander hören";
@@ -169,6 +173,7 @@
         actions.appendChild(swingBtn);
 
         const doneBtn = document.createElement("button");
+        doneBtn.type = "button";
         doneBtn.className = "btn" + (done ? " blue" : "");
         doneBtn.textContent = done ? "✔️" : "✔️ Gelesen";
         doneBtn.addEventListener("click", () => {
@@ -190,6 +195,7 @@
   const letterGrid = document.getElementById("letter-grid");
   D.letters.forEach((l) => {
     const tile = document.createElement("button");
+    tile.type = "button";
     tile.className = "letter-tile";
     tile.innerHTML =
       `<div class="glyph">${l.letter}</div>` +
@@ -204,35 +210,60 @@
   });
 
   // ---------- Sätze view ----------
+  const sentenceLevelPicker = document.getElementById("sentence-level-picker");
   const sentenceGrid = document.getElementById("sentence-grid");
+  let currentSentenceLevel = 1;
+
+  [1, 2, 3].forEach((lv) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "level-btn" + (lv === currentSentenceLevel ? " active" : "");
+    b.textContent = "Stufe " + lv;
+    b.addEventListener("click", () => {
+      currentSentenceLevel = lv;
+      sentenceLevelPicker.querySelectorAll(".level-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      renderSentences();
+    });
+    sentenceLevelPicker.appendChild(b);
+  });
+
   function renderSentences() {
     sentenceGrid.innerHTML = "";
-    D.sentences.forEach((s, i) => {
-      const done = progress.readSentences.includes(i);
-      const card = document.createElement("div");
-      card.className = "word-card sentence-card";
-      card.innerHTML = `<span class="sent">${done ? "⭐ " : ""}${s.t}</span>`;
-      const row = document.createElement("div");
-      row.className = "word-actions";
-      const hear = document.createElement("button");
-      hear.className = "btn primary";
-      hear.textContent = "🔊 Hören";
-      hear.addEventListener("click", () => speak(s.t, { rate: 0.8 }));
-      row.appendChild(hear);
-      const ok = document.createElement("button");
-      ok.className = "btn";
-      ok.textContent = done ? "✔️" : "✔️ Gelesen";
-      ok.addEventListener("click", () => {
-        if (!progress.readSentences.includes(i)) {
-          progress.readSentences.push(i);
-          awardStar();
-        }
-        renderSentences();
+    D.sentences
+      .map((s, i) => ({ sentence: s, index: i }))
+      .filter(({ sentence }) => sentence.level === currentSentenceLevel)
+      .forEach(({ sentence: s, index: i }) => {
+        const done = progress.readSentences.includes(i);
+        const card = document.createElement("div");
+        card.className = "word-card sentence-card";
+        const sentence = document.createElement("span");
+        sentence.className = "sent";
+        sentence.textContent = `${done ? "⭐ " : ""}${s.t}`;
+        card.appendChild(sentence);
+        const row = document.createElement("div");
+        row.className = "word-actions";
+        const hear = document.createElement("button");
+        hear.type = "button";
+        hear.className = "btn primary";
+        hear.textContent = "🔊 Hören";
+        hear.addEventListener("click", () => speak(s.t, { rate: 0.8 }));
+        row.appendChild(hear);
+        const ok = document.createElement("button");
+        ok.type = "button";
+        ok.className = "btn";
+        ok.textContent = done ? "✔️" : "✔️ Gelesen";
+        ok.addEventListener("click", () => {
+          if (!progress.readSentences.includes(i)) {
+            progress.readSentences.push(i);
+            awardStar();
+          }
+          renderSentences();
+        });
+        row.appendChild(ok);
+        card.appendChild(row);
+        sentenceGrid.appendChild(card);
       });
-      row.appendChild(ok);
-      card.appendChild(row);
-      sentenceGrid.appendChild(card);
-    });
   }
   renderSentences();
 
@@ -281,6 +312,7 @@
 
     options.forEach((L) => {
       const b = document.createElement("button");
+      b.type = "button";
       b.className = "choice";
       b.textContent = L;
       b.addEventListener("click", () => {
@@ -318,6 +350,7 @@
     let step = 0;
     pool.forEach(({ s, i }) => {
       const chip = document.createElement("button");
+      chip.type = "button";
       chip.className = "syl-chip " + sylTone(i);
       chip.textContent = s;
       chip.addEventListener("click", () => {
@@ -368,6 +401,7 @@
 
     options.forEach((w) => {
       const b = document.createElement("button");
+      b.type = "button";
       b.className = "choice";
       b.textContent = w.w;
       b.addEventListener("click", () => {
