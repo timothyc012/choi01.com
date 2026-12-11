@@ -14,6 +14,8 @@ export { CANVAS_COLORS, CANVAS_COLOR_KEYS, CANVAS_FONTS, SHAPE_TOOLS } from '../
 export type { CanvasColorKey, CanvasFontKey, CanvasShapeType, CanvasTextAlign, OrthogonalVariant } from '../core/index.js';
 export { diagramTemplate, getInspectorGroups, isDiagramShape } from './canvasDiagram';
 export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
+export { CANVAS_TEMPLATES, MAX_NOTES_FROM_LINES, TABLE_LIMITS, notesFromLines, tableShapes } from './canvasTemplates';
+export type { CanvasTemplate } from './canvasTemplates';
 export type CanvasTool = CoreCanvasTool | 'highlighter';
 type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape ? Omit<Shape, 'id' | 'points' | 'pressures' | 'tags' | 'comments' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
     id: string;
@@ -77,6 +79,17 @@ export interface InfiniteCanvasHandle {
     addMindMapChild: () => void;
     /** Add a mind-map sibling to the selected node and open its text editor. */
     addMindMapSibling: () => void;
+    /**
+     * Insert a prepared set of shapes (a template from `CANVAS_TEMPLATES`,
+     * `notesFromLines`, `tableShapes`, or the host's own) centred in the view.
+     * Every shape gets a fresh id; `fromId`/`toId`/`parentId`/`groupId` are
+     * remapped inside the set, and references outside it are dropped. Invalid
+     * shapes are skipped. One undo step; the new shapes are selected, and the
+     * camera zooms out only if the set does not fit. Returns the new ids.
+     */
+    insertShapes: (shapes: readonly unknown[], options?: {
+        announcement?: string;
+    }) => readonly string[];
     updateShapeText: (id: string, text: string) => void;
     setSelectedStrokeWidth: (strokeWidth: CanvasStrokeWidth) => void;
     setActiveColor: (color: CanvasColorKey) => void;

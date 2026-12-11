@@ -1,22 +1,3 @@
-export { InfiniteCanvas } from './InfiniteCanvas';
-export {
-  CANVAS_COLORS,
-  CANVAS_COLOR_KEYS,
-  CANVAS_FONTS,
-  SHAPE_TOOLS,
-} from './InfiniteCanvas';
-export type { CanvasStrokeWidth } from '../core/index.ts';
-export type {
-  CanvasColorKey,
-  CanvasFontKey,
-  CanvasSelectionInfo,
-  CanvasShape,
-  CanvasShapeType,
-  CanvasSnapshot,
-  CanvasTextAlign,
-  CanvasTool,
-  InfiniteCanvasHandle,
-} from './InfiniteCanvas';
-export { CanvasPenPalette } from './CanvasPenPalette';
-export { diagramTemplate, getInspectorGroups, isDiagramShape } from './canvasDiagram';
-export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
+// The `chois-canvas/react` bundle is built from `InfiniteCanvas.tsx` (see
+// vite.config.ts), so that file holds the one public export list.
+export * from './InfiniteCanvas';
