@@ -21,11 +21,11 @@ import { useBoardPersistence, type BoardPersistence } from './canvas/useBoardPer
 import { createIndexedDbDraftStore } from './canvas/boardDraft';
 import { useCanvasAuth } from './canvas/useCanvasAuth';
 import { useToolbarPosition } from './useToolbarPosition';
-import { GuestCanvasToolbar, type CanvasStrokeWidth, type GuestCanvasTool } from './GuestCanvasToolbar';
+import { GuestCanvasToolbar, type GuestCanvasTool } from './GuestCanvasToolbar';
 
+// Pen width now lives in the canvas (the handwriting strip, remembered per tool).
 type StrokeCanvasProps = Omit<React.ComponentProps<typeof InfiniteCanvas>, 'tool' | 'onToolChange'> & {
   readonly tool: GuestCanvasTool;
-  readonly drawStrokeWidth: CanvasStrokeWidth;
   readonly onToolChange: (tool: GuestCanvasTool) => void;
 };
 
@@ -87,7 +87,6 @@ export const GuestCanvasPage: React.FC = () => {
   const importInputRef = useRef<HTMLInputElement>(null);
 
   const [activeTool, setActiveTool] = useState<GuestCanvasTool>('select');
-  const [drawStrokeWidth, setDrawStrokeWidth] = useState<CanvasStrokeWidth>(4);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [ocrNotice, setOcrNotice] = useState<string | null>(null);
@@ -319,8 +318,6 @@ export const GuestCanvasPage: React.FC = () => {
           boardIdentity="guest"
           isDarkMode={isDarkMode}
           tool={activeTool}
-          drawStrokeWidth={drawStrokeWidth}
-          onDrawStrokeWidthChange={setDrawStrokeWidth}
           onToolChange={chooseTool}
           onDirty={markDirty}
           onZoomChange={setZoom}
@@ -473,8 +470,6 @@ export const GuestCanvasPage: React.FC = () => {
           canvasRef={canvasRef}
           activeTool={activeTool}
           setActiveTool={chooseTool}
-          drawStrokeWidth={drawStrokeWidth}
-          setDrawStrokeWidth={setDrawStrokeWidth}
           menu={toolMenu}
           setMenu={setToolMenuFromToolbar}
           onDiagram={() => setShowDiagramComposer(true)}

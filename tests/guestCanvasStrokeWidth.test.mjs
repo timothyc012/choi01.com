@@ -76,16 +76,22 @@ after(async () => {
   }
 });
 
-it('applies a toolbar width to the selected stroke and the next stroke', async () => {
+function stripButton(label) {
+  return container.querySelector(`[data-canvas-pen-palette] button[aria-label="${label}"]`);
+}
+
+it('applies a strip width to the selected stroke and the next stroke', async () => {
   await click(button('알겠어요'));
   await click(toolbarButton('펜'));
-  await click(toolbarButton('굵기 2'));
+  // Width lives on the handwriting strip; the rail has no width menu any more.
+  assert.equal(toolbarButton('굵기 2'), null);
+  await click(stripButton('두께 2px'));
   await drag({ x: 200, y: 200 }, { x: 440, y: 200 });
 
   await click(toolbarButton('선택 / 이동'));
   await drag({ x: 160, y: 160 }, { x: 480, y: 240 });
   await click(toolbarButton('펜'));
-  await click(toolbarButton('굵기 8'));
+  await click(stripButton('두께 8px'));
 
   const firstStroke = container.querySelector('[data-canvas-vector-shape-type="draw"]');
   assert.equal(firstStroke?.getAttribute('data-canvas-stroke-width'), '8');
@@ -95,6 +101,20 @@ it('applies a toolbar width to the selected stroke and the next stroke', async (
   const widths = [...container.querySelectorAll('[data-canvas-vector-shape-type="draw"]')]
     .map(path => path.getAttribute('data-canvas-stroke-width'));
   assert.deepEqual(widths, ['8', '8']);
+});
+
+it('returns the 필기 rail button to the last writing tool while its icon stays a pen', async () => {
+  await click(toolbarButton('펜'));
+  await click(stripButton('올가미 선택'));
+  assert.equal(canvasElement.dataset.canvasActiveTool, 'lasso');
+  assert.equal(toolbarButton('펜').getAttribute('aria-pressed'), 'true', 'lasso still lights the 필기 entry');
+  await click(toolbarButton('선택 / 이동'));
+  await click(toolbarButton('펜'));
+  assert.equal(canvasElement.dataset.canvasActiveTool, 'lasso', 'the entry returns to the last writing tool');
+  await click(toolbarButton('지우개'));
+  assert.equal(canvasElement.dataset.canvasActiveTool, 'eraser', 'the eraser is one tap from anywhere');
+  assert.equal(toolbarButton('펜').getAttribute('aria-pressed'), 'false');
+  await click(stripButton('펜'));
 });
 
 it('does not let a drag that starts on the floating toolbar become a native browser drag', async () => {
