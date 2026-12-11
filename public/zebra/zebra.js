@@ -312,6 +312,12 @@
         const done = progress.readSentences.includes(i);
         const card = document.createElement("div");
         card.className = "word-card sentence-card";
+        if (s.e) {
+          const em = document.createElement("div");
+          em.className = "emoji";
+          em.textContent = s.e;
+          card.appendChild(em);
+        }
         const sentence = document.createElement("span");
         sentence.className = "sent";
         sentence.textContent = `${done ? "⭐ " : ""}${s.t}`;
