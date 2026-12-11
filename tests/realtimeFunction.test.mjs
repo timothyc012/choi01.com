@@ -62,3 +62,41 @@ test('realtime returns 503 when the relay Worker binding is not deployed', async
   assert.equal(response.status, 503);
   assert.deepEqual(await response.json(), { error: 'realtime not available' });
 });
+
+test('realtime refuses a handshake from another origin (cross-site WebSocket hijacking)', async () => {
+  const response = await onRequestGet({
+    request: new Request('https://choi01.com/api/realtime/board-1', { headers: { Upgrade: 'websocket', Origin: 'https://evil.example' } }),
+    env: { DB: fakeD1({ id: 'board-1' }), DEV_USER_EMAIL: 'owner@example.com' },
+    params: { id: 'board-1' },
+  });
+  assert.equal(response.status, 403);
+});
+
+test('realtime forwards to an owner-scoped room without cookies, with an expiry', async () => {
+  const seen = {};
+  const BOARD_ROOM = {
+    idFromName(name) { seen.name = name; return { name }; },
+    get() {
+      return {
+        async fetch(forwarded) {
+          seen.cookie = forwarded.headers.get('Cookie');
+          seen.upgrade = forwarded.headers.get('Upgrade');
+          seen.expires = Number(forwarded.headers.get('X-Realtime-Expires'));
+          return new Response('ok');
+        },
+      };
+    },
+  };
+  const response = await onRequestGet({
+    request: new Request('https://choi01.com/api/realtime/board-1', {
+      headers: { Upgrade: 'WebSocket', Origin: 'https://choi01.com', Cookie: 'CF_Authorization=secret' },
+    }),
+    env: { DB: fakeD1({ id: 'board-1' }), DEV_USER_EMAIL: 'owner@example.com', BOARD_ROOM },
+    params: { id: 'board-1' },
+  });
+  assert.equal(await response.text(), 'ok', 'a mixed-case Upgrade header is accepted');
+  assert.equal(seen.name, 'owner@example.com\u0000board-1');
+  assert.equal(seen.cookie, null, 'the cookie does not reach the room');
+  assert.equal(seen.upgrade, 'websocket');
+  assert.ok(seen.expires > Date.now(), 'the room learns when this connection expires');
+});

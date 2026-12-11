@@ -13,6 +13,17 @@ export const MAX_LIST_ITEMS = 2000;
 /** A device label such as "iPad"; longer names are rejected. */
 export const MAX_NAME_LENGTH = 40;
 
+/** One owner's devices: plenty of room, but a runaway client cannot fan out without bound. */
+export const MAX_SOCKETS_PER_ROOM = 16;
+
+/**
+ * Per-socket rate limit. Presence is throttled client-side to 20/s; this
+ * leaves headroom while stopping a loop from draining the account-wide
+ * free-plan quota.
+ */
+export const RATE_WINDOW_MS = 1000;
+export const MAX_MESSAGES_PER_WINDOW = 60;
+
 export interface PresenceMessage {
   type: 'presence';
   x: number | null;

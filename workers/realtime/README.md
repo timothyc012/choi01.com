@@ -7,22 +7,30 @@ stores nothing durable.
 
 ## What it does
 
-- `BoardRoom` is a **SQLite-backed** Durable Object. Each board maps to one
-  room via `BOARD_ROOM.idFromName(boardId)`.
-- Sockets hibernate; every accepted socket carries a small attachment with a
-  random `clientId` and a display colour.
-- It forwards two kinds of JSON text frames (at most 256 KB, malformed or
-  oversize frames are dropped):
-  - `{ type: 'presence', x, y, name? }` — rebroadcast to the other sockets as
-    `{ type: 'presence', clientId, color, x, y, name? }`.
-  - `{ type: 'changes', upserts, removes, baseRevision? }` — rebroadcast to the
-    other sockets as-is plus `clientId`. `upserts` and `removes` are each capped
-    at 2000 items.
-- On connect it sends `{ type: 'welcome', clientId, color, peers }`; on close it
-  broadcasts `{ type: 'leave', clientId }`.
-- The default `fetch` returns 404: the Worker is only ever reached through the
-  Pages binding, never directly.
-
+- `BoardRoom` is a **SQLite-backed** Durable Object. Each owner's board maps to
+  one room via `BOARD_ROOM.idFromName(ownerEmail + NUL + boardId)`.
+- The Pages Function (`functions/api/realtime/[id].ts`) admits a socket only
+  after it checks the request's `Origin` (this site only), the Access login and
+  that the caller owns the board. It forwards a fresh request with no cookies,
+  carrying only `Upgrade` and `X-Realtime-Expires` (12 hours ahead).
+- Sockets hibernate. Each carries an attachment: a random `clientId`, a colour
+  and the expiry. After expiry the next message closes the socket (4001) and the
+  client reconnects through the Function, which re-checks everything.
+- Limits, because the free-plan quota is shared by the whole account: at most
+  16 sockets per room and 60 messages per second per socket (over that closes
+  with 1008); frames over 256 KB are dropped.
+- Client frames (JSON text only; anything malformed is dropped):
+  - `{ type: 'presence', x, y, name? }`: rebroadcast to the others as
+    `{ type: 'presence', clientId, color, x, y, name? }`. `name` is at most 40
+    characters.
+  - `{ type: 'changes', upserts, removes, baseRevision? }`: rebroadcast to the
+    others as-is plus `clientId`; `upserts` and `removes` are each capped at
+    2000. Clients must validate upserts before applying them.
+- Server frames: `welcome` (to the newcomer, with the current peers), `join`
+  (to the others when a device arrives) and `leave` (when one goes; clients
+  should treat a repeated `leave` as harmless).
+- The default `fetch` returns 404: the Worker is reached only through the
+  Pages binding.
 ## Free plan
 
 The key-value Durable Object backend is not available on the Workers Free plan,
