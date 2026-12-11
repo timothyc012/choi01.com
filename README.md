@@ -12,6 +12,8 @@ Choi01 Lab — public project hub plus a guest canvas memo board.
 | `public/mohemeokji/` + `public/offers/` | Weekly supermarket offers, recipe pages, and shopping checklist |
 | `public/zebra/` | Zebra-style German syllable reading practice for kids (words + games, TTS in browser) |
 
+`public/zebra/audio/*.mp3`는 `scripts/gen-zebra-audio.mjs`로 만든 사전 녹음 파일(Piper, de_DE-thorsten-medium)입니다. `words.js`를 수정한 뒤 `node scripts/gen-zebra-audio.mjs`를 다시 돌리면 새 단어의 오디오가 자동으로 생성됩니다. TTS toolchain(로컬 `tools/`)은 git에 들어가지 않습니다.
+
 ## Canvas
 
 The canvas at `/canvas/` stays **ephemeral** for logged-out guests: no server
