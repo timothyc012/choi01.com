@@ -37,7 +37,7 @@
 
   // ---------- TTS ----------
   let germanVoice = null;
-  let activeSpeechResolve = null;
+  const speechStatus = document.getElementById("speech-status");
   function pickVoice() {
     const voices = speechSynthesis.getVoices();
     if (!voices.length) return;
@@ -52,23 +52,33 @@
   }
 
   function speak(text, opts = {}) {
-    if (!("speechSynthesis" in window)) return Promise.resolve();
-    if (activeSpeechResolve) activeSpeechResolve();
-    speechSynthesis.cancel();
+    if (!("speechSynthesis" in window)) {
+      speechStatus.textContent = "이 브라우저는 음성 읽기를 지원하지 않습니다.";
+      return Promise.resolve();
+    }
     return new Promise((resolve) => {
-      const finish = () => {
-        if (activeSpeechResolve === finish) activeSpeechResolve = null;
-        resolve();
-      };
-      activeSpeechResolve = finish;
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "de-DE";
       if (germanVoice) u.voice = germanVoice;
       u.rate = opts.rate ?? 0.85;
       u.pitch = opts.pitch ?? 1.05;
-      u.onend = finish;
-      u.onerror = finish;
-      speechSynthesis.speak(u);
+      u.onstart = () => { speechStatus.textContent = `음성 재생 중: ${text}`; };
+      u.onend = () => {
+        speechStatus.textContent = "음성 재생 완료";
+        resolve();
+      };
+      u.onerror = (event) => {
+        const reason = event.error ? ` (${event.error})` : "";
+        speechStatus.textContent = `음성 재생 실패${reason}`;
+        resolve();
+      };
+      try {
+        // Do not call cancel() before speaking: WebKit can drop the next queued utterance.
+        speechSynthesis.speak(u);
+      } catch {
+        speechStatus.textContent = "음성 재생 요청에 실패했습니다.";
+        resolve();
+      }
     });
   }
 

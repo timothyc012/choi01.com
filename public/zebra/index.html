@@ -50,6 +50,8 @@
         padding: 6px 14px; font-weight: 800; font-size: 1.05rem; color: var(--color-amber);
         white-space: nowrap;
       }
+      .speech-status { margin: 0 4px 8px; color: var(--color-muted); font-size: 0.85rem; }
+      .speech-status:empty { display: none; }
 
       nav.tabs { display: flex; gap: 8px; margin: 12px 0 20px; flex-wrap: wrap; }
       .tab {
@@ -167,6 +169,7 @@
         <div class="brand">🦓 Zebra Lesen <small>Silben lesen üben</small></div>
         <div class="stars-chip" id="stars-chip" title="Gesammelte Sterne">⭐ 0</div>
       </header>
+      <p class="speech-status" id="speech-status" role="status" aria-live="polite" aria-atomic="true"></p>
 
       <nav class="tabs" role="tablist">
         <button class="tab active" id="tab-lesen" data-view="lesen" role="tab" aria-selected="true" aria-controls="view-lesen">📖 Lesen</button>

@@ -14,9 +14,15 @@ const zebraSource = readFileSync(resolve(root, 'public/zebra/zebra.js'), 'utf8')
 function createDom() {
   const dom = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true, url: 'http://localhost/zebra/' });
   dom.window.speechSynthesis = {
-    cancel() {},
+    cancelCount: 0,
+    spoken: [],
+    cancel() { this.cancelCount += 1; },
     getVoices() { return []; },
-    speak(utterance) { utterance.onend?.(); },
+    speak(utterance) {
+      this.spoken.push(utterance.text);
+      utterance.onstart?.();
+      utterance.onend?.();
+    },
   };
   dom.window.SpeechSynthesisUtterance = class {
     constructor(text) { this.text = text; }
@@ -90,5 +96,17 @@ test('Sentence view filters by Stufe', () => {
   assert.equal(dom.window.document.querySelectorAll('#sentence-grid .sentence-card').length, 4);
   assert.equal(levelButtons[0].classList.contains('active'), true);
   assert.equal(dom.window.document.querySelectorAll('#sentence-grid button[type="button"]').length, 8);
+  dom.window.close();
+});
+
+
+test('Wort speech does not clear the WebKit speech queue before speaking', () => {
+  const dom = createDom();
+  dom.window.document.querySelector('[data-view="lesen"]').click();
+  dom.window.document.querySelector('#word-grid .btn.primary').click();
+
+  assert.equal(dom.window.speechSynthesis.cancelCount, 0);
+  assert.deepEqual(dom.window.speechSynthesis.spoken, ['Oma']);
+  assert.match(dom.window.document.querySelector('#speech-status').textContent, /재생 완료/);
   dom.window.close();
 });
