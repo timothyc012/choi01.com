@@ -81,8 +81,15 @@ type EraserPoint = {
  *
  * `radius` is expressed in screen pixels. Draw strokes are split into the
  * untouched runs; object shapes retain the existing whole-object behaviour.
+ * `inkOnly` leaves every non-ink shape alone, so rubbing out handwriting on
+ * a note never deletes the note; `wholeStroke` removes any touched stroke
+ * instead of cutting it.
  */
-export declare function eraseAlongPath(shapes: CanvasShape[], from: EraserPoint, to: EraserPoint, radius: number, zoom: number): CanvasShape[];
-export declare function eraseAt(shapes: CanvasShape[], px: number, py: number, radius: number, zoom: number): CanvasShape[];
+export interface EraseOptions {
+    readonly inkOnly?: boolean;
+    readonly wholeStroke?: boolean;
+}
+export declare function eraseAlongPath(shapes: CanvasShape[], from: EraserPoint, to: EraserPoint, radius: number, zoom: number, options?: EraseOptions): CanvasShape[];
+export declare function eraseAt(shapes: CanvasShape[], px: number, py: number, radius: number, zoom: number, options?: EraseOptions): CanvasShape[];
 export declare function computeSnap(movingBox: BoundingBox, others: CanvasShape[], zoom: number): SnapResult;
 //# sourceMappingURL=canvasGeometry.d.ts.map

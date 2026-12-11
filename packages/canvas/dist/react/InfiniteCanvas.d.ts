@@ -15,9 +15,10 @@ export type { CanvasColorKey, CanvasFontKey, CanvasShapeType, CanvasTextAlign, O
 export { diagramTemplate, getInspectorGroups, isDiagramShape } from './canvasDiagram';
 export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
 export type CanvasTool = CoreCanvasTool | 'highlighter';
-type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape ? Omit<Shape, 'id' | 'points' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
+type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape ? Omit<Shape, 'id' | 'points' | 'pressures' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
     id: string;
     points?: [number, number][];
+    pressures?: number[];
     fromId?: string;
     toId?: string;
     bend?: number;
@@ -103,6 +104,12 @@ export interface InfiniteCanvasHandle {
     exportPngForSelection: () => Promise<Blob | null>;
     getSnapshot: () => CanvasSnapshot;
     loadSnapshot: (snapshot: unknown) => void;
+    /**
+     * True while a gesture is in flight (a stroke under the pen, an erase, a
+     * drag) or finished ink has not reached the document yet. Hosts can defer
+     * autosave until it is false, so saving never competes with writing.
+     */
+    isInteracting: () => boolean;
 }
 interface InfiniteCanvasProps extends CanvasPreferenceOptions {
     /** Stable identity used to reset local interaction state on board changes. */
@@ -112,7 +119,10 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
     activeColor?: CanvasColorKey;
     defaultActiveColor?: CanvasColorKey;
     onActiveColorChange?: (color: CanvasColorKey) => void;
+    /** Seeds a tool that has no remembered width; later changes apply to the active tool. */
     drawStrokeWidth?: CanvasStrokeWidth;
+    /** Reports the active pen/highlighter width whenever it changes (palette, tool switch). */
+    onDrawStrokeWidthChange?: (width: CanvasStrokeWidth) => void;
     onToolChange: (tool: CanvasTool) => void;
     onDirty: () => void;
     onZoomChange?: (zoom: number) => void;
@@ -145,6 +155,12 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
      * When set, the floating bar offers "글자로 변환" for ink-only selections.
      */
     onRecognizeHandwriting?: (image: Blob) => Promise<string>;
+    /**
+     * When set, the floating bar offers "이미지로 저장": the selection is
+     * rendered to a PNG and handed over, for the host to share (e.g. to the
+     * iPad Photos app) or download.
+     */
+    onSaveSelectionImage?: (image: Blob) => void | Promise<void>;
 }
 /** Where recognized text replaces ink: the ink's box, at least one text line tall. */
 export declare function inkTextBox(ink: readonly CanvasShape[], text: string): {

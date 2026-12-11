@@ -22,7 +22,11 @@ import { type CanvasInkStyle } from '../core/index.js';
  * previous one. Raw ink only drops exact duplicates; smoothed ink retains
  * its existing screen-space threshold and interpolation.
  */
-export declare function appendDistinctLivePoints(points: [number, number][], samples: readonly [number, number][], zoom: number, inkStyle?: CanvasInkStyle): void;
+export declare function appendDistinctLivePoints(points: [number, number][], samples: readonly [number, number][], zoom: number, inkStyle?: CanvasInkStyle, 
+/** Raw ink only: the stroke's pressure list, kept parallel to `points`. */
+pressures?: number[], 
+/** Pressure of each sample; NaN or missing repeats the previous value. */
+samplePressures?: readonly number[]): void;
 /**
  * Freeze a finished stroke: copy its points and fit the bounding box around
  * every one of them, so hit-testing and marquee selection match the ink.

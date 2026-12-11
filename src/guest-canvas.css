@@ -380,6 +380,148 @@ body {
   position: relative;
 }
 
+/* ---------- Split view: a document beside the canvas ---------- */
+
+/* The canvas fills what the document leaves; with no document it is the whole stage. */
+.gc-canvas-area {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--gc-doc-width, 0px);
+}
+
+/* The rail follows the canvas edge (a rail the user dragged keeps its own spot). */
+.gc-stage.has-doc .gc-toolbar {
+  left: calc(var(--gc-doc-width) + 16px);
+}
+
+/* In the narrower canvas a centred horizontal strip would sit on the rail:
+   start it just right of the rail instead (a strip the user moved stays put). */
+.gc-root .gc-stage.has-doc [data-canvas-pen-palette][data-canvas-strip-orientation="horizontal"]:not([data-canvas-strip-moved]) {
+  left: 88px !important;
+  transform: none !important;
+  max-width: calc(100% - 104px) !important;
+}
+
+.gc-doc-pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--gc-doc-width);
+  display: flex;
+  flex-direction: column;
+  /* Clear the floating top-left pill. */
+  padding-top: 76px;
+  background: var(--gc-surface-soft);
+  border-right: 1px solid var(--gc-border);
+  z-index: 5;
+}
+
+.gc-doc-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px 6px 14px;
+  border-bottom: 1px solid var(--gc-border-soft);
+}
+
+.gc-doc-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gc-text);
+}
+
+.gc-doc-zoom {
+  min-width: 3.2em;
+  text-align: center;
+  font-size: 12px;
+  color: var(--gc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gc-doc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--gc-text);
+  cursor: pointer;
+}
+.gc-doc-button:hover:not(:disabled) { background: var(--gc-border-soft); }
+.gc-doc-button:disabled { opacity: 0.35; cursor: default; }
+.gc-doc-button:focus-visible { outline: 2px solid var(--gc-accent); outline-offset: 2px; }
+
+/* Native scrolling, so a finger or the Pencil scrolls the document. */
+.gc-doc-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.gc-doc-page,
+.gc-doc-image {
+  flex: none;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(21, 32, 27, 0.18);
+}
+
+.gc-doc-error,
+.gc-doc-loading {
+  margin: 24px 12px;
+  font-size: 13px;
+  color: var(--gc-muted);
+}
+
+.gc-doc-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--gc-doc-width);
+  width: 16px;
+  transform: translateX(-50%);
+  z-index: 6;
+  cursor: col-resize;
+  touch-action: none;
+}
+.gc-doc-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 44px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: var(--gc-faint);
+  opacity: 0.55;
+}
+.gc-doc-divider:hover::after,
+.gc-doc-divider:focus-visible::after { opacity: 1; background: var(--gc-accent); }
+.gc-doc-divider:focus-visible { outline: none; }
+
+.gc-button.is-active {
+  border-color: var(--gc-accent);
+  color: var(--gc-accent-strong);
+}
+
 .gc-toolbar {
   position: absolute;
   left: 16px;
@@ -496,6 +638,12 @@ body {
   padding-block: 6px;
 }
 
+/* Same for the pen strip: below the pills, never over the top toolbar.
+   The extra .gc-root keeps this ahead of the package's own .top-4. */
+.gc-root .gc-stage [data-canvas-pen-palette] {
+  top: 76px;
+}
+
 .gc-stage [data-canvas-find-input] {
   width: 14rem;
   min-width: 0;
@@ -507,7 +655,8 @@ body {
 
 @media (max-width: 480px) {
   /* The right pill wraps to a second row on phones. */
-  .gc-stage [data-canvas-find] {
+  .gc-stage [data-canvas-find],
+  .gc-root .gc-stage [data-canvas-pen-palette] {
     top: 128px;
   }
 }

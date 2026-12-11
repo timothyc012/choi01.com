@@ -26,6 +26,8 @@ interface CanvasVectorLayerProps {
   camera: Camera;
   interaction: VectorInteraction;
   eraserPos: { x: number; y: number } | null;
+  /** Screen-pixel radius of the eraser cursor; defaults to the medium size. */
+  eraserRadius?: number;
   guides: Guide[];
   marquee: Marquee | null;
   lasso: Lasso | null;
@@ -55,7 +57,7 @@ export function vectorRuns(paintOrder: readonly CanvasShape[]): { zIndex: number
 /** SVG scenes for freehand strokes and connectors, interleaved with DOM shapes, plus transient guides on top. */
 export function CanvasVectorLayer({
   visiblePaintOrder, selected, shapeById, allShapes, camera, interaction,
-  eraserPos, guides, marquee, lasso, strokeColorOf,
+  eraserPos, eraserRadius = ERASER_RADIUS, guides, marquee, lasso, strokeColorOf,
 }: CanvasVectorLayerProps) {
   const sceneTransform = `scale(${camera.z}) translate(${-camera.x}, ${-camera.y})`;
   const renderShape = (s: CanvasShape) => {
@@ -174,7 +176,7 @@ export function CanvasVectorLayer({
             </g>
           );
         })()}
-        {eraserPos && <circle cx={eraserPos.x} cy={eraserPos.y} r={ERASER_RADIUS / camera.z} fill={CANVAS_UI_COLORS.roseSoft} stroke={CANVAS_UI_COLORS.rose} strokeWidth={1 / camera.z} />}
+        {eraserPos && <circle cx={eraserPos.x} cy={eraserPos.y} r={eraserRadius / camera.z} fill={CANVAS_UI_COLORS.roseSoft} stroke={CANVAS_UI_COLORS.rose} strokeWidth={1 / camera.z} />}
         {guides.map((guide, index) => <line key={`guide-${index}`} x1={guide.x1} y1={guide.y1} x2={guide.x2} y2={guide.y2} stroke={CANVAS_UI_COLORS.pink} strokeWidth={1 / camera.z} strokeDasharray={`${4 / camera.z} ${4 / camera.z}`} />)}
         {marquee && <rect x={Math.min(marquee.startX, marquee.curX)} y={Math.min(marquee.startY, marquee.curY)} width={Math.abs(marquee.curX - marquee.startX)} height={Math.abs(marquee.curY - marquee.startY)} fill={CANVAS_UI_COLORS.marqueeFill} stroke={CANVAS_UI_COLORS.blue} strokeWidth={1 / camera.z} />}
         {lasso && lasso.points.length > 1 && (

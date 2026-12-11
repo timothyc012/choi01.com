@@ -41,6 +41,8 @@ interface CanvasVectorLayerProps {
         x: number;
         y: number;
     } | null;
+    /** Screen-pixel radius of the eraser cursor; defaults to the medium size. */
+    eraserRadius?: number;
     guides: Guide[];
     marquee: Marquee | null;
     lasso: Lasso | null;
@@ -56,6 +58,6 @@ export declare function vectorRuns(paintOrder: readonly CanvasShape[]): {
     shapes: CanvasShape[];
 }[];
 /** SVG scenes for freehand strokes and connectors, interleaved with DOM shapes, plus transient guides on top. */
-export declare function CanvasVectorLayer({ visiblePaintOrder, selected, shapeById, allShapes, camera, interaction, eraserPos, guides, marquee, lasso, strokeColorOf, }: CanvasVectorLayerProps): React.JSX.Element;
+export declare function CanvasVectorLayer({ visiblePaintOrder, selected, shapeById, allShapes, camera, interaction, eraserPos, eraserRadius, guides, marquee, lasso, strokeColorOf, }: CanvasVectorLayerProps): React.JSX.Element;
 export {};
 //# sourceMappingURL=CanvasVectorLayer.d.ts.map

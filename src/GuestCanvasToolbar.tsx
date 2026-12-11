@@ -2,17 +2,14 @@ import React, { useEffect, useState } from 'react';
 import {
   MousePointer, Hand, StickyNote, RectangleHorizontal, Circle, Triangle, Diamond, Hexagon, Star,
   Frame, Type, GitCommit, PenTool, Eraser,
-  Highlighter,
   Undo2, Redo2, ClipboardPaste,
   FileCode, GripHorizontal,
 } from 'lucide-react';
 import { CANVAS_COLORS, type InfiniteCanvasHandle, type CanvasTool, type CanvasColorKey } from 'chois-canvas/react';
 import { useToolbarPosition } from './useToolbarPosition';
 import { CanvasAttachmentButton } from './CanvasAttachmentButton';
-export type CanvasStrokeWidth = 2 | 4 | 6 | 8;
 export type GuestCanvasTool = CanvasTool | 'highlighter';
 const STICKY_COLORS: CanvasColorKey[] = ['yellow', 'pink', 'purple', 'blue', 'green', 'peach'];
-const DRAW_STROKE_WIDTHS = [2, 4, 6, 8] as const satisfies readonly CanvasStrokeWidth[];
 
 const SELECT_MENU_TOOLS = ['select', 'hand'] as const;
 const SELECT_ICON: Record<(typeof SELECT_MENU_TOOLS)[number], typeof MousePointer> = {
@@ -28,21 +25,13 @@ const SELECT_TITLE: Record<(typeof SELECT_MENU_TOOLS)[number], string> = {
   hand: '손 도구 / 화면 이동 (H)',
 };
 
-// The eraser has its own rail button: switching pen ↔ eraser is the most
-// frequent change while writing, so it must not sit behind the pen flyout.
-const PEN_MENU_TOOLS = ['draw', 'highlighter'] as const;
-const PEN_ICON: Record<(typeof PEN_MENU_TOOLS)[number], typeof PenTool> = {
-  draw: PenTool,
-  highlighter: Highlighter,
-};
-const PEN_LABEL: Record<(typeof PEN_MENU_TOOLS)[number], string> = {
-  draw: '펜 도구',
-  highlighter: '하이라이터',
-};
-const PEN_TITLE: Record<(typeof PEN_MENU_TOOLS)[number], string> = {
-  draw: '펜 (P)',
-  highlighter: '하이라이터',
-};
+// The rail picks *what* to make; the handwriting strip at the top picks *how*
+// to write (pen, highlighter, eraser, lasso, colour, width). The rail keeps
+// one fixed "필기" entry that returns to the last writing tool, as Miro,
+// Whiteboard and Freeform do, plus a separate eraser so it is one tap from
+// any tool.
+const INK_ENTRY_TOOLS = ['draw', 'highlighter', 'lasso'] as const;
+type InkEntryTool = (typeof INK_ENTRY_TOOLS)[number];
 
 const SHAPE_MENU_TOOLS = ['rect', 'ellipse', 'triangle', 'diamond', 'hexagon', 'star'] as const;
 const SHAPE_ICON: Record<(typeof SHAPE_MENU_TOOLS)[number], typeof RectangleHorizontal> = {
@@ -67,30 +56,28 @@ interface Props {
  readonly canvasRef: React.RefObject<InfiniteCanvasHandle | null>;
  readonly activeTool: GuestCanvasTool;
  readonly setActiveTool: (tool: GuestCanvasTool) => void;
- readonly drawStrokeWidth: CanvasStrokeWidth;
- readonly setDrawStrokeWidth: (width: CanvasStrokeWidth) => void;
  readonly menu: string | null;
  readonly setMenu: (menu: string | null) => void;
  readonly onDiagram: () => void;
 }
-export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, drawStrokeWidth, setDrawStrokeWidth, menu, setMenu, onDiagram}: Props) {
+export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, menu, setMenu, onDiagram}: Props) {
  const position = useToolbarPosition(menu);
  const showSelectMenu = menu === 'select';
  const showStickyPalette = menu === 'sticky';
  const showShapesMenu = menu === 'shapes';
- const showPenMenu = menu === 'pen';
  // Each grouped rail button keeps the icon of the tool last used in its group,
  // even after the active tool moves to another group (e.g. via shortcut).
  const [selectGroupTool, setSelectGroupTool] = useState<(typeof SELECT_MENU_TOOLS)[number]>('select');
- const [penGroupTool, setPenGroupTool] = useState<(typeof PEN_MENU_TOOLS)[number]>('draw');
+ // The 필기 entry keeps a fixed pen icon but returns to the last writing tool.
+ const [lastInkTool, setLastInkTool] = useState<InkEntryTool>('draw');
  const [shapeGroupTool, setShapeGroupTool] = useState<(typeof SHAPE_MENU_TOOLS)[number]>('rect');
  useEffect(() => {
    if ((SELECT_MENU_TOOLS as readonly GuestCanvasTool[]).includes(activeTool)) setSelectGroupTool(activeTool as (typeof SELECT_MENU_TOOLS)[number]);
-   else if ((PEN_MENU_TOOLS as readonly GuestCanvasTool[]).includes(activeTool)) setPenGroupTool(activeTool as (typeof PEN_MENU_TOOLS)[number]);
+   else if ((INK_ENTRY_TOOLS as readonly GuestCanvasTool[]).includes(activeTool)) setLastInkTool(activeTool as InkEntryTool);
    else if ((SHAPE_MENU_TOOLS as readonly GuestCanvasTool[]).includes(activeTool)) setShapeGroupTool(activeTool as (typeof SHAPE_MENU_TOOLS)[number]);
  }, [activeTool]);
  const selectGroupActive = (SELECT_MENU_TOOLS as readonly GuestCanvasTool[]).includes(activeTool);
- const penGroupActive = (PEN_MENU_TOOLS as readonly GuestCanvasTool[]).includes(activeTool);
+ const inkEntryActive = (INK_ENTRY_TOOLS as readonly GuestCanvasTool[]).includes(activeTool);
  const shapeGroupActive = (SHAPE_MENU_TOOLS as readonly GuestCanvasTool[]).includes(activeTool);
  // A grouped rail button activates the group's current tool and toggles its flyout.
  const chooseGroup = (menuId: string, tool: GuestCanvasTool) => {
@@ -100,7 +87,6 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, drawSt
  const toolButtonClass = (tool: GuestCanvasTool, danger = false) =>
     'gc-tool' + (activeTool === tool ? (danger ? ' is-active-danger' : ' is-active') : '');
  const SelectIcon = SELECT_ICON[selectGroupTool];
- const PenIcon = PEN_ICON[penGroupTool];
  const ShapeIcon = SHAPE_ICON[shapeGroupTool];
  return (
         <div
@@ -241,64 +227,20 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, drawSt
             <GitCommit className="gc-icon" />
           </button>
 
-          {/* 펜·형광펜 + 선 굵기 */}
-          <div className="gc-popover-anchor">
-            <button
-              type="button"
-              onClick={() => chooseGroup('pen', penGroupTool)}
-              className={`gc-tool${penGroupActive ? ' is-active' : ''}`}
-              title={`펜 (P) — ${PEN_LABEL[penGroupTool]} · 눌러 그리기 도구 더 보기`}
-              aria-label="펜"
-              aria-haspopup="menu"
-              aria-expanded={showPenMenu}
-            >
-              <PenIcon className="gc-icon" />
-              <span className="gc-tool-caret" aria-hidden="true" />
-            </button>
-            {showPenMenu && (
-              <div className="gc-popover gc-flyout">
-                <div className="gc-flyout-row">
-                  {PEN_MENU_TOOLS.map(t => {
-                    const Icon = PEN_ICON[t];
-                    return (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => setActiveTool(t)}
-                        title={PEN_TITLE[t]}
-                        aria-label={PEN_LABEL[t]}
-                        className={toolButtonClass(t)}
-                      >
-                        <Icon className="gc-icon" />
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="gc-flyout-label" aria-hidden="true">선 굵기</div>
-                <div className="gc-flyout-row" role="group" aria-label="선 굵기">
-                  {DRAW_STROKE_WIDTHS.map(width => (
-                    <button
-                      key={width}
-                      type="button"
-                      onClick={() => {
-                        setDrawStrokeWidth(width);
-                        canvasRef.current?.setSelectedStrokeWidth(width);
-                        setMenu(null);
-                      }}
-                      className={`gc-tool${drawStrokeWidth === width ? ' is-active' : ''}`}
-                      title={`굵기 ${width}`}
-                      aria-label={`굵기 ${width}`}
-                    >
-                      {width}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+          {/* 필기 — 아이콘은 고정, 누르면 마지막에 쓰던 펜·형광펜·올가미로. 색·굵기는 위쪽 막대 */}
+          <button
+            type="button"
+            onClick={() => { setActiveTool(lastInkTool); setMenu(null); }}
+            className={`gc-tool${inkEntryActive ? ' is-active' : ''}`}
+            title="필기 (P) — 펜·형광펜·올가미, 색과 굵기는 위쪽 막대에서"
+            aria-label="펜"
+            aria-pressed={inkEntryActive}
+          >
+            <PenTool className="gc-icon" />
+          </button>
 
-          {/* 지우개 — 펜과 바로 오갈 수 있게 별도 버튼 */}
-          <button type="button" onClick={() => { setActiveTool('eraser'); setMenu(null); }} className={toolButtonClass('eraser', true)} title="지우개 — 손글씨는 닿은 구간만, 도형은 전체 삭제" aria-label="지우개">
+          {/* 지우개 — 어느 도구에서든 한 번에 */}
+          <button type="button" onClick={() => { setActiveTool('eraser'); setMenu(null); }} className={toolButtonClass('eraser', true)} title="지우개 — 크기 · 손글씨만 · 획 전체는 위쪽 막대에서" aria-label="지우개">
             <Eraser className="gc-icon" />
           </button>
 

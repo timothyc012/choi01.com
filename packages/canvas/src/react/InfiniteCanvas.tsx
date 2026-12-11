@@ -59,6 +59,7 @@ import { useCanvasRuntimeInteractions } from './useCanvasRuntimeInteractions';
 import { getCanvasRenderConfig } from './canvasRenderConfig';
 import { paintLiveStrokes, prepareLiveStrokeCanvas } from './liveStrokeCanvas';
 import { CanvasMinimap } from './CanvasMinimap';
+import { ERASER_RADII } from './canvasPointerTypes';
 import {
   boundsVisible,
   cameraCentering,
@@ -88,9 +89,10 @@ export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
 export type CanvasTool = CoreCanvasTool | 'highlighter';
 
 type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape
-  ? Omit<Shape, 'id' | 'points' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
+  ? Omit<Shape, 'id' | 'points' | 'pressures' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
       id: string;
       points?: [number, number][];
+      pressures?: number[];
       fromId?: string;
       toId?: string;
       bend?: number;
@@ -218,6 +220,12 @@ export interface InfiniteCanvasHandle {
   exportPngForSelection: () => Promise<Blob | null>;
   getSnapshot: () => CanvasSnapshot;
   loadSnapshot: (snapshot: unknown) => void;
+  /**
+   * True while a gesture is in flight (a stroke under the pen, an erase, a
+   * drag) or finished ink has not reached the document yet. Hosts can defer
+   * autosave until it is false, so saving never competes with writing.
+   */
+  isInteracting: () => boolean;
 }
 
 interface InfiniteCanvasProps extends CanvasPreferenceOptions {
@@ -228,7 +236,10 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
   activeColor?: CanvasColorKey;
   defaultActiveColor?: CanvasColorKey;
   onActiveColorChange?: (color: CanvasColorKey) => void;
+  /** Seeds a tool that has no remembered width; later changes apply to the active tool. */
   drawStrokeWidth?: CanvasStrokeWidth;
+  /** Reports the active pen/highlighter width whenever it changes (palette, tool switch). */
+  onDrawStrokeWidthChange?: (width: CanvasStrokeWidth) => void;
   onToolChange: (tool: CanvasTool) => void;
   onDirty: () => void;
   onZoomChange?: (zoom: number) => void;
@@ -252,6 +263,12 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
    * When set, the floating bar offers "글자로 변환" for ink-only selections.
    */
   onRecognizeHandwriting?: (image: Blob) => Promise<string>;
+  /**
+   * When set, the floating bar offers "이미지로 저장": the selection is
+   * rendered to a PNG and handed over, for the host to share (e.g. to the
+   * iPad Photos app) or download.
+   */
+  onSaveSelectionImage?: (image: Blob) => void | Promise<void>;
 }
 
 /** Where recognized text replaces ink: the ink's box, at least one text line tall. */
@@ -269,19 +286,20 @@ function uid(prefix = 's'): string {
 }
 
 export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasProps>(function InfiniteCanvas(
-  { boardIdentity = 'standalone', isDarkMode, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, drawStrokeWidth: propDrawStrokeWidth = 4, onToolChange, onDirty, onZoomChange, onSelectionChange,
-    shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting,
+  { boardIdentity = 'standalone', isDarkMode, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, drawStrokeWidth: propDrawStrokeWidth, onDrawStrokeWidthChange, onToolChange, onDirty, onZoomChange, onSelectionChange,
+    shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting, onSaveSelectionImage,
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange, objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
     showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange }, ref
 ) {
-  const { drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, selectInkStyle, selectObjectSnap, selectMinimap } = useCanvasPreferences({
+  const {
+    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, eraserSettings, holdToShape,
+    selectInkStyle, selectObjectSnap, selectMinimap, selectEraserSettings, selectHoldToShape,
+  } = useCanvasPreferences({
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange,
     objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
     showGrid: propShowGrid, onShowGridChange,
     showMinimap: propShowMinimap, onShowMinimapChange,
   });
-  const [drawStrokeWidth, setDrawStrokeWidth] = React.useState<CanvasStrokeWidth>(propDrawStrokeWidth);
-  React.useEffect(() => setDrawStrokeWidth(propDrawStrokeWidth), [propDrawStrokeWidth]);
   const {
     containerRef,
     editorRef,
@@ -324,6 +342,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     drawCustomColorRef,
     drawCustomColor,
     setDrawCustomColor,
+    drawStrokeWidth,
+    setDrawStrokeWidth,
     installedFontFamilies,
     pointers,
     past,
@@ -344,7 +364,22 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     pendingDrawsRef,
     queuedDrawIdsRef,
     commitDrawBatch,
-  } = useCanvasEditorState({ boardIdentity, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, controlledShapes, onShapesChange, onDirty });
+  } = useCanvasEditorState({
+    boardIdentity, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, controlledShapes, onShapesChange, onDirty,
+    defaultDrawStrokeWidth: propDrawStrokeWidth,
+  });
+  // The prop seeds a tool with no remembered width; a later change from the
+  // host applies to the active tool. The first render must not overwrite the
+  // remembered width with the prop's default.
+  const lastPropWidth = React.useRef(propDrawStrokeWidth);
+  React.useEffect(() => {
+    if (propDrawStrokeWidth === undefined || lastPropWidth.current === propDrawStrokeWidth) return;
+    lastPropWidth.current = propDrawStrokeWidth;
+    setDrawStrokeWidth(propDrawStrokeWidth);
+  }, [propDrawStrokeWidth, setDrawStrokeWidth]);
+  const onDrawStrokeWidthChangeRef = React.useRef(onDrawStrokeWidthChange);
+  onDrawStrokeWidthChangeRef.current = onDrawStrokeWidthChange;
+  React.useEffect(() => { onDrawStrokeWidthChangeRef.current?.(drawStrokeWidth); }, [drawStrokeWidth]);
   const clipboardRef = React.useRef<CanvasShape[] | null>(null);
 
   // --- Find bar, tab navigation, view keys, minimap ------------------------
@@ -588,6 +623,48 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     }
   }, [commit, onRecognizeHandwriting, recognizingInk, selectNow, selectedRef, setAnnouncement, shapesRef]);
 
+  const [savingImage, setSavingImage] = React.useState(false);
+  /** Selection → PNG → host (which shares it to Photos or downloads it). */
+  const saveSelectionImage = React.useCallback(async () => {
+    if (!onSaveSelectionImage || savingImage) return;
+    const ids = new Set(selectedRef.current);
+    if (ids.size === 0) return;
+    setSavingImage(true);
+    setAnnouncement('이미지 만드는 중…');
+    try {
+      const png = await exportCanvasPng(() => buildSelectionCanvasSvg(shapesRef.current, ids, false));
+      if (!png) { setAnnouncement('이미지를 만들지 못했습니다'); return; }
+      await onSaveSelectionImage(png);
+      setAnnouncement('이미지로 저장했습니다');
+    } catch {
+      setAnnouncement('이미지를 저장하지 못했습니다');
+    } finally {
+      setSavingImage(false);
+    }
+  }, [onSaveSelectionImage, savingImage, selectedRef, setAnnouncement, shapesRef]);
+
+  /**
+   * Selection → PNG on the clipboard. Safari only allows a clipboard write
+   * inside the tap itself, so the item is created synchronously with a
+   * promise for the PNG that is still being rendered.
+   */
+  const canCopyImage = typeof navigator !== 'undefined'
+    && typeof navigator.clipboard?.write === 'function'
+    && typeof ClipboardItem !== 'undefined';
+  const copySelectionImage = React.useCallback(() => {
+    const ids = new Set(selectedRef.current);
+    if (ids.size === 0) return;
+    const png = exportCanvasPng(() => buildSelectionCanvasSvg(shapesRef.current, ids, false))
+      .then(blob => {
+        if (!blob) throw new Error('No image');
+        return blob;
+      });
+    setAnnouncement('이미지 복사 중…');
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
+      .then(() => setAnnouncement('이미지를 클립보드에 복사했습니다'))
+      .catch(() => setAnnouncement('이미지를 복사하지 못했습니다'));
+  }, [selectedRef, setAnnouncement, shapesRef]);
+
   const {
     onPointerDown,
     onResizeHandleDown,
@@ -615,6 +692,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     setActiveColor,
     drawStrokeWidth,
     drawInkStyle,
+    eraserSettings,
+    holdToShape,
     objectSnapEnabled,
     setSelectedStrokeWidth,
     camera,
@@ -836,6 +915,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         camera={camera}
         interaction={interaction}
         eraserPos={eraserPos}
+        eraserRadius={ERASER_RADII[eraserSettings.size]}
         guides={objectSnapEnabled ? guides : []}
         marquee={marquee}
         lasso={lasso}
@@ -903,6 +983,9 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
           selectionActions={selectionActions}
           onConvertInk={onRecognizeHandwriting ? convertSelectedInk : undefined}
           convertingInk={recognizingInk}
+          onSaveImage={onSaveSelectionImage ? saveSelectionImage : undefined}
+          savingImage={savingImage}
+          onCopyImage={canCopyImage ? copySelectionImage : undefined}
           camera={camera}
           canvasSize={{ width: containerRef.current?.clientWidth ?? 380, height: containerRef.current?.clientHeight ?? 190 }}
           isDarkMode={isDarkMode}
@@ -930,6 +1013,11 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         isDarkMode={isDarkMode}
         onSelectColor={selectPenColor}
         onSelectStrokeWidth={selectPenStrokeWidth}
+        onSelectTool={onToolChange}
+        eraserSettings={eraserSettings}
+        onSelectEraserSettings={selectEraserSettings}
+        holdToShape={holdToShape}
+        onSelectHoldToShape={selectHoldToShape}
       />
 
       {findOpen && (

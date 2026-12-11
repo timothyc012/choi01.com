@@ -3,7 +3,7 @@ import type { CanvasColorKey, CanvasInkStyle, CanvasShapeType, CanvasStrokeWidth
 import type { CanvasShape, CanvasTool } from './InfiniteCanvas';
 import type { SnapResult } from './canvasGeometry';
 import { type PointerDownHandlers } from './useCanvasPointerDown';
-import type { Camera, Interaction, PointerPosition } from './canvasPointerTypes';
+import type { Camera, CanvasEraserSettings, Interaction, PointerPosition } from './canvasPointerTypes';
 export type { Interaction } from './canvasPointerTypes';
 interface PointerInteractionOptions {
     containerRef: RefObject<HTMLDivElement | null>;
@@ -21,6 +21,9 @@ interface PointerInteractionOptions {
     drawCustomColorRef: RefObject<string | undefined>;
     drawStrokeWidth: CanvasStrokeWidth;
     drawInkStyle: CanvasInkStyle;
+    eraserSettings?: CanvasEraserSettings;
+    /** Draw and hold: a stroke the pen pauses on becomes the shape it resembles. */
+    holdToShape?: boolean;
     objectSnapEnabled: boolean;
     camera: Camera;
     shapes: CanvasShape[];
@@ -60,5 +63,5 @@ export interface PointerInteractionHandlers extends PointerDownHandlers {
     onPointerDown: (event: ReactPointerEvent) => void;
 }
 /** Composes pointer-start and global drag lifecycle handlers. */
-export declare function useCanvasPointerInteractions({ containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, objectSnapEnabled, camera, shapes, selected, isSpaceDown, textualTypes, setCamera, setShapes, setEditingId, setEraserPos, setGuides, setAnnouncement, applyInteraction, selectNow, beginHistory, endHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch, setIsPenMode, }: PointerInteractionOptions): PointerInteractionHandlers;
+export declare function useCanvasPointerInteractions({ containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, eraserSettings, holdToShape, objectSnapEnabled, camera, shapes, selected, isSpaceDown, textualTypes, setCamera, setShapes, setEditingId, setEraserPos, setGuides, setAnnouncement, applyInteraction, selectNow, beginHistory, endHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch, setIsPenMode, }: PointerInteractionOptions): PointerInteractionHandlers;
 //# sourceMappingURL=useCanvasPointerInteractions.d.ts.map

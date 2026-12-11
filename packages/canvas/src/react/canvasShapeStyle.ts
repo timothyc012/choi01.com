@@ -184,6 +184,58 @@ export function rawStrokePath(points: readonly (readonly [number, number])[]): s
   return `${d} L ${last[0]} ${last[1]}`;
 }
 
+/**
+ * Raw pen ink that carries real stylus pressure. Width follows the pen, not
+ * the speed: `simulatePressure` is off, and streamline/smoothing stay low so
+ * the outline does not trail behind the samples the way smoothed ink does.
+ * `size` is scaled so a typical writing pressure (~0.5) keeps the nominal
+ * width; a light touch draws about 0.6×, a firm press about 1.4×.
+ */
+export function pressureStrokeOptions(strokeWidth: number) {
+  return { size: strokeWidth, thinning: 0.6, smoothing: 0.35, streamline: 0.18, simulatePressure: false, last: true };
+}
+
+export function hasUsablePressures(shape: CanvasShape): boolean {
+  return shape.type === 'draw'
+    && shape.inkStyle === 'raw'
+    && (shape.drawMode ?? 'pen') === 'pen'
+    && Array.isArray(shape.pressures)
+    && Array.isArray(shape.points)
+    && shape.pressures.length === shape.points.length
+    && shape.points.length >= 2;
+}
+
+export function pressureOutlinePoints(
+  points: readonly (readonly [number, number])[],
+  pressures: readonly number[],
+  strokeWidth: number,
+): number[][] {
+  return getStroke(points.map(([x, y], index) => [x, y, pressures[index]]), pressureStrokeOptions(strokeWidth));
+}
+
+function outlineToPath(outline: number[][]): string {
+  if (outline.length === 0) return '';
+  if (outline.length < 4) {
+    return outline.reduce((path, [x, y], index) => path + (index === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`), '') + ' Z';
+  }
+  const [first, control, next] = outline;
+  let path = `M ${first[0]} ${first[1]} Q ${control[0]} ${control[1]} ${(control[0] + next[0]) / 2} ${(control[1] + next[1]) / 2} T `;
+  for (let index = 2; index < outline.length - 1; index += 1) {
+    const point = outline[index];
+    const following = outline[index + 1];
+    path += `${(point[0] + following[0]) / 2} ${(point[1] + following[1]) / 2} `;
+  }
+  return `${path}Z`;
+}
+
+export function pressureStrokePath(
+  points: readonly (readonly [number, number])[],
+  pressures: readonly number[],
+  strokeWidth: number,
+): string {
+  return outlineToPath(pressureOutlinePoints(points, pressures, strokeWidth));
+}
+
 /** Midpoint rounded to 1/1000 so long strokes do not bloat the SVG path. */
 function roundMid(a: number, b: number): number {
   return Math.round(((a + b) / 2) * 1000) / 1000;
@@ -212,6 +264,9 @@ export function strokeRendering(s: CanvasShape, zoom = 1): StrokeRendering {
   }
   const isRaw = s.inkStyle === 'raw';
   const isDot = points.length > 0 && (points.length === 1 || (isRaw && points.every(([x, y]) => x === points[0][0] && y === points[0][1])));
+  if (!isDot && hasUsablePressures(s)) {
+    return { d: pressureStrokePath(points, s.pressures!, width), filled: true, width, opacity };
+  }
   const rendering = {
     d: isDot ? freehandOutlinePath([points[0]], width, mode)
       : isRaw ? rawStrokePath(points) : freehandOutlinePath(points, width, mode),

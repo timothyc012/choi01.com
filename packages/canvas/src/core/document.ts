@@ -172,15 +172,18 @@ function parseShape(input: unknown): CanvasShape {
   if (type === 'draw') {
     if (!Array.isArray(input.points)) throw new CanvasValidationError('Draw shapes require points.');
     rejectRawPressure(input);
+    const points = parsePoints(input.points);
     return {
       ...common,
       type: 'draw',
-      points: parsePoints(input.points),
+      points,
       strokeWidth: readOptionalStrokeWidth(input),
       drawMode: readOptionalDrawMode(input),
       inkStyle: readOptionalInkStyle(input),
+      pressures: readOptionalPressures(input, points.length),
     };
   }
+  rejectUnexpectedPressures(input, type);
   if (type === 'arrow') {
     rejectUnexpectedStyleField(input, 'drawMode', type);
     rejectRawPressure(input);
@@ -422,6 +425,26 @@ function readOptionalInkStyle(input: Record<string, unknown>): CanvasInkStyle | 
 function rejectUnexpectedStyleField(input: Record<string, unknown>, key: 'strokeWidth' | 'drawMode' | 'inkStyle', type: string): void {
   if (Object.prototype.hasOwnProperty.call(input, key)) {
     throw new CanvasValidationError(`Canvas shape ${key} is not supported on ${type}.`);
+  }
+}
+
+/**
+ * Per-point stylus pressure: one 0–1 value for every point, or nothing.
+ * Pressure is decoration, never worth losing the ink over: a list that does
+ * not line up with the points, or holds anything but 0–1 numbers, is dropped
+ * and the stroke keeps its even width.
+ */
+function readOptionalPressures(input: Record<string, unknown>, pointCount: number): readonly number[] | undefined {
+  const value = input.pressures;
+  if (!Array.isArray(value) || value.length !== pointCount) return undefined;
+  const valid = value.every(pressure =>
+    typeof pressure === 'number' && Number.isFinite(pressure) && pressure >= 0 && pressure <= 1);
+  return valid ? value.slice() as number[] : undefined;
+}
+
+function rejectUnexpectedPressures(input: Record<string, unknown>, type: string): void {
+  if (Object.prototype.hasOwnProperty.call(input, 'pressures')) {
+    throw new CanvasValidationError(`Canvas shape pressures is not supported on ${type}.`);
   }
 }
 

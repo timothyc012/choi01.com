@@ -1,4 +1,5 @@
 import type { CanvasInkStyle } from '../core/index.js';
+import { type CanvasEraserSettings } from './canvasPointerTypes';
 export interface CanvasPreferenceOptions {
     /** Style for newly created strokes; omitted values restore the local choice, initially raw. */
     drawInkStyle?: CanvasInkStyle;
@@ -19,9 +20,13 @@ export declare function useCanvasPreferences(options: CanvasPreferenceOptions): 
     objectSnapEnabled: boolean;
     showGrid: boolean;
     minimapEnabled: boolean;
+    eraserSettings: CanvasEraserSettings;
+    holdToShape: boolean;
     selectInkStyle: (style: CanvasInkStyle) => void;
     selectObjectSnap: (enabled: boolean) => void;
     selectShowGrid: (enabled: boolean) => void;
     selectMinimap: (enabled: boolean) => void;
+    selectEraserSettings: (patch: Partial<CanvasEraserSettings>) => void;
+    selectHoldToShape: import("react").Dispatch<import("react").SetStateAction<boolean>>;
 };
 //# sourceMappingURL=useCanvasPreferences.d.ts.map

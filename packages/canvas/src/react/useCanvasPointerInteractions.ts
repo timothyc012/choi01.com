@@ -13,10 +13,15 @@ import {
 } from './useCanvasPointerDown';
 import { useCanvasPointerLifecycle } from './useCanvasPointerLifecycle';
 import { useCanvasDrawing } from './useCanvasDrawing';
+import type { RecognizedShapeKind } from './canvasShapeRecognition';
 import { useCanvasNativeInput } from './useCanvasNativeInput';
-import type { Camera, Interaction, PointerPosition } from './canvasPointerTypes';
+import type { Camera, CanvasEraserSettings, Interaction, PointerPosition } from './canvasPointerTypes';
 
 export type { Interaction } from './canvasPointerTypes';
+
+const SHAPE_NAMES: Record<RecognizedShapeKind, string> = {
+  line: '직선', circle: '원', ellipse: '타원', triangle: '삼각형', rectangle: '사각형', polygon: '다각형',
+};
 
 interface PointerInteractionOptions {
   containerRef: RefObject<HTMLDivElement | null>;
@@ -34,6 +39,9 @@ interface PointerInteractionOptions {
   drawCustomColorRef: RefObject<string | undefined>;
   drawStrokeWidth: CanvasStrokeWidth;
   drawInkStyle: CanvasInkStyle;
+  eraserSettings?: CanvasEraserSettings;
+  /** Draw and hold: a stroke the pen pauses on becomes the shape it resembles. */
+  holdToShape?: boolean;
   objectSnapEnabled: boolean;
   camera: Camera;
   shapes: CanvasShape[];
@@ -85,6 +93,8 @@ export function useCanvasPointerInteractions({
   drawCustomColorRef,
   drawStrokeWidth,
   drawInkStyle,
+  eraserSettings,
+  holdToShape = false,
   objectSnapEnabled,
   camera,
   shapes,
@@ -118,6 +128,8 @@ export function useCanvasPointerInteractions({
   const drawing = useCanvasDrawing({
     containerRef, pointers, interactionRef, cameraRef, toPage, applyInteraction,
     liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch,
+    holdToShape,
+    onShapeRecognized: kind => setAnnouncement(`도형으로 바꿈: ${SHAPE_NAMES[kind]}`),
   });
   const down = useCanvasPointerDown({
     drawing,
@@ -136,6 +148,7 @@ export function useCanvasPointerInteractions({
     drawCustomColorRef,
     drawStrokeWidth,
     drawInkStyle,
+    eraserSettings,
     camera,
     shapes,
     selected,
