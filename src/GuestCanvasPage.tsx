@@ -20,6 +20,7 @@ import { createCloudflareBoardClient } from './canvas/cloudflareBoardClient';
 import { useBoardPersistence, type BoardPersistence } from './canvas/useBoardPersistence';
 import { createIndexedDbDraftStore } from './canvas/boardDraft';
 import { DocumentSidePane } from './DocumentSidePane';
+import { CanvasTimer } from './CanvasTimer';
 import { useCanvasAuth } from './canvas/useCanvasAuth';
 import { useToolbarPosition } from './useToolbarPosition';
 import { GuestCanvasToolbar, type GuestCanvasTool } from './GuestCanvasToolbar';
@@ -475,6 +476,7 @@ export const GuestCanvasPage: React.FC = () => {
           </button>
           <AuthControls auth={auth} persistence={persistence} />
           {auth.configured && !auth.loading && <div className="gc-chrome-divider" />}
+          <CanvasTimer onFinished={() => setOcrNotice('타이머 시간이 다 됐습니다.')} />
           <button
             type="button"
             className="gc-button gc-button-quiet"
