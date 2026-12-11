@@ -803,6 +803,102 @@ body {
   gap: 4px;
 }
 
+/* ---------- 넣기: templates, many notes, table ---------- */
+
+.gc-insert-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(320px, calc(100vw - 88px));
+  max-height: min(78dvh, 620px);
+  overflow-y: auto;
+  padding: 12px;
+}
+.gc-insert-heading {
+  margin: 0 0 8px;
+  color: var(--gc-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.gc-insert-templates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.gc-insert-template {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 56px;
+  padding: 8px 10px;
+  border: 1px solid var(--gc-border);
+  border-radius: 10px;
+  background: var(--gc-surface-soft);
+  color: var(--gc-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.gc-insert-template:hover { border-color: var(--gc-accent); }
+.gc-insert-template:focus-visible,
+.gc-insert-swatch:focus-visible,
+.gc-insert-textarea:focus-visible,
+.gc-insert-number input:focus-visible { outline: 2px solid var(--gc-accent); outline-offset: 1px; }
+.gc-insert-template-name { font-size: 13px; font-weight: 700; }
+.gc-insert-template-desc { color: var(--gc-muted); font-size: 11px; line-height: 1.35; }
+.gc-insert-label { display: block; margin-bottom: 6px; color: var(--gc-muted); font-size: 12px; }
+.gc-insert-textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 8px 10px;
+  border: 1px solid var(--gc-border);
+  border-radius: 10px;
+  background: var(--gc-surface-soft);
+  color: var(--gc-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.gc-insert-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.gc-insert-swatches { display: flex; gap: 6px; flex: 1 1 auto; }
+.gc-insert-swatch {
+  width: 28px;
+  height: 28px;
+  border: 1px solid;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.gc-insert-swatch.is-selected { box-shadow: 0 0 0 2px var(--gc-surface), 0 0 0 4px var(--gc-accent); }
+.gc-insert-number { display: inline-flex; align-items: center; gap: 4px; color: var(--gc-muted); font-size: 12px; }
+.gc-insert-number input {
+  width: 56px;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 1px solid var(--gc-border);
+  border-radius: 8px;
+  background: var(--gc-surface-soft);
+  color: var(--gc-text);
+  font: inherit;
+  font-size: 14px;
+}
+.gc-insert-row .gc-button-primary { margin-left: auto; }
+.gc-insert-row .gc-button-primary:disabled { opacity: 0.45; cursor: default; }
+@media (max-width: 480px) {
+  /* The rail sits low on phones: open the panel upward. */
+  .gc-insert-menu { top: auto; bottom: 0; }
+}
+
 /* ---------- Zoom bar ---------- */
 
 .gc-zoombar {
