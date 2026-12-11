@@ -169,26 +169,26 @@
       </header>
 
       <nav class="tabs" role="tablist">
-        <button class="tab active" data-view="lesen" role="tab">📖 Lesen</button>
-        <button class="tab" data-view="buchstaben" role="tab">🔤 Buchstaben</button>
-        <button class="tab" data-view="spiele" role="tab">🎮 Spiele</button>
-        <button class="tab" data-view="saetze" role="tab">✏️ Sätze</button>
+        <button class="tab active" id="tab-lesen" data-view="lesen" role="tab" aria-selected="true" aria-controls="view-lesen">📖 Lesen</button>
+        <button class="tab" id="tab-buchstaben" data-view="buchstaben" role="tab" aria-selected="false" aria-controls="view-buchstaben">🔤 Buchstaben</button>
+        <button class="tab" id="tab-spiele" data-view="spiele" role="tab" aria-selected="false" aria-controls="view-spiele">🎮 Spiele</button>
+        <button class="tab" id="tab-saetze" data-view="saetze" role="tab" aria-selected="false" aria-controls="view-saetze">✏️ Sätze</button>
       </nav>
 
       <!-- Lesen -->
-      <section class="view active" id="view-lesen">
+      <section class="view active" id="view-lesen" role="tabpanel" aria-labelledby="tab-lesen" tabindex="0">
         <div class="level-picker" id="level-picker"></div>
         <div class="word-grid" id="word-grid"></div>
       </section>
 
       <!-- Buchstaben -->
-      <section class="view" id="view-buchstaben">
+      <section class="view" id="view-buchstaben" role="tabpanel" aria-labelledby="tab-buchstaben" tabindex="0">
         <p style="color: var(--color-muted);">Buchstabe antippen → Name + Wort hören. 🎧</p>
         <div class="letter-grid" id="letter-grid"></div>
       </section>
 
       <!-- Spiele -->
-      <section class="view" id="view-spiele">
+      <section class="view" id="view-spiele" role="tabpanel" aria-labelledby="tab-spiele" tabindex="0">
         <div class="game-list" id="game-list">
           <button class="game-card" data-game="anlaut">
             <span class="g-emoji">🔡</span>
@@ -207,7 +207,7 @@
       </section>
 
       <!-- Sätze -->
-      <section class="view" id="view-saetze">
+      <section class="view" id="view-saetze" role="tabpanel" aria-labelledby="tab-saetze" tabindex="0">
         <div class="word-grid" id="sentence-grid"></div>
       </section>
 

@@ -37,6 +37,7 @@
 
   // ---------- TTS ----------
   let germanVoice = null;
+  let activeSpeechResolve = null;
   function pickVoice() {
     const voices = speechSynthesis.getVoices();
     if (!voices.length) return;
@@ -52,15 +53,21 @@
 
   function speak(text, opts = {}) {
     if (!("speechSynthesis" in window)) return Promise.resolve();
+    if (activeSpeechResolve) activeSpeechResolve();
     speechSynthesis.cancel();
     return new Promise((resolve) => {
+      const finish = () => {
+        if (activeSpeechResolve === finish) activeSpeechResolve = null;
+        resolve();
+      };
+      activeSpeechResolve = finish;
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "de-DE";
       if (germanVoice) u.voice = germanVoice;
       u.rate = opts.rate ?? 0.85;
       u.pitch = opts.pitch ?? 1.05;
-      u.onend = () => resolve();
-      u.onerror = () => resolve();
+      u.onend = finish;
+      u.onerror = finish;
       speechSynthesis.speak(u);
     });
   }
@@ -71,6 +78,9 @@
       document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
       document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
       tab.classList.add("active");
+      tab.parentElement.querySelectorAll('[role="tab"]').forEach((t) => {
+        t.setAttribute("aria-selected", String(t === tab));
+      });
       document.getElementById("view-" + tab.dataset.view).classList.add("active");
     });
   });
