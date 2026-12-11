@@ -3,7 +3,7 @@ import {
   GripHorizontal,
   ZoomIn, ZoomOut, Maximize2, Locate, Sparkles,
   Sun, Moon, Download, FolderOpen, ArrowLeft, Image as ImageIcon, FileCode,
-  Layers, ChevronDown, Save, CircleHelp, Search,
+  Layers, ChevronDown, Save, CircleHelp, Search, Columns2,
 } from 'lucide-react';
 import {
   InfiniteCanvas,
@@ -19,6 +19,7 @@ import { AuthControls } from './canvas/AuthControls';
 import { createCloudflareBoardClient } from './canvas/cloudflareBoardClient';
 import { useBoardPersistence, type BoardPersistence } from './canvas/useBoardPersistence';
 import { createIndexedDbDraftStore } from './canvas/boardDraft';
+import { DocumentSidePane } from './DocumentSidePane';
 import { useCanvasAuth } from './canvas/useCanvasAuth';
 import { useToolbarPosition } from './useToolbarPosition';
 import { GuestCanvasToolbar, type GuestCanvasTool } from './GuestCanvasToolbar';
@@ -38,6 +39,7 @@ function withStrokeStyleProps(Component: React.ElementType) {
 const StrokeCanvas = withStrokeStyleProps(InfiniteCanvas);
 
 const ZOOM_PRESETS = [25, 50, 75, 100, 150, 200, 400];
+const DOC_SPLIT_KEY = 'choi01_canvas_doc_split';
 
 type ChromeMenu = 'frames' | 'export';
 
@@ -85,6 +87,44 @@ function saveStatusLabel(persistence: BoardPersistence): { text: string; tone: '
 export const GuestCanvasPage: React.FC = () => {
   const canvasRef = useRef<InfiniteCanvasHandle>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
+
+  // Split view: a PDF or image read beside the canvas. The file stays on this
+  // device and is not saved with the board; the split ratio is remembered.
+  const sideDocumentInputRef = useRef<HTMLInputElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [sideDocument, setSideDocument] = useState<File | null>(null);
+  const [docSplit, setDocSplit] = useState(() => {
+    try {
+      const saved = Number(window.localStorage.getItem(DOC_SPLIT_KEY));
+      return saved >= 0.2 && saved <= 0.8 ? saved : 0.5;
+    } catch { return 0.5; }
+  });
+  const updateDocSplit = useCallback((ratio: number) => {
+    const next = Math.min(0.8, Math.max(0.2, ratio));
+    setDocSplit(next);
+    try { window.localStorage.setItem(DOC_SPLIT_KEY, String(next)); } catch { /* optional */ }
+  }, []);
+  const docResizeRef = useRef<number | null>(null);
+  const splitFromPointer = (clientX: number) => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    return rect && rect.width > 0 ? (clientX - rect.left) / rect.width : null;
+  };
+  const startDocResize = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    docResizeRef.current = event.pointerId;
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* optional */ }
+  };
+  const moveDocResize = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (docResizeRef.current !== event.pointerId) return;
+    const ratio = splitFromPointer(event.clientX);
+    if (ratio !== null) setDocSplit(Math.min(0.8, Math.max(0.2, ratio)));
+  };
+  const endDocResize = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (docResizeRef.current !== event.pointerId) return;
+    docResizeRef.current = null;
+    const ratio = splitFromPointer(event.clientX);
+    updateDocSplit(ratio ?? docSplit);
+  };
 
   const [activeTool, setActiveTool] = useState<GuestCanvasTool>('select');
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -311,20 +351,50 @@ export const GuestCanvasPage: React.FC = () => {
         </div>
       )}
 
-      <div className="gc-stage">
+      <div
+        className={`gc-stage${sideDocument ? ' has-doc' : ''}`}
+        ref={stageRef}
+        style={{ '--gc-doc-width': sideDocument ? `${Math.round(docSplit * 1000) / 10}%` : '0px' } as React.CSSProperties}
+      >
         {isPenDebugEnabled(window.location.search) && <PenDebugOverlay />}
-        <StrokeCanvas
-          ref={canvasRef}
-          boardIdentity="guest"
-          isDarkMode={isDarkMode}
-          tool={activeTool}
-          onToolChange={chooseTool}
-          onDirty={markDirty}
-          onZoomChange={setZoom}
-          onSelectionChange={handleSelectionChange}
-          renderDiagram={renderDiagram}
-          onRecognizeHandwriting={recognizeInk}
-        />
+        {sideDocument && (
+          <>
+            <DocumentSidePane file={sideDocument} onClose={() => setSideDocument(null)} />
+            <div
+              className="gc-doc-divider"
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="문서와 캔버스 사이 경계 — 끌어서 크기 조절"
+              aria-valuenow={Math.round(docSplit * 100)}
+              aria-valuemin={20}
+              aria-valuemax={80}
+              tabIndex={0}
+              onPointerDown={startDocResize}
+              onPointerMove={moveDocResize}
+              onPointerUp={endDocResize}
+              onPointerCancel={endDocResize}
+              onDoubleClick={() => updateDocSplit(0.5)}
+              onKeyDown={event => {
+                if (event.key === 'ArrowLeft') updateDocSplit(docSplit - 0.05);
+                else if (event.key === 'ArrowRight') updateDocSplit(docSplit + 0.05);
+              }}
+            />
+          </>
+        )}
+        <div className="gc-canvas-area">
+          <StrokeCanvas
+            ref={canvasRef}
+            boardIdentity="guest"
+            isDarkMode={isDarkMode}
+            tool={activeTool}
+            onToolChange={chooseTool}
+            onDirty={markDirty}
+            onZoomChange={setZoom}
+            onSelectionChange={handleSelectionChange}
+            renderDiagram={renderDiagram}
+            onRecognizeHandwriting={recognizeInk}
+          />
+        </div>
 
         {/* Floating chrome: board identity (top-left) */}
         <div className="gc-chrome gc-chrome-left">
@@ -399,6 +469,28 @@ export const GuestCanvasPage: React.FC = () => {
               </div>
             )}
           </div>
+          <button
+            type="button"
+            className={`gc-button${sideDocument ? ' is-active' : ''}`}
+            aria-pressed={Boolean(sideDocument)}
+            onClick={() => (sideDocument ? setSideDocument(null) : sideDocumentInputRef.current?.click())}
+            title={sideDocument ? '옆 문서 닫기' : 'PDF·이미지를 캔버스 옆에 열기 — 문서를 보면서 필기'}
+          >
+            <Columns2 className="gc-icon" />
+            <span>문서 옆에</span>
+          </button>
+          <input
+            ref={sideDocumentInputRef}
+            type="file"
+            accept="application/pdf,.pdf,image/*"
+            aria-label="옆에 열 문서"
+            onChange={event => {
+              const file = event.target.files?.[0];
+              event.target.value = '';
+              if (file) setSideDocument(file);
+            }}
+            className="gc-hidden-input"
+          />
           <button type="button" className="gc-button" onClick={() => importInputRef.current?.click()} title="내려받았던 .json 작업 파일 불러오기 (Ctrl+O)">
             <FolderOpen className="gc-icon" />
             <span>파일 열기</span>
