@@ -28,15 +28,26 @@ function findKey(value: string): string {
 }
 
 /**
- * Shapes whose text, rich text (tags stripped), file name, or category
- * contain the trimmed query. Document order; an empty query matches nothing.
+ * Shapes whose text, rich text (tags stripped), file name, category, tags,
+ * or comment text contain the trimmed query. Document order; an empty query
+ * matches nothing.
  */
 export function findCanvasShapes(document: CanvasDocument, query: string): CanvasShapeId[] {
   const needle = findKey(query.trim());
   if (needle.length === 0) return [];
   const found: CanvasShapeId[] = [];
   for (const shape of document.shapes) {
-    const haystacks = [shape.text, shape.html ? normalizeFindText(shape.html) : undefined, shape.fileName, shape.category];
+    // Ink and arrows have no metadata editor or badges, so metadata they may
+    // carry from a hand-edited file is not searchable either.
+    const showsMeta = shape.type !== 'draw' && shape.type !== 'arrow';
+    const haystacks = [
+      shape.text,
+      shape.html ? normalizeFindText(shape.html) : undefined,
+      shape.fileName,
+      shape.category,
+      ...(showsMeta ? shape.tags ?? [] : []),
+      ...(showsMeta ? (shape.comments ?? []).map(comment => comment.text) : []),
+    ];
     if (haystacks.some(field => field !== undefined && findKey(field).includes(needle))) {
       found.push(shape.id);
     }

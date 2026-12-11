@@ -3,6 +3,7 @@ export {
   CANVAS_COLOR_KEYS,
   CANVAS_FONTS,
   CANVAS_LIMITS,
+  CANVAS_META_LIMITS,
   SHAPE_TOOLS,
   CanvasValidationError,
   createCanvasShapeId,
@@ -13,6 +14,7 @@ export type {
   CanvasArrowShape,
   CanvasCamera,
   CanvasColorKey,
+  CanvasComment,
   CanvasDocument,
   CanvasDrawShape,
   CanvasFontKey,
@@ -53,6 +55,7 @@ export {
   sanitizeCanvasFontFamily,
   validateCanvasAssetUrl,
   validateCanvasCssColor,
+  validateCanvasLinkUrl,
 } from './security.ts';
 export {
   CanvasRevisionConflictError,

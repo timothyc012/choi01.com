@@ -1,4 +1,4 @@
-import { CanvasValidationError, CANVAS_LIMITS } from './model.ts';
+import { CanvasValidationError, CANVAS_LIMITS, CANVAS_META_LIMITS } from './model.ts';
 
 const ALLOWED_HTML_TAGS = new Set(['b', 'strong', 'i', 'em', 'u', 'br', 'div', 'p', 'ul', 'ol', 'li']);
 const ALLOWED_ASSET_PROTOCOLS = new Set(['http:', 'https:', 'blob:']);
@@ -87,6 +87,32 @@ function canonicalizeAssetPath(pathname: string): string {
     resolvedSegments.push(segment);
   }
   return `/${resolvedSegments.join('/')}`.toLowerCase();
+}
+
+/**
+ * Validate a web link attached to a shape. Unlike an asset URL, a link must
+ * be an ordinary HTTP(S) address — no blob:, no data:, no relative paths —
+ * and it is bounded (`CANVAS_META_LIMITS.linkLength`) so untrusted
+ * collaborators cannot smuggle a megabyte-long string into the document. The
+ * bound applies to the normalized URL too, since percent-encoding can grow it.
+ */
+export function validateCanvasLinkUrl(value: string): string {
+  const maxLength = CANVAS_META_LIMITS.linkLength;
+  const candidate = value.trim();
+  if (!candidate) throw new CanvasValidationError('Canvas links cannot be empty.');
+  if (candidate.length > maxLength) throw new CanvasValidationError(`Canvas links cannot exceed ${maxLength} characters.`);
+  let parsed: URL;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    throw new CanvasValidationError('Canvas links must be absolute HTTP(S) URLs.');
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new CanvasValidationError('Canvas links must use HTTP(S).');
+  }
+  const normalized = parsed.toString();
+  if (normalized.length > maxLength) throw new CanvasValidationError(`Canvas links cannot exceed ${maxLength} characters.`);
+  return normalized;
 }
 
 /** Validate a user-controlled color before it reaches an inline style or SVG. */

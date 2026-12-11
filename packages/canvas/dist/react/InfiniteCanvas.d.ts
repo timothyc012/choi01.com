@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CanvasColorKey, CanvasShape as DocumentCanvasShape, CanvasStrokeWidth, CanvasTool as CoreCanvasTool, OrthogonalVariant } from '../core/index.js';
+import type { CanvasColorKey, CanvasComment, CanvasShape as DocumentCanvasShape, CanvasStrokeWidth, CanvasTool as CoreCanvasTool, OrthogonalVariant } from '../core/index.js';
 import { type CanvasPreferenceOptions } from './useCanvasPreferences';
 /**
  * Self-contained infinite canvas engine.
@@ -15,10 +15,12 @@ export type { CanvasColorKey, CanvasFontKey, CanvasShapeType, CanvasTextAlign, O
 export { diagramTemplate, getInspectorGroups, isDiagramShape } from './canvasDiagram';
 export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
 export type CanvasTool = CoreCanvasTool | 'highlighter';
-type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape ? Omit<Shape, 'id' | 'points' | 'pressures' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
+type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape ? Omit<Shape, 'id' | 'points' | 'pressures' | 'tags' | 'comments' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
     id: string;
     points?: [number, number][];
     pressures?: number[];
+    tags?: string[];
+    comments?: CanvasComment[];
     fromId?: string;
     toId?: string;
     bend?: number;
@@ -176,6 +178,11 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
      * can hide its own chrome and enter fullscreen around the slideshow.
      */
     onPresentationChange?: (active: boolean) => void;
+    /**
+     * Name recorded as the author of new shape comments (link/tag/vote/comment
+     * metadata). Empty when the host has no signed-in identity.
+     */
+    currentUserName?: string;
 }
 /** Where recognized text replaces ink: the ink's box, at least one text line tall. */
 export declare function inkTextBox(ink: readonly CanvasShape[], text: string): {

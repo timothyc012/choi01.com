@@ -25,6 +25,7 @@ import {
 } from '../core/index.ts';
 import type {
   CanvasColorKey,
+  CanvasComment,
   CanvasFontKey,
   CanvasShape as DocumentCanvasShape,
   CanvasShapeType,
@@ -92,10 +93,12 @@ export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
 export type CanvasTool = CoreCanvasTool | 'highlighter';
 
 type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape
-  ? Omit<Shape, 'id' | 'points' | 'pressures' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
+  ? Omit<Shape, 'id' | 'points' | 'pressures' | 'tags' | 'comments' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
       id: string;
       points?: [number, number][];
       pressures?: number[];
+      tags?: string[];
+      comments?: CanvasComment[];
       fromId?: string;
       toId?: string;
       bend?: number;
@@ -287,6 +290,11 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
    * can hide its own chrome and enter fullscreen around the slideshow.
    */
   onPresentationChange?: (active: boolean) => void;
+  /**
+   * Name recorded as the author of new shape comments (link/tag/vote/comment
+   * metadata). Empty when the host has no signed-in identity.
+   */
+  currentUserName?: string;
 }
 
 /** Where recognized text replaces ink: the ink's box, at least one text line tall. */
@@ -307,7 +315,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
   { boardIdentity = 'standalone', isDarkMode, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, drawStrokeWidth: propDrawStrokeWidth, onDrawStrokeWidthChange, onToolChange, onDirty, onZoomChange, onSelectionChange,
     shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting, onSaveSelectionImage, onPresentationChange,
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange, objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
-    showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange }, ref
+    showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange, currentUserName }, ref
 ) {
   const {
     drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, eraserSettings, holdToShape,
@@ -1198,6 +1206,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
           onCopyImage={canCopyImage ? copySelectionImage : undefined}
           addMindMapChild={addMindMapChild}
           addMindMapSibling={addMindMapSibling}
+          currentUserName={currentUserName}
           camera={camera}
           canvasSize={{ width: containerRef.current?.clientWidth ?? 380, height: containerRef.current?.clientHeight ?? 190 }}
           isDarkMode={isDarkMode}

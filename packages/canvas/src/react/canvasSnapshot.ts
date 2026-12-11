@@ -47,15 +47,22 @@ export function loadCanvasSnapshot(snapshot: unknown, {
 }
 
 function toEditableCanvasShape(shape: ParsedCanvasShape): CanvasShape {
+  // Mutable mirrors for the readonly metadata arrays, like points/pressures.
+  const tags = shape.tags ? [...shape.tags] : undefined;
+  const comments = shape.comments ? [...shape.comments] : undefined;
   switch (shape.type) {
     case 'arrow':
       return {
         ...shape,
+        tags,
+        comments,
         orthogonalWaypoints: shape.orthogonalWaypoints?.map(point => ({ x: point.x, y: point.y })),
       };
     case 'draw':
       return {
         ...shape,
+        tags,
+        comments,
         points: shape.points.map(([x, y]) => {
           const point: [number, number] = [x, y];
           return point;
@@ -73,7 +80,7 @@ function toEditableCanvasShape(shape: ParsedCanvasShape): CanvasShape {
     case 'diamond':
     case 'hexagon':
     case 'star':
-      return { ...shape };
+      return { ...shape, tags, comments };
     default:
       return assertNever(shape);
   }
