@@ -114,6 +114,22 @@ export const CANVAS_LIMITS = {
   maxShortStringLength: 512,
 } as const;
 
+/**
+ * Limits for shape metadata (link, tags, votes, comments). The parser drops
+ * anything beyond them and the editor refuses to create it, so both read
+ * these values.
+ */
+export const CANVAS_META_LIMITS = {
+  linkLength: 2048,
+  tags: 10,
+  tagLength: 30,
+  votes: 999,
+  comments: 100,
+  commentLength: 1000,
+  commentAuthorLength: 60,
+  commentIdLength: 64,
+} as const;
+
 export const SHAPE_TOOLS: readonly CanvasTool[] = [
   'rect',
   'ellipse',
@@ -122,6 +138,14 @@ export const SHAPE_TOOLS: readonly CanvasTool[] = [
   'hexagon',
   'star',
 ];
+
+/** One entry in a shape's comment thread. */
+export interface CanvasComment {
+  readonly id: string;
+  readonly text: string;
+  readonly createdAt: string;
+  readonly author?: string;
+}
 
 export interface CanvasShapeBase {
   readonly id: CanvasShapeId;
@@ -149,6 +173,14 @@ export interface CanvasShapeBase {
   readonly strokeColor?: string;
   readonly textColor?: string;
   readonly strokeStyle?: 'solid' | 'dashed' | 'dotted';
+  /** Web link attached to the shape; http/https only, at most 2048 chars. */
+  readonly link?: string;
+  /** At most 10 tags, each trimmed to 1–30 chars with no duplicates. */
+  readonly tags?: readonly string[];
+  /** Integer vote count from 0 to 999. */
+  readonly votes?: number;
+  /** Comment thread, at most 100 entries. */
+  readonly comments?: readonly CanvasComment[];
 }
 
 export interface CanvasOutlinedShape extends CanvasShapeBase {

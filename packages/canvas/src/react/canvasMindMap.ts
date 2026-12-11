@@ -143,6 +143,11 @@ export function cloneAsEmptyNode(template: CanvasShape, at: MindMapPlacement, id
     fromId: undefined,
     toId: undefined,
     bend: undefined,
+    // A branch is a fresh node, not a copy of its parent's annotations.
+    link: undefined,
+    tags: undefined,
+    votes: undefined,
+    comments: undefined,
   };
 }
 

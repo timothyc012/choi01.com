@@ -10,6 +10,15 @@ import { listKindForShape, fontSizeForShape, fontStackForShape, textAlignForShap
 interface Camera { x: number; y: number; z: number }
 const TEXTUAL = new Set(['note', 'card', 'text', 'rect', 'ellipse', 'triangle', 'diamond', 'hexagon', 'star', 'frame', 'arrow']);
 
+/** Whether a DOM-rendered shape carries any Miro-style metadata to badge. */
+function shapeMetaBadges(shape: CanvasShape): boolean {
+  if (shape.type === 'draw' || shape.type === 'arrow') return false;
+  return Boolean(shape.link)
+    || (shape.votes ?? 0) > 0
+    || (shape.comments?.length ?? 0) > 0
+    || (shape.tags?.length ?? 0) > 0;
+}
+
 interface CanvasObjectLayerProps {
   visiblePaintOrder: CanvasShape[];
   selected: Set<string>;
@@ -218,6 +227,82 @@ export function CanvasObjectLayer({
         return <div key={`lock-badge-${shape.id}`} data-canvas-lock-badge={shape.id} title="잠김" aria-label="잠긴 개체" className="absolute pointer-events-none z-40" style={{ zIndex: visiblePaintOrder.length + 4, left: (box.maxX - camera.x) * camera.z - 18, top: (box.minY - camera.y) * camera.z + 2 }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={isDarkMode ? '#cbd5e1' : '#475569'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill={isDarkMode ? '#1e293b' : '#fff'} /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
         </div>;
+      })}
+      {/* Miro-style metadata badges at the top-right corner of DOM shapes.
+          The container is inert so it never blocks selection or dragging;
+          only the link icon re-enables pointer events (and stops them from
+          starting a drag). */}
+      {visiblePaintOrder.filter(shapeMetaBadges).map(shape => {
+        const box = rawBounds(shape);
+        const votes = shape.votes ?? 0;
+        const commentCount = shape.comments?.length ?? 0;
+        const tags = shape.tags ?? [];
+        const shownTags = tags.slice(0, 3);
+        const extraTags = tags.length - shownTags.length;
+        const badgeBg = isDarkMode ? CANVAS_UI_COLORS.slate600 : CANVAS_UI_COLORS.white;
+        const badgeColor = isDarkMode ? CANVAS_UI_COLORS.white : CANVAS_UI_COLORS.slate600;
+        const badgeBase: React.CSSProperties = {
+          height: 22,
+          display: 'flex',
+          alignItems: 'center',
+          background: badgeBg,
+          color: badgeColor,
+          fontSize: 12,
+          fontWeight: 600,
+          lineHeight: 1,
+          boxShadow: '0 1px 3px rgba(15,23,42,0.3)',
+        };
+        return (
+          <div
+            key={`meta-${shape.id}`}
+            data-canvas-shape-badges={shape.id}
+            className="absolute z-40 flex items-center gap-1 pointer-events-none"
+            style={{
+              zIndex: visiblePaintOrder.length + 4,
+              left: (box.maxX - camera.x) * camera.z - 6,
+              top: (box.minY - camera.y) * camera.z + 6,
+              transform: 'translateX(-100%)',
+            }}
+          >
+            {shape.link && (
+              <a
+                href={shape.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-canvas-link-badge="true"
+                aria-label="링크 열기"
+                title="링크 열기"
+                onPointerDown={event => event.stopPropagation()}
+                onClick={event => event.stopPropagation()}
+                className="pointer-events-auto flex items-center justify-center rounded-full shrink-0"
+                style={{ ...badgeBase, width: 22, justifyContent: 'center', borderRadius: 999 }}
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </a>
+            )}
+            {votes > 0 && (
+              <span data-canvas-votes-badge="true" className="flex items-center gap-0.5 rounded-full shrink-0" style={{ ...badgeBase, padding: '0 7px' }}>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg>
+                {votes}
+              </span>
+            )}
+            {commentCount > 0 && (
+              <span data-canvas-comments-badge="true" className="flex items-center gap-0.5 rounded-full shrink-0" style={{ ...badgeBase, padding: '0 7px' }}>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+                {commentCount}
+              </span>
+            )}
+            {shownTags.map(tag => (
+              <span key={tag} data-canvas-tag-chip="true" className="rounded-full px-1.5 shrink-0" style={badgeBase}>{tag}</span>
+            ))}
+            {extraTags > 0 && (
+              <span data-canvas-tag-more="true" className="rounded-full px-1.5 shrink-0" style={badgeBase}>+{extraTags}</span>
+            )}
+          </div>
+        );
       })}
       {peerCursors?.map(peer => <div key={peer.id} className="absolute pointer-events-none z-40" style={{ zIndex: visiblePaintOrder.length + 4, left: (peer.x - camera.x) * camera.z, top: (peer.y - camera.y) * camera.z, transform: 'translate(-2px, -2px)' }}>
         <svg width="20" height="24" viewBox="0 0 20 24"><path d="M 1 1 L 1 18 L 6 13 L 9 20 L 12 19 L 9 12 L 15 12 Z" fill={peer.color} stroke={CANVAS_UI_COLORS.white} strokeWidth="1.5" strokeLinejoin="round" /></svg>

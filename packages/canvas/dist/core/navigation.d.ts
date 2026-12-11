@@ -1,7 +1,8 @@
 import type { CanvasDocument, CanvasShapeId } from './model.js';
 /**
- * Shapes whose text, rich text (tags stripped), file name, or category
- * contain the trimmed query. Document order; an empty query matches nothing.
+ * Shapes whose text, rich text (tags stripped), file name, category, tags,
+ * or comment text contain the trimmed query. Document order; an empty query
+ * matches nothing.
  */
 export declare function findCanvasShapes(document: CanvasDocument, query: string): CanvasShapeId[];
 /**
