@@ -1,0 +1,11 @@
+# choi01-realtime — the relay Worker for choi01.com
+
+name = "choi01-realtime"
+main = "src/index.ts"
+compatibility_date = "2026-09-01"
+
+# SQLite-backed Durable Object. The key-value backend is not available on the
+# Workers Free plan, so the class must be listed in new_sqlite_classes.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BoardRoom"]
