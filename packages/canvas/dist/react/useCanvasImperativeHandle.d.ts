@@ -52,7 +52,11 @@ interface UseCanvasImperativeHandleOptions {
     }>;
     activeDrawRef?: RefObject<CanvasShape | null>;
     pendingDrawsRef?: RefObject<CanvasShape[]>;
+    /** Frame presentation, wired by the parent component. */
+    startPresentation: (frameId?: string) => void;
+    stopPresentation: () => void;
+    isPresenting: () => boolean;
 }
-export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, createId, addMindMapChild, addMindMapSibling, interactionRef, activeDrawRef, pendingDrawsRef, }: UseCanvasImperativeHandleOptions): void;
+export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, createId, addMindMapChild, addMindMapSibling, interactionRef, activeDrawRef, pendingDrawsRef, startPresentation, stopPresentation, isPresenting, }: UseCanvasImperativeHandleOptions): void;
 export {};
 //# sourceMappingURL=useCanvasImperativeHandle.d.ts.map

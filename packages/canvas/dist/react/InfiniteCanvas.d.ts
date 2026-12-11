@@ -101,6 +101,12 @@ export interface InfiniteCanvasHandle {
     }[];
     /** Fit the camera to a shape (frames included), zoom capped at 100%. */
     focusShape: (id: string) => void;
+    /** Start Miro-style frame presentation at a frame (or the first frame). */
+    startPresentation: (frameId?: string) => void;
+    /** End frame presentation and restore the pre-presentation camera. */
+    stopPresentation: () => void;
+    /** True while frame presentation is active. */
+    isPresenting: () => boolean;
     autoLayout: () => void;
     exportSvg: () => string | null;
     exportPng: () => Promise<Blob | null>;
@@ -165,6 +171,11 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
      * iPad Photos app) or download.
      */
     onSaveSelectionImage?: (image: Blob) => void | Promise<void>;
+    /**
+     * Fires when frame presentation starts (true) or ends (false), so the host
+     * can hide its own chrome and enter fullscreen around the slideshow.
+     */
+    onPresentationChange?: (active: boolean) => void;
 }
 /** Where recognized text replaces ink: the ink's box, at least one text line tall. */
 export declare function inkTextBox(ink: readonly CanvasShape[], text: string): {

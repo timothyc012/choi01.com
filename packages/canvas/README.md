@@ -58,6 +58,7 @@ import { InfiniteCanvas } from 'chois-canvas/react';
 - Raw pen ink drawn with a pressure-sensitive pen stores `pressures` (one 0–1 value per point) on the draw shape and renders width from it. Mouse, touch, highlighter and smoothed ink stay even-width. A pressure list that does not match the points is dropped on parse; the stroke is kept.
 - `InfiniteCanvasHandle.isInteracting()` is true while a stroke, erase or drag is in flight or finished ink has not reached the document yet; hosts use it to defer autosave.
 - `InfiniteCanvasHandle.listFrames()` returns `{ id, name }` for every frame in document order, and `focusShape(id)` fits the camera on a shape with zoom capped at 100%, so a host can build a frame navigation list.
+- Frame presentation: `InfiniteCanvasHandle.startPresentation(frameId?)` turns document-order frames (the `listFrames()` order) into a read-only slideshow. Step with the control bar, a one-finger horizontal swipe, →/Space/PageDown, ←/PageUp/Shift+Space and Home/End; Esc or 끝내기 ends it. Each slide fits above the control bar at an uncapped zoom and refits when the viewport resizes; frames added or deleted during the show are followed, and the show ends when none are left. `stopPresentation()` restores the camera from before the start, `isPresenting()` reports state, and the `onPresentationChange(active)` prop lets the host hide its chrome and enter fullscreen. Browsers keep Esc for leaving fullscreen, so a host that enters fullscreen should call `stopPresentation()` on `fullscreenchange`.
 
 ### Zero1 file conversion
 
