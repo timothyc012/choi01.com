@@ -496,6 +496,12 @@ body {
   padding-block: 6px;
 }
 
+/* Same for the pen strip: below the pills, never over the top toolbar.
+   The extra .gc-root keeps this ahead of the package's own .top-4. */
+.gc-root .gc-stage [data-canvas-pen-palette] {
+  top: 76px;
+}
+
 .gc-stage [data-canvas-find-input] {
   width: 14rem;
   min-width: 0;
@@ -507,7 +513,8 @@ body {
 
 @media (max-width: 480px) {
   /* The right pill wraps to a second row on phones. */
-  .gc-stage [data-canvas-find] {
+  .gc-stage [data-canvas-find],
+  .gc-root .gc-stage [data-canvas-pen-palette] {
     top: 128px;
   }
 }
