@@ -22,6 +22,16 @@ interface CanvasPenPaletteProps {
 
 const STROKE_WIDTHS = [2, 4, 6, 8] as const satisfies readonly CanvasStrokeWidth[];
 
+/**
+ * Circle drawn around the chosen swatch. Inline box-shadow rather than
+ * Tailwind ring utilities: the package stylesheet ships only the utilities it
+ * defines, and `ring-*` is not among them, so a class-based ring never showed.
+ */
+export function selectedSwatchRing(color: string, isDarkMode: boolean): React.CSSProperties {
+  const gap = isDarkMode ? '#0f172a' : '#ffffff';
+  return { boxShadow: `0 0 0 2px ${gap}, 0 0 0 4px ${color}` };
+}
+
 export function CanvasPenPalette({
   tool,
   activeColor,
@@ -83,20 +93,15 @@ export function CanvasPenPalette({
               title={`${colorDef.label} 선택`}
               aria-label={colorDef.label}
               onClick={() => onSelectColor(key)}
-              className={`group relative w-6 h-6 rounded-full transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
-                isSelected ? 'scale-110 ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-slate-900' : 'hover:scale-105 opacity-90 hover:opacity-100'
-              }`}
+              data-canvas-pen-color={key}
+              data-selected={isSelected ? 'true' : undefined}
+              className="relative w-6 h-6 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
               style={{
                 backgroundColor: colorDef.border,
                 borderColor: colorDef.border,
+                ...(isSelected ? selectedSwatchRing(colorDef.border, isDarkMode) : {}),
               }}
-            >
-              {isSelected && (
-                <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white shadow-sm" />
-                </span>
-              )}
-            </button>
+            />
           );
         })}
         {onSelectCustomColor && (
@@ -109,11 +114,15 @@ export function CanvasPenPalette({
             aria-label="직접 색상"
             data-canvas-pen-custom-color="true"
             onClick={() => setShowWheel(open => !open)}
-            className={`relative w-6 h-6 rounded-full transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${customColor ? 'scale-110 ring-2 ring-blue-500 ring-offset-2' : 'hover:scale-105'}`}
-            style={{ background: 'conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899, #ef4444)' }}
+            data-selected={customColor ? 'true' : undefined}
+            className="relative w-6 h-6 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+            style={{
+              background: 'conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899, #ef4444)',
+              ...(customColor ? selectedSwatchRing(customColor, isDarkMode) : {}),
+            }}
           >
             {customColor && (
-              <span className="absolute inset-1 rounded-full border-2 border-white" style={{ background: customColor }} />
+              <span className="absolute rounded-full border-2 border-white" style={{ inset: 4, background: customColor }} />
             )}
           </button>
         )}

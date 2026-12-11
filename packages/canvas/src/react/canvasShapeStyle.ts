@@ -161,9 +161,32 @@ export function shapeOutlinePath(s: CanvasShape): string {
   return d;
 }
 
-/** Straight segments preserve the sampled centerline without a smoothing pass. */
-export function rawStrokePath(points: [number, number][]): string {
-  return points.map(([x, y], index) => `${index === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ');
+/**
+ * Raw ink keeps every sample but draws through them with midpoint quadratics:
+ * each sample is the control point of a curve that runs between the midpoints
+ * on either side of it. Straight `L` joins showed sparse tablet samples as a
+ * visible polygon on every curve; this changes only the drawing, never the
+ * stored points, and adds no lag because no sample is moved or delayed.
+ */
+export function rawStrokePath(points: readonly (readonly [number, number])[]): string {
+  if (points.length === 0) return '';
+  const [first] = points;
+  if (points.length <= 2) {
+    return points.map(([x, y], index) => `${index === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ');
+  }
+  let d = `M ${first[0]} ${first[1]}`;
+  for (let index = 1; index < points.length - 1; index += 1) {
+    const [cx, cy] = points[index];
+    const [nx, ny] = points[index + 1];
+    d += ` Q ${cx} ${cy} ${roundMid(cx, nx)} ${roundMid(cy, ny)}`;
+  }
+  const last = points[points.length - 1];
+  return `${d} L ${last[0]} ${last[1]}`;
+}
+
+/** Midpoint rounded to 1/1000 so long strokes do not bloat the SVG path. */
+function roundMid(a: number, b: number): number {
+  return Math.round(((a + b) / 2) * 1000) / 1000;
 }
 
 interface StrokeRendering {

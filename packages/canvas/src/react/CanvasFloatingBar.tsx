@@ -1,8 +1,9 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowUp, Copy, Group, Lock, LockOpen, MoreHorizontal,
-  AlignCenter, AlignLeft, AlignRight, ScanText,
+  AlignCenter, AlignLeft, AlignRight, ScanText, Trash2,
 } from 'lucide-react';
+import { selectedSwatchRing } from './CanvasPenPalette';
 import { CANVAS_COLORS, CANVAS_COLOR_KEYS } from '../core/index.ts';
 import type { CanvasColorKey, CanvasStrokeWidth } from '../core/index.ts';
 import type { CanvasShape } from './InfiniteCanvas';
@@ -157,6 +158,12 @@ export function CanvasFloatingBar({
     else patchSelected({ color: key, fillColor: undefined });
     setShowPalette(false);
   };
+  // A preset counts as current only when every selected shape uses it with no
+  // custom colour overriding it.
+  const presetKeys = new Set(selection.map(shape => (
+    (allDraw ? shape.strokeColor : shape.fillColor) ? null : shape.color ?? null
+  )));
+  const currentPreset = presetKeys.size === 1 ? [...presetKeys][0] : null;
   const swatchPreview = allDraw
     ? effectiveStroke(selection[0])
     : effectiveFill(selection[0]);
@@ -195,17 +202,25 @@ export function CanvasFloatingBar({
           style={{ top: position.placement === 'above' ? '100%' : undefined, bottom: position.placement === 'below' ? '100%' : undefined }}
         >
           <div className="canvas-color-presets" aria-label="기본 색상" style={{ width: 180 }}>
-            {CANVAS_COLOR_KEYS.map(key => (
-              <button
-                key={key}
-                type="button"
-                title={CANVAS_COLORS[key].label}
-                aria-label={`색 ${CANVAS_COLORS[key].label}`}
-                onClick={() => applyPresetColor(key)}
-                className="canvas-color-preset"
-                style={{ background: CANVAS_COLORS[key].bg, borderColor: CANVAS_COLORS[key].border }}
-              />
-            ))}
+            {CANVAS_COLOR_KEYS.map(key => {
+              const isCurrent = currentPreset === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  title={CANVAS_COLORS[key].label}
+                  aria-label={`색 ${CANVAS_COLORS[key].label}`}
+                  aria-pressed={isCurrent}
+                  onClick={() => applyPresetColor(key)}
+                  className="canvas-color-preset"
+                  style={{
+                    background: CANVAS_COLORS[key].bg,
+                    borderColor: CANVAS_COLORS[key].border,
+                    ...(isCurrent ? selectedSwatchRing(CANVAS_COLORS[key].border, isDarkMode) : {}),
+                  }}
+                />
+              );
+            })}
           </div>
         </div>
       )}
@@ -297,6 +312,16 @@ export function CanvasFloatingBar({
           {iconBtn('앞으로', () => selectionActions.reorderSelected('forward'), ArrowUp)}
           {iconBtn('뒤로', () => selectionActions.reorderSelected('backward'), ArrowDown)}
           {multi && iconBtn('그룹', selectionActions.group, Group)}
+          {/* Delete sits on the bar itself: a tablet has no Delete key, and
+              hiding it behind the inspector took two extra taps. */}
+          <button
+            type="button"
+            title="삭제"
+            aria-label="삭제"
+            data-canvas-floating-delete="true"
+            onClick={selectionActions.deleteSelected}
+            className="w-10 h-10 rounded-lg flex items-center justify-center transition-colors text-rose-500 hover:bg-rose-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+          ><Trash2 className="w-4 h-4" /></button>
           {iconBtn('자세한 설정', onOpenInspector, MoreHorizontal)}
         </>
       )}

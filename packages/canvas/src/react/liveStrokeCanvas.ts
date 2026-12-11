@@ -151,12 +151,16 @@ function drawStroke(
   }
   if (shape.inkStyle === 'raw') {
     context.beginPath();
-    const [x, y] = screenPoint(points[0], camera);
-    context.moveTo(x, y);
-    for (let i = 1; i < points.length; i++) {
-      const [nextX, nextY] = screenPoint(points[i], camera);
-      context.lineTo(nextX, nextY);
+    // Same midpoint-quadratic geometry as `rawStrokePath`.
+    const screen = points.map(point => screenPoint(point, camera));
+    context.moveTo(screen[0][0], screen[0][1]);
+    for (let i = 1; i < screen.length - 1; i++) {
+      const [cx, cy] = screen[i];
+      const [nx, ny] = screen[i + 1];
+      context.quadraticCurveTo(cx, cy, (cx + nx) / 2, (cy + ny) / 2);
     }
+    const [lastX, lastY] = screen[screen.length - 1];
+    context.lineTo(lastX, lastY);
     context.strokeStyle = color;
     context.lineWidth = freehandDotRadius(strokeWidth, mode) * 2 * camera.z;
     context.lineCap = 'round';
