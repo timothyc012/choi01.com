@@ -24,6 +24,9 @@ interface CanvasPenPaletteProps {
   onSelectTool?: (tool: CanvasTool) => void;
   eraserSettings?: CanvasEraserSettings;
   onSelectEraserSettings?: (patch: Partial<CanvasEraserSettings>) => void;
+  /** Draw and hold to turn a stroke into a line, circle, rectangle… */
+  holdToShape?: boolean;
+  onSelectHoldToShape?: (enabled: boolean) => void;
 }
 
 const STROKE_WIDTHS = [2, 4, 6, 8] as const satisfies readonly CanvasStrokeWidth[];
@@ -122,6 +125,8 @@ export function CanvasPenPalette({
   onSelectTool,
   eraserSettings,
   onSelectEraserSettings,
+  holdToShape,
+  onSelectHoldToShape,
 }: CanvasPenPaletteProps) {
   const [openPanel, setOpenPanel] = useState<'wheel' | 'settings' | null>(null);
   const [layout, setLayout] = useState<StripLayout>(readStripLayout);
@@ -471,6 +476,17 @@ export function CanvasPenPalette({
                 {textToggle('보정 끔', drawInkStyle === 'raw', () => onSelectInkStyle('raw'), '새로 그리는 획에 적용 · Apple Pencil 필압 반영')}
                 {textToggle('보정 켬', drawInkStyle === 'smoothed', () => onSelectInkStyle('smoothed'), '새로 그리는 획에 적용')}
               </div>
+              {onSelectHoldToShape && (
+                <button
+                  type="button"
+                  aria-label="멈추면 도형"
+                  aria-pressed={Boolean(holdToShape)}
+                  title="그리고 펜을 잠깐 멈추면 직선·원·사각형·삼각형으로 바꿉니다"
+                  className={`rounded-lg px-2 py-1 text-xs font-semibold ${focusRing} ${plainButton}`}
+                  style={{ minHeight: CONTROL, whiteSpace: 'nowrap' }}
+                  onClick={() => onSelectHoldToShape(!holdToShape)}
+                >멈추면 도형 {holdToShape ? '켬' : '끔'}</button>
+              )}
               <button
                 type="button"
                 aria-label="개체 정렬"

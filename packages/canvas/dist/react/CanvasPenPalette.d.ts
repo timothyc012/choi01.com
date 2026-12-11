@@ -20,6 +20,9 @@ interface CanvasPenPaletteProps {
     onSelectTool?: (tool: CanvasTool) => void;
     eraserSettings?: CanvasEraserSettings;
     onSelectEraserSettings?: (patch: Partial<CanvasEraserSettings>) => void;
+    /** Draw and hold to turn a stroke into a line, circle, rectangle… */
+    holdToShape?: boolean;
+    onSelectHoldToShape?: (enabled: boolean) => void;
 }
 export type StripOrientation = 'horizontal' | 'vertical';
 /** Tools that show the strip: everything needed while writing by hand. */
@@ -38,6 +41,6 @@ export declare function selectedSwatchRing(color: string, isDarkMode: boolean): 
  * open from the gear. Hosts can move the strip below their own chrome with
  * `[data-canvas-pen-palette] { top: … }`.
  */
-export declare function CanvasPenPalette({ tool, activeColor, customColor, onSelectCustomColor, drawStrokeWidth, drawInkStyle, objectSnapEnabled, onSelectInkStyle, onSelectObjectSnap, isDarkMode, onSelectColor, onSelectStrokeWidth, onSelectTool, eraserSettings, onSelectEraserSettings, }: CanvasPenPaletteProps): React.JSX.Element | null;
+export declare function CanvasPenPalette({ tool, activeColor, customColor, onSelectCustomColor, drawStrokeWidth, drawInkStyle, objectSnapEnabled, onSelectInkStyle, onSelectObjectSnap, isDarkMode, onSelectColor, onSelectStrokeWidth, onSelectTool, eraserSettings, onSelectEraserSettings, holdToShape, onSelectHoldToShape, }: CanvasPenPaletteProps): React.JSX.Element | null;
 export {};
 //# sourceMappingURL=CanvasPenPalette.d.ts.map

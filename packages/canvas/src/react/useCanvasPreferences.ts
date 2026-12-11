@@ -7,6 +7,7 @@ const OBJECT_SNAP_KEY = 'chois_canvas_object_snap';
 const SHOW_GRID_KEY = 'chois_canvas_show_grid';
 const SHOW_MINIMAP_KEY = 'chois_canvas_show_minimap';
 const ERASER_KEY = 'chois_canvas_eraser';
+const HOLD_TO_SHAPE_KEY = 'chois_canvas_hold_to_shape';
 
 function readEraserSettings(): CanvasEraserSettings {
   try {
@@ -63,6 +64,8 @@ export function useCanvasPreferences(options: CanvasPreferenceOptions) {
   useEffect(() => savePreference(OBJECT_SNAP_KEY, String(objectSnapEnabled)), [objectSnapEnabled]);
   useEffect(() => savePreference(SHOW_GRID_KEY, String(showGrid)), [showGrid]);
   useEffect(() => savePreference(SHOW_MINIMAP_KEY, String(showMinimap)), [showMinimap]);
+  const [holdToShape, setHoldToShape] = useState(() => readPreference(HOLD_TO_SHAPE_KEY) !== 'false');
+  useEffect(() => savePreference(HOLD_TO_SHAPE_KEY, String(holdToShape)), [holdToShape]);
   const [eraserSettings, setEraserSettings] = useState<CanvasEraserSettings>(readEraserSettings);
   useEffect(() => savePreference(ERASER_KEY, JSON.stringify(eraserSettings)), [eraserSettings]);
   const selectEraserSettings = (patch: Partial<CanvasEraserSettings>) => setEraserSettings(prev => ({ ...prev, ...patch }));
@@ -84,7 +87,7 @@ export function useCanvasPreferences(options: CanvasPreferenceOptions) {
     options.onShowMinimapChange?.(enabled);
   };
   return {
-    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled: showMinimap, eraserSettings,
-    selectInkStyle, selectObjectSnap, selectShowGrid, selectMinimap, selectEraserSettings,
+    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled: showMinimap, eraserSettings, holdToShape,
+    selectInkStyle, selectObjectSnap, selectShowGrid, selectMinimap, selectEraserSettings, selectHoldToShape: setHoldToShape,
   };
 }

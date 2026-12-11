@@ -21,10 +21,12 @@ export declare function useCanvasPreferences(options: CanvasPreferenceOptions): 
     showGrid: boolean;
     minimapEnabled: boolean;
     eraserSettings: CanvasEraserSettings;
+    holdToShape: boolean;
     selectInkStyle: (style: CanvasInkStyle) => void;
     selectObjectSnap: (enabled: boolean) => void;
     selectShowGrid: (enabled: boolean) => void;
     selectMinimap: (enabled: boolean) => void;
     selectEraserSettings: (patch: Partial<CanvasEraserSettings>) => void;
+    selectHoldToShape: import("react").Dispatch<import("react").SetStateAction<boolean>>;
 };
 //# sourceMappingURL=useCanvasPreferences.d.ts.map

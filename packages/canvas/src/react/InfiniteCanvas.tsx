@@ -286,8 +286,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange }, ref
 ) {
   const {
-    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, eraserSettings,
-    selectInkStyle, selectObjectSnap, selectMinimap, selectEraserSettings,
+    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, eraserSettings, holdToShape,
+    selectInkStyle, selectObjectSnap, selectMinimap, selectEraserSettings, selectHoldToShape,
   } = useCanvasPreferences({
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange,
     objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
@@ -645,6 +645,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     drawStrokeWidth,
     drawInkStyle,
     eraserSettings,
+    holdToShape,
     objectSnapEnabled,
     setSelectedStrokeWidth,
     camera,
@@ -964,6 +965,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         onSelectTool={onToolChange}
         eraserSettings={eraserSettings}
         onSelectEraserSettings={selectEraserSettings}
+        holdToShape={holdToShape}
+        onSelectHoldToShape={selectHoldToShape}
       />
 
       {findOpen && (
