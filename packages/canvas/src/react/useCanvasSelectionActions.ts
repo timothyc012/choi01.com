@@ -5,6 +5,8 @@ import { parseCanvasShape } from '../core/index.ts';
 import type { CanvasShape } from './InfiniteCanvas';
 import { blobToPastedImage, readSystemClipboard, type SystemClipboardContent } from './canvasClipboardMedia';
 import { sanitizeShapeForCanvas } from './canvasGeometry';
+import { alignShapes, distributeShapes } from './canvasAlign';
+import type { AlignMode, DistributeMode } from './canvasAlign';
 
 type ShapeUpdater = CanvasShape[] | ((prev: CanvasShape[]) => CanvasShape[]);
 
@@ -31,6 +33,8 @@ export interface CanvasSelectionActions {
   deleteSelected: () => void;
   duplicateSelected: () => void;
   rotateSelected: (deltaRadians: number) => void;
+  alignSelected: (mode: AlignMode) => void;
+  distributeSelected: (mode: DistributeMode) => void;
   group: () => void;
   ungroup: () => void;
   reorderSelected: (direction: LayerDirection) => void;
@@ -180,6 +184,24 @@ export function useCanvasSelectionActions({
       if (ids.size === 0) return;
       commit(previous => rotateShapes(previous, ids, deltaRadians));
       setAnnouncement(deltaRadians === 0 ? '회전 초기화됨' : '회전됨');
+    },
+    alignSelected: mode => {
+      const ids = selectedRef.current;
+      if (ids.size < 2) return;
+      const current = shapesRef.current;
+      const next = alignShapes(current, ids, mode);
+      if (next === current) return;
+      commit(next);
+      setAnnouncement('정렬됨');
+    },
+    distributeSelected: mode => {
+      const ids = selectedRef.current;
+      if (ids.size < 3) return;
+      const current = shapesRef.current;
+      const next = distributeShapes(current, ids, mode);
+      if (next === current) return;
+      commit(next);
+      setAnnouncement('간격 정렬됨');
     },
     reorderSelected: direction => {
       const ids = selectedRef.current;
