@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowUp, Copy, Group, Lock, LockOpen, MoreHorizontal,
-  AlignCenter, AlignLeft, AlignRight, ScanText, Trash2,
+  AlignCenter, AlignLeft, AlignRight, ClipboardCopy, ImageDown, ScanText, Trash2,
 } from 'lucide-react';
 import { selectedSwatchRing } from './CanvasPenPalette';
 import { CANVAS_COLORS, CANVAS_COLOR_KEYS } from '../core/index.ts';
@@ -28,6 +28,11 @@ interface CanvasFloatingBarProps {
   /** Present when the host can recognize handwriting: turns the selected ink into text. */
   onConvertInk?: () => void;
   convertingInk?: boolean;
+  /** Present when the host can save images: renders the selection to a PNG. */
+  onSaveImage?: () => void;
+  savingImage?: boolean;
+  /** Present when the browser can put images on the clipboard. */
+  onCopyImage?: () => void;
 }
 
 const STROKE_WIDTHS = [2, 4, 6, 8] as const satisfies readonly CanvasStrokeWidth[];
@@ -71,7 +76,7 @@ function barSupportsStrokeWidth(shape: CanvasShape): shape is StrokeWidthShape {
  */
 export function CanvasFloatingBar({
   selection, selectionActions, camera, canvasSize, isDarkMode,
-  setActiveColor, patchSelected, onOpenInspector, onConvertInk, convertingInk,
+  setActiveColor, patchSelected, onOpenInspector, onConvertInk, convertingInk, onSaveImage, savingImage, onCopyImage,
 }: CanvasFloatingBarProps) {
   const barRef = useRef<HTMLDivElement>(null);
   const [barSize, setBarSize] = useState({ width: 320, height: 44 });
@@ -309,6 +314,8 @@ export function CanvasFloatingBar({
             && iconBtn(convertingInk ? '글자로 변환 중…' : '글자로 변환', onConvertInk, ScanText, { disabled: convertingInk })}
           {iconBtn(allLocked ? '잠금 해제' : '잠금', selectionActions.toggleLocked, allLocked ? LockOpen : Lock)}
           {iconBtn('복제', selectionActions.duplicateSelected, Copy)}
+          {onSaveImage && iconBtn(savingImage ? '이미지 만드는 중…' : '이미지로 저장', onSaveImage, ImageDown, { disabled: savingImage })}
+          {onCopyImage && iconBtn('이미지로 복사', onCopyImage, ClipboardCopy)}
           {iconBtn('앞으로', () => selectionActions.reorderSelected('forward'), ArrowUp)}
           {iconBtn('뒤로', () => selectionActions.reorderSelected('backward'), ArrowDown)}
           {multi && iconBtn('그룹', selectionActions.group, Group)}
