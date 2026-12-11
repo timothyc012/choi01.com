@@ -12,7 +12,7 @@ Choi01 Lab — public project hub plus a guest canvas memo board.
 | `public/mohemeokji/` + `public/offers/` | Weekly supermarket offers, recipe pages, and shopping checklist |
 | `public/zebra/` | Zebra-style German syllable reading practice for kids (words + games, TTS in browser) |
 
-`public/zebra/audio/*.mp3`는 `scripts/gen-zebra-audio.mjs`로 만든 사전 녹음 파일(Piper, de_DE-thorsten-medium)입니다. `words.js`를 수정한 뒤 `node scripts/gen-zebra-audio.mjs`를 다시 돌리면 새 단어의 오디오가 자동으로 생성됩니다. TTS toolchain(로컬 `tools/`)은 git에 들어가지 않습니다.
+`public/zebra/audio/*.mp3`는 `scripts/gen-zebra-audio.mjs`로 생성한 사전 녹음 파일입니다. 기본 엔진은 무료 Edge 신경망 목소리(de-DE-KatjaNeural)이고, 로컬 Piper(`tools/`, git 미포함)도 `--engine=piper`로 쓸 수 있습니다. `words.js` 수정 후 `node scripts/gen-zebra-audio.mjs --stale --jobs=12`를 돌리면 바뀐 항목의 오디오만 다시 만들어집니다.
 
 ## Canvas
 
