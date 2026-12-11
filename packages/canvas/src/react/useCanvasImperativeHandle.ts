@@ -2,8 +2,8 @@ import { useCallback, useImperativeHandle } from 'react';
 import type { Dispatch, ForwardedRef, RefObject, SetStateAction } from 'react';
 import type { CanvasColorKey, CanvasStrokeWidth, CanvasTool } from '../core/index.ts';
 import type { CanvasShape, CanvasSnapshot, InfiniteCanvasHandle } from './InfiniteCanvas';
-import { bounds, sanitizeShapeForCanvas, shapePlainText } from './canvasGeometry';
-import { cameraFitting } from './canvasView';
+import { bounds, sanitizeShapeForCanvas } from './canvasGeometry';
+import { cameraFitting, listCanvasFrames } from './canvasView';
 import { buildCanvasSvg, buildSelectionCanvasSvg, exportCanvasPng } from './canvasExport';
 import { autoLayoutCanvas } from './canvasAutoLayout';
 import { loadCanvasSnapshot } from './canvasSnapshot';
@@ -58,6 +58,10 @@ interface UseCanvasImperativeHandleOptions {
   interactionRef?: RefObject<{ kind: string }>;
   activeDrawRef?: RefObject<CanvasShape | null>;
   pendingDrawsRef?: RefObject<CanvasShape[]>;
+  /** Frame presentation, wired by the parent component. */
+  startPresentation: (frameId?: string) => void;
+  stopPresentation: () => void;
+  isPresenting: () => boolean;
 }
 
 export function useCanvasImperativeHandle({
@@ -95,6 +99,9 @@ export function useCanvasImperativeHandle({
   interactionRef,
   activeDrawRef,
   pendingDrawsRef,
+  startPresentation,
+  stopPresentation,
+  isPresenting,
 }: UseCanvasImperativeHandleOptions): void {
   // --- Imperative API used by the toolbar -----------------------------------
   const addAtCentre = useCallback((shape: Omit<CanvasShape, 'id' | 'x' | 'y'> & { x?: number; y?: number }) => {
@@ -261,9 +268,10 @@ export function useCanvasImperativeHandle({
         z,
       });
     },
-    listFrames: () => shapesRef.current
-      .filter(shape => shape.type === 'frame')
-      .map(shape => ({ id: shape.id, name: shapePlainText(shape) })),
+    listFrames: () => listCanvasFrames(shapesRef.current),
+    startPresentation,
+    stopPresentation,
+    isPresenting,
     focusShape: id => {
       const shape = shapesRef.current.find(s => s.id === id);
       const rect = containerRef.current?.getBoundingClientRect();
@@ -296,5 +304,6 @@ export function useCanvasImperativeHandle({
     addAtCentre, addMindMapChild, addMindMapSibling, buildSvg, buildSelectionSvg, commit, createId, isDarkMode, maxZoom, minZoom, onDirty,
     onToolChange, selectionActions, selectNow, setCamera, setEditingId, setLocalShapes,
     setSelectedStrokeWidth, setShapes, setAnnouncement, viewportCentre, controlled,
+    startPresentation, stopPresentation, isPresenting,
   ]);
 }

@@ -1,6 +1,6 @@
 import { findCanvasShapes, nextCanvasShape } from '../core/index.ts';
 import type { CanvasDocument, CanvasShape as DocumentCanvasShape, CanvasShapeId } from '../core/index.ts';
-import { bounds } from './canvasGeometry';
+import { bounds, shapePlainText } from './canvasGeometry';
 import type { CanvasShape } from './InfiniteCanvas';
 import type { Camera } from './canvasPointerTypes';
 
@@ -25,9 +25,8 @@ export function shapesBounds(shapes: readonly CanvasShape[]): ViewBounds | null 
   return { minX, minY, maxX, maxY };
 }
 
-/** Same fit rule as zoomToFit: pad around the bounds, zoom capped to the range. */
-export function cameraFitting(b: ViewBounds, viewW: number, viewH: number, minZoom: number, maxZoom: number): Camera {
-  const pad = 80;
+/** Fit rule shared by zoomToFit and frame presentation: pad around the bounds, zoom capped to the range. */
+export function cameraFittingWithPad(b: ViewBounds, viewW: number, viewH: number, minZoom: number, maxZoom: number, pad: number): Camera {
   const z = Math.min(maxZoom, Math.max(minZoom,
     Math.min(viewW / (b.maxX - b.minX + pad * 2), viewH / (b.maxY - b.minY + pad * 2))));
   return {
@@ -35,6 +34,11 @@ export function cameraFitting(b: ViewBounds, viewW: number, viewH: number, minZo
     y: (b.minY + b.maxY) / 2 - viewH / 2 / z,
     z,
   };
+}
+
+/** Same fit rule as zoomToFit: pad around the bounds, zoom capped to the range. */
+export function cameraFitting(b: ViewBounds, viewW: number, viewH: number, minZoom: number, maxZoom: number): Camera {
+  return cameraFittingWithPad(b, viewW, viewH, minZoom, maxZoom, 80);
 }
 
 /** Camera that keeps the current zoom but centres the view on world point p. */
@@ -55,6 +59,13 @@ const asDocument = (shapes: readonly CanvasShape[]): CanvasDocument => ({
 });
 
 /** Find results for the find bar, in document order. */
+/** Frames in document order with their names: the frame list and the presentation's slide order. */
+export function listCanvasFrames(shapes: readonly CanvasShape[]): { id: string; name: string }[] {
+  return shapes
+    .filter(shape => shape.type === 'frame')
+    .map(shape => ({ id: shape.id, name: shapePlainText(shape) }));
+}
+
 export function findShapeIds(shapes: readonly CanvasShape[], query: string): string[] {
   return findCanvasShapes(asDocument(shapes), query) as unknown as string[];
 }
