@@ -51,6 +51,9 @@ interface UseCanvasImperativeHandleOptions {
   setEditingId: Dispatch<SetStateAction<string | null>>;
   setAnnouncement: Dispatch<SetStateAction<string>>;
   createId: (prefix?: string) => string;
+  /** Mind-map branching, wired by the parent so the bar and keys share one path. */
+  addMindMapChild: () => void;
+  addMindMapSibling: () => void;
   /** Gesture state behind `isInteracting`; optional for older wiring. */
   interactionRef?: RefObject<{ kind: string }>;
   activeDrawRef?: RefObject<CanvasShape | null>;
@@ -87,6 +90,8 @@ export function useCanvasImperativeHandle({
   setEditingId,
   setAnnouncement,
   createId,
+  addMindMapChild,
+  addMindMapSibling,
   interactionRef,
   activeDrawRef,
   pendingDrawsRef,
@@ -205,6 +210,8 @@ export function useCanvasImperativeHandle({
     group: selectionActions.group,
     ungroup: selectionActions.ungroup,
     reorderSelected: selectionActions.reorderSelected,
+    addMindMapChild,
+    addMindMapSibling,
     zoomBy: (factor) => {
       setCamera(cam => {
         const rect = containerRef.current?.getBoundingClientRect();
@@ -286,7 +293,7 @@ export function useCanvasImperativeHandle({
       setEditingId,
     }),
   }), [
-    addAtCentre, buildSvg, buildSelectionSvg, commit, createId, isDarkMode, maxZoom, minZoom, onDirty,
+    addAtCentre, addMindMapChild, addMindMapSibling, buildSvg, buildSelectionSvg, commit, createId, isDarkMode, maxZoom, minZoom, onDirty,
     onToolChange, selectionActions, selectNow, setCamera, setEditingId, setLocalShapes,
     setSelectedStrokeWidth, setShapes, setAnnouncement, viewportCentre, controlled,
   ]);

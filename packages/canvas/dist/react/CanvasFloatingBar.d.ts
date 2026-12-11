@@ -28,12 +28,15 @@ interface CanvasFloatingBarProps {
     savingImage?: boolean;
     /** Present when the browser can put images on the clipboard. */
     onCopyImage?: () => void;
+    /** Mind-map branching, wired by the parent so the bar and keys share one path. */
+    addMindMapChild: () => void;
+    addMindMapSibling: () => void;
 }
 /**
  * Compact action strip that floats over the selection in screen space. It
  * shares the inspector's action surface (`patchSelected` and the selection
  * actions) so the two can never disagree about a command.
  */
-export declare function CanvasFloatingBar({ selection, selectionActions, camera, canvasSize, isDarkMode, setActiveColor, patchSelected, onOpenInspector, onConvertInk, convertingInk, onSaveImage, savingImage, onCopyImage, }: CanvasFloatingBarProps): React.JSX.Element;
+export declare function CanvasFloatingBar({ selection, selectionActions, camera, canvasSize, isDarkMode, setActiveColor, patchSelected, onOpenInspector, onConvertInk, convertingInk, onSaveImage, savingImage, onCopyImage, addMindMapChild, addMindMapSibling, }: CanvasFloatingBarProps): React.JSX.Element;
 export {};
 //# sourceMappingURL=CanvasFloatingBar.d.ts.map

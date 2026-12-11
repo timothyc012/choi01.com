@@ -71,6 +71,7 @@ import {
 import type { CanvasViewActions } from './useCanvasKeyboardInteractions';
 import { bounds } from './canvasGeometry';
 import { buildSelectionCanvasSvg, exportCanvasPng } from './canvasExport';
+import { buildMindMapChild, buildMindMapSibling, isMindMapNode, type MindMapBuild } from './canvasMindMap';
 
 /**
  * Self-contained infinite canvas engine.
@@ -190,6 +191,10 @@ export interface InfiniteCanvasHandle {
   addImages: (images: readonly { readonly src: string; readonly fileName: string; readonly w: number; readonly h: number }[]) => void;
   addImage: (src: string, fileName: string, w: number, h: number) => void;
   addFileCard: (fileName: string, src: string, label: string) => void;
+  /** Add a mind-map child to the selected node and open its text editor. */
+  addMindMapChild: () => void;
+  /** Add a mind-map sibling to the selected node and open its text editor. */
+  addMindMapSibling: () => void;
   updateShapeText: (id: string, text: string) => void;
   setSelectedStrokeWidth: (strokeWidth: CanvasStrokeWidth) => void;
   setActiveColor: (color: CanvasColorKey) => void;
@@ -665,6 +670,31 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
       .catch(() => setAnnouncement('이미지를 복사하지 못했습니다'));
   }, [selectedRef, setAnnouncement, shapesRef]);
 
+  /**
+   * Mind-map branching: add a child or sibling to the single selected node,
+   * then select the new node and open its editor. One `commit` covers the node
+   * and its arrow, so the whole action is a single undo step.
+   */
+  const addMindMapNode = React.useCallback((
+    build: (shapes: readonly CanvasShape[], node: CanvasShape, createId: (prefix?: string) => string) => MindMapBuild,
+    announcement: string,
+  ): boolean => {
+    const sel = selectedRef.current;
+    if (sel.size !== 1) return false;
+    const selectedId = [...sel][0];
+    const node = shapesRef.current.find(s => s.id === selectedId);
+    if (!node || node.locked || !isMindMapNode(node.type)) return false;
+    const built = build(shapesRef.current, node, uid);
+    commit(prev => [...prev, ...built.additions]);
+    selectNow(new Set([built.nodeId]));
+    const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn: () => void) => { fn(); };
+    raf(() => setEditingId(built.nodeId));
+    setAnnouncement(announcement);
+    return true;
+  }, [commit, selectNow, selectedRef, setAnnouncement, setEditingId, shapesRef]);
+  const addMindMapChild = React.useCallback(() => addMindMapNode(buildMindMapChild, '하위 가지 추가됨'), [addMindMapNode]);
+  const addMindMapSibling = React.useCallback(() => addMindMapNode(buildMindMapSibling, '같은 단계 추가됨'), [addMindMapNode]);
+
   const {
     onPointerDown,
     onResizeHandleDown,
@@ -731,6 +761,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     expandToGroups,
     toPage,
     createId: uid,
+    addMindMapChild,
+    addMindMapSibling,
     liveStrokeCanvasRef,
     activeDrawRef,
     pendingDrawsRef,
@@ -986,6 +1018,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
           onSaveImage={onSaveSelectionImage ? saveSelectionImage : undefined}
           savingImage={savingImage}
           onCopyImage={canCopyImage ? copySelectionImage : undefined}
+          addMindMapChild={addMindMapChild}
+          addMindMapSibling={addMindMapSibling}
           camera={camera}
           canvasSize={{ width: containerRef.current?.clientWidth ?? 380, height: containerRef.current?.clientHeight ?? 190 }}
           isDarkMode={isDarkMode}
