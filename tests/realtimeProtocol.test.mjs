@@ -98,3 +98,8 @@ test('changes are relayed as-is plus clientId', () => {
     baseRevision: 3,
   });
 });
+
+test('rejects a presence name longer than a device label', () => {
+  assert.equal(parseClientMessage(JSON.stringify({ type: 'presence', x: 1, y: 2, name: 'x'.repeat(41) })), null);
+  assert.equal(parseClientMessage(JSON.stringify({ type: 'presence', x: 1, y: 2, name: 'iPad' })).name, 'iPad');
+});

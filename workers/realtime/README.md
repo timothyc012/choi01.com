@@ -11,7 +11,7 @@ stores nothing durable.
   room via `BOARD_ROOM.idFromName(boardId)`.
 - Sockets hibernate; every accepted socket carries a small attachment with a
   random `clientId` and a display colour.
-- It forwards three kinds of JSON text frames (at most 256 KB, malformed or
+- It forwards two kinds of JSON text frames (at most 256 KB, malformed or
   oversize frames are dropped):
   - `{ type: 'presence', x, y, name? }` — rebroadcast to the other sockets as
     `{ type: 'presence', clientId, color, x, y, name? }`.
@@ -31,13 +31,15 @@ so `BoardRoom` is registered with `new_sqlite_classes` (SQLite backend) in
 
 ## Deploy order
 
-The Pages Function binding references this Worker by name, so deploy the Worker
-before the Pages site picks it up:
+The Pages site reaches this Worker through a Durable Object binding that names
+it (`script_name = "choi01-realtime"`). A binding to a Worker that was never
+deployed can make the Pages deploy fail, so the binding in the root
+`wrangler.toml` stays commented out until the Worker exists:
 
-1. `npx wrangler login`
+1. `npx wrangler login` (once per machine)
 2. `npm run deploy:realtime` (runs `wrangler deploy --config workers/realtime/wrangler.toml`)
-3. Push the branch so Cloudflare Pages deploys the `[[durable_objects.bindings]]`
-   entry and `functions/api/realtime/[id].ts`.
+3. Uncomment the `[[durable_objects.bindings]]` block in the root `wrangler.toml` and push.
 
-Until the Worker is deployed, `functions/api/realtime/[id].ts` returns 503
-`{ error: 'realtime not available' }` and the rest of the site keeps working.
+Until then, `functions/api/realtime/[id].ts` answers 503
+`{ error: 'realtime not available' }`, clients stay offline quietly, and the
+rest of the site keeps working.

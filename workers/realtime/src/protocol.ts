@@ -10,6 +10,9 @@ export const MAX_TEXT_BYTES = 256 * 1024;
 /** Per-message list cap; anything over it is rejected, not truncated. */
 export const MAX_LIST_ITEMS = 2000;
 
+/** A device label such as "iPad"; longer names are rejected. */
+export const MAX_NAME_LENGTH = 40;
+
 export interface PresenceMessage {
   type: 'presence';
   x: number | null;
@@ -62,7 +65,7 @@ function parsePresence(message: Record<string, unknown>): PresenceMessage | null
   const { x, y } = message;
   if (!finiteOrNull(x) || !finiteOrNull(y)) return null;
   const name = message.name;
-  if (name !== undefined && typeof name !== 'string') return null;
+  if (name !== undefined && (typeof name !== 'string' || name.length > MAX_NAME_LENGTH)) return null;
   return { type: 'presence', x, y, ...(name !== undefined ? { name } : {}) };
 }
 

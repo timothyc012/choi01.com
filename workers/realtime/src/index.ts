@@ -59,27 +59,29 @@ export class BoardRoom extends DurableObject {
     const parsed = parseClientMessage(message);
     if (!parsed) return;
     const sender = attachmentOf(ws);
-    const payload = JSON.stringify(outgoingFor(parsed, sender));
-    for (const peer of this.ctx.getWebSockets()) {
-      if (peer === ws) continue;
-      peer.send(payload);
-    }
+    this.broadcast(ws, JSON.stringify(outgoingFor(parsed, sender)));
   }
 
-  async webSocketClose(ws: WebSocket): Promise<void> {
+  async webSocketClose(ws: WebSocket, code: number, reason: string): Promise<void> {
     this.broadcastLeave(ws);
+    // Complete the closing handshake; the socket may already be closed.
+    try { ws.close(code === 1005 ? 1000 : code, reason); } catch { /* already closed */ }
   }
 
   async webSocketError(ws: WebSocket): Promise<void> {
     this.broadcastLeave(ws);
-    ws.close(1011, 'websocket error');
+    try { ws.close(1011, 'websocket error'); } catch { /* already closed */ }
   }
 
   private broadcastLeave(ws: WebSocket): void {
-    const payload = JSON.stringify({ type: 'leave', clientId: attachmentOf(ws).clientId });
+    this.broadcast(ws, JSON.stringify({ type: 'leave', clientId: attachmentOf(ws).clientId }));
+  }
+
+  /** Send to every socket but `from`. A peer that is closing must not stop the others. */
+  private broadcast(from: WebSocket, payload: string): void {
     for (const peer of this.ctx.getWebSockets()) {
-      if (peer === ws) continue;
-      peer.send(payload);
+      if (peer === from) continue;
+      try { peer.send(payload); } catch { /* closing peer: its close handler cleans up */ }
     }
   }
 }
