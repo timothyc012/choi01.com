@@ -43,7 +43,13 @@ interface UseCanvasImperativeHandleOptions {
     setEditingId: Dispatch<SetStateAction<string | null>>;
     setAnnouncement: Dispatch<SetStateAction<string>>;
     createId: (prefix?: string) => string;
+    /** Gesture state behind `isInteracting`; optional for older wiring. */
+    interactionRef?: RefObject<{
+        kind: string;
+    }>;
+    activeDrawRef?: RefObject<CanvasShape | null>;
+    pendingDrawsRef?: RefObject<CanvasShape[]>;
 }
-export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, createId, }: UseCanvasImperativeHandleOptions): void;
+export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, createId, interactionRef, activeDrawRef, pendingDrawsRef, }: UseCanvasImperativeHandleOptions): void;
 export {};
 //# sourceMappingURL=useCanvasImperativeHandle.d.ts.map

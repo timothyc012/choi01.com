@@ -8,6 +8,7 @@ import {
   type BoardClient,
   type BoardRef,
 } from './boardStorage';
+import { type BoardDraftStore, draftRestoreKind, draftRestoreMessage } from './boardDraft';
 
 export type BoardSaveStatus =
   | 'off'       // not logged in, or no backend configured
@@ -34,28 +35,40 @@ interface Options {
   readonly client: BoardClient | null;
   readonly userId: string | null;
   readonly canvasRef: RefObject<InfiniteCanvasHandle | null>;
-  /** Asked when both the guest canvas and the stored board have content. */
+  /** Asked when both the guest canvas and the stored board have content, and before restoring a draft. */
   readonly confirmReplace: (message: string) => boolean;
+  /** Local safety copy of unsaved edits; null where IndexedDB is unavailable. */
+  readonly draftStore?: BoardDraftStore | null;
 }
 
 const SAVE_DELAY_MS = 1500;
+/** How long to wait before retrying a save that met a stroke in progress. */
+const INTERACTION_RETRY_MS = 400;
+const DRAFT_DELAY_MS = 600;
 
 /**
  * Keeps the signed-in user's board in sync with the server.
  *
  * Edits are saved 1.5 s after the last change and immediately when the page is
- * hidden. Every save carries the last seen revision; when the server reports
- * that another device moved past it, nothing is overwritten and the caller is
- * asked to choose.
+ * hidden. A scheduled save that meets a stroke still under the pen waits for
+ * it, so saving never competes with writing. Every save carries the last seen
+ * revision; when the server reports that another device moved past it,
+ * nothing is overwritten and the caller is asked to choose. Unsaved edits
+ * also leave a local draft (see boardDraft.ts) that a later visit can restore.
  */
-export function useBoardPersistence({ client, userId, canvasRef, confirmReplace }: Options): BoardPersistence {
+export function useBoardPersistence({ client, userId, canvasRef, confirmReplace, draftStore = null }: Options): BoardPersistence {
   const [status, setStatus] = useState<BoardSaveStatus>('off');
   const [savedAt, setSavedAt] = useState<Date | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const boardRef = useRef<BoardRef | null>(null);
   const dirtyRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const draftTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const savingRef = useRef<Promise<void> | null>(null);
+  const userIdRef = useRef(userId);
+  userIdRef.current = userId;
+  const draftStoreRef = useRef(draftStore);
+  draftStoreRef.current = draftStore;
 
   const clearTimer = () => {
     if (timerRef.current !== null) {
@@ -64,11 +77,43 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace 
     }
   };
 
-  const save = useCallback(async () => {
+  const writeDraft = useCallback(() => {
+    const store = draftStoreRef.current;
+    const board = boardRef.current;
+    const owner = userIdRef.current;
+    const handle = canvasRef.current;
+    if (!store || !board || !owner || !handle || !dirtyRef.current) return;
+    void store.write({ userId: owner, boardId: board.id, baseRevision: board.revision, snapshot: handle.getSnapshot(), savedAt: Date.now() });
+  }, [canvasRef]);
+
+  const scheduleDraft = useCallback(() => {
+    if (!draftStoreRef.current) return;
+    if (draftTimerRef.current !== null) clearTimeout(draftTimerRef.current);
+    draftTimerRef.current = setTimeout(function tick() {
+      // Copying the board mid-stroke would compete with the pen; wait for it.
+      if (canvasRef.current?.isInteracting?.()) {
+        draftTimerRef.current = setTimeout(tick, INTERACTION_RETRY_MS);
+        return;
+      }
+      draftTimerRef.current = null;
+      writeDraft();
+    }, DRAFT_DELAY_MS);
+  }, [canvasRef, writeDraft]);
+
+  const save = useCallback(async (force = false) => {
     if (!client || !boardRef.current || !dirtyRef.current) return;
     if (savingRef.current) return savingRef.current;
     const handle = canvasRef.current;
     if (!handle) return;
+    if (!force && handle.isInteracting?.()) {
+      // A stroke is under the pen: try again shortly instead of snapshotting now.
+      clearTimer();
+      timerRef.current = setTimeout(() => {
+        timerRef.current = null;
+        void save();
+      }, INTERACTION_RETRY_MS);
+      return;
+    }
     const board = boardRef.current;
     dirtyRef.current = false;
     setStatus('saving');
@@ -80,6 +125,8 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace 
         setSavedAt(new Date());
         setErrorMessage(null);
         setStatus(dirtyRef.current ? 'dirty' : 'saved');
+        const owner = userIdRef.current;
+        if (!dirtyRef.current && owner) void draftStoreRef.current?.clear(owner);
       } catch (err) {
         dirtyRef.current = true;
         if (err instanceof BoardConflictError) {
@@ -105,12 +152,15 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace 
       timerRef.current = null;
       void save();
     }, SAVE_DELAY_MS);
-  }, [client, save]);
+    scheduleDraft();
+  }, [client, save, scheduleDraft]);
 
+  /** Save now, even mid-gesture: used when the page is about to go away. */
   const flush = useCallback(async () => {
     clearTimer();
-    await save();
-  }, [save]);
+    writeDraft();
+    await save(true);
+  }, [save, writeDraft]);
 
   // Login: fetch (or create) the board and put it on the canvas.
   useEffect(() => {
@@ -130,6 +180,21 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace 
         if (cancelled) return;
         const handle = canvasRef.current;
         boardRef.current = { id: board.id, revision: board.revision };
+        // Edits this device never got to the server come back first.
+        const store = draftStoreRef.current;
+        const draft = store ? await store.read(userId) : null;
+        if (cancelled) return;
+        const restore = draftRestoreKind(draft, board);
+        if (draft && restore !== 'none') {
+          if (handle && confirmReplace(draftRestoreMessage(restore, draft.savedAt))) {
+            handle.loadSnapshot(draft.snapshot);
+            dirtyRef.current = true;
+            setStatus('dirty');
+            await save(true);
+            return;
+          }
+          await store?.clear(userId);
+        }
         const guestHasContent = (handle?.getSnapshot().shapes.length ?? 0) > 0;
         const storedHasContent = board.snapshot.shapes.length > 0;
         if (guestHasContent && (!storedHasContent || !confirmReplace(
@@ -161,6 +226,8 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace 
       boardRef.current = { id: latest.id, revision: latest.revision };
       if (choice === 'reload') {
         canvasRef.current?.loadSnapshot(latest.snapshot);
+        // The local version was given up on purpose; do not offer it again.
+        await draftStoreRef.current?.clear(userId);
         dirtyRef.current = false;
         setSavedAt(new Date());
         setStatus('saved');
@@ -183,6 +250,8 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace 
       window.removeEventListener('pagehide', onHide);
       document.removeEventListener('visibilitychange', onHide);
       clearTimer();
+      if (draftTimerRef.current !== null) clearTimeout(draftTimerRef.current);
+      draftTimerRef.current = null;
     };
   }, [flush]);
 

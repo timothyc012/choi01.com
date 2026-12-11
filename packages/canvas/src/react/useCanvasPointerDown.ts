@@ -25,6 +25,9 @@ import {
 } from './canvasGeometry';
 import {
   type Camera,
+  type CanvasEraserSettings,
+  DEFAULT_ERASER_SETTINGS,
+  ERASER_RADII,
   ERASER_RADIUS,
   type Interaction,
   type PointerPosition,
@@ -54,6 +57,7 @@ interface PointerDownOptions {
   drawCustomColorRef: RefObject<string | undefined>;
   drawStrokeWidth: CanvasStrokeWidth;
   drawInkStyle: CanvasInkStyle;
+  eraserSettings?: CanvasEraserSettings;
   camera: Camera;
   shapes: CanvasShape[];
   selected: Set<string>;
@@ -105,6 +109,7 @@ export function useCanvasPointerDown({
   drawCustomColorRef,
   drawStrokeWidth,
   drawInkStyle,
+  eraserSettings,
   camera,
   shapes,
   selected,
@@ -305,6 +310,11 @@ export function useCanvasPointerDown({
         inkStyle: drawInkStyle,
         drawMode: activeTool === 'highlighter' ? 'highlighter' : 'pen',
         ...(parentNote ? { parentId: parentNote.id } : {}),
+        // Real stylus pressure shapes raw pen ink. Mouse, touch and the
+        // highlighter keep an even width, as does smoothed ink.
+        ...(e.pointerType === 'pen' && e.pressure > 0 && drawInkStyle === 'raw' && activeTool === 'draw'
+          ? { pressures: [Math.min(1, e.pressure)] }
+          : {}),
       };
       // The stroke stays out of React state until the pen lifts: every
       // sample would otherwise cost a full board re-render, which is what
@@ -337,8 +347,11 @@ export function useCanvasPointerDown({
     if (activeTool === 'eraser') {
       // Held down and dragged, so a stroke can be rubbed out progressively.
       beginHistory();
-      setShapes(prev => eraseAt(prev, p.x, p.y, ERASER_RADIUS, camera.z));
-      applyInteraction({ kind: 'erasing', lastX: p.x, lastY: p.y });
+      const settings = eraserSettings ?? DEFAULT_ERASER_SETTINGS;
+      const radius = ERASER_RADII[settings.size] ?? ERASER_RADIUS;
+      const options = { inkOnly: settings.inkOnly, wholeStroke: settings.wholeStroke };
+      setShapes(prev => eraseAt(prev, p.x, p.y, radius, camera.z, options));
+      applyInteraction({ kind: 'erasing', lastX: p.x, lastY: p.y, radius, ...options });
       return;
     }
 

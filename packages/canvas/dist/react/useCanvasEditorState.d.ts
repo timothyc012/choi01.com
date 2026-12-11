@@ -1,5 +1,5 @@
 import type { Dispatch, RefObject, SetStateAction } from 'react';
-import type { CanvasColorKey } from '../core/index.js';
+import type { CanvasColorKey, CanvasStrokeWidth } from '../core/index.js';
 import type { CanvasShape, CanvasTool } from './InfiniteCanvas';
 import type { SnapResult } from './canvasGeometry';
 import type { Camera, Interaction, PointerPosition } from './canvasPointerTypes';
@@ -12,6 +12,8 @@ interface EditorStateOptions {
     controlledShapes?: CanvasShape[];
     onShapesChange?: (updater: (prev: CanvasShape[]) => CanvasShape[]) => void;
     onDirty: () => void;
+    /** Width used when neither tool has a remembered width yet. */
+    defaultDrawStrokeWidth?: CanvasStrokeWidth;
 }
 export interface CanvasEditorState {
     containerRef: RefObject<HTMLDivElement | null>;
@@ -62,6 +64,9 @@ export interface CanvasEditorState {
     drawCustomColor: string | undefined;
     setDrawCustomColor: (color: string | undefined) => void;
     drawCustomColorRef: RefObject<string | undefined>;
+    /** Width of the active pen or highlighter; each tool remembers its own. */
+    drawStrokeWidth: CanvasStrokeWidth;
+    setDrawStrokeWidth: (width: CanvasStrokeWidth) => void;
     installedFontFamilies: readonly string[];
     pointers: RefObject<Map<number, PointerPosition>>;
     past: RefObject<CanvasShape[][]>;
@@ -90,6 +95,6 @@ export interface CanvasEditorState {
     commitDrawBatch: (strokes: readonly CanvasShape[]) => void;
 }
 /** Owns the mutable editor model, refs, history, and coordinate actions. */
-export declare function useCanvasEditorState({ boardIdentity, tool, activeColor: controlledActiveColor, defaultActiveColor, onActiveColorChange, controlledShapes, onShapesChange, onDirty, }: EditorStateOptions): CanvasEditorState;
+export declare function useCanvasEditorState({ boardIdentity, tool, activeColor: controlledActiveColor, defaultActiveColor, onActiveColorChange, controlledShapes, onShapesChange, onDirty, defaultDrawStrokeWidth, }: EditorStateOptions): CanvasEditorState;
 export {};
 //# sourceMappingURL=useCanvasEditorState.d.ts.map

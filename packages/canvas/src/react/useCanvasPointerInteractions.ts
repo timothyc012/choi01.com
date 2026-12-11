@@ -14,7 +14,7 @@ import {
 import { useCanvasPointerLifecycle } from './useCanvasPointerLifecycle';
 import { useCanvasDrawing } from './useCanvasDrawing';
 import { useCanvasNativeInput } from './useCanvasNativeInput';
-import type { Camera, Interaction, PointerPosition } from './canvasPointerTypes';
+import type { Camera, CanvasEraserSettings, Interaction, PointerPosition } from './canvasPointerTypes';
 
 export type { Interaction } from './canvasPointerTypes';
 
@@ -34,6 +34,7 @@ interface PointerInteractionOptions {
   drawCustomColorRef: RefObject<string | undefined>;
   drawStrokeWidth: CanvasStrokeWidth;
   drawInkStyle: CanvasInkStyle;
+  eraserSettings?: CanvasEraserSettings;
   objectSnapEnabled: boolean;
   camera: Camera;
   shapes: CanvasShape[];
@@ -85,6 +86,7 @@ export function useCanvasPointerInteractions({
   drawCustomColorRef,
   drawStrokeWidth,
   drawInkStyle,
+  eraserSettings,
   objectSnapEnabled,
   camera,
   shapes,
@@ -136,6 +138,7 @@ export function useCanvasPointerInteractions({
     drawCustomColorRef,
     drawStrokeWidth,
     drawInkStyle,
+    eraserSettings,
     camera,
     shapes,
     selected,

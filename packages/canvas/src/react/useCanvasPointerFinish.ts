@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import type { CanvasShape } from './InfiniteCanvas';
 import type { PointerLifecycleOptions } from './canvasPointerLifecycleTypes';
 import { centreOf, eraseAlongPath, pointInPolygon, rawBounds } from './canvasGeometry';
-import { DOUBLE_CLICK_DRIFT_PX, ERASER_RADIUS } from './canvasPointerTypes';
+import { DOUBLE_CLICK_DRIFT_PX } from './canvasPointerTypes';
 
 type PointerFinishOptions = Pick<PointerLifecycleOptions,
   | 'pointers'
@@ -89,8 +89,9 @@ export function useCanvasPointerFinish({
             prev,
             { x: interaction.lastX, y: interaction.lastY },
             release,
-            ERASER_RADIUS,
+            interaction.radius,
             cameraRef.current.z,
+            interaction,
           ));
         }
         setEraserPos(null);

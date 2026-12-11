@@ -51,6 +51,10 @@ interface UseCanvasImperativeHandleOptions {
   setEditingId: Dispatch<SetStateAction<string | null>>;
   setAnnouncement: Dispatch<SetStateAction<string>>;
   createId: (prefix?: string) => string;
+  /** Gesture state behind `isInteracting`; optional for older wiring. */
+  interactionRef?: RefObject<{ kind: string }>;
+  activeDrawRef?: RefObject<CanvasShape | null>;
+  pendingDrawsRef?: RefObject<CanvasShape[]>;
 }
 
 export function useCanvasImperativeHandle({
@@ -83,6 +87,9 @@ export function useCanvasImperativeHandle({
   setEditingId,
   setAnnouncement,
   createId,
+  interactionRef,
+  activeDrawRef,
+  pendingDrawsRef,
 }: UseCanvasImperativeHandleOptions): void {
   // --- Imperative API used by the toolbar -----------------------------------
   const addAtCentre = useCallback((shape: Omit<CanvasShape, 'id' | 'x' | 'y'> & { x?: number; y?: number }) => {
@@ -266,6 +273,9 @@ export function useCanvasImperativeHandle({
     exportSvgForSelection: buildSelectionSvg,
     exportPngForSelection: () => exportCanvasPng(buildSelectionSvg),
     getSnapshot: () => ({ version: 'canvas-v1', shapes: shapesRef.current, camera: cameraRef.current }),
+    isInteracting: () => (interactionRef?.current.kind ?? 'none') !== 'none'
+      || Boolean(activeDrawRef?.current)
+      || (pendingDrawsRef?.current.length ?? 0) > 0,
     loadSnapshot: snapshot => loadCanvasSnapshot(snapshot, {
       controlled,
       past,

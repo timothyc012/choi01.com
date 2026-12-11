@@ -2,7 +2,7 @@ import type { Dispatch, PointerEvent as ReactPointerEvent, RefObject, SetStateAc
 import type { CanvasColorKey, CanvasInkStyle, CanvasShapeType, CanvasStrokeWidth } from '../core/index.js';
 import type { CanvasShape, CanvasTool } from './InfiniteCanvas';
 import type { CanvasDrawingHandlers } from './useCanvasDrawing';
-import { type Camera, type Interaction, type PointerPosition } from './canvasPointerTypes';
+import { type Camera, type CanvasEraserSettings, type Interaction, type PointerPosition } from './canvasPointerTypes';
 interface PointerDownOptions {
     drawing: CanvasDrawingHandlers;
     containerRef: RefObject<HTMLDivElement | null>;
@@ -20,6 +20,7 @@ interface PointerDownOptions {
     drawCustomColorRef: RefObject<string | undefined>;
     drawStrokeWidth: CanvasStrokeWidth;
     drawInkStyle: CanvasInkStyle;
+    eraserSettings?: CanvasEraserSettings;
     camera: Camera;
     shapes: CanvasShape[];
     selected: Set<string>;
@@ -55,6 +56,6 @@ export interface PointerDownHandlers {
     onOrthogonalSegmentHandleDown: (event: ReactPointerEvent, shape: CanvasShape, segmentIndex: number) => void;
     onArrowEndpointDown: (event: ReactPointerEvent, shape: CanvasShape, endpoint: 'start' | 'end') => void;
 }
-export declare function useCanvasPointerDown({ drawing, containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, camera, shapes, selected, isSpaceDown, textualTypes, setShapes, setEditingId, applyInteraction, selectNow, beginHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, setIsPenMode, }: PointerDownOptions): PointerDownHandlers;
+export declare function useCanvasPointerDown({ drawing, containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, eraserSettings, camera, shapes, selected, isSpaceDown, textualTypes, setShapes, setEditingId, applyInteraction, selectNow, beginHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, setIsPenMode, }: PointerDownOptions): PointerDownHandlers;
 export {};
 //# sourceMappingURL=useCanvasPointerDown.d.ts.map

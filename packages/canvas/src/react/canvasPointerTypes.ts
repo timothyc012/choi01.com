@@ -26,11 +26,25 @@ export type Interaction =
   | { kind: 'bend'; id: string }
   | { kind: 'orthogonal-segment'; id: string; segmentIndex: number }
   | { kind: 'arrow-endpoint'; id: string; endpoint: 'start' | 'end'; hoverId: string | null }
-  | { kind: 'erasing'; lastX: number; lastY: number };
+  | { kind: 'erasing'; lastX: number; lastY: number; radius: number; inkOnly: boolean; wholeStroke: boolean };
 
 export const MIN_ZOOM = 0.1;
 export const MAX_ZOOM = 4;
 export const ERASER_RADIUS = 14;
+
+export type CanvasEraserSize = 'small' | 'medium' | 'large';
+/** Screen-pixel radius for each eraser size; medium is the historical 14px. */
+export const ERASER_RADII: Readonly<Record<CanvasEraserSize, number>> = { small: 7, medium: ERASER_RADIUS, large: 28 };
+
+export interface CanvasEraserSettings {
+  readonly size: CanvasEraserSize;
+  /** Leave notes, shapes and images alone; only ink is rubbed out. */
+  readonly inkOnly: boolean;
+  /** Remove a touched stroke entirely instead of cutting the touched part. */
+  readonly wholeStroke: boolean;
+}
+
+export const DEFAULT_ERASER_SETTINGS: CanvasEraserSettings = { size: 'medium', inkOnly: true, wholeStroke: false };
 /** Screen-space drift tolerated between the two presses of a double-click. */
 export const DOUBLE_CLICK_DRIFT_PX = 4;
 export const CONNECTABLE: CanvasShapeType[] = ['note', 'card', 'rect', 'ellipse', 'text', 'image', 'triangle', 'diamond', 'hexagon', 'star', 'frame'];

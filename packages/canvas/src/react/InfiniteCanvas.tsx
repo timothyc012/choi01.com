@@ -59,6 +59,7 @@ import { useCanvasRuntimeInteractions } from './useCanvasRuntimeInteractions';
 import { getCanvasRenderConfig } from './canvasRenderConfig';
 import { paintLiveStrokes, prepareLiveStrokeCanvas } from './liveStrokeCanvas';
 import { CanvasMinimap } from './CanvasMinimap';
+import { ERASER_RADII } from './canvasPointerTypes';
 import {
   boundsVisible,
   cameraCentering,
@@ -88,9 +89,10 @@ export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
 export type CanvasTool = CoreCanvasTool | 'highlighter';
 
 type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape
-  ? Omit<Shape, 'id' | 'points' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
+  ? Omit<Shape, 'id' | 'points' | 'pressures' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
       id: string;
       points?: [number, number][];
+      pressures?: number[];
       fromId?: string;
       toId?: string;
       bend?: number;
@@ -218,6 +220,12 @@ export interface InfiniteCanvasHandle {
   exportPngForSelection: () => Promise<Blob | null>;
   getSnapshot: () => CanvasSnapshot;
   loadSnapshot: (snapshot: unknown) => void;
+  /**
+   * True while a gesture is in flight (a stroke under the pen, an erase, a
+   * drag) or finished ink has not reached the document yet. Hosts can defer
+   * autosave until it is false, so saving never competes with writing.
+   */
+  isInteracting: () => boolean;
 }
 
 interface InfiniteCanvasProps extends CanvasPreferenceOptions {
@@ -228,7 +236,10 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
   activeColor?: CanvasColorKey;
   defaultActiveColor?: CanvasColorKey;
   onActiveColorChange?: (color: CanvasColorKey) => void;
+  /** Seeds a tool that has no remembered width; later changes apply to the active tool. */
   drawStrokeWidth?: CanvasStrokeWidth;
+  /** Reports the active pen/highlighter width whenever it changes (palette, tool switch). */
+  onDrawStrokeWidthChange?: (width: CanvasStrokeWidth) => void;
   onToolChange: (tool: CanvasTool) => void;
   onDirty: () => void;
   onZoomChange?: (zoom: number) => void;
@@ -269,19 +280,20 @@ function uid(prefix = 's'): string {
 }
 
 export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasProps>(function InfiniteCanvas(
-  { boardIdentity = 'standalone', isDarkMode, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, drawStrokeWidth: propDrawStrokeWidth = 4, onToolChange, onDirty, onZoomChange, onSelectionChange,
+  { boardIdentity = 'standalone', isDarkMode, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, drawStrokeWidth: propDrawStrokeWidth, onDrawStrokeWidthChange, onToolChange, onDirty, onZoomChange, onSelectionChange,
     shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting,
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange, objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
     showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange }, ref
 ) {
-  const { drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, selectInkStyle, selectObjectSnap, selectMinimap } = useCanvasPreferences({
+  const {
+    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, eraserSettings,
+    selectInkStyle, selectObjectSnap, selectMinimap, selectEraserSettings,
+  } = useCanvasPreferences({
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange,
     objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
     showGrid: propShowGrid, onShowGridChange,
     showMinimap: propShowMinimap, onShowMinimapChange,
   });
-  const [drawStrokeWidth, setDrawStrokeWidth] = React.useState<CanvasStrokeWidth>(propDrawStrokeWidth);
-  React.useEffect(() => setDrawStrokeWidth(propDrawStrokeWidth), [propDrawStrokeWidth]);
   const {
     containerRef,
     editorRef,
@@ -324,6 +336,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     drawCustomColorRef,
     drawCustomColor,
     setDrawCustomColor,
+    drawStrokeWidth,
+    setDrawStrokeWidth,
     installedFontFamilies,
     pointers,
     past,
@@ -344,7 +358,22 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     pendingDrawsRef,
     queuedDrawIdsRef,
     commitDrawBatch,
-  } = useCanvasEditorState({ boardIdentity, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, controlledShapes, onShapesChange, onDirty });
+  } = useCanvasEditorState({
+    boardIdentity, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, controlledShapes, onShapesChange, onDirty,
+    defaultDrawStrokeWidth: propDrawStrokeWidth,
+  });
+  // The prop seeds a tool with no remembered width; a later change from the
+  // host applies to the active tool. The first render must not overwrite the
+  // remembered width with the prop's default.
+  const lastPropWidth = React.useRef(propDrawStrokeWidth);
+  React.useEffect(() => {
+    if (propDrawStrokeWidth === undefined || lastPropWidth.current === propDrawStrokeWidth) return;
+    lastPropWidth.current = propDrawStrokeWidth;
+    setDrawStrokeWidth(propDrawStrokeWidth);
+  }, [propDrawStrokeWidth, setDrawStrokeWidth]);
+  const onDrawStrokeWidthChangeRef = React.useRef(onDrawStrokeWidthChange);
+  onDrawStrokeWidthChangeRef.current = onDrawStrokeWidthChange;
+  React.useEffect(() => { onDrawStrokeWidthChangeRef.current?.(drawStrokeWidth); }, [drawStrokeWidth]);
   const clipboardRef = React.useRef<CanvasShape[] | null>(null);
 
   // --- Find bar, tab navigation, view keys, minimap ------------------------
@@ -615,6 +644,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     setActiveColor,
     drawStrokeWidth,
     drawInkStyle,
+    eraserSettings,
     objectSnapEnabled,
     setSelectedStrokeWidth,
     camera,
@@ -836,6 +866,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         camera={camera}
         interaction={interaction}
         eraserPos={eraserPos}
+        eraserRadius={ERASER_RADII[eraserSettings.size]}
         guides={objectSnapEnabled ? guides : []}
         marquee={marquee}
         lasso={lasso}
@@ -930,6 +961,9 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         isDarkMode={isDarkMode}
         onSelectColor={selectPenColor}
         onSelectStrokeWidth={selectPenStrokeWidth}
+        onSelectTool={onToolChange}
+        eraserSettings={eraserSettings}
+        onSelectEraserSettings={selectEraserSettings}
       />
 
       {findOpen && (

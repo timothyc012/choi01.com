@@ -93,6 +93,12 @@ export interface CanvasDrawShape extends CanvasShapeBase {
     readonly drawMode?: CanvasDrawMode;
     /** Omitted on legacy strokes, which retain their smoothed appearance. */
     readonly inkStyle?: CanvasInkStyle;
+    /**
+     * Stylus pressure per point (0–1), parallel to `points`. Recorded only for
+     * raw pen ink drawn with a pressure-sensitive pen; absent everywhere else,
+     * and ignored by older readers, which keep drawing the stroke at even width.
+     */
+    readonly pressures?: readonly number[];
 }
 export interface CanvasImageShape extends CanvasShapeBase {
     readonly type: 'image';

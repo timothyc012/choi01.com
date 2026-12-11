@@ -93,10 +93,24 @@ export type Interaction = {
     kind: 'erasing';
     lastX: number;
     lastY: number;
+    radius: number;
+    inkOnly: boolean;
+    wholeStroke: boolean;
 };
 export declare const MIN_ZOOM = 0.1;
 export declare const MAX_ZOOM = 4;
 export declare const ERASER_RADIUS = 14;
+export type CanvasEraserSize = 'small' | 'medium' | 'large';
+/** Screen-pixel radius for each eraser size; medium is the historical 14px. */
+export declare const ERASER_RADII: Readonly<Record<CanvasEraserSize, number>>;
+export interface CanvasEraserSettings {
+    readonly size: CanvasEraserSize;
+    /** Leave notes, shapes and images alone; only ink is rubbed out. */
+    readonly inkOnly: boolean;
+    /** Remove a touched stroke entirely instead of cutting the touched part. */
+    readonly wholeStroke: boolean;
+}
+export declare const DEFAULT_ERASER_SETTINGS: CanvasEraserSettings;
 /** Screen-space drift tolerated between the two presses of a double-click. */
 export declare const DOUBLE_CLICK_DRIFT_PX = 4;
 export declare const CONNECTABLE: CanvasShapeType[];

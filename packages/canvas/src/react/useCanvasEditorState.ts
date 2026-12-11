@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
-import type { CanvasColorKey } from '../core/index.ts';
+import type { CanvasColorKey, CanvasStrokeWidth } from '../core/index.ts';
 import type { CanvasShape, CanvasTool } from './InfiniteCanvas';
+import { readPenMemory, savePenMemory } from './canvasPenMemory';
 import { sanitizeShapeForCanvas } from './canvasShapeStyle';
 import type { SnapResult } from './canvasGeometry';
 import {
@@ -20,6 +21,8 @@ interface EditorStateOptions {
   controlledShapes?: CanvasShape[];
   onShapesChange?: (updater: (prev: CanvasShape[]) => CanvasShape[]) => void;
   onDirty: () => void;
+  /** Width used when neither tool has a remembered width yet. */
+  defaultDrawStrokeWidth?: CanvasStrokeWidth;
 }
 
 export interface CanvasEditorState {
@@ -65,6 +68,9 @@ export interface CanvasEditorState {
   drawCustomColor: string | undefined;
   setDrawCustomColor: (color: string | undefined) => void;
   drawCustomColorRef: RefObject<string | undefined>;
+  /** Width of the active pen or highlighter; each tool remembers its own. */
+  drawStrokeWidth: CanvasStrokeWidth;
+  setDrawStrokeWidth: (width: CanvasStrokeWidth) => void;
   installedFontFamilies: readonly string[];
   pointers: RefObject<Map<number, PointerPosition>>;
   past: RefObject<CanvasShape[][]>;
@@ -97,6 +103,7 @@ export function useCanvasEditorState({
   controlledShapes,
   onShapesChange,
   onDirty,
+  defaultDrawStrokeWidth,
 }: EditorStateOptions): CanvasEditorState {
   const containerRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<HTMLDivElement | null>(null);
@@ -180,16 +187,35 @@ export function useCanvasEditorState({
     if (active && typeof window !== 'undefined') window.getSelection()?.removeAllRanges();
     setPenModeState(active);
   }, []);
-  // Pen and highlighter keep their own colours, separate from the note/shape
-  // colour: a black pen and a yellow highlighter are the expected defaults,
-  // while notes still default to the sky-blue sticky.
-  const [penColor, setPenColor] = useState<CanvasColorKey>('ink');
-  const [highlighterColor, setHighlighterColor] = useState<CanvasColorKey>('yellow');
+  // Pen and highlighter keep their own colours and widths, separate from the
+  // note/shape colour: a black pen and a yellow highlighter are the expected
+  // defaults, while notes still default to the sky-blue sticky. Each tool's
+  // choice is remembered across reloads (see canvasPenMemory).
+  const [penMemory] = useState(() => readPenMemory(defaultDrawStrokeWidth));
+  const [penColor, setPenColor] = useState<CanvasColorKey>(penMemory.pen.color);
+  const [highlighterColor, setHighlighterColor] = useState<CanvasColorKey>(penMemory.highlighter.color);
   const drawColor = tool === 'highlighter' ? highlighterColor : penColor;
   const drawColorRef = useRef(drawColor);
   drawColorRef.current = drawColor;
-  const [penCustomColor, setPenCustomColor] = useState<string | undefined>(undefined);
-  const [highlighterCustomColor, setHighlighterCustomColor] = useState<string | undefined>(undefined);
+  const [penCustomColor, setPenCustomColor] = useState<string | undefined>(penMemory.pen.customColor);
+  const [highlighterCustomColor, setHighlighterCustomColor] = useState<string | undefined>(penMemory.highlighter.customColor);
+  const [penStrokeWidth, setPenStrokeWidth] = useState<CanvasStrokeWidth>(penMemory.pen.strokeWidth);
+  const [highlighterStrokeWidth, setHighlighterStrokeWidth] = useState<CanvasStrokeWidth>(penMemory.highlighter.strokeWidth);
+  const drawStrokeWidth = tool === 'highlighter' ? highlighterStrokeWidth : penStrokeWidth;
+  const setDrawStrokeWidth = useCallback((width: CanvasStrokeWidth) => {
+    if (toolRef.current === 'highlighter') setHighlighterStrokeWidth(width);
+    else setPenStrokeWidth(width);
+  }, []);
+  useEffect(() => {
+    savePenMemory({
+      pen: { color: penColor, ...(penCustomColor ? { customColor: penCustomColor } : {}), strokeWidth: penStrokeWidth },
+      highlighter: {
+        color: highlighterColor,
+        ...(highlighterCustomColor ? { customColor: highlighterCustomColor } : {}),
+        strokeWidth: highlighterStrokeWidth,
+      },
+    });
+  }, [penColor, penCustomColor, penStrokeWidth, highlighterColor, highlighterCustomColor, highlighterStrokeWidth]);
   const drawCustomColor = tool === 'highlighter' ? highlighterCustomColor : penCustomColor;
   const drawCustomColorRef = useRef(drawCustomColor);
   drawCustomColorRef.current = drawCustomColor;
@@ -376,7 +402,8 @@ export function useCanvasEditorState({
     editingIdRef, interaction, interactionRef, applyInteraction, isSpaceDown, setIsSpaceDown,
     guides, setGuides, announcement, setAnnouncement, showInspectorPalette, setShowInspectorPalette,
     eraserPos, setEraserPos, isPenMode, setIsPenMode, penModeRef,
-    activeColor, setActiveColor, activeColorRef, drawColor, setDrawColor, drawColorRef, drawCustomColor, setDrawCustomColor, drawCustomColorRef, installedFontFamilies,
+    activeColor, setActiveColor, activeColorRef, drawColor, setDrawColor, drawColorRef, drawCustomColor, setDrawCustomColor, drawCustomColorRef,
+    drawStrokeWidth, setDrawStrokeWidth, installedFontFamilies,
     pointers, past, future, selectNow, commit, deleteSelection, beginHistory, endHistory, cancelHistory,
     toPage, viewportCentre, expandToGroups, toolRef, shapesRef,
     liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch,
