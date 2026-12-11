@@ -263,6 +263,12 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
    * When set, the floating bar offers "글자로 변환" for ink-only selections.
    */
   onRecognizeHandwriting?: (image: Blob) => Promise<string>;
+  /**
+   * When set, the floating bar offers "이미지로 저장": the selection is
+   * rendered to a PNG and handed over, for the host to share (e.g. to the
+   * iPad Photos app) or download.
+   */
+  onSaveSelectionImage?: (image: Blob) => void | Promise<void>;
 }
 
 /** Where recognized text replaces ink: the ink's box, at least one text line tall. */
@@ -281,7 +287,7 @@ function uid(prefix = 's'): string {
 
 export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasProps>(function InfiniteCanvas(
   { boardIdentity = 'standalone', isDarkMode, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, drawStrokeWidth: propDrawStrokeWidth, onDrawStrokeWidthChange, onToolChange, onDirty, onZoomChange, onSelectionChange,
-    shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting,
+    shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting, onSaveSelectionImage,
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange, objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
     showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange }, ref
 ) {
@@ -617,6 +623,48 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     }
   }, [commit, onRecognizeHandwriting, recognizingInk, selectNow, selectedRef, setAnnouncement, shapesRef]);
 
+  const [savingImage, setSavingImage] = React.useState(false);
+  /** Selection → PNG → host (which shares it to Photos or downloads it). */
+  const saveSelectionImage = React.useCallback(async () => {
+    if (!onSaveSelectionImage || savingImage) return;
+    const ids = new Set(selectedRef.current);
+    if (ids.size === 0) return;
+    setSavingImage(true);
+    setAnnouncement('이미지 만드는 중…');
+    try {
+      const png = await exportCanvasPng(() => buildSelectionCanvasSvg(shapesRef.current, ids, false));
+      if (!png) { setAnnouncement('이미지를 만들지 못했습니다'); return; }
+      await onSaveSelectionImage(png);
+      setAnnouncement('이미지로 저장했습니다');
+    } catch {
+      setAnnouncement('이미지를 저장하지 못했습니다');
+    } finally {
+      setSavingImage(false);
+    }
+  }, [onSaveSelectionImage, savingImage, selectedRef, setAnnouncement, shapesRef]);
+
+  /**
+   * Selection → PNG on the clipboard. Safari only allows a clipboard write
+   * inside the tap itself, so the item is created synchronously with a
+   * promise for the PNG that is still being rendered.
+   */
+  const canCopyImage = typeof navigator !== 'undefined'
+    && typeof navigator.clipboard?.write === 'function'
+    && typeof ClipboardItem !== 'undefined';
+  const copySelectionImage = React.useCallback(() => {
+    const ids = new Set(selectedRef.current);
+    if (ids.size === 0) return;
+    const png = exportCanvasPng(() => buildSelectionCanvasSvg(shapesRef.current, ids, false))
+      .then(blob => {
+        if (!blob) throw new Error('No image');
+        return blob;
+      });
+    setAnnouncement('이미지 복사 중…');
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
+      .then(() => setAnnouncement('이미지를 클립보드에 복사했습니다'))
+      .catch(() => setAnnouncement('이미지를 복사하지 못했습니다'));
+  }, [selectedRef, setAnnouncement, shapesRef]);
+
   const {
     onPointerDown,
     onResizeHandleDown,
@@ -935,6 +983,9 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
           selectionActions={selectionActions}
           onConvertInk={onRecognizeHandwriting ? convertSelectedInk : undefined}
           convertingInk={recognizingInk}
+          onSaveImage={onSaveSelectionImage ? saveSelectionImage : undefined}
+          savingImage={savingImage}
+          onCopyImage={canCopyImage ? copySelectionImage : undefined}
           camera={camera}
           canvasSize={{ width: containerRef.current?.clientWidth ?? 380, height: containerRef.current?.clientHeight ?? 190 }}
           isDarkMode={isDarkMode}

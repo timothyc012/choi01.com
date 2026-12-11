@@ -30,6 +30,18 @@ after(async () => {
   }
 });
 
+it('offers 이미지로 저장 on a selection, because the page can share or download images', async () => {
+  const notice = [...container.querySelectorAll('button')].find(button => button.textContent?.trim() === '알겠어요');
+  if (notice) await act(async () => { notice.click(); });
+  const sticky = container.querySelector('.gc-toolbar button[aria-label="메모지"]');
+  await act(async () => { sticky.click(); });
+  const swatch = container.querySelector('.gc-sticky-swatch');
+  await act(async () => { swatch.click(); });
+  const bar = container.querySelector('[data-canvas-floating-bar]');
+  assert.ok(bar, 'the new note is selected and the bar shows');
+  assert.ok(bar.querySelector('button[aria-label="이미지로 저장"]'), 'the save-image button is there');
+});
+
 const stage = () => container.querySelector('.gc-stage');
 const pane = () => container.querySelector('[data-gc-doc-pane]');
 

@@ -155,6 +155,12 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
      * When set, the floating bar offers "글자로 변환" for ink-only selections.
      */
     onRecognizeHandwriting?: (image: Blob) => Promise<string>;
+    /**
+     * When set, the floating bar offers "이미지로 저장": the selection is
+     * rendered to a PNG and handed over, for the host to share (e.g. to the
+     * iPad Photos app) or download.
+     */
+    onSaveSelectionImage?: (image: Blob) => void | Promise<void>;
 }
 /** Where recognized text replaces ink: the ink's box, at least one text line tall. */
 export declare function inkTextBox(ink: readonly CanvasShape[], text: string): {

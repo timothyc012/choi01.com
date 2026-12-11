@@ -52,6 +52,32 @@ function downloadBlob(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
+type ShareOutcome = 'shared' | 'cancelled' | 'downloaded' | 'needs-tap';
+
+/**
+ * Hand an image to the iPad share sheet ("이미지 저장" puts it in Photos);
+ * browsers without file sharing download it instead. Safari refuses a share
+ * that starts too long after the tap (NotAllowedError): the caller then
+ * offers one more tap.
+ */
+async function shareOrDownloadImage(file: File): Promise<ShareOutcome> {
+  const canShareFiles = typeof navigator.share === 'function'
+    && typeof navigator.canShare === 'function'
+    && navigator.canShare({ files: [file] });
+  if (canShareFiles) {
+    try {
+      await navigator.share({ files: [file] });
+      return 'shared';
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled';
+      if (error instanceof DOMException && error.name === 'NotAllowedError') return 'needs-tap';
+      throw error;
+    }
+  }
+  downloadBlob(file, file.name);
+  return 'downloaded';
+}
+
 function exportStamp(): string {
   const d = new Date();
   const pad = (n: number) => String(n).padStart(2, '0');
@@ -87,6 +113,13 @@ function saveStatusLabel(persistence: BoardPersistence): { text: string; tone: '
 export const GuestCanvasPage: React.FC = () => {
   const canvasRef = useRef<InfiniteCanvasHandle>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
+
+  // Selection → image. A share Safari refused (too long after the tap) waits here for one more tap.
+  const [pendingImage, setPendingImage] = useState<File | null>(null);
+  const saveSelectionImage = useCallback(async (image: Blob) => {
+    const file = new File([image], `canvas-${exportStamp()}.png`, { type: 'image/png' });
+    if (await shareOrDownloadImage(file) === 'needs-tap') setPendingImage(file);
+  }, []);
 
   // Split view: a PDF or image read beside the canvas. The file stays on this
   // device and is not saved with the board; the split ratio is remembered.
@@ -344,6 +377,21 @@ export const GuestCanvasPage: React.FC = () => {
   return (
     <div className={`gc-root${isDarkMode ? ' dark' : ''}`}>
       {auth.notice && <div className="gc-auth-notice" role="alert">{auth.notice}</div>}
+      {pendingImage && (
+        <div className="gc-auth-notice" role="status">
+          이미지가 준비됐습니다.{' '}
+          <button
+            type="button"
+            className="gc-button gc-button-primary"
+            onClick={() => {
+              const file = pendingImage;
+              setPendingImage(null);
+              void shareOrDownloadImage(file);
+            }}
+          >사진에 저장</button>{' '}
+          <button type="button" className="gc-button" aria-label="알림 닫기" onClick={() => setPendingImage(null)}>×</button>
+        </div>
+      )}
       {ocrNotice && !auth.notice && (
         <div className="gc-auth-notice" role="status">
           {ocrNotice}{' '}
@@ -393,6 +441,7 @@ export const GuestCanvasPage: React.FC = () => {
             onSelectionChange={handleSelectionChange}
             renderDiagram={renderDiagram}
             onRecognizeHandwriting={recognizeInk}
+            onSaveSelectionImage={saveSelectionImage}
           />
         </div>
 
