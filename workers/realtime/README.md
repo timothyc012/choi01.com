@@ -1,0 +1,53 @@
+# choi01-realtime
+
+A separate Cloudflare Worker that relays WebSocket messages between the
+devices of a single board owner, so a write on the iPad appears on the PC in
+real time. Persistence stays in D1 through the existing save API; this Worker
+stores nothing durable.
+
+## What it does
+
+- `BoardRoom` is a **SQLite-backed** Durable Object. Each owner's board maps to
+  one room via `BOARD_ROOM.idFromName(ownerEmail + NUL + boardId)`.
+- The Pages Function (`functions/api/realtime/[id].ts`) admits a socket only
+  after it checks the request's `Origin` (this site only), the Access login and
+  that the caller owns the board. It forwards a fresh request with no cookies,
+  carrying only `Upgrade` and `X-Realtime-Expires` (12 hours ahead).
+- Sockets hibernate. Each carries an attachment: a random `clientId`, a colour
+  and the expiry. After expiry the next message closes the socket (4001) and the
+  client reconnects through the Function, which re-checks everything.
+- Limits, because the free-plan quota is shared by the whole account: at most
+  16 sockets per room and 60 messages per second per socket (over that closes
+  with 1008); frames over 256 KB are dropped.
+- Client frames (JSON text only; anything malformed is dropped):
+  - `{ type: 'presence', x, y, name? }`: rebroadcast to the others as
+    `{ type: 'presence', clientId, color, x, y, name? }`. `name` is at most 40
+    characters.
+  - `{ type: 'changes', upserts, removes, baseRevision? }`: rebroadcast to the
+    others as-is plus `clientId`; `upserts` and `removes` are each capped at
+    2000. Clients must validate upserts before applying them.
+- Server frames: `welcome` (to the newcomer, with the current peers), `join`
+  (to the others when a device arrives) and `leave` (when one goes; clients
+  should treat a repeated `leave` as harmless).
+- The default `fetch` returns 404: the Worker is reached only through the
+  Pages binding.
+## Free plan
+
+The key-value Durable Object backend is not available on the Workers Free plan,
+so `BoardRoom` is registered with `new_sqlite_classes` (SQLite backend) in
+`wrangler.toml`. No paid product is used.
+
+## Deploy order
+
+The Pages site reaches this Worker through a Durable Object binding that names
+it (`script_name = "choi01-realtime"`). A binding to a Worker that was never
+deployed can make the Pages deploy fail, so the binding in the root
+`wrangler.toml` stays commented out until the Worker exists:
+
+1. `npx wrangler login` (once per machine)
+2. `npm run deploy:realtime` (runs `wrangler deploy --config workers/realtime/wrangler.toml`)
+3. Uncomment the `[[durable_objects.bindings]]` block in the root `wrangler.toml` and push.
+
+Until then, `functions/api/realtime/[id].ts` answers 503
+`{ error: 'realtime not available' }`, clients stay offline quietly, and the
+rest of the site keeps working.
