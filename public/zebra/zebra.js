@@ -51,42 +51,79 @@
     speechSynthesis.onvoiceschanged = pickVoice;
   }
 
-  function speak(text, opts = {}) {
+  // Pre-recorded audio first (Safari-safe); speechSynthesis is the fallback.
+  // Filenames mirror scripts/gen-zebra-audio.mjs — keep speakKey() in sync.
+  function speakKey(s) {
+    return s
+      .toLowerCase()
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+  }
+  const audioCache = {};
+
+  // speak(displayText, opts) — finds audio/<prefix>key.mp3, plays it; falls back to TTS.
+  function speakSound(keyText, speakText, prefix, opts = {}) {
+    const key = (prefix || "w_") + speakKey(keyText);
+    let a = audioCache[key];
+    if (!a) {
+      a = new Audio(`./audio/${key}.mp3`);
+      a.preload = "auto";
+      audioCache[key] = a;
+      a.dataset.failed = "0";
+      a.addEventListener("error", () => { a.dataset.failed = "1"; });
+    }
+    if (a.dataset.failed === "1") return ttsSpeak(speakText, opts);
+    return new Promise((resolve) => {
+      a.onended = () => resolve();
+      a.onerror = () => { a.dataset.failed = "1"; ttsSpeak(speakText, opts).then(resolve); };
+      // clone so a slow first load doesn't block replays of the same key
+      a.currentTime = 0;
+      const p = a.play();
+      if (p && p.catch) p.catch(() => ttsSpeak(speakText, opts).then(resolve));
+    });
+  }
+
+  function ttsSpeak(text, opts = {}) {
     if (!("speechSynthesis" in window)) {
       speechStatus.textContent = "이 브라우저는 음성 읽기를 지원하지 않습니다.";
       return Promise.resolve();
     }
     return new Promise((resolve) => {
-      // Lazy voice pick for mobile browsers that populate voices after first touch.
       if (!germanVoice) pickVoice();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "de-DE";
       if (germanVoice) u.voice = germanVoice;
       u.rate = opts.rate ?? 0.85;
       u.pitch = opts.pitch ?? 1.05;
-      u.onstart = () => { speechStatus.textContent = `음성 재생 중: ${text}`; };
-      u.onend = () => {
-        speechStatus.textContent = "음성 재생 완료";
-        resolve();
-      };
-      u.onerror = (event) => {
-        const reason = event.error ? ` (${event.error})` : "";
-        speechStatus.textContent = `음성 재생 실패${reason}`;
-        resolve();
-      };
+      u.onend = () => resolve();
+      u.onerror = () => resolve();
       try {
-        // resume() first: mobile browsers park the engine in `paused` after
-        // idle; without resume() queued utterances stay silent. WebKit also
-        // drops the utterance after a bare cancel(), so never cancel here.
         if (speechSynthesis.paused) speechSynthesis.resume();
         speechSynthesis.speak(u);
-      } catch {
-        speechStatus.textContent = "음성 재생 요청에 실패했습니다.";
-        resolve();
-      }
+      } catch { resolve(); }
     });
   }
 
+  function speak(text, opts = {}) {
+    speechStatus.textContent = `🔊 ${text}`;
+    return speakSound(text, text, "w_", opts);
+  }
+
+  function speakSyllable(syl, opts = {}) {
+    speechStatus.textContent = `🔊 ${syl}`;
+    return speakSound(syl, syl, "s_", opts);
+  }
+
+  function speakSentence(text, opts = {}) {
+    speechStatus.textContent = `🔊 ${text}`;
+    return speakSound(text, text, "sent_", opts);
+  }
+
+  function speakLetter(letterObj) {
+    speechStatus.textContent = `🔊 ${letterObj.letter} — ${letterObj.word}`;
+    return speakSound(letterObj.letter, letterObj.sound, "letter_");
+  }
 
   // ---------- Tabs ----------
   document.querySelectorAll(".tab").forEach((tab) => {
@@ -100,6 +137,28 @@
       document.getElementById("view-" + tab.dataset.view).classList.add("active");
     });
   });
+  // ---------- Vowel marking (Zebra-Stil: 모음 하이라이트) ----------
+  // Digraphs count as one vowel unit; each gets the .vowel class.
+  const VOWEL_DIGRAPHS = ["au", "ei", "eu", "ie", "äu"];
+  const VOWELS = /[aeiouyäöü]/i;
+  function markVowels(text) {
+    const low = text.toLowerCase();
+    let out = "";
+    for (let i = 0; i < text.length;) {
+      const digraph = VOWEL_DIGRAPHS.find((d) => low.startsWith(d, i));
+      if (digraph) {
+        out += `<span class="vowel">${text.slice(i, i + digraph.length)}</span>`;
+        i += digraph.length;
+      } else if (VOWELS.test(text[i])) {
+        out += `<span class="vowel">${text[i]}</span>`;
+        i += 1;
+      } else {
+        out += text[i];
+        i += 1;
+      }
+    }
+    return out;
+  }
 
   // ---------- Lesen view ----------
   const levelPicker = document.getElementById("level-picker");
@@ -150,10 +209,10 @@
           const syl = document.createElement("button");
           syl.type = "button";
           syl.className = "syl " + sylTone(i);
-          syl.textContent = s;
+          syl.innerHTML = markVowels(s);
           syl.addEventListener("click", () => {
             syl.classList.add("played");
-            speak(s);
+            speakSyllable(s);
           });
           sylRow.appendChild(syl);
         });
@@ -179,7 +238,7 @@
           for (const [i, s] of word.s.entries()) {
             const btn = sylRow.children[i];
             btn.classList.add("playing", "played");
-            await speak(s, { rate: 0.75 });
+            await speakSyllable(s);
             btn.classList.remove("playing");
             await new Promise((r) => setTimeout(r, 180));
           }
@@ -219,8 +278,8 @@
       `<div class="ex">${l.word}</div>`;
     tile.addEventListener("click", async () => {
       // Buchstabennamen + Beispielwort hören.
-      speak(l.sound);
-      setTimeout(() => speak(l.word), 900);
+      await speakLetter(l);
+      await speak(l.word);
     });
     letterGrid.appendChild(tile);
   });
@@ -263,7 +322,7 @@
         hear.type = "button";
         hear.className = "btn primary";
         hear.textContent = "🔊 Hören";
-        hear.addEventListener("click", () => speak(s.t, { rate: 0.8 }));
+        hear.addEventListener("click", () => speakSentence(s.t));
         row.appendChild(hear);
         const ok = document.createElement("button");
         ok.type = "button";
@@ -368,13 +427,13 @@
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "syl-chip " + sylTone(i);
-      chip.textContent = s;
+      chip.innerHTML = markVowels(s);
       chip.addEventListener("click", () => {
         chip.disabled = true;
         chip.style.opacity = "0.25";
         const placed = document.createElement("span");
         placed.className = "syl-chip " + sylTone(i);
-        placed.textContent = s;
+        placed.innerHTML = markVowels(s);
         assembly.appendChild(placed);
         speak(s);
 
@@ -408,7 +467,7 @@
     const options = shuffle([match, ...others]);
 
     gameArea.innerHTML = `
-      <div class="prompt">Was reimt sich auf „${target.w}“?</div>
+      <div class="prompt">Was reimt sich auf „${markVowels(target.w)}“?</div>
       <div class="choices"></div>
       <div class="feedback"></div>`;
     const choices = gameArea.querySelector(".choices");
@@ -419,7 +478,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "choice";
-      b.textContent = w.w;
+      b.innerHTML = markVowels(w.w);
       b.addEventListener("click", () => {
         if (w.rhyme === target.rhyme) {
           b.classList.add("correct");
