@@ -6,6 +6,7 @@ import type { CanvasShape } from './InfiniteCanvas';
 import { blobToPastedImage, readSystemClipboard, type SystemClipboardContent } from './canvasClipboardMedia';
 import { sanitizeShapeForCanvas } from './canvasGeometry';
 import { alignShapes, distributeShapes } from './canvasAlign';
+import { cloneShapesWithFreshIds, placedBounds } from './canvasShapeClone';
 import type { AlignMode, DistributeMode } from './canvasAlign';
 
 type ShapeUpdater = CanvasShape[] | ((prev: CanvasShape[]) => CanvasShape[]);
@@ -32,6 +33,8 @@ export interface CanvasSelectionActions {
   pasteContent: (content: SystemClipboardContent) => Promise<boolean>;
   deleteSelected: () => void;
   duplicateSelected: () => void;
+  /** Insert a prepared set centred in the view (see `InfiniteCanvasHandle.insertShapes`). Returns the inserted shapes. */
+  insertShapesAtCentre: (shapes: readonly unknown[], message?: string) => CanvasShape[];
   rotateSelected: (deltaRadians: number) => void;
   alignSelected: (mode: AlignMode) => void;
   distributeSelected: (mode: DistributeMode) => void;
@@ -122,33 +125,30 @@ export function useCanvasSelectionActions({
     return true;
   };
   const pasteShapes = (source: CanvasShape[]) => {
-    const idRemap = new Map(source.map(shape => [shape.id, createId()]));
-    const groupRemap = new Map<string, string>();
-    const copies = source.map(shape => {
-      let groupId = shape.groupId;
-      if (groupId) {
-        if (!groupRemap.has(groupId)) groupRemap.set(groupId, createId('g'));
-        groupId = groupRemap.get(groupId);
-      }
-      return {
-        ...copyShapeData(shape),
-        id: idRemap.get(shape.id) ?? createId(),
-        parentId: shape.parentId ? idRemap.get(shape.parentId) ?? shape.parentId : undefined,
-        fromId: shape.fromId ? idRemap.get(shape.fromId) ?? shape.fromId : undefined,
-        toId: shape.toId ? idRemap.get(shape.toId) ?? shape.toId : undefined,
-        x: shape.x + DUPLICATE_OFFSET,
-        y: shape.y + DUPLICATE_OFFSET,
-        groupId,
-        locked: undefined,
-        points: shape.points?.map(([x, y]) => [x + DUPLICATE_OFFSET, y + DUPLICATE_OFFSET] as [number, number]),
-        orthogonalWaypoints: shape.type === 'arrow' && shape.orthogonalWaypoints
-          ? shape.orthogonalWaypoints.map(point => ({ x: point.x + DUPLICATE_OFFSET, y: point.y + DUPLICATE_OFFSET }))
-          : undefined,
-      };
-    });
+    const copies = cloneShapesWithFreshIds(source, createId, { dx: DUPLICATE_OFFSET, dy: DUPLICATE_OFFSET, externalRefs: 'keep' });
     commit(previous => [...previous, ...copies]);
     selectNow(new Set(copies.map(shape => shape.id)));
     setAnnouncement(String(copies.length) + '개 붙여넣음');
+  };
+  /**
+   * Insert a prepared set (a template, notes, a table) centred in the view:
+   * fresh ids with references kept inside the set, invalid shapes dropped,
+   * one undo step, and the new shapes selected. Returns the inserted shapes.
+   */
+  const insertShapesAtCentre = (source: readonly unknown[], message?: string): CanvasShape[] => {
+    const valid = source
+      .map(shape => sanitizeShapeForCanvas(shape as CanvasShape))
+      .filter((shape): shape is CanvasShape => shape !== null);
+    const box = placedBounds(valid);
+    if (!box) return [];
+    const point = centre();
+    const copies = cloneShapesWithFreshIds(valid, createId, {
+      dx: point.x - (box.minX + box.maxX) / 2,
+      dy: point.y - (box.minY + box.maxY) / 2,
+      externalRefs: 'drop',
+    });
+    insertShapes(copies, message ?? String(copies.length) + '개 추가됨');
+    return copies;
   };
   /** System content first: a screenshot or text copied after the last canvas copy wins. */
   const pasteContent = async (content: SystemClipboardContent) => {
@@ -162,6 +162,7 @@ export function useCanvasSelectionActions({
   };
   return {
     pasteContent,
+    insertShapesAtCentre,
     pasteClipboard: async () => {
       const system = await readSystemClipboard();
       if (system && await pasteContent(system)) return;
@@ -225,34 +226,11 @@ export function useCanvasSelectionActions({
     duplicateSelected: () => {
       const sel = withNoteChildren(shapesRef.current, selectedRef.current);
       if (sel.size === 0) return;
-      const copies: CanvasShape[] = [];
-      // Copies of a group stay grouped, but as a *new* group: reusing the
-      // source groupId would silently fuse the copy into the original.
-      const groupRemap = new Map<string, string>();
-      const idRemap = new Map(shapesRef.current.filter(s => sel.has(s.id)).map(s => [s.id, createId()]));
-      for (const s of shapesRef.current) {
-        if (!sel.has(s.id)) continue;
-        let groupId = s.groupId;
-        if (groupId) {
-          if (!groupRemap.has(groupId)) groupRemap.set(groupId, createId('g'));
-          groupId = groupRemap.get(groupId);
-        }
-        copies.push({
-          ...s,
-          id: idRemap.get(s.id) ?? createId(),
-          parentId: s.parentId ? idRemap.get(s.parentId) ?? s.parentId : undefined,
-          fromId: s.fromId ? idRemap.get(s.fromId) ?? s.fromId : undefined,
-          locked: undefined,
-          toId: s.toId ? idRemap.get(s.toId) ?? s.toId : undefined,
-          x: s.x + DUPLICATE_OFFSET,
-          y: s.y + DUPLICATE_OFFSET,
-          groupId,
-          points: s.points?.map(([px, py]) => [px + DUPLICATE_OFFSET, py + DUPLICATE_OFFSET] as [number, number]),
-          orthogonalWaypoints: s.type === 'arrow' && s.orthogonalWaypoints
-            ? s.orthogonalWaypoints.map(point => ({ x: point.x + DUPLICATE_OFFSET, y: point.y + DUPLICATE_OFFSET }))
-            : undefined,
-        });
-      }
+      const copies = cloneShapesWithFreshIds(
+        shapesRef.current.filter(s => sel.has(s.id)),
+        createId,
+        { dx: DUPLICATE_OFFSET, dy: DUPLICATE_OFFSET, externalRefs: 'keep' },
+      );
       commit(prev => [...prev, ...copies]);
       selectNow(new Set(copies.map(c => c.id)));
       setAnnouncement(`${copies.length}개 복제됨`);

@@ -28,6 +28,8 @@ export interface CanvasSelectionActions {
     pasteContent: (content: SystemClipboardContent) => Promise<boolean>;
     deleteSelected: () => void;
     duplicateSelected: () => void;
+    /** Insert a prepared set centred in the view (see `InfiniteCanvasHandle.insertShapes`). Returns the inserted shapes. */
+    insertShapesAtCentre: (shapes: readonly unknown[], message?: string) => CanvasShape[];
     rotateSelected: (deltaRadians: number) => void;
     alignSelected: (mode: AlignMode) => void;
     distributeSelected: (mode: DistributeMode) => void;

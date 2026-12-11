@@ -4,6 +4,7 @@ import type { CanvasColorKey, CanvasStrokeWidth, CanvasTool } from '../core/inde
 import type { CanvasShape, CanvasSnapshot, InfiniteCanvasHandle } from './InfiniteCanvas';
 import { bounds, sanitizeShapeForCanvas } from './canvasGeometry';
 import { cameraFitting, listCanvasFrames } from './canvasView';
+import { placedBounds } from './canvasShapeClone';
 import { buildCanvasSvg, buildSelectionCanvasSvg, exportCanvasPng } from './canvasExport';
 import { autoLayoutCanvas } from './canvasAutoLayout';
 import { loadCanvasSnapshot } from './canvasSnapshot';
@@ -219,6 +220,23 @@ export function useCanvasImperativeHandle({
     reorderSelected: selectionActions.reorderSelected,
     addMindMapChild,
     addMindMapSibling,
+    insertShapes: (shapes, options) => {
+      // Tool first, so nothing it resets can clear the new selection.
+      onToolChange('select');
+      const inserted = selectionActions.insertShapesAtCentre(shapes, options?.announcement);
+      if (inserted.length === 0) return [];
+      // The set is centred already; zoom out only when it does not fit (a
+      // week plan on a phone), never zoom in.
+      const rect = containerRef.current?.getBoundingClientRect();
+      const box = placedBounds(inserted);
+      if (rect && box && rect.width > 0 && rect.height > 0) {
+        setCamera(cam => {
+          const fitted = cameraFitting(box, rect.width, rect.height, minZoom, maxZoom);
+          return fitted.z < cam.z ? fitted : cam;
+        });
+      }
+      return inserted.map(shape => shape.id);
+    },
     zoomBy: (factor) => {
       setCamera(cam => {
         const rect = containerRef.current?.getBoundingClientRect();

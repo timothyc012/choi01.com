@@ -77,6 +77,17 @@ export interface InfiniteCanvasHandle {
     addMindMapChild: () => void;
     /** Add a mind-map sibling to the selected node and open its text editor. */
     addMindMapSibling: () => void;
+    /**
+     * Insert a prepared set of shapes (a template from `CANVAS_TEMPLATES`,
+     * `notesFromLines`, `tableShapes`, or the host's own) centred in the view.
+     * Every shape gets a fresh id; `fromId`/`toId`/`parentId`/`groupId` are
+     * remapped inside the set, and references outside it are dropped. Invalid
+     * shapes are skipped. One undo step; the new shapes are selected, and the
+     * camera zooms out only if the set does not fit. Returns the new ids.
+     */
+    insertShapes: (shapes: readonly unknown[], options?: {
+        announcement?: string;
+    }) => readonly string[];
     updateShapeText: (id: string, text: string) => void;
     setSelectedStrokeWidth: (strokeWidth: CanvasStrokeWidth) => void;
     setActiveColor: (color: CanvasColorKey) => void;
