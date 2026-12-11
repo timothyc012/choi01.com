@@ -21,6 +21,7 @@ interface CanvasPenPaletteProps {
     eraserSettings?: CanvasEraserSettings;
     onSelectEraserSettings?: (patch: Partial<CanvasEraserSettings>) => void;
 }
+export type StripOrientation = 'horizontal' | 'vertical';
 /** Tools that show the strip: everything needed while writing by hand. */
 export declare function isInkStripTool(tool: CanvasTool): boolean;
 /**
