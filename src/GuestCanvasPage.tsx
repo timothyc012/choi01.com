@@ -3,7 +3,7 @@ import {
   GripHorizontal,
   ZoomIn, ZoomOut, Maximize2, Locate, Sparkles,
   Sun, Moon, Download, FolderOpen, ArrowLeft, Image as ImageIcon, FileCode,
-  Layers, ChevronDown, Save, CircleHelp, Search, Columns2,
+  Layers, ChevronDown, Save, CircleHelp, Search, Columns2, Presentation,
 } from 'lucide-react';
 import {
   InfiniteCanvas,
@@ -114,6 +114,46 @@ function saveStatusLabel(persistence: BoardPersistence): { text: string; tone: '
 export const GuestCanvasPage: React.FC = () => {
   const canvasRef = useRef<InfiniteCanvasHandle>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
+
+  // Frame presentation: the page's own chrome steps aside and, where the
+  // browser allows, the page goes fullscreen. Browsers keep Esc for leaving
+  // fullscreen, so leaving fullscreen ends the show as well.
+  const [presenting, setPresenting] = useState(false);
+  const enteredFullscreenRef = useRef(false);
+  const handlePresentationChange = useCallback((active: boolean) => {
+    setPresenting(active);
+    if (active) {
+      const root = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
+      const request = root.requestFullscreen?.bind(root) ?? root.webkitRequestFullscreen?.bind(root);
+      try {
+        const result = request?.();
+        enteredFullscreenRef.current = Boolean(request);
+        if (result instanceof Promise) result.catch(() => { enteredFullscreenRef.current = false; });
+      } catch { enteredFullscreenRef.current = false; }
+    } else if (enteredFullscreenRef.current) {
+      enteredFullscreenRef.current = false;
+      if (document.fullscreenElement) void document.exitFullscreen?.().catch(() => {});
+    }
+  }, []);
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement && enteredFullscreenRef.current) {
+        enteredFullscreenRef.current = false;
+        canvasRef.current?.stopPresentation();
+      }
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, []);
+  const startPresentation = useCallback(() => {
+    const handle = canvasRef.current;
+    if (!handle) return;
+    if (handle.listFrames().length === 0) {
+      setOcrNotice('발표할 프레임이 없습니다. 도구막대의 프레임으로 장면을 먼저 만들어 주세요.');
+      return;
+    }
+    handle.startPresentation();
+  }, []);
 
   // Selection → image. A share Safari refused (too long after the tap) waits here for one more tap.
   const [pendingImage, setPendingImage] = useState<File | null>(null);
@@ -376,7 +416,7 @@ export const GuestCanvasPage: React.FC = () => {
   const saveStatus = isPersisted ? saveStatusLabel(persistence) : null;
 
   return (
-    <div className={`gc-root${isDarkMode ? ' dark' : ''}`}>
+    <div className={`gc-root${isDarkMode ? ' dark' : ''}${presenting ? ' is-presenting' : ''}`}>
       {auth.notice && <div className="gc-auth-notice" role="alert">{auth.notice}</div>}
       {pendingImage && (
         <div className="gc-auth-notice" role="status">
@@ -443,6 +483,7 @@ export const GuestCanvasPage: React.FC = () => {
             renderDiagram={renderDiagram}
             onRecognizeHandwriting={recognizeInk}
             onSaveSelectionImage={saveSelectionImage}
+            onPresentationChange={handlePresentationChange}
           />
         </div>
 
@@ -477,6 +518,15 @@ export const GuestCanvasPage: React.FC = () => {
           <AuthControls auth={auth} persistence={persistence} />
           {auth.configured && !auth.loading && <div className="gc-chrome-divider" />}
           <CanvasTimer onFinished={() => setOcrNotice('타이머 시간이 다 됐습니다.')} />
+          <button
+            type="button"
+            className="gc-button gc-button-quiet"
+            onClick={startPresentation}
+            aria-label="발표"
+            title="발표 — 프레임을 한 장씩 보여 주기 (끝내기: Esc)"
+          >
+            <Presentation className="gc-icon" />
+          </button>
           <button
             type="button"
             className="gc-button gc-button-quiet"

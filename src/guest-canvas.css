@@ -517,6 +517,18 @@ body {
 .gc-doc-divider:focus-visible::after { opacity: 1; background: var(--gc-accent); }
 .gc-doc-divider:focus-visible { outline: none; }
 
+/* ---------- Frame presentation: the page's chrome steps aside ---------- */
+
+.gc-root.is-presenting .gc-chrome,
+.gc-root.is-presenting .gc-toolbar,
+.gc-root.is-presenting .gc-doc-pane,
+.gc-root.is-presenting .gc-doc-divider,
+.gc-root.is-presenting .gc-auth-notice,
+.gc-root.is-presenting .gc-notice {
+  display: none !important;
+}
+.gc-root.is-presenting .gc-canvas-area { left: 0; }
+
 /* ---------- Countdown timer ---------- */
 
 .gc-timer {
