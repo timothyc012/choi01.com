@@ -298,7 +298,7 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, drawSt
           </div>
 
           {/* 지우개 — 펜과 바로 오갈 수 있게 별도 버튼 */}
-          <button type="button" onClick={() => { setActiveTool('eraser'); setMenu(null); }} className={toolButtonClass('eraser', true)} title="지우개 — 손글씨는 닿은 구간만, 도형은 전체 삭제" aria-label="지우개">
+          <button type="button" onClick={() => { setActiveTool('eraser'); setMenu(null); }} className={toolButtonClass('eraser', true)} title="지우개 — 크기 · 손글씨만 · 획 전체는 위쪽 막대에서" aria-label="지우개">
             <Eraser className="gc-icon" />
           </button>
 

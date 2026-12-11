@@ -18,6 +18,7 @@ import { MermaidDiagram } from './diagram/MermaidDiagram';
 import { AuthControls } from './canvas/AuthControls';
 import { createCloudflareBoardClient } from './canvas/cloudflareBoardClient';
 import { useBoardPersistence, type BoardPersistence } from './canvas/useBoardPersistence';
+import { createIndexedDbDraftStore } from './canvas/boardDraft';
 import { useCanvasAuth } from './canvas/useCanvasAuth';
 import { useToolbarPosition } from './useToolbarPosition';
 import { GuestCanvasToolbar, type CanvasStrokeWidth, type GuestCanvasTool } from './GuestCanvasToolbar';
@@ -140,7 +141,8 @@ export const GuestCanvasPage: React.FC = () => {
   const auth = useCanvasAuth();
   const boardClient = useMemo(() => (auth.configured ? createCloudflareBoardClient() : null), [auth.configured]);
   const confirmReplace = useCallback((message: string) => window.confirm(message), []);
-  const persistence = useBoardPersistence({ client: boardClient, userId: auth.user?.id ?? null, canvasRef, confirmReplace });
+  const draftStore = useMemo(() => (auth.configured ? createIndexedDbDraftStore() : null), [auth.configured]);
+  const persistence = useBoardPersistence({ client: boardClient, userId: auth.user?.id ?? null, canvasRef, confirmReplace, draftStore });
   const isPersisted = persistence.status !== 'off';
   const { markDirty: markBoardDirty } = persistence;
 
@@ -318,6 +320,7 @@ export const GuestCanvasPage: React.FC = () => {
           isDarkMode={isDarkMode}
           tool={activeTool}
           drawStrokeWidth={drawStrokeWidth}
+          onDrawStrokeWidthChange={setDrawStrokeWidth}
           onToolChange={chooseTool}
           onDirty={markDirty}
           onZoomChange={setZoom}
@@ -528,9 +531,11 @@ export const GuestCanvasPage: React.FC = () => {
             <p className="gc-notice-body">
               지금 화면의 변경은 아직 저장되지 않았습니다. 다른 기기의 내용을 불러올지,
               지금 화면의 내용으로 덮어쓸지 골라 주세요. 어느 쪽도 자동으로 덮어쓰지 않습니다.
+              둘 다 남기려면 지금 화면을 파일로 받은 뒤 다른 기기 내용을 불러오세요.
             </p>
             <div className="gc-notice-actions">
               <button type="button" className="gc-button gc-button-primary" onClick={() => void persistence.resolveConflict('reload')}>다른 기기 내용 불러오기</button>
+              <button type="button" className="gc-button" onClick={() => { handleSaveToFile(); void persistence.resolveConflict('reload'); }}>내 것은 파일로 받고 불러오기</button>
               <button type="button" className="gc-button" onClick={() => void persistence.resolveConflict('overwrite')}>내 것으로 덮어쓰기</button>
             </div>
           </div>

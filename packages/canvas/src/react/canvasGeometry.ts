@@ -330,7 +330,7 @@ function appendPoint(points: [number, number][], point: readonly [number, number
   }
 }
 
-function strokeRunShape(shape: CanvasShape, id: string, points: [number, number][]): CanvasShape {
+function strokeRunShape(shape: CanvasShape, id: string, points: [number, number][], pressures?: number[]): CanvasShape {
   let minX = points[0][0];
   let minY = points[0][1];
   let maxX = minX;
@@ -341,7 +341,10 @@ function strokeRunShape(shape: CanvasShape, id: string, points: [number, number]
     maxX = Math.max(maxX, x);
     maxY = Math.max(maxY, y);
   }
-  return { ...shape, id, points, x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+  const piece: CanvasShape = { ...shape, id, points, x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+  if (pressures && pressures.length === points.length) piece.pressures = pressures;
+  else delete piece.pressures;
+  return piece;
 }
 
 function nextEraserFragmentId(sourceId: string, usedIds: Set<string>): string {
@@ -445,13 +448,22 @@ function pathHitsShape(
  *
  * `radius` is expressed in screen pixels. Draw strokes are split into the
  * untouched runs; object shapes retain the existing whole-object behaviour.
+ * `inkOnly` leaves every non-ink shape alone, so rubbing out handwriting on
+ * a note never deletes the note; `wholeStroke` removes any touched stroke
+ * instead of cutting it.
  */
+export interface EraseOptions {
+  readonly inkOnly?: boolean;
+  readonly wholeStroke?: boolean;
+}
+
 export function eraseAlongPath(
   shapes: CanvasShape[],
   from: EraserPoint,
   to: EraserPoint,
   radius: number,
   zoom: number,
+  options: EraseOptions = {},
 ): CanvasShape[] {
   const out: CanvasShape[] = [];
   const safeZoom = Math.max(zoom, 0.1);
@@ -465,7 +477,7 @@ export function eraseAlongPath(
       continue;
     }
     if (s.type !== 'draw' || !s.points) {
-      if (pathHitsShape(s, from, to, pageRadius, safeZoom, byId, shapes)) continue;
+      if (!options.inkOnly && pathHitsShape(s, from, to, pageRadius, safeZoom, byId, shapes)) continue;
       out.push(s);
       continue;
     }
@@ -489,49 +501,64 @@ export function eraseAlongPath(
       continue;
     }
 
-    const runs: [number, number][][] = [];
-    let run: [number, number][] = [];
+    // Pressure, when the stroke has it, is cut and interpolated with the points.
+    const sourcePressures = s.pressures && s.pressures.length === s.points.length ? s.pressures : null;
+    type Run = { points: [number, number][]; pressures: number[] };
+    const runs: Run[] = [];
+    let run: Run = { points: [], pressures: [] };
     let erased = false;
+    const add = (point: readonly [number, number], pressure: number) => {
+      const before = run.points.length;
+      appendPoint(run.points, point);
+      if (run.points.length > before) run.pressures.push(pressure);
+    };
+    const pressureAt = (index: number, t: number) => {
+      if (!sourcePressures) return 0;
+      return sourcePressures[index - 1] + (sourcePressures[index] - sourcePressures[index - 1]) * t;
+    };
     const flushRun = () => {
-      if (run.length > 1) runs.push(run);
-      run = [];
+      if (run.points.length > 1) runs.push(run);
+      run = { points: [], pressures: [] };
     };
     for (let index = 1; index < s.points.length; index++) {
       const start = s.points[index - 1];
       const end = s.points[index];
       const interval = capsuleIntersectionInterval(start, end, from, to, effectiveRadius);
       if (!interval) {
-        if (run.length === 0) appendPoint(run, start);
-        appendPoint(run, end);
+        if (run.points.length === 0) add(start, pressureAt(index, 0));
+        add(end, pressureAt(index, 1));
         continue;
       }
 
       erased = true;
+      // Whole-stroke mode drops the stroke as soon as any part is touched.
+      if (options.wholeStroke) break;
       if (interval.start > 1e-9) {
-        if (run.length === 0) appendPoint(run, start);
-        appendPoint(run, pointOnSegment(start, end, interval.start));
+        if (run.points.length === 0) add(start, pressureAt(index, 0));
+        add(pointOnSegment(start, end, interval.start), pressureAt(index, interval.start));
       }
       flushRun();
       if (interval.end < 1 - 1e-9) {
-        appendPoint(run, pointOnSegment(start, end, interval.end));
-        appendPoint(run, end);
+        add(pointOnSegment(start, end, interval.end), pressureAt(index, interval.end));
+        add(end, pressureAt(index, 1));
       }
     }
-    flushRun();
     if (!erased) {
       out.push(s);
       continue;
     }
-    runs.forEach((points, index) => {
+    if (options.wholeStroke) continue;
+    flushRun();
+    runs.forEach((piece, index) => {
       const id = index === 0 ? s.id : nextEraserFragmentId(s.id, usedIds);
-      out.push(strokeRunShape(s, id, points));
+      out.push(strokeRunShape(s, id, piece.points, sourcePressures ? piece.pressures : undefined));
     });
   }
   return out;
 }
 
-export function eraseAt(shapes: CanvasShape[], px: number, py: number, radius: number, zoom: number): CanvasShape[] {
-  return eraseAlongPath(shapes, { x: px, y: py }, { x: px, y: py }, radius, zoom);
+export function eraseAt(shapes: CanvasShape[], px: number, py: number, radius: number, zoom: number, options: EraseOptions = {}): CanvasShape[] {
+  return eraseAlongPath(shapes, { x: px, y: py }, { x: px, y: py }, radius, zoom, options);
 }
 
 export function computeSnap(movingBox: BoundingBox, others: CanvasShape[], zoom: number): SnapResult {

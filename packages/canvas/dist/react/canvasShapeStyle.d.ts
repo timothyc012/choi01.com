@@ -52,6 +52,24 @@ export declare function shapeOutlinePath(s: CanvasShape): string;
  * stored points, and adds no lag because no sample is moved or delayed.
  */
 export declare function rawStrokePath(points: readonly (readonly [number, number])[]): string;
+/**
+ * Raw pen ink that carries real stylus pressure. Width follows the pen, not
+ * the speed: `simulatePressure` is off, and streamline/smoothing stay low so
+ * the outline does not trail behind the samples the way smoothed ink does.
+ * `size` is scaled so a typical writing pressure (~0.5) keeps the nominal
+ * width; a light touch draws about 0.6×, a firm press about 1.4×.
+ */
+export declare function pressureStrokeOptions(strokeWidth: number): {
+    size: number;
+    thinning: number;
+    smoothing: number;
+    streamline: number;
+    simulatePressure: boolean;
+    last: boolean;
+};
+export declare function hasUsablePressures(shape: CanvasShape): boolean;
+export declare function pressureOutlinePoints(points: readonly (readonly [number, number])[], pressures: readonly number[], strokeWidth: number): number[][];
+export declare function pressureStrokePath(points: readonly (readonly [number, number])[], pressures: readonly number[], strokeWidth: number): string;
 interface StrokeRendering {
     d: string;
     filled: boolean;

@@ -60,6 +60,7 @@ function toEditableCanvasShape(shape: ParsedCanvasShape): CanvasShape {
           const point: [number, number] = [x, y];
           return point;
         }),
+        pressures: shape.pressures ? [...shape.pressures] : undefined,
       };
     case 'note':
     case 'card':

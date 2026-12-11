@@ -15,7 +15,6 @@ import { moveOrthogonalSegment } from './canvasRouting';
 import { rotateShapesAbout } from './canvasLayerActions';
 import {
   CONNECTABLE,
-  ERASER_RADIUS,
   MAX_ZOOM,
   MIN_ZOOM,
 } from './canvasPointerTypes';
@@ -105,14 +104,14 @@ export function useCanvasPointerMove({
         setShapes(prev => {
           let next = prev;
           for (let index = 1; index < path.length; index++) {
-            next = eraseAlongPath(next, path[index - 1], path[index], ERASER_RADIUS, cam.z);
+            next = eraseAlongPath(next, path[index - 1], path[index], interaction.radius, cam.z, interaction);
           }
           return next;
         });
         const last = samples.at(-1);
         if (last) {
           setEraserPos(last);
-          applyInteraction({ kind: 'erasing', lastX: last.x, lastY: last.y });
+          applyInteraction({ ...interaction, lastX: last.x, lastY: last.y });
         }
         return;
       }

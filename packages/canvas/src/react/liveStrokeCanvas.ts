@@ -17,7 +17,9 @@
 import type { CanvasShape } from './InfiniteCanvas';
 import type { Camera } from './canvasPointerTypes';
 import { CANVAS_LIMITS, type CanvasInkStyle } from '../core/index.ts';
-import { effectiveStroke, freehandDotRadius, freehandOutlinePoints, strokeRendering } from './canvasShapeStyle';
+import {
+  effectiveStroke, freehandDotRadius, freehandOutlinePoints, hasUsablePressures, pressureOutlinePoints, strokeRendering,
+} from './canvasShapeStyle';
 
 function screenPoint(point: [number, number], camera: Camera): [number, number] {
   return [(point[0] - camera.x) * camera.z, (point[1] - camera.y) * camera.z];
@@ -33,13 +35,23 @@ export function appendDistinctLivePoints(
   samples: readonly [number, number][],
   zoom: number,
   inkStyle?: CanvasInkStyle,
+  /** Raw ink only: the stroke's pressure list, kept parallel to `points`. */
+  pressures?: number[],
+  /** Pressure of each sample; NaN or missing repeats the previous value. */
+  samplePressures?: readonly number[],
 ): void {
   if (inkStyle === 'raw') {
     let last = points[points.length - 1];
-    for (const sample of samples) {
+    for (let index = 0; index < samples.length; index++) {
+      const sample = samples[index];
       if (points.length >= CANVAS_LIMITS.maxDrawPoints) return;
       if (last && sample[0] === last[0] && sample[1] === last[1]) continue;
       points.push(sample);
+      if (pressures) {
+        const given = samplePressures?.[index];
+        const previous = pressures.length > 0 ? pressures[pressures.length - 1] : 0.5;
+        pressures.push(given !== undefined && Number.isFinite(given) && given > 0 ? Math.min(1, given) : previous);
+      }
       last = sample;
     }
     return;
@@ -96,7 +108,11 @@ export function finalizeLiveStroke(shape: CanvasShape): CanvasShape {
     maxX = Math.max(maxX, x);
     maxY = Math.max(maxY, y);
   }
-  return { ...shape, points, x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+  const finished = { ...shape, points, x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+  // Pressure is kept only when it still lines up with every point.
+  if (shape.pressures && shape.pressures.length === points.length) finished.pressures = [...shape.pressures];
+  else delete finished.pressures;
+  return finished;
 }
 
 function drawStroke(
@@ -146,6 +162,22 @@ function drawStroke(
     context.beginPath();
     context.arc(x, y, freehandDotRadius(strokeWidth, mode) * camera.z, 0, Math.PI * 2);
     context.fill();
+    context.restore();
+    return;
+  }
+  if (hasUsablePressures(shape)) {
+    const outline = pressureOutlinePoints(points, shape.pressures!, strokeWidth);
+    if (outline.length > 0) {
+      context.beginPath();
+      const [firstX, firstY] = screenPoint([outline[0][0], outline[0][1]], camera);
+      context.moveTo(firstX, firstY);
+      for (let i = 1; i < outline.length; i++) {
+        const [x, y] = screenPoint([outline[i][0], outline[i][1]], camera);
+        context.lineTo(x, y);
+      }
+      context.closePath();
+      context.fill();
+    }
     context.restore();
     return;
   }

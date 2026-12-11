@@ -22,6 +22,8 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
   const latest = useRef(options);
   latest.current = options;
   const pendingPoints = useRef<[number, number][]>([]);
+  /** Parallel to `pendingPoints`; NaN where a sample carried no pen pressure. */
+  const pendingPressures = useRef<number[]>([]);
   const paintFrame = useRef<number | null>(null);
   const commitFrame = useRef<number | null>(null);
   const session = useRef<{ shapeId: string; pointerId: number; raw: boolean } | null>(null);
@@ -40,8 +42,10 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
       const o = latest.current;
       const active = o.activeDrawRef.current;
       const points = pendingPoints.current.splice(0);
+      const pressures = pendingPressures.current.splice(0);
       if (active?.id === session.current?.shapeId && active?.points) {
-        appendDistinctLivePoints(active.points, points, o.cameraRef.current.z, active.type === 'draw' ? active.inkStyle : undefined);
+        appendDistinctLivePoints(active.points, points, o.cameraRef.current.z,
+          active.type === 'draw' ? active.inkStyle : undefined, active.pressures, pressures);
       }
     };
     const commitPending = () => {
@@ -63,7 +67,9 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
         // Cancellation/capture-loss coordinates are not new ink samples.
         if (event?.type === 'pointerup' && Number.isFinite(event.clientX) && Number.isFinite(event.clientY)) {
           const point = o.toPage(event.clientX, event.clientY);
-          appendDistinctLivePoints(active.points, [[point.x, point.y]], o.cameraRef.current.z, active.type === 'draw' ? active.inkStyle : undefined);
+          // A lifting pen reports pressure 0; the final point repeats the last real value.
+          appendDistinctLivePoints(active.points, [[point.x, point.y]], o.cameraRef.current.z,
+            active.type === 'draw' ? active.inkStyle : undefined, active.pressures, [Number.NaN]);
         }
         o.pendingDrawsRef.current.push(finalizeLiveStroke(active));
         o.activeDrawRef.current = null;
@@ -83,6 +89,7 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
       start(shape, event) {
         clearPaint();
         pendingPoints.current = [];
+        pendingPressures.current = [];
         session.current = { shapeId: shape.id, pointerId: event.pointerId, raw: false };
         latest.current.activeDrawRef.current = shape;
         latest.current.applyInteraction({ kind: 'drawing', id: shape.id, pointerId: event.pointerId });
@@ -105,14 +112,17 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
         if (event.shiftKey) {
           clearPaint();
           pendingPoints.current = [];
+          pendingPressures.current = [];
           const p = o.toPage(event.clientX, event.clientY);
           active.points = [active.points[0], [p.x, p.y]];
+          if (active.pressures) active.pressures = [active.pressures[0], active.pressures[active.pressures.length - 1]];
           repaint();
           return;
         }
         for (const sample of pointerSamples(event)) {
           const p = o.toPage(sample.clientX, sample.clientY);
           pendingPoints.current.push([p.x, p.y]);
+          pendingPressures.current.push(sample.pointerType === 'pen' && sample.pressure > 0 ? sample.pressure : Number.NaN);
         }
         if (paintFrame.current !== null) return;
         paintFrame.current = requestAnimationFrame(() => {
@@ -125,6 +135,7 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
       cancel() {
         clearPaint();
         pendingPoints.current = [];
+        pendingPressures.current = [];
         const o = latest.current;
         const owner = session.current;
         if (owner && o.activeDrawRef.current?.id === owner.shapeId) {
