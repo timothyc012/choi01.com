@@ -43,6 +43,9 @@ interface UseCanvasImperativeHandleOptions {
     setEditingId: Dispatch<SetStateAction<string | null>>;
     setAnnouncement: Dispatch<SetStateAction<string>>;
     createId: (prefix?: string) => string;
+    /** Mind-map branching, wired by the parent so the bar and keys share one path. */
+    addMindMapChild: () => void;
+    addMindMapSibling: () => void;
     /** Gesture state behind `isInteracting`; optional for older wiring. */
     interactionRef?: RefObject<{
         kind: string;
@@ -50,6 +53,6 @@ interface UseCanvasImperativeHandleOptions {
     activeDrawRef?: RefObject<CanvasShape | null>;
     pendingDrawsRef?: RefObject<CanvasShape[]>;
 }
-export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, createId, interactionRef, activeDrawRef, pendingDrawsRef, }: UseCanvasImperativeHandleOptions): void;
+export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, createId, addMindMapChild, addMindMapSibling, interactionRef, activeDrawRef, pendingDrawsRef, }: UseCanvasImperativeHandleOptions): void;
 export {};
 //# sourceMappingURL=useCanvasImperativeHandle.d.ts.map

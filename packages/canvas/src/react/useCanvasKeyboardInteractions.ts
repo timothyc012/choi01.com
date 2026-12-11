@@ -45,6 +45,9 @@ interface KeyboardInteractionOptions {
   onToolChange: (tool: CanvasTool) => void;
   createId: (prefix?: string) => string;
   selectionActions: CanvasSelectionActions;
+  /** Mind-map branching, wired by the parent so the bar and keys share one path; true when a node was added. */
+  addMindMapChild: () => boolean;
+  addMindMapSibling: () => boolean;
   /** Camera/find actions wired by the parent component. */
   viewActionsRef?: RefObject<CanvasViewActions | undefined>;
 }
@@ -74,6 +77,8 @@ export function useCanvasKeyboardInteractions({
   viewActionsRef,
   createId,
   selectionActions,
+  addMindMapChild,
+  addMindMapSibling,
 }: KeyboardInteractionOptions): void {
   const nudge = useCallback((dx: number, dy: number) => {
     const sel = selectedRef.current;
@@ -200,6 +205,16 @@ export function useCanvasKeyboardInteractions({
         return;
       }
 
+      // Mind-map branching: Alt (⌥)+→ child, Alt+↓ sibling. Text editing
+      // already returned above. The key is only taken when a node was really
+      // added; otherwise it falls through to the nudge below like the other
+      // Alt+arrows. A held key does not build a chain.
+      if (e.altKey && !e.metaKey && !e.ctrlKey && (e.code === 'ArrowRight' || e.code === 'ArrowDown')) {
+        if (e.repeat) { e.preventDefault(); return; }
+        const added = e.code === 'ArrowRight' ? addMindMapChild() : addMindMapSibling();
+        if (added) { e.preventDefault(); return; }
+      }
+
       if (e.key.startsWith('Arrow')) {
         e.preventDefault();
         const step = e.shiftKey ? 10 : 1;
@@ -323,7 +338,7 @@ export function useCanvasKeyboardInteractions({
       window.removeEventListener('keyup', onKeyUp);
       document.removeEventListener('paste', onPaste);
     };
-  }, [commit, containerRef, createId, deleteSelection, editingIdRef, editorRef, future, nudge, onDirty,
+  }, [addMindMapChild, addMindMapSibling, commit, containerRef, createId, deleteSelection, editingIdRef, editorRef, future, nudge, onDirty,
     onToolChange, past, selectNow, selectedRef, setAnnouncement, setEditingId, setIsSpaceDown, setShapes,
     selectionActions, shapesRef, textualTypes, toolRef]);
 }

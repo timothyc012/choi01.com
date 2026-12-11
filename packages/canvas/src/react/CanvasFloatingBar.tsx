@@ -4,13 +4,14 @@ import {
   AlignCenter, AlignLeft, AlignRight, ClipboardCopy, ImageDown, ScanText, Trash2,
   AlignStartVertical, AlignCenterVertical, AlignEndVertical,
   AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal,
-  AlignHorizontalSpaceAround, AlignVerticalSpaceAround,
+  AlignHorizontalSpaceAround, AlignVerticalSpaceAround, Rows, Workflow,
 } from 'lucide-react';
 import { selectedSwatchRing } from './CanvasPenPalette';
 import { CANVAS_COLORS, CANVAS_COLOR_KEYS } from '../core/index.ts';
 import type { CanvasColorKey, CanvasStrokeWidth } from '../core/index.ts';
 import type { CanvasShape } from './InfiniteCanvas';
 import type { AlignMode, DistributeMode } from './canvasAlign';
+import { isMindMapNode } from './canvasMindMap';
 import { bounds, effectiveFill, effectiveStroke } from './canvasGeometry';
 import { fontSizeForShape, textAlignForShape } from './canvasText';
 import { floatingBarPosition } from './canvasFloatingBarPosition';
@@ -37,6 +38,9 @@ interface CanvasFloatingBarProps {
   savingImage?: boolean;
   /** Present when the browser can put images on the clipboard. */
   onCopyImage?: () => void;
+  /** Mind-map branching, wired by the parent so the bar and keys share one path. */
+  addMindMapChild: () => void;
+  addMindMapSibling: () => void;
 }
 
 const STROKE_WIDTHS = [2, 4, 6, 8] as const satisfies readonly CanvasStrokeWidth[];
@@ -95,6 +99,7 @@ const DISTRIBUTE_ACTIONS: ReadonlyArray<{ mode: DistributeMode; Icon: typeof Cop
 export function CanvasFloatingBar({
   selection, selectionActions, camera, canvasSize, isDarkMode,
   setActiveColor, patchSelected, onOpenInspector, onConvertInk, convertingInk, onSaveImage, savingImage, onCopyImage,
+  addMindMapChild, addMindMapSibling,
 }: CanvasFloatingBarProps) {
   const barRef = useRef<HTMLDivElement>(null);
   const [barSize, setBarSize] = useState({ width: 320, height: 44 });
@@ -125,6 +130,8 @@ export function CanvasFloatingBar({
   // A group counts as one unit; every free shape is its own unit.
   const canDistribute = new Set(unlocked.map(shape => shape.groupId ?? shape.id)).size >= 3;
   const textual = single !== null && TEXTUAL_BAR[single.type] === true;
+  // Branch buttons only where branching can act: one unlocked mind-map node.
+  const mindMapNode = single !== null && !single.locked && isMindMapNode(single.type);
   const hasStrokeWidth = selection.every(barSupportsStrokeWidth);
 
   const selectionRect = selection.reduce(
@@ -374,6 +381,12 @@ export function CanvasFloatingBar({
                   className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${textAlignForShape(single) === align ? 'bg-blue-600 text-white' : btn}`}
                 ><Icon className="w-4 h-4" /></button>
               ))}
+            </>
+          )}
+          {mindMapNode && (
+            <>
+              {iconBtn('하위 가지 추가 (Alt+→)', addMindMapChild, Workflow)}
+              {iconBtn('같은 단계 추가 (Alt+↓)', addMindMapSibling, Rows)}
             </>
           )}
           {arrow && (

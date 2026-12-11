@@ -71,6 +71,10 @@ export interface InfiniteCanvasHandle {
     }[]) => void;
     addImage: (src: string, fileName: string, w: number, h: number) => void;
     addFileCard: (fileName: string, src: string, label: string) => void;
+    /** Add a mind-map child to the selected node and open its text editor. */
+    addMindMapChild: () => void;
+    /** Add a mind-map sibling to the selected node and open its text editor. */
+    addMindMapSibling: () => void;
     updateShapeText: (id: string, text: string) => void;
     setSelectedStrokeWidth: (strokeWidth: CanvasStrokeWidth) => void;
     setActiveColor: (color: CanvasColorKey) => void;

@@ -37,10 +37,13 @@ interface KeyboardInteractionOptions {
     onToolChange: (tool: CanvasTool) => void;
     createId: (prefix?: string) => string;
     selectionActions: CanvasSelectionActions;
+    /** Mind-map branching, wired by the parent so the bar and keys share one path; true when a node was added. */
+    addMindMapChild: () => boolean;
+    addMindMapSibling: () => boolean;
     /** Camera/find actions wired by the parent component. */
     viewActionsRef?: RefObject<CanvasViewActions | undefined>;
 }
 /** Installs keyboard shortcuts and canvas-level editing/navigation semantics. */
-export declare function useCanvasKeyboardInteractions({ containerRef, editorRef, shapesRef, selectedRef, editingIdRef, interactionRef, applyInteraction, toolRef, past, future, textualTypes, setIsSpaceDown, setEditingId, setShapes, setAnnouncement, commit, deleteSelection, selectNow, onDirty, onToolChange, viewActionsRef, createId, selectionActions, }: KeyboardInteractionOptions): void;
+export declare function useCanvasKeyboardInteractions({ containerRef, editorRef, shapesRef, selectedRef, editingIdRef, interactionRef, applyInteraction, toolRef, past, future, textualTypes, setIsSpaceDown, setEditingId, setShapes, setAnnouncement, commit, deleteSelection, selectNow, onDirty, onToolChange, viewActionsRef, createId, selectionActions, addMindMapChild, addMindMapSibling, }: KeyboardInteractionOptions): void;
 export {};
 //# sourceMappingURL=useCanvasKeyboardInteractions.d.ts.map

@@ -3,6 +3,7 @@ import type { CanvasShape } from './InfiniteCanvas';
 import type { PointerLifecycleOptions } from './canvasPointerLifecycleTypes';
 import { centreOf, eraseAlongPath, pointInPolygon, rawBounds } from './canvasGeometry';
 import { DOUBLE_CLICK_DRIFT_PX } from './canvasPointerTypes';
+import { cloneAsEmptyNode, connectorArrow } from './canvasMindMap';
 
 type PointerFinishOptions = Pick<PointerLifecycleOptions,
   | 'pointers'
@@ -118,39 +119,18 @@ export function useCanvasPointerFinish({
         if (!targetId) {
           // Dropped on empty canvas: clone the source — same kind, same
           // colour — and connect to it, Miro's quick-create.
-          const created: CanvasShape = {
-            ...source,
-            id: uid(),
-            x: dropped.x - Math.abs(source.w) / 2,
-            y: dropped.y - Math.abs(source.h) / 2,
-            w: source.w,
-            h: source.h,
-            locked: undefined,
-            html: undefined,
-            text: '',
-            rotation: 0,
-            groupId: undefined,
-            parentId: undefined,
-            points: undefined,
-            fromId: undefined,
-            toId: undefined,
-            bend: undefined,
-          };
+          // Same builder as mind-map branching (canvasMindMap.ts).
+          const created = cloneAsEmptyNode(
+            source,
+            { x: dropped.x - Math.abs(source.w) / 2, y: dropped.y - Math.abs(source.h) / 2 },
+            uid(),
+          );
           additions.push(created);
           createdNode = created;
           targetId = created.id;
         }
 
-        const arrow: CanvasShape = {
-          id: uid(),
-          type: 'arrow',
-          x: 0, y: 0, w: 0, h: 0,
-          fromId: source.id,
-          toId: targetId,
-          routing: 'orthogonal',
-          arrowEnd: 'arrow',
-          text: '',
-        };
+        const arrow = connectorArrow(source.id, targetId, uid());
         additions.push(arrow);
         commit(prev => [...prev, ...additions]);
 
