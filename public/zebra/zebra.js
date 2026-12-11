@@ -57,6 +57,8 @@
       return Promise.resolve();
     }
     return new Promise((resolve) => {
+      // Lazy voice pick for mobile browsers that populate voices after first touch.
+      if (!germanVoice) pickVoice();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "de-DE";
       if (germanVoice) u.voice = germanVoice;
@@ -73,7 +75,10 @@
         resolve();
       };
       try {
-        // Do not call cancel() before speaking: WebKit can drop the next queued utterance.
+        // resume() first: mobile browsers park the engine in `paused` after
+        // idle; without resume() queued utterances stay silent. WebKit also
+        // drops the utterance after a bare cancel(), so never cancel here.
+        if (speechSynthesis.paused) speechSynthesis.resume();
         speechSynthesis.speak(u);
       } catch {
         speechStatus.textContent = "음성 재생 요청에 실패했습니다.";
@@ -81,6 +86,7 @@
       }
     });
   }
+
 
   // ---------- Tabs ----------
   document.querySelectorAll(".tab").forEach((tab) => {
