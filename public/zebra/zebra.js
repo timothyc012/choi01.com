@@ -1,0 +1,378 @@
+/* Zebra Lesen — Logik. Reines Vanilla JS, keine Abhängigkeiten, kein Server.
+ * Fortschritt liegt in localStorage (Gerät lokal). TTS über speechSynthesis de-DE.
+ */
+(function () {
+  "use strict";
+
+  const D = window.ZEBRA_DATA;
+
+  // ---------- Progress ----------
+  const LS_KEY = "zebra:progress:v1";
+  const progress = loadProgress();
+
+  function loadProgress() {
+    try {
+      const p = JSON.parse(localStorage.getItem(LS_KEY));
+      if (p && typeof p.stars === "number") {
+        return {
+          stars: p.stars,
+          readWords: Array.isArray(p.readWords) ? p.readWords : [],
+          readSentences: Array.isArray(p.readSentences) ? p.readSentences : [],
+        };
+      }
+    } catch {}
+    return { stars: 0, readWords: [], readSentences: [] };
+  }
+  function saveProgress() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(progress)); } catch {}
+  }
+  const starsChip = document.getElementById("stars-chip");
+  function renderStars() { starsChip.textContent = "⭐ " + progress.stars; }
+  function awardStar() {
+    progress.stars += 1;
+    saveProgress();
+    renderStars();
+  }
+  renderStars();
+
+  // ---------- TTS ----------
+  let germanVoice = null;
+  function pickVoice() {
+    const voices = speechSynthesis.getVoices();
+    if (!voices.length) return;
+    const de = voices.filter((v) => /^de/i.test(v.lang));
+    // kindgerechte, klare Stimme bevorzugen; sonst irgendeine de-Stimme.
+    germanVoice =
+      de.find((v) => /female|anna|katja|petra|marlene/i.test(v.name)) || de[0] || null;
+  }
+  if ("speechSynthesis" in window) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+
+  function speak(text, opts = {}) {
+    if (!("speechSynthesis" in window)) return Promise.resolve();
+    speechSynthesis.cancel();
+    return new Promise((resolve) => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "de-DE";
+      if (germanVoice) u.voice = germanVoice;
+      u.rate = opts.rate ?? 0.85;
+      u.pitch = opts.pitch ?? 1.05;
+      u.onend = () => resolve();
+      u.onerror = () => resolve();
+      speechSynthesis.speak(u);
+    });
+  }
+
+  // ---------- Tabs ----------
+  document.querySelectorAll(".tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById("view-" + tab.dataset.view).classList.add("active");
+    });
+  });
+
+  // ---------- Lesen view ----------
+  const levelPicker = document.getElementById("level-picker");
+  const wordGrid = document.getElementById("word-grid");
+  let currentLevel = 1;
+  const levels = [1, 2, 3];
+
+  levels.forEach((lv) => {
+    const b = document.createElement("button");
+    b.className = "level-btn" + (lv === currentLevel ? " active" : "");
+    b.textContent = "Stufe " + lv;
+    b.addEventListener("click", () => {
+      currentLevel = lv;
+      levelPicker.querySelectorAll(".level-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      renderWords();
+    });
+    levelPicker.appendChild(b);
+  });
+
+  function sylTone(i) { return i % 2 === 0 ? "tone-a" : "tone-b"; }
+
+  function renderWords() {
+    wordGrid.innerHTML = "";
+    D.words
+      .filter((w) => w.level === currentLevel)
+      .forEach((word) => {
+        const card = document.createElement("div");
+        card.className = "word-card";
+
+        const done = progress.readWords.includes(word.w);
+        if (done) {
+          const badge = document.createElement("span");
+          badge.className = "btn done-award";
+          badge.textContent = "⭐";
+          card.appendChild(badge);
+        }
+
+        const emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.textContent = word.e || "📖";
+        card.appendChild(emoji);
+
+        const sylRow = document.createElement("div");
+        sylRow.className = "syl-row";
+        word.s.forEach((s, i) => {
+          const syl = document.createElement("button");
+          syl.className = "syl " + sylTone(i);
+          syl.textContent = s;
+          syl.addEventListener("click", () => {
+            syl.classList.add("played");
+            speak(s);
+          });
+          sylRow.appendChild(syl);
+        });
+        card.appendChild(sylRow);
+
+        const actions = document.createElement("div");
+        actions.className = "word-actions";
+
+        const playBtn = document.createElement("button");
+        playBtn.className = "btn primary";
+        playBtn.textContent = "🔊 Wort";
+        playBtn.addEventListener("click", () => speak(word.w));
+        actions.appendChild(playBtn);
+
+        const swingBtn = document.createElement("button");
+        swingBtn.className = "btn";
+        swingBtn.textContent = "🦓 Silben";
+        swingBtn.title = "Silbenschwingen: Silben nacheinander hören";
+        swingBtn.addEventListener("click", async () => {
+          swingBtn.disabled = true;
+          for (const [i, s] of word.s.entries()) {
+            const btn = sylRow.children[i];
+            btn.classList.add("playing", "played");
+            await speak(s, { rate: 0.75 });
+            btn.classList.remove("playing");
+            await new Promise((r) => setTimeout(r, 180));
+          }
+          await speak(word.w);
+          swingBtn.disabled = false;
+        });
+        actions.appendChild(swingBtn);
+
+        const doneBtn = document.createElement("button");
+        doneBtn.className = "btn" + (done ? " blue" : "");
+        doneBtn.textContent = done ? "✔️" : "✔️ Gelesen";
+        doneBtn.addEventListener("click", () => {
+          if (!progress.readWords.includes(word.w)) {
+            progress.readWords.push(word.w);
+            awardStar();
+          }
+          renderWords();
+        });
+        actions.appendChild(doneBtn);
+
+        card.appendChild(actions);
+        wordGrid.appendChild(card);
+      });
+  }
+  renderWords();
+
+  // ---------- Buchstaben view ----------
+  const letterGrid = document.getElementById("letter-grid");
+  D.letters.forEach((l) => {
+    const tile = document.createElement("button");
+    tile.className = "letter-tile";
+    tile.innerHTML =
+      `<div class="glyph">${l.letter}</div>` +
+      `<div class="em">${l.e}</div>` +
+      `<div class="ex">${l.word}</div>`;
+    tile.addEventListener("click", async () => {
+      // Buchstabennamen + Beispielwort hören.
+      speak(l.sound);
+      setTimeout(() => speak(l.word), 900);
+    });
+    letterGrid.appendChild(tile);
+  });
+
+  // ---------- Sätze view ----------
+  const sentenceGrid = document.getElementById("sentence-grid");
+  function renderSentences() {
+    sentenceGrid.innerHTML = "";
+    D.sentences.forEach((s, i) => {
+      const done = progress.readSentences.includes(i);
+      const card = document.createElement("div");
+      card.className = "word-card sentence-card";
+      card.innerHTML = `<span class="sent">${done ? "⭐ " : ""}${s.t}</span>`;
+      const row = document.createElement("div");
+      row.className = "word-actions";
+      const hear = document.createElement("button");
+      hear.className = "btn primary";
+      hear.textContent = "🔊 Hören";
+      hear.addEventListener("click", () => speak(s.t, { rate: 0.8 }));
+      row.appendChild(hear);
+      const ok = document.createElement("button");
+      ok.className = "btn";
+      ok.textContent = done ? "✔️" : "✔️ Gelesen";
+      ok.addEventListener("click", () => {
+        if (!progress.readSentences.includes(i)) {
+          progress.readSentences.push(i);
+          awardStar();
+        }
+        renderSentences();
+      });
+      row.appendChild(ok);
+      card.appendChild(row);
+      sentenceGrid.appendChild(card);
+    });
+  }
+  renderSentences();
+
+  // ---------- Spiele ----------
+  const gameArea = document.getElementById("game-area");
+  const gameList = document.getElementById("game-list");
+  const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  document.querySelectorAll(".game-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      gameArea.classList.add("active");
+      if (card.dataset.game === "anlaut") startAnlaut();
+      if (card.dataset.game === "silben") startSilben();
+      if (card.dataset.game === "reim") startReim();
+    });
+  });
+
+  function feedback(el, ok, msg) {
+    el.className = "feedback " + (ok ? "ok" : "bad");
+    el.textContent = msg;
+  }
+
+  // Spiel 1: Anlaut finden
+  function startAnlaut() {
+    const withEmoji = D.words.filter((w) => w.e && w.anlaut);
+    const word = rand(withEmoji);
+    const letters = D.letters.map((l) => l.letter);
+    const distractors = shuffle(letters.filter((x) => x !== word.anlaut)).slice(0, 3);
+    const options = shuffle([word.anlaut, ...distractors]);
+
+    gameArea.innerHTML = `
+      <div class="prompt"><span style="font-size:2rem">${word.e}</span> Womit beginnt das Wort?</div>
+      <div class="choices"></div>
+      <div class="feedback"></div>`;
+    const choices = gameArea.querySelector(".choices");
+    const fb = gameArea.querySelector(".feedback");
+    speak(word.w);
+
+    options.forEach((L) => {
+      const b = document.createElement("button");
+      b.className = "choice";
+      b.textContent = L;
+      b.addEventListener("click", () => {
+        if (L === word.anlaut) {
+          b.classList.add("correct");
+          feedback(fb, true, `Richtig! ${word.w} ⭐`);
+          awardStar();
+          speak(word.w);
+          setTimeout(startAnlaut, 1600);
+        } else {
+          b.classList.add("wrong");
+          feedback(fb, false, "Versuch es noch einmal!");
+        }
+      });
+      choices.appendChild(b);
+    });
+  }
+
+  // Spiel 2: Silben-Puzzle
+  function startSilben() {
+    const multi = D.words.filter((w) => w.s.length > 1 && w.e);
+    const word = rand(multi);
+    const pool = shuffle(word.s.map((s, i) => ({ s, i })));
+
+    gameArea.innerHTML = `
+      <div class="prompt"><span style="font-size:2rem">${word.e}</span> Baue das Wort! (tap the syllables)</div>
+      <div class="assembly"></div>
+      <div class="pool"></div>
+      <div class="feedback"></div>`;
+    const assembly = gameArea.querySelector(".assembly");
+    const poolEl = gameArea.querySelector(".pool");
+    const fb = gameArea.querySelector(".feedback");
+    speak(word.w);
+
+    let step = 0;
+    pool.forEach(({ s, i }) => {
+      const chip = document.createElement("button");
+      chip.className = "syl-chip " + sylTone(i);
+      chip.textContent = s;
+      chip.addEventListener("click", () => {
+        chip.disabled = true;
+        chip.style.opacity = "0.25";
+        const placed = document.createElement("span");
+        placed.className = "syl-chip " + sylTone(i);
+        placed.textContent = s;
+        assembly.appendChild(placed);
+        speak(s);
+
+        if (i !== step) {
+          feedback(fb, false, "Oh! Andere Silbe zuerst.");
+          setTimeout(() => { startSilben(); }, 1200);
+          return;
+        }
+        step += 1;
+        if (step === word.s.length) {
+          feedback(fb, true, `${word.w}! Super! ⭐`);
+          awardStar();
+          speak(word.w);
+          setTimeout(startSilben, 2000);
+        }
+      });
+      poolEl.appendChild(chip);
+    });
+  }
+
+  // Spiel 3: Reim-Finder
+  function startReim() {
+    const rhymes = D.words.filter((w) => w.rhyme);
+    const byRhyme = {};
+    rhymes.forEach((w) => { (byRhyme[w.rhyme] ||= []).push(w); });
+    const groups = Object.values(byRhyme).filter((g) => g.length >= 2);
+    const group = rand(groups);
+    const target = rand(group);
+    const match = rand(group.filter((w) => w.w !== target.w));
+    const others = shuffle(rhymes.filter((w) => w.rhyme !== target.rhyme)).slice(0, 2);
+    const options = shuffle([match, ...others]);
+
+    gameArea.innerHTML = `
+      <div class="prompt">Was reimt sich auf „${target.w}“?</div>
+      <div class="choices"></div>
+      <div class="feedback"></div>`;
+    const choices = gameArea.querySelector(".choices");
+    const fb = gameArea.querySelector(".feedback");
+    speak(target.w);
+
+    options.forEach((w) => {
+      const b = document.createElement("button");
+      b.className = "choice";
+      b.textContent = w.w;
+      b.addEventListener("click", () => {
+        if (w.rhyme === target.rhyme) {
+          b.classList.add("correct");
+          feedback(fb, true, `${target.w} – ${w.w}! ⭐`);
+          awardStar();
+          speak(`${target.w} — ${w.w}`);
+          setTimeout(startReim, 1800);
+        } else {
+          b.classList.add("wrong");
+          feedback(fb, false, "Das reimt sich nicht. Noch einmal!");
+        }
+      });
+      choices.appendChild(b);
+    });
+  }
+})();

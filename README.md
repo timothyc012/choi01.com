@@ -10,6 +10,7 @@ Choi01 Lab — public project hub plus a guest canvas memo board.
 | `canvas/index.html` + `src/` | Guest canvas memo board (React island at `/canvas/`) |
 | `packages/canvas/` | Vendored copy of [`chois-canvas`](https://github.com/timothyc012/chois-canvas) |
 | `public/mohemeokji/` + `public/offers/` | Weekly supermarket offers, recipe pages, and shopping checklist |
+| `public/zebra/` | Zebra-style German syllable reading practice for kids (words + games, TTS in browser) |
 
 ## Canvas
 
