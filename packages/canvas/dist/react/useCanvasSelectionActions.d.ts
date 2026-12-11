@@ -2,6 +2,7 @@ import { type LayerDirection } from './canvasLayerActions';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
 import type { CanvasShape } from './InfiniteCanvas';
 import { type SystemClipboardContent } from './canvasClipboardMedia';
+import type { AlignMode, DistributeMode } from './canvasAlign';
 type ShapeUpdater = CanvasShape[] | ((prev: CanvasShape[]) => CanvasShape[]);
 interface SelectionActionOptions {
     containerRef: RefObject<HTMLDivElement | null>;
@@ -28,6 +29,8 @@ export interface CanvasSelectionActions {
     deleteSelected: () => void;
     duplicateSelected: () => void;
     rotateSelected: (deltaRadians: number) => void;
+    alignSelected: (mode: AlignMode) => void;
+    distributeSelected: (mode: DistributeMode) => void;
     group: () => void;
     ungroup: () => void;
     reorderSelected: (direction: LayerDirection) => void;

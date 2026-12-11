@@ -2,11 +2,15 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowUp, Copy, Group, Lock, LockOpen, MoreHorizontal,
   AlignCenter, AlignLeft, AlignRight, ClipboardCopy, ImageDown, ScanText, Trash2,
+  AlignStartVertical, AlignCenterVertical, AlignEndVertical,
+  AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal,
+  AlignHorizontalSpaceAround, AlignVerticalSpaceAround,
 } from 'lucide-react';
 import { selectedSwatchRing } from './CanvasPenPalette';
 import { CANVAS_COLORS, CANVAS_COLOR_KEYS } from '../core/index.ts';
 import type { CanvasColorKey, CanvasStrokeWidth } from '../core/index.ts';
 import type { CanvasShape } from './InfiniteCanvas';
+import type { AlignMode, DistributeMode } from './canvasAlign';
 import { bounds, effectiveFill, effectiveStroke } from './canvasGeometry';
 import { fontSizeForShape, textAlignForShape } from './canvasText';
 import { floatingBarPosition } from './canvasFloatingBarPosition';
@@ -69,6 +73,20 @@ function barSupportsStrokeWidth(shape: CanvasShape): shape is StrokeWidthShape {
   }
 }
 
+const ALIGN_ACTIONS: ReadonlyArray<{ mode: AlignMode; Icon: typeof Copy; label: string }> = [
+  { mode: 'left', Icon: AlignStartVertical, label: '왼쪽 맞춤' },
+  { mode: 'center', Icon: AlignCenterVertical, label: '가운데 맞춤' },
+  { mode: 'right', Icon: AlignEndVertical, label: '오른쪽 맞춤' },
+  { mode: 'top', Icon: AlignStartHorizontal, label: '위쪽 맞춤' },
+  { mode: 'middle', Icon: AlignCenterHorizontal, label: '중간 맞춤' },
+  { mode: 'bottom', Icon: AlignEndHorizontal, label: '아래쪽 맞춤' },
+];
+
+const DISTRIBUTE_ACTIONS: ReadonlyArray<{ mode: DistributeMode; Icon: typeof Copy; label: string }> = [
+  { mode: 'horizontal', Icon: AlignHorizontalSpaceAround, label: '가로 간격 같게' },
+  { mode: 'vertical', Icon: AlignVerticalSpaceAround, label: '세로 간격 같게' },
+];
+
 /**
  * Compact action strip that floats over the selection in screen space. It
  * shares the inspector's action surface (`patchSelected` and the selection
@@ -102,6 +120,10 @@ export function CanvasFloatingBar({
   const allDraw = selection.every(shape => shape.type === 'draw');
   const single = selection.length === 1 ? selection[0] : null;
   const multi = selection.length > 1;
+  const unlocked = selection.filter(shape => !shape.locked);
+  const canAlign = unlocked.length >= 2;
+  // A group counts as one unit; every free shape is its own unit.
+  const canDistribute = new Set(unlocked.map(shape => shape.groupId ?? shape.id)).size >= 3;
   const textual = single !== null && TEXTUAL_BAR[single.type] === true;
   const hasStrokeWidth = selection.every(barSupportsStrokeWidth);
 
@@ -126,7 +148,11 @@ export function CanvasFloatingBar({
   const position = floatingBarPosition(screenRect, canvasSize, barSize);
 
   const [showPalette, setShowPalette] = useState(false);
-  useLayoutEffect(() => { setShowPalette(false); }, [selection]);
+  const [showAlign, setShowAlign] = useState(false);
+  useLayoutEffect(() => {
+    setShowPalette(false);
+    setShowAlign(false);
+  }, [selection]);
 
   const btn = isDarkMode ? 'text-slate-200 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-100';
   const iconBtn = (
@@ -232,6 +258,65 @@ export function CanvasFloatingBar({
     </div>
   );
 
+  const alignControl = canAlign && (
+    <div className="relative">
+      <button
+        type="button"
+        title="정렬"
+        aria-label="정렬"
+        onClick={() => setShowAlign(value => !value)}
+        className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${btn}`}
+      ><AlignCenterVertical className="w-4 h-4" /></button>
+      {showAlign && (
+        <div
+          data-canvas-align-popover
+          className={`absolute left-0 z-50 p-2 rounded-xl border shadow-xl ${isDarkMode ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'}`}
+          style={{ top: position.placement === 'above' ? '100%' : undefined, bottom: position.placement === 'below' ? '100%' : undefined }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <div style={{ display: 'flex', gap: 4 }}>
+              {ALIGN_ACTIONS.slice(0, 3).map(({ mode, Icon, label }) => (
+                <button
+                  key={mode}
+                  type="button"
+                  title={label}
+                  aria-label={label}
+                  onClick={() => { selectionActions.alignSelected(mode); setShowAlign(false); }}
+                  className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${btn}`}
+                ><Icon className="w-4 h-4" /></button>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 4 }}>
+              {ALIGN_ACTIONS.slice(3).map(({ mode, Icon, label }) => (
+                <button
+                  key={mode}
+                  type="button"
+                  title={label}
+                  aria-label={label}
+                  onClick={() => { selectionActions.alignSelected(mode); setShowAlign(false); }}
+                  className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${btn}`}
+                ><Icon className="w-4 h-4" /></button>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 4 }}>
+              {DISTRIBUTE_ACTIONS.map(({ mode, Icon, label }) => (
+                <button
+                  key={mode}
+                  type="button"
+                  title={label}
+                  aria-label={label}
+                  disabled={!canDistribute}
+                  onClick={() => { selectionActions.distributeSelected(mode); setShowAlign(false); }}
+                  className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${btn}`}
+                ><Icon className="w-4 h-4" /></button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   const strokeWidthControls = hasStrokeWidth && (
     <>
       {STROKE_WIDTHS.map(width => textBtn(
@@ -269,6 +354,7 @@ export function CanvasFloatingBar({
       ) : (
         <>
           {colorControl}
+          {alignControl}
           {textual && (
             <>
               {textBtn('−', '글씨 작게', () => patchSelected({ fontSize: Math.max(8, size - 2) }))}
