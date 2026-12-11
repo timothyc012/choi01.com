@@ -28,21 +28,20 @@ const SELECT_TITLE: Record<(typeof SELECT_MENU_TOOLS)[number], string> = {
   hand: '손 도구 / 화면 이동 (H)',
 };
 
-const PEN_MENU_TOOLS = ['draw', 'highlighter', 'eraser'] as const;
+// The eraser has its own rail button: switching pen ↔ eraser is the most
+// frequent change while writing, so it must not sit behind the pen flyout.
+const PEN_MENU_TOOLS = ['draw', 'highlighter'] as const;
 const PEN_ICON: Record<(typeof PEN_MENU_TOOLS)[number], typeof PenTool> = {
   draw: PenTool,
   highlighter: Highlighter,
-  eraser: Eraser,
 };
 const PEN_LABEL: Record<(typeof PEN_MENU_TOOLS)[number], string> = {
   draw: '펜 도구',
   highlighter: '하이라이터',
-  eraser: '지우개',
 };
 const PEN_TITLE: Record<(typeof PEN_MENU_TOOLS)[number], string> = {
   draw: '펜 (P)',
   highlighter: '하이라이터',
-  eraser: '지우개 — 손글씨는 닿은 구간만, 도형은 전체 삭제',
 };
 
 const SHAPE_MENU_TOOLS = ['rect', 'ellipse', 'triangle', 'diamond', 'hexagon', 'star'] as const;
@@ -242,12 +241,12 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, drawSt
             <GitCommit className="gc-icon" />
           </button>
 
-          {/* 펜·형광펜·지우개 + 선 굵기 */}
+          {/* 펜·형광펜 + 선 굵기 */}
           <div className="gc-popover-anchor">
             <button
               type="button"
               onClick={() => chooseGroup('pen', penGroupTool)}
-              className={`gc-tool${penGroupActive ? (penGroupTool === 'eraser' ? ' is-active-danger' : ' is-active') : ''}`}
+              className={`gc-tool${penGroupActive ? ' is-active' : ''}`}
               title={`펜 (P) — ${PEN_LABEL[penGroupTool]} · 눌러 그리기 도구 더 보기`}
               aria-label="펜"
               aria-haspopup="menu"
@@ -268,7 +267,7 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, drawSt
                         onClick={() => setActiveTool(t)}
                         title={PEN_TITLE[t]}
                         aria-label={PEN_LABEL[t]}
-                        className={toolButtonClass(t, t === 'eraser')}
+                        className={toolButtonClass(t)}
                       >
                         <Icon className="gc-icon" />
                       </button>
@@ -297,6 +296,11 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, drawSt
               </div>
             )}
           </div>
+
+          {/* 지우개 — 펜과 바로 오갈 수 있게 별도 버튼 */}
+          <button type="button" onClick={() => { setActiveTool('eraser'); setMenu(null); }} className={toolButtonClass('eraser', true)} title="지우개 — 손글씨는 닿은 구간만, 도형은 전체 삭제" aria-label="지우개">
+            <Eraser className="gc-icon" />
+          </button>
 
           {/* 프레임 */}
           <button type="button" onClick={() => setActiveTool('frame')} className={toolButtonClass('frame')} title="프레임 (F) — 드래그해서 그리기" aria-label="프레임">

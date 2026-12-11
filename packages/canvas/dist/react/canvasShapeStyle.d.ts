@@ -44,8 +44,14 @@ export declare function freehandOutlinePath(points: [number, number][], strokeWi
  * committed.
  */
 export declare function shapeOutlinePath(s: CanvasShape): string;
-/** Straight segments preserve the sampled centerline without a smoothing pass. */
-export declare function rawStrokePath(points: [number, number][]): string;
+/**
+ * Raw ink keeps every sample but draws through them with midpoint quadratics:
+ * each sample is the control point of a curve that runs between the midpoints
+ * on either side of it. Straight `L` joins showed sparse tablet samples as a
+ * visible polygon on every curve; this changes only the drawing, never the
+ * stored points, and adds no lag because no sample is moved or delayed.
+ */
+export declare function rawStrokePath(points: readonly (readonly [number, number])[]): string;
 interface StrokeRendering {
     d: string;
     filled: boolean;
