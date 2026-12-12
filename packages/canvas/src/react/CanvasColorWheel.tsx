@@ -211,6 +211,13 @@ export function CanvasColorWheel({ value, onChange }: CanvasColorWheelProps) {
       <div className="canvas-color-wheel-value" aria-live="polite">
         <span className="canvas-color-wheel-preview" style={{ background: value }} aria-hidden="true" />
         <span>{colorToHex(value).toUpperCase()}</span>
+        <button
+          type="button"
+          className="canvas-color-preset"
+          aria-pressed={colorToHex(value) === '#ffffff'}
+          onClick={() => emit({ ...hsv, saturation: 0, value: 1 })}
+          style={{ marginInlineStart: 'auto', background: '#ffffff', color: '#0f172a', width: 'auto', paddingInline: 8 }}
+        >흰색</button>
       </div>
     </div>
   );

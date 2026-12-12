@@ -16,6 +16,9 @@ export interface FloatingBarSize {
   height: number;
 }
 
+/** Screen-space distance from the selection edge to the top of the rotation handle. */
+export const ROTATION_HANDLE_OFFSET = 32;
+
 /** Screen-space gap between the bar and the selection. */
 export const FLOATING_BAR_GAP = 12;
 /** Minimum inset from the viewport edge the bar keeps. */
@@ -29,9 +32,11 @@ export function floatingBarPosition(
   selectionRect: FloatingBarRect,
   viewport: { width: number; height: number },
   barSize: FloatingBarSize,
+  { hasRotationHandle = false } = {},
 ): { left: number; top: number; placement: 'above' | 'below' } {
   const centreX = (selectionRect.minX + selectionRect.maxX) / 2;
-  const aboveTop = selectionRect.minY - FLOATING_BAR_GAP - barSize.height;
+  const handleClearance = hasRotationHandle ? ROTATION_HANDLE_OFFSET : 0;
+  const aboveTop = selectionRect.minY - handleClearance - FLOATING_BAR_GAP - barSize.height;
   const placement = aboveTop >= FLOATING_BAR_MARGIN ? 'above' : 'below';
   const idealTop = placement === 'above' ? aboveTop : selectionRect.maxY + FLOATING_BAR_GAP;
   const maxLeft = Math.max(FLOATING_BAR_MARGIN, viewport.width - barSize.width - FLOATING_BAR_MARGIN);

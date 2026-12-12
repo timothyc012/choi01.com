@@ -168,7 +168,8 @@ export function CanvasFloatingBar({
     maxX: (selectionRect.maxX - camera.x) * camera.z,
     maxY: (selectionRect.maxY - camera.y) * camera.z,
   };
-  const position = floatingBarPosition(screenRect, canvasSize, barSize);
+  const hasRotationHandle = !allLocked && (multi || single?.type !== 'arrow');
+  const position = floatingBarPosition(screenRect, canvasSize, barSize, { hasRotationHandle });
 
   const [showPalette, setShowPalette] = useState(false);
   const [showAlign, setShowAlign] = useState(false);

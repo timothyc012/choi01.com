@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { CanvasShape } from './InfiniteCanvas';
 import { bounds, arrowGeometry } from './canvasGeometry';
+import { ROTATION_HANDLE_OFFSET } from './canvasFloatingBarPosition';
 import { pathMidpoint } from './canvasRouting';
 export function useInspectorPosition(s: CanvasShape, selection: readonly CanvasShape[], shapes: CanvasShape[], camera: {x:number;y:number;z:number}, canvasSize:{width:number;height:number}) {
   // The inspector wraps on narrow canvases and when the list/arrow controls
@@ -40,11 +41,14 @@ export function useInspectorPosition(s: CanvasShape, selection: readonly CanvasS
   const top = (selected.minY - camera.y) * camera.z;
   const right = (selected.maxX - camera.x) * camera.z;
   const bottom = (selected.maxY - camera.y) * camera.z;
+  const hasRotationHandle = (selection.length > 1 || s.type !== 'arrow')
+    && selection.some(shape => !shape.locked);
+  const selectionTop = hasRotationHandle ? top - ROTATION_HANDLE_OFFSET : top;
   const maxLeft = Math.max(8, canvasSize.width - toolbarWidth - 8);
   const maxTop = Math.max(8, canvasSize.height - toolbarHeight - 8);
   const fit = (x: number, y: number) => ({ left: Math.min(Math.max(8, x), maxLeft), top: Math.min(Math.max(8, y), maxTop) });
   const candidates = [
-    fit((left + right) / 2 - toolbarWidth / 2, top - toolbarHeight - 12),
+    fit((left + right) / 2 - toolbarWidth / 2, selectionTop - toolbarHeight - 12),
     fit((left + right) / 2 - toolbarWidth / 2, bottom + 12),
     fit((canvasSize.width - toolbarWidth) / 2, 12),
     fit(left - toolbarWidth - 12, top + (bottom - top - toolbarHeight) / 2),
@@ -54,6 +58,7 @@ export function useInspectorPosition(s: CanvasShape, selection: readonly CanvasS
     const box = bounds(candidate);
     return { left: (box.minX - camera.x) * camera.z, top: (box.minY - camera.y) * camera.z, right: (box.maxX - camera.x) * camera.z, bottom: (box.maxY - camera.y) * camera.z };
   });
+  if (hasRotationHandle) occupied.push({ left, top: selectionTop, right, bottom: top });
   if (s.type === 'arrow') {
     const geometry = arrowGeometry(s, new Map(shapes.map(candidate => [candidate.id, candidate])), shapes);
     const labelPoint = geometry.routing === 'orthogonal' && geometry.pathPoints

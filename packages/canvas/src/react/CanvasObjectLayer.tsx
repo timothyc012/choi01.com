@@ -1,5 +1,6 @@
 import React from 'react';
 import { bezierAt, arrowGeometry, bounds, effectiveFill, effectiveText, rawBounds, shapeHtml, shapePlainText } from './canvasGeometry';
+import { ROTATION_HANDLE_OFFSET } from './canvasFloatingBarPosition';
 import { pathMidpoint } from './canvasRouting';
 import { CONNECTABLE } from './canvasPointerTypes';
 import { CANVAS_COLORS } from '../core/index.ts';
@@ -131,7 +132,7 @@ export function CanvasObjectLayer({
                 <div data-canvas-selection-box="true" className="absolute -inset-0.5 pointer-events-none" style={{ outline: `${2 / camera.z}px solid ${CANVAS_UI_COLORS.blue}` }} />
                 <>
                   {(['nw', 'ne', 'sw', 'se'] as const).map(handle => <div key={handle} data-canvas-resize-handle={handle} onPointerDown={event => onResizeHandleDown(event, s, handle)} className="absolute pointer-events-auto z-20 bg-white border-2 border-blue-600 rounded-sm" style={{ width: 10 / camera.z, height: 10 / camera.z, cursor: `${handle}-resize`, left: handle.includes('w') ? -5 / camera.z : undefined, right: handle.includes('e') ? -5 / camera.z : undefined, top: handle.includes('n') ? -5 / camera.z : undefined, bottom: handle.includes('s') ? -5 / camera.z : undefined }} />)}
-                  <div onPointerDown={event => onRotateHandleDown(event, s)} data-canvas-rotate-handle="shape" title="드래그해서 회전 (Shift로 15도 단위)" className="absolute pointer-events-auto z-20 bg-blue-600 rounded-full" style={{ width: 16 / camera.z, height: 16 / camera.z, left: '50%', marginLeft: -8 / camera.z, top: -32 / camera.z, cursor: 'grab', touchAction: 'none' }} />
+                  <div onPointerDown={event => onRotateHandleDown(event, s)} data-canvas-rotate-handle="shape" title="드래그해서 회전 (Shift로 15도 단위)" className="absolute pointer-events-auto z-20 bg-blue-600 rounded-full" style={{ width: 16 / camera.z, height: 16 / camera.z, left: '50%', marginLeft: -8 / camera.z, top: -ROTATION_HANDLE_OFFSET / camera.z, cursor: 'grab', touchAction: 'none' }} />
                 </>
           </div>
         </div>;
@@ -154,7 +155,7 @@ export function CanvasObjectLayer({
         return (
           <div data-canvas-selection-group="true" className="absolute top-0 left-0 origin-top-left pointer-events-none" style={{ zIndex: visiblePaintOrder.length + 3, transform: `scale(${camera.z}) translate(${-camera.x}px, ${-camera.y}px)` }}>
             <div className="absolute" style={{ left: union.minX, top: union.minY, width: union.maxX - union.minX, height: union.maxY - union.minY, outline: `${2 / camera.z}px solid ${CANVAS_UI_COLORS.blue}` }}>
-              {rotatable && <div data-canvas-rotate-handle="selection" onPointerDown={onSelectionRotateHandleDown} title="드래그해서 회전 (Shift로 15도 단위)" className="absolute pointer-events-auto bg-blue-600 rounded-full" style={{ width: 16 / camera.z, height: 16 / camera.z, left: '50%', marginLeft: -8 / camera.z, top: -32 / camera.z, cursor: 'grab', touchAction: 'none' }} />}
+              {rotatable && <div data-canvas-rotate-handle="selection" onPointerDown={onSelectionRotateHandleDown} title="드래그해서 회전 (Shift로 15도 단위)" className="absolute pointer-events-auto bg-blue-600 rounded-full" style={{ width: 16 / camera.z, height: 16 / camera.z, left: '50%', marginLeft: -8 / camera.z, top: -ROTATION_HANDLE_OFFSET / camera.z, cursor: 'grab', touchAction: 'none' }} />}
             </div>
           </div>
         );

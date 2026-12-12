@@ -240,7 +240,7 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, menu, 
               else setActiveTool(lastInkTool);
             }}
             className={`gc-tool${inkEntryActive ? ' is-active' : ''}`}
-            title="필기 (P) — 한 번 더 누르면 펜 도구(종류·두께), 색은 위쪽 막대에서"
+            title="필기 (P) — 한 번 더 누르면 세부 설정 열기. 색과 두께는 필기 막대에서 변경"
             aria-label="펜"
             aria-pressed={inkEntryActive}
           >
