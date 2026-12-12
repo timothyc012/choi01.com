@@ -236,6 +236,12 @@ export interface InfiniteCanvasHandle {
   setActiveColor: (color: CanvasColorKey) => void;
   getActiveColor: () => CanvasColorKey;
   setTool: (tool: CoreCanvasTool) => void;
+  /**
+   * Pen settings toggle: switch a non-ink tool to `draw`, then open (or close)
+   * the pen's 펜 도구 panel. Mirrors Noteful's pen button — first tap picks
+   * the pen, second opens its settings.
+   */
+  togglePenSettings: () => void;
   undo: () => void;
   redo: () => void;
   copySelected: () => void;
@@ -346,16 +352,18 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
   { boardIdentity = 'standalone', isDarkMode, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, drawStrokeWidth: propDrawStrokeWidth, onDrawStrokeWidthChange, onToolChange, onDirty, onZoomChange, onSelectionChange,
     shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting, onSaveSelectionImage, onPresentationChange,
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange, objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
-    showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange, currentUserName }, ref
+    showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange,
+    fastPenInput: propFastPenInput, onFastPenInputChange, currentUserName }, ref
 ) {
   const {
-    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, eraserSettings, holdToShape,
-    selectInkStyle, selectObjectSnap, selectMinimap, selectEraserSettings, selectHoldToShape,
+    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, eraserSettings, holdToShape, fastPenInput,
+    selectInkStyle, selectObjectSnap, selectMinimap, selectEraserSettings, selectHoldToShape, selectFastPenInput,
   } = useCanvasPreferences({
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange,
     objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
     showGrid: propShowGrid, onShowGridChange,
     showMinimap: propShowMinimap, onShowMinimapChange,
+    fastPenInput: propFastPenInput, onFastPenInputChange,
   });
   const {
     containerRef,
@@ -439,6 +447,13 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
   onDrawStrokeWidthChangeRef.current = onDrawStrokeWidthChange;
   React.useEffect(() => { onDrawStrokeWidthChangeRef.current?.(drawStrokeWidth); }, [drawStrokeWidth]);
   const clipboardRef = React.useRef<CanvasShape[] | null>(null);
+
+  /** Pen palette panel: `wheel` is the colour wheel, `settings` the 펜 도구 dialog. */
+  const [penPanel, setPenPanel] = React.useState<'wheel' | 'settings' | null>(null);
+  // Leaving the ink tools closes it, so it never reopens by itself on return.
+  React.useEffect(() => {
+    if (tool !== 'draw' && tool !== 'highlighter' && tool !== 'eraser' && tool !== 'lasso') setPenPanel(null);
+  }, [tool]);
 
   // --- Find bar, tab navigation, view keys, minimap ------------------------
   const [findOpen, setFindOpen] = React.useState(false);
@@ -722,7 +737,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
       const committedIds = new Set(shapes.map(shape => shape.id));
       pendingDrawsRef.current = pendingDrawsRef.current.filter(stroke => !committedIds.has(stroke.id));
       for (const id of committedIds) queuedDrawIdsRef.current.delete(id);
-      paintLiveStrokes(canvas, pendingDrawsRef.current, activeDrawRef.current, cameraRef.current, dpr);
+      paintLiveStrokes(canvas, pendingDrawsRef.current, activeDrawRef.current, cameraRef.current, dpr, null, fastPenInput);
     };
     repaint();
     if (typeof ResizeObserver === 'undefined') {
@@ -733,7 +748,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     observer.observe(container);
     window.addEventListener('resize', repaint);
     return () => { observer.disconnect(); window.removeEventListener('resize', repaint); };
-  }, [activeDrawRef, camera, cameraRef, containerRef, liveStrokeCanvasRef, pendingDrawsRef, queuedDrawIdsRef, shapes]);
+  }, [activeDrawRef, camera, cameraRef, containerRef, liveStrokeCanvasRef, pendingDrawsRef, queuedDrawIdsRef, shapes, fastPenInput]);
 
   const selectionActions = useCanvasSelectionActions({
     containerRef,
@@ -934,6 +949,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     drawInkStyle,
     eraserSettings,
     holdToShape,
+    fastPenInput,
     objectSnapEnabled,
     setSelectedStrokeWidth,
     camera,
@@ -973,6 +989,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     createId: uid,
     addMindMapChild,
     addMindMapSibling,
+    setPenPanel,
     liveStrokeCanvasRef,
     activeDrawRef,
     pendingDrawsRef,
@@ -1090,6 +1107,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
       null,
       cameraRef.current,
       window.devicePixelRatio || 1,
+      null,
+      fastPenInput,
     );
     setIsPenMode(false);
     onToolChange('select');
@@ -1099,6 +1118,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     applyInteraction,
     cameraRef,
     containerRef,
+    fastPenInput,
     liveStrokeCanvasRef,
     onToolChange,
     pendingDrawsRef,
@@ -1173,7 +1193,12 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         strokeColorOf={strokeColorOf}
       />
 
-      <canvas style={{ zIndex: visiblePaintOrder.length + 1 }} ref={liveStrokeCanvasRef} aria-hidden="true" data-canvas-live-strokes="true" className="absolute inset-0 w-full h-full pointer-events-none" />
+      {/*
+        The 2D context options are fixed by the first getContext call on an
+        element, so the live canvas is keyed by the preference: toggling fast
+        pen input mounts a fresh element whose desynchronized hint can stick.
+      */}
+      <canvas key={fastPenInput ? 'desync' : 'sync'} style={{ zIndex: visiblePaintOrder.length + 1 }} ref={liveStrokeCanvasRef} aria-hidden="true" data-canvas-live-strokes="true" className="absolute inset-0 w-full h-full pointer-events-none" />
 
       {/* DOM layer: everything with text, so it stays selectable and editable. */}
       <CanvasObjectLayer
@@ -1264,7 +1289,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         objectSnapEnabled={objectSnapEnabled}
         onSelectInkStyle={selectInkStyle}
         onSelectObjectSnap={selectObjectSnap}
-
+        openPanel={penPanel}
+        onOpenPanelChange={setPenPanel}
         isDarkMode={isDarkMode}
         onSelectColor={selectPenColor}
         onSelectStrokeWidth={selectPenStrokeWidth}
@@ -1273,6 +1299,8 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         onSelectEraserSettings={selectEraserSettings}
         holdToShape={holdToShape}
         onSelectHoldToShape={selectHoldToShape}
+        fastPenInput={fastPenInput}
+        onSelectFastPenInput={selectFastPenInput}
       />
       )}
 

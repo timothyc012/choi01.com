@@ -115,6 +115,12 @@ export interface InfiniteCanvasHandle {
     setActiveColor: (color: CanvasColorKey) => void;
     getActiveColor: () => CanvasColorKey;
     setTool: (tool: CoreCanvasTool) => void;
+    /**
+     * Pen settings toggle: switch a non-ink tool to `draw`, then open (or close)
+     * the pen's 펜 도구 panel. Mirrors Noteful's pen button — first tap picks
+     * the pen, second opens its settings.
+     */
+    togglePenSettings: () => void;
     undo: () => void;
     redo: () => void;
     copySelected: () => void;

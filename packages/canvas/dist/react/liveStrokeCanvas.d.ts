@@ -34,5 +34,12 @@ samplePressures?: readonly number[]): void;
 export declare function finalizeLiveStroke(shape: CanvasShape): CanvasShape;
 /** Size the backing store to the container, capped at 2× for memory. */
 export declare function prepareLiveStrokeCanvas(canvas: HTMLCanvasElement, width: number, height: number, devicePixelRatio: number): number;
-export declare function paintLiveStrokes(canvas: HTMLCanvasElement | null, pending: readonly CanvasShape[], active: CanvasShape | null, camera: Camera, devicePixelRatio?: number): void;
+/**
+ * @param tail Predicted pen tail, appended to the active stroke on this live
+ *   canvas only; it never becomes part of the committed shape.
+ * @param desynchronized Pass `{ desynchronized: true }` to `getContext`. Context
+ *   attributes are fixed by the first `getContext` call on an element, so every
+ *   repaint of a fast-pen canvas requests the same options.
+ */
+export declare function paintLiveStrokes(canvas: HTMLCanvasElement | null, pending: readonly CanvasShape[], active: CanvasShape | null, camera: Camera, devicePixelRatio?: number, tail?: readonly [number, number][] | null, desynchronized?: boolean): void;
 //# sourceMappingURL=liveStrokeCanvas.d.ts.map

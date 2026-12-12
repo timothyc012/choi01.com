@@ -42,6 +42,8 @@ interface PointerInteractionOptions {
   eraserSettings?: CanvasEraserSettings;
   /** Draw and hold: a stroke the pen pauses on becomes the shape it resembles. */
   holdToShape?: boolean;
+  /** Experimental predicted-point tail and desynchronized live canvas. */
+  fastPenInput?: boolean;
   objectSnapEnabled: boolean;
   camera: Camera;
   shapes: CanvasShape[];
@@ -95,6 +97,7 @@ export function useCanvasPointerInteractions({
   drawInkStyle,
   eraserSettings,
   holdToShape = false,
+  fastPenInput = false,
   objectSnapEnabled,
   camera,
   shapes,
@@ -128,7 +131,7 @@ export function useCanvasPointerInteractions({
   const drawing = useCanvasDrawing({
     containerRef, pointers, interactionRef, cameraRef, toPage, applyInteraction,
     liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch,
-    holdToShape,
+    holdToShape, fastPenInput,
     onShapeRecognized: kind => setAnnouncement(`도형으로 바꿈: ${SHAPE_NAMES[kind]}`),
   });
   const down = useCanvasPointerDown({
@@ -149,6 +152,7 @@ export function useCanvasPointerInteractions({
     drawStrokeWidth,
     drawInkStyle,
     eraserSettings,
+    fastPenInput,
     camera,
     shapes,
     selected,

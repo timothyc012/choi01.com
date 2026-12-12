@@ -52,6 +52,8 @@ interface UseCanvasImperativeHandleOptions {
   setCamera: Dispatch<SetStateAction<Camera>>;
   setEditingId: Dispatch<SetStateAction<string | null>>;
   setAnnouncement: Dispatch<SetStateAction<string>>;
+  /** Opens/closes the pen palette's 펜 도구 panel from the handle. */
+  setPenPanel: Dispatch<SetStateAction<'wheel' | 'settings' | null>>;
   createId: (prefix?: string) => string;
   /** Mind-map branching, wired by the parent so the bar and keys share one path. */
   addMindMapChild: () => void;
@@ -97,6 +99,7 @@ export function useCanvasImperativeHandle({
   setCamera,
   setEditingId,
   setAnnouncement,
+  setPenPanel,
   createId,
   addMindMapChild,
   addMindMapSibling,
@@ -194,6 +197,19 @@ export function useCanvasImperativeHandle({
     },
     getActiveColor: () => (isDrawTool(toolRef.current) ? drawColorRef.current : activeColorRef.current),
     setTool: onToolChange,
+    /**
+     * Noteful's pen button: the first tap picks the pen, the second opens its
+     * settings. From a non-ink tool it switches to `draw` and opens the panel
+     * in one call (never closes it), so the panel always has an ink tool.
+     */
+    togglePenSettings: () => {
+      if (!isDrawTool(toolRef.current)) {
+        onToolChange('draw');
+        setPenPanel('settings');
+        return;
+      }
+      setPenPanel(open => (open === 'settings' ? null : 'settings'));
+    },
     undo: () => {
       const prev = past.current.pop();
       if (!prev) return;
@@ -326,7 +342,7 @@ export function useCanvasImperativeHandle({
   }), [
     addAtCentre, addMindMapChild, addMindMapSibling, buildSvg, buildSelectionSvg, commit, createId, isDarkMode, maxZoom, minZoom, onDirty,
     onToolChange, selectionActions, selectNow, setCamera, setEditingId, setLocalShapes,
-    setSelectedStrokeWidth, setShapes, setAnnouncement, viewportCentre, controlled,
+    setSelectedStrokeWidth, setShapes, setAnnouncement, viewportCentre, controlled, setPenPanel,
     startPresentation, stopPresentation, isPresenting, applyRemoteChanges,
   ]);
 }

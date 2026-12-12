@@ -21,6 +21,8 @@ interface PointerDownOptions {
     drawStrokeWidth: CanvasStrokeWidth;
     drawInkStyle: CanvasInkStyle;
     eraserSettings?: CanvasEraserSettings;
+    /** Experimental predicted-point tail and desynchronized live canvas. */
+    fastPenInput?: boolean;
     camera: Camera;
     shapes: CanvasShape[];
     selected: Set<string>;
@@ -56,6 +58,6 @@ export interface PointerDownHandlers {
     onOrthogonalSegmentHandleDown: (event: ReactPointerEvent, shape: CanvasShape, segmentIndex: number) => void;
     onArrowEndpointDown: (event: ReactPointerEvent, shape: CanvasShape, endpoint: 'start' | 'end') => void;
 }
-export declare function useCanvasPointerDown({ drawing, containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, eraserSettings, camera, shapes, selected, isSpaceDown, textualTypes, setShapes, setEditingId, applyInteraction, selectNow, beginHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, setIsPenMode, }: PointerDownOptions): PointerDownHandlers;
+export declare function useCanvasPointerDown({ drawing, containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, eraserSettings, fastPenInput, camera, shapes, selected, isSpaceDown, textualTypes, setShapes, setEditingId, applyInteraction, selectNow, beginHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, setIsPenMode, }: PointerDownOptions): PointerDownHandlers;
 export {};
 //# sourceMappingURL=useCanvasPointerDown.d.ts.map

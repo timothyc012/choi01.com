@@ -13,6 +13,12 @@ export interface CanvasPreferenceOptions {
     /** Bottom-right minimap; enabled by default. */
     showMinimap?: boolean;
     onShowMinimapChange?: (enabled: boolean) => void;
+    /**
+     * Experimental fast pen input: predicted-point tail and a desynchronized
+     * live-stroke canvas. Off by default so the owner can compare on an iPad.
+     */
+    fastPenInput?: boolean;
+    onFastPenInputChange?: (enabled: boolean) => void;
 }
 /** Preferences never mutate the document or the stroke already under the pen. */
 export declare function useCanvasPreferences(options: CanvasPreferenceOptions): {
@@ -22,11 +28,13 @@ export declare function useCanvasPreferences(options: CanvasPreferenceOptions): 
     minimapEnabled: boolean;
     eraserSettings: CanvasEraserSettings;
     holdToShape: boolean;
+    fastPenInput: boolean;
     selectInkStyle: (style: CanvasInkStyle) => void;
     selectObjectSnap: (enabled: boolean) => void;
     selectShowGrid: (enabled: boolean) => void;
     selectMinimap: (enabled: boolean) => void;
     selectEraserSettings: (patch: Partial<CanvasEraserSettings>) => void;
     selectHoldToShape: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+    selectFastPenInput: (enabled: boolean) => void;
 };
 //# sourceMappingURL=useCanvasPreferences.d.ts.map

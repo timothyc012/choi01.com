@@ -1,9 +1,10 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { Eraser, GripVertical, Highlighter, Lasso, PenTool, RotateCw, Settings2 } from 'lucide-react';
+import { Eraser, GripVertical, Highlighter, Lasso, PenTool, RotateCw, Settings2, Spline } from 'lucide-react';
 import { CanvasColorWheel } from './CanvasColorWheel';
 import { CANVAS_COLORS, CANVAS_COLOR_KEYS } from '../core/index.ts';
 import type { CanvasColorKey, CanvasInkStyle, CanvasStrokeWidth } from '../core/index.ts';
 import type { CanvasTool } from './InfiniteCanvas';
+import { freehandOutlinePath, rawStrokePath } from './canvasShapeStyle';
 import { type CanvasEraserSettings, type CanvasEraserSize, ERASER_RADII } from './canvasPointerTypes';
 
 interface CanvasPenPaletteProps {
@@ -27,6 +28,12 @@ interface CanvasPenPaletteProps {
   /** Draw and hold to turn a stroke into a line, circle, rectangle… */
   holdToShape?: boolean;
   onSelectHoldToShape?: (enabled: boolean) => void;
+  /** Which sub-panel is open: the colour wheel or the 펜 도구 dialog. */
+  openPanel?: 'wheel' | 'settings' | null;
+  onOpenPanelChange?: (panel: 'wheel' | 'settings' | null) => void;
+  /** Experimental fast pen input: predicted-point tail + desynchronized canvas. */
+  fastPenInput?: boolean;
+  onSelectFastPenInput?: (enabled: boolean) => void;
 }
 
 const STROKE_WIDTHS = [2, 4, 6, 8] as const satisfies readonly CanvasStrokeWidth[];
@@ -42,6 +49,14 @@ const INK_TOOLS = [
   { tool: 'eraser', label: '지우개', Icon: Eraser },
   { tool: 'lasso', label: '올가미 선택', Icon: Lasso },
 ] as const satisfies readonly { tool: CanvasTool; label: string; Icon: typeof PenTool }[];
+
+/** Noteful-style pen kinds offered by the 펜 도구 panel. */
+type PenKind = { key: 'raw' | 'smoothed' | 'highlighter'; label: string; tool: 'draw' | 'highlighter'; inkStyle: CanvasInkStyle | null; Icon: typeof PenTool };
+const PEN_KINDS: readonly PenKind[] = [
+  { key: 'raw', label: '필압 펜', tool: 'draw', inkStyle: 'raw', Icon: PenTool },
+  { key: 'smoothed', label: '매끈한 펜', tool: 'draw', inkStyle: 'smoothed', Icon: Spline },
+  { key: 'highlighter', label: '형광펜', tool: 'highlighter', inkStyle: null, Icon: Highlighter },
+];
 
 export type StripOrientation = 'horizontal' | 'vertical';
 interface StripLayout {
@@ -119,6 +134,8 @@ export function CanvasPenPalette({
   objectSnapEnabled,
   onSelectInkStyle,
   onSelectObjectSnap,
+  openPanel: openPanelProp,
+  onOpenPanelChange,
   isDarkMode,
   onSelectColor,
   onSelectStrokeWidth,
@@ -127,10 +144,20 @@ export function CanvasPenPalette({
   onSelectEraserSettings,
   holdToShape,
   onSelectHoldToShape,
+  fastPenInput,
+  onSelectFastPenInput,
 }: CanvasPenPaletteProps) {
-  const [openPanel, setOpenPanel] = useState<'wheel' | 'settings' | null>(null);
+  // The panel is controlled from the host so the imperative handle can open
+  // it; a consumer that does not pass the props gets the local fallback.
+  const [localOpenPanel, setLocalOpenPanel] = useState<'wheel' | 'settings' | null>(null);
+  const openPanel = openPanelProp ?? localOpenPanel;
+  const setOpenPanel = (next: 'wheel' | 'settings' | null) => {
+    if (onOpenPanelChange) onOpenPanelChange(next);
+    else setLocalOpenPanel(next);
+  };
   const [layout, setLayout] = useState<StripLayout>(readStripLayout);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const settingsToggleRef = useRef<HTMLButtonElement | null>(null);
   const dragRef = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number } | null>(null);
   const visible = isInkStripTool(tool);
   const vertical = layout.orientation === 'vertical';
@@ -197,6 +224,14 @@ export function CanvasPenPalette({
     updateLayout({ ...layout, position: clampToContainer({ x: from.x + delta[0], y: from.y + delta[1] }, rects.wrapper, rects.container) });
   };
 
+  const settingsDialogRef = useRef<HTMLDivElement | null>(null);
+  // Focus moves into the 펜 도구 dialog when it opens (also when the host opens
+  // it), so Esc works at once. Declared before the early return below.
+  const settingsOpen = visible && (tool === 'draw' || tool === 'highlighter') && openPanel === 'settings';
+  useLayoutEffect(() => {
+    if (settingsOpen) settingsDialogRef.current?.focus();
+  }, [settingsOpen]);
+
   if (!visible) return null;
   // The default vertical spot is the right edge; a dragged strip opens toward the wider side.
   const opensLeft = layout.position
@@ -207,7 +242,29 @@ export function CanvasPenPalette({
   const currentColor = customColor ?? CANVAS_COLORS[activeColor].border;
   const isHighlighter = tool === 'highlighter';
   const panel = isInk ? openPanel : null;
-  const toggle = (next: 'wheel' | 'settings') => setOpenPanel(open => (open === next ? null : next));
+  const toggle = (next: 'wheel' | 'settings') => setOpenPanel(openPanel === next ? null : next);
+  /** Esc closes the 펜 도구 dialog and returns focus to the ⚙ button. */
+  const onPanelKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Escape') return;
+    event.stopPropagation();
+    setOpenPanel(null);
+    settingsToggleRef.current?.focus();
+  };
+  /** The wavy sample shown in the 펜 도구 dialog; same outline as the canvas. */
+  const penPreview = panel !== 'settings' ? null : (() => {
+    const width = drawStrokeWidth;
+    const mode = tool === 'highlighter' ? 'highlighter' : 'pen';
+    const points: [number, number][] = [];
+    for (let x = 12; x <= 208; x += 6) points.push([x, 28 + Math.sin((x - 12) / 36) * 11]);
+    const isRaw = drawInkStyle === 'raw';
+    return {
+      d: isRaw ? rawStrokePath(points) : freehandOutlinePath(points, width, mode),
+      filled: !isRaw,
+      width: mode === 'highlighter' ? width * 2.5 : width,
+      opacity: mode === 'highlighter' ? 0.35 : 1,
+      color: currentColor,
+    };
+  })();
 
   const surface = isDarkMode
     ? 'bg-slate-900/90 border-slate-700 text-slate-200 shadow-slate-950/40'
@@ -394,10 +451,11 @@ export function CanvasPenPalette({
             {divider}
 
             <button
+              ref={settingsToggleRef}
               type="button"
-              aria-label="펜 설정 더 보기"
+              aria-label="펜 도구"
               aria-expanded={panel === 'settings'}
-              title="보정 · 개체 정렬"
+              title="펜 도구"
               data-canvas-pen-settings-toggle="true"
               onClick={() => toggle('settings')}
               className={`rounded-lg flex items-center justify-center ${focusRing} ${plainButton}`}
@@ -457,6 +515,11 @@ export function CanvasPenPalette({
         <div
           data-canvas-pen-color-wheel={panel === 'wheel' ? 'true' : undefined}
           data-canvas-pen-settings={panel === 'settings' ? 'true' : undefined}
+          ref={panel === 'settings' ? settingsDialogRef : undefined}
+          tabIndex={panel === 'settings' ? -1 : undefined}
+          role={panel === 'settings' ? 'dialog' : undefined}
+          aria-label={panel === 'settings' ? '펜 도구' : undefined}
+          onKeyDown={panel === 'settings' ? onPanelKeyDown : undefined}
           className={`border shadow-xl backdrop-blur-md ${surface}`}
           style={{
             position: 'absolute',
@@ -472,30 +535,87 @@ export function CanvasPenPalette({
           )}
           {panel === 'settings' && (
             <>
-              <div role="group" aria-label="새 획 보정" style={{ display: 'flex', gap: 2 }}>
-                {textToggle('보정 끔', drawInkStyle === 'raw', () => onSelectInkStyle('raw'), '새로 그리는 획에 적용 · Apple Pencil 필압 반영')}
-                {textToggle('보정 켬', drawInkStyle === 'smoothed', () => onSelectInkStyle('smoothed'), '새로 그리는 획에 적용')}
+              <span role="heading" aria-level={2} className="text-sm font-semibold" style={{ whiteSpace: 'nowrap' }}>펜 도구</span>
+              <svg
+                width={220}
+                height={56}
+                viewBox="0 0 220 56"
+                role="img"
+                aria-label="필기 미리보기"
+                data-canvas-pen-preview="true"
+                style={{ display: 'block' }}
+              >
+                {penPreview && (penPreview.filled ? (
+                  <path d={penPreview.d} fill={penPreview.color} fillOpacity={penPreview.opacity} />
+                ) : (
+                  <path d={penPreview.d} fill="none" stroke={penPreview.color} strokeOpacity={penPreview.opacity} strokeWidth={penPreview.width} strokeLinecap="round" strokeLinejoin="round" />
+                ))}
+              </svg>
+
+              <div role="radiogroup" aria-label="펜 종류" style={{ display: 'flex', gap: 8 }}>
+                {PEN_KINDS.map(kind => {
+                  const active = tool === 'highlighter'
+                    ? kind.key === 'highlighter'
+                    : kind.key === (drawInkStyle === 'smoothed' ? 'smoothed' : 'raw');
+                  return (
+                    <div key={kind.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        aria-label={kind.label}
+                        title={kind.label}
+                        data-canvas-pen-kind={kind.key}
+                        onClick={() => {
+                          if (kind.inkStyle === null) onSelectTool?.('highlighter');
+                          else { onSelectTool?.('draw'); onSelectInkStyle(kind.inkStyle); }
+                        }}
+                        className={`rounded-full flex items-center justify-center ${focusRing} ${active ? 'bg-blue-600 text-white' : plainButton}`}
+                        style={{ width: 40, height: 40, flex: 'none' }}
+                      >
+                        <kind.Icon className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                      <span className="text-xs" style={{ lineHeight: 1, whiteSpace: 'nowrap' }}>{kind.label}</span>
+                    </div>
+                  );
+                })}
               </div>
-              {onSelectHoldToShape && (
-                <button
-                  type="button"
-                  aria-label="멈추면 도형"
-                  aria-pressed={Boolean(holdToShape)}
-                  title="그리고 펜을 잠깐 멈추면 직선·원·사각형·삼각형으로 바꿉니다"
-                  className={`rounded-lg px-2 py-1 text-xs font-semibold ${focusRing} ${plainButton}`}
-                  style={{ minHeight: CONTROL, whiteSpace: 'nowrap' }}
-                  onClick={() => onSelectHoldToShape(!holdToShape)}
-                >멈추면 도형 {holdToShape ? '켬' : '끔'}</button>
-              )}
-              <button
-                type="button"
-                aria-label="개체 정렬"
-                aria-pressed={objectSnapEnabled}
-                title="개체 이동 시 주변 개체에 자동 정렬"
-                className={`rounded-lg px-2 py-1 text-xs font-semibold ${focusRing} ${plainButton}`}
-                style={{ minHeight: CONTROL, whiteSpace: 'nowrap' }}
-                onClick={() => onSelectObjectSnap(!objectSnapEnabled)}
-              >개체 정렬 {objectSnapEnabled ? '켬' : '끔'}</button>
+
+              <div role="radiogroup" aria-label="두께" style={{ display: 'flex', gap: 8 }}>
+                {STROKE_WIDTHS.map(w => {
+                  const active = drawStrokeWidth === w;
+                  return (
+                    <div key={w} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        aria-label={`두께 ${w}px`}
+                        title={`두께 ${w}px`}
+                        data-canvas-pen-width={w}
+                        onClick={() => onSelectStrokeWidth(w)}
+                        className={`rounded-full flex items-center justify-center ${focusRing} ${plainButton}`}
+                        style={{
+                          width: 40, height: 40, flex: 'none',
+                          ...(active
+                            ? { boxShadow: `0 0 0 2px ${isDarkMode ? '#0f172a' : '#ffffff'}, 0 0 0 4px #2563eb` }
+                            : {}),
+                        }}
+                      >
+                        <span className="rounded-full bg-current" style={{ width: w + 4, height: w + 4 }} />
+                      </button>
+                      <span className="text-xs" style={{ lineHeight: 1, whiteSpace: 'nowrap' }}>{w}px</span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {onSelectHoldToShape && textToggle('멈추면 도형', Boolean(holdToShape), () => onSelectHoldToShape(!holdToShape),
+                '그리고 펜을 잠깐 멈추면 직선·원·사각형·삼각형으로 바꿉니다')}
+              {textToggle('개체 정렬', objectSnapEnabled, () => onSelectObjectSnap(!objectSnapEnabled),
+                '개체 이동 시 주변 개체에 자동 정렬')}
+              {fastPenInput !== undefined && onSelectFastPenInput && textToggle('빠른 필기 (실험)', Boolean(fastPenInput), () => onSelectFastPenInput(!fastPenInput),
+                '예측 점과 저지연 캔버스로 펜 지연을 줄입니다. 아이패드에서 비교해 보세요.')}
             </>
           )}
         </div>

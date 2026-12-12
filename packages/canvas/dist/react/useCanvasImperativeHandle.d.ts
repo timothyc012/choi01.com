@@ -43,6 +43,8 @@ interface UseCanvasImperativeHandleOptions {
     setCamera: Dispatch<SetStateAction<Camera>>;
     setEditingId: Dispatch<SetStateAction<string | null>>;
     setAnnouncement: Dispatch<SetStateAction<string>>;
+    /** Opens/closes the pen palette's 펜 도구 panel from the handle. */
+    setPenPanel: Dispatch<SetStateAction<'wheel' | 'settings' | null>>;
     createId: (prefix?: string) => string;
     /** Mind-map branching, wired by the parent so the bar and keys share one path. */
     addMindMapChild: () => void;
@@ -60,6 +62,6 @@ interface UseCanvasImperativeHandleOptions {
     /** Remote edits, owned by the editor state that holds the history. */
     applyRemoteChanges: (changes: unknown) => RemoteApplyResult;
 }
-export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, createId, addMindMapChild, addMindMapSibling, interactionRef, activeDrawRef, pendingDrawsRef, startPresentation, stopPresentation, isPresenting, applyRemoteChanges, }: UseCanvasImperativeHandleOptions): void;
+export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, setPenPanel, createId, addMindMapChild, addMindMapSibling, interactionRef, activeDrawRef, pendingDrawsRef, startPresentation, stopPresentation, isPresenting, applyRemoteChanges, }: UseCanvasImperativeHandleOptions): void;
 export {};
 //# sourceMappingURL=useCanvasImperativeHandle.d.ts.map
