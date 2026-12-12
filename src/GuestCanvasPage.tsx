@@ -3,7 +3,7 @@ import {
   GripHorizontal,
   ZoomIn, ZoomOut, Maximize2, Locate, Sparkles,
   Sun, Moon, Download, FolderOpen, ArrowLeft, Image as ImageIcon, FileCode,
-  Layers, ChevronDown, Save, CircleHelp, Search, Columns2,
+  Layers, ChevronDown, Save, CircleHelp, Search, Columns2, Presentation,
 } from 'lucide-react';
 import {
   InfiniteCanvas,
@@ -18,8 +18,10 @@ import { MermaidDiagram } from './diagram/MermaidDiagram';
 import { AuthControls } from './canvas/AuthControls';
 import { createCloudflareBoardClient } from './canvas/cloudflareBoardClient';
 import { useBoardPersistence, type BoardPersistence } from './canvas/useBoardPersistence';
+import { useBoardRealtime } from './canvas/useBoardRealtime';
 import { createIndexedDbDraftStore } from './canvas/boardDraft';
 import { DocumentSidePane } from './DocumentSidePane';
+import { CanvasTimer } from './CanvasTimer';
 import { useCanvasAuth } from './canvas/useCanvasAuth';
 import { useToolbarPosition } from './useToolbarPosition';
 import { GuestCanvasToolbar, type GuestCanvasTool } from './GuestCanvasToolbar';
@@ -113,6 +115,46 @@ function saveStatusLabel(persistence: BoardPersistence): { text: string; tone: '
 export const GuestCanvasPage: React.FC = () => {
   const canvasRef = useRef<InfiniteCanvasHandle>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
+
+  // Frame presentation: the page's own chrome steps aside and, where the
+  // browser allows, the page goes fullscreen. Browsers keep Esc for leaving
+  // fullscreen, so leaving fullscreen ends the show as well.
+  const [presenting, setPresenting] = useState(false);
+  const enteredFullscreenRef = useRef(false);
+  const handlePresentationChange = useCallback((active: boolean) => {
+    setPresenting(active);
+    if (active) {
+      const root = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
+      const request = root.requestFullscreen?.bind(root) ?? root.webkitRequestFullscreen?.bind(root);
+      try {
+        const result = request?.();
+        enteredFullscreenRef.current = Boolean(request);
+        if (result instanceof Promise) result.catch(() => { enteredFullscreenRef.current = false; });
+      } catch { enteredFullscreenRef.current = false; }
+    } else if (enteredFullscreenRef.current) {
+      enteredFullscreenRef.current = false;
+      if (document.fullscreenElement) void document.exitFullscreen?.().catch(() => {});
+    }
+  }, []);
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement && enteredFullscreenRef.current) {
+        enteredFullscreenRef.current = false;
+        canvasRef.current?.stopPresentation();
+      }
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, []);
+  const startPresentation = useCallback(() => {
+    const handle = canvasRef.current;
+    if (!handle) return;
+    if (handle.listFrames().length === 0) {
+      setOcrNotice('발표할 프레임이 없습니다. 도구막대의 프레임으로 장면을 먼저 만들어 주세요.');
+      return;
+    }
+    handle.startPresentation();
+  }, []);
 
   // Selection → image. A share Safari refused (too long after the tap) waits here for one more tap.
   const [pendingImage, setPendingImage] = useState<File | null>(null);
@@ -214,16 +256,36 @@ export const GuestCanvasPage: React.FC = () => {
   const boardClient = useMemo(() => (auth.configured ? createCloudflareBoardClient() : null), [auth.configured]);
   const confirmReplace = useCallback((message: string) => window.confirm(message), []);
   const draftStore = useMemo(() => (auth.configured ? createIndexedDbDraftStore() : null), [auth.configured]);
-  const persistence = useBoardPersistence({ client: boardClient, userId: auth.user?.id ?? null, canvasRef, confirmReplace, draftStore });
+  // After each save the other open devices learn the new revision (see boardRealtime.ts).
+  const announceSavedRef = useRef<(revision: number) => void>(() => {});
+  const onBoardSaved = useCallback((revision: number) => announceSavedRef.current(revision), []);
+  const resyncRef = useRef<() => void>(() => {});
+  const onBoardReconciled = useCallback(() => { resyncRef.current(); refreshFrames(); }, [refreshFrames]);
+  const persistence = useBoardPersistence({ client: boardClient, userId: auth.user?.id ?? null, canvasRef, confirmReplace, draftStore, onSaved: onBoardSaved, onReconciled: onBoardReconciled });
   const isPersisted = persistence.status !== 'off';
   const { markDirty: markBoardDirty } = persistence;
+  const realtime = useBoardRealtime({
+    boardId: persistence.boardId,
+    canvasRef,
+    onRevision: revision => { void persistence.reconcileWithServer(revision); },
+    // Remote edits skip onDirty, so refresh what is derived from the shapes here.
+    onRemoteApplied: () => refreshFrames(),
+  });
+  announceSavedRef.current = realtime.announceSaved;
+  resyncRef.current = realtime.resync;
+  const { notifyLocalChange } = realtime;
+  const reloadFromServer = useCallback(async () => {
+    await persistence.resolveConflict('reload');
+    realtime.resync();
+  }, [persistence, realtime]);
 
   const markDirty = useCallback(() => {
     setHasUnsavedChanges(true);
     markBoardDirty();
+    notifyLocalChange();
     // Frame count/names change through edits (draw, rename, delete, undo).
     refreshFrames();
-  }, [markBoardDirty, refreshFrames]);
+  }, [markBoardDirty, notifyLocalChange, refreshFrames]);
 
   // Pick up the initial frame list once the canvas handle mounts.
   useEffect(() => { refreshFrames(); }, [refreshFrames]);
@@ -375,7 +437,7 @@ export const GuestCanvasPage: React.FC = () => {
   const saveStatus = isPersisted ? saveStatusLabel(persistence) : null;
 
   return (
-    <div className={`gc-root${isDarkMode ? ' dark' : ''}`}>
+    <div className={`gc-root${isDarkMode ? ' dark' : ''}${presenting ? ' is-presenting' : ''}`}>
       {auth.notice && <div className="gc-auth-notice" role="alert">{auth.notice}</div>}
       {pendingImage && (
         <div className="gc-auth-notice" role="status">
@@ -442,6 +504,9 @@ export const GuestCanvasPage: React.FC = () => {
             renderDiagram={renderDiagram}
             onRecognizeHandwriting={recognizeInk}
             onSaveSelectionImage={saveSelectionImage}
+            onPresentationChange={handlePresentationChange}
+            peerCursors={realtime.peerCursors}
+            onLocalCursor={realtime.onLocalCursor}
           />
         </div>
 
@@ -462,6 +527,11 @@ export const GuestCanvasPage: React.FC = () => {
           {saveStatus?.text ? (
             <span className={`gc-save-status is-${saveStatus.tone}`} role="status">{saveStatus.text}</span>
           ) : null}
+          {realtime.status === 'live' && realtime.peers > 0 ? (
+            <span className="gc-realtime-status" role="status" title="다른 기기에서 고친 내용이 바로 보입니다">
+              실시간 · {realtime.peers + 1}대 연결
+            </span>
+          ) : null}
         </div>
 
         {/* Floating chrome: board actions (top-right) */}
@@ -475,6 +545,16 @@ export const GuestCanvasPage: React.FC = () => {
           </button>
           <AuthControls auth={auth} persistence={persistence} />
           {auth.configured && !auth.loading && <div className="gc-chrome-divider" />}
+          <CanvasTimer onFinished={() => setOcrNotice('타이머 시간이 다 됐습니다.')} />
+          <button
+            type="button"
+            className="gc-button gc-button-quiet"
+            onClick={startPresentation}
+            aria-label="발표"
+            title="발표 — 프레임을 한 장씩 보여 주기 (끝내기: Esc)"
+          >
+            <Presentation className="gc-icon" />
+          </button>
           <button
             type="button"
             className="gc-button gc-button-quiet"
@@ -670,8 +750,8 @@ export const GuestCanvasPage: React.FC = () => {
               둘 다 남기려면 지금 화면을 파일로 받은 뒤 다른 기기 내용을 불러오세요.
             </p>
             <div className="gc-notice-actions">
-              <button type="button" className="gc-button gc-button-primary" onClick={() => void persistence.resolveConflict('reload')}>다른 기기 내용 불러오기</button>
-              <button type="button" className="gc-button" onClick={() => { handleSaveToFile(); void persistence.resolveConflict('reload'); }}>내 것은 파일로 받고 불러오기</button>
+              <button type="button" className="gc-button gc-button-primary" onClick={() => void reloadFromServer()}>다른 기기 내용 불러오기</button>
+              <button type="button" className="gc-button" onClick={() => { handleSaveToFile(); void reloadFromServer(); }}>내 것은 파일로 받고 불러오기</button>
               <button type="button" className="gc-button" onClick={() => void persistence.resolveConflict('overwrite')}>내 것으로 덮어쓰기</button>
             </div>
           </div>

@@ -47,6 +47,15 @@ export async function getOwnBoard(db: D1Like, ownerId: string): Promise<BoardRec
   return row ? toRecord(row) : null;
 }
 
+/** True only when `id` names a board owned by `ownerId`. Foreign boards look missing. */
+export async function ownsBoard(db: D1Like, ownerId: string, id: string): Promise<boolean> {
+  const row = await db
+    .prepare('SELECT id FROM boards WHERE id = ? AND owner_id = ? LIMIT 1')
+    .bind(id, ownerId)
+    .first<{ id: string }>();
+  return row !== null;
+}
+
 export async function createBoard(db: D1Like, ownerId: string, snapshot: unknown, now = new Date()): Promise<BoardRecord> {
   const id = crypto.randomUUID();
   const stamp = now.toISOString();

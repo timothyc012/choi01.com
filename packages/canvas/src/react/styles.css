@@ -81,6 +81,15 @@
 .invoicex-canvas .w-5 { width: 1.25rem; }
 .invoicex-canvas .h-5 { height: 1.25rem; }
 .invoicex-canvas .w-6 { width: 1.5rem; }
+.invoicex-canvas .w-3 { width: 0.75rem; }
+.invoicex-canvas .h-3 { height: 0.75rem; }
+.invoicex-canvas .min-w-8 { min-width: 2rem; }
+.invoicex-canvas .min-w-9 { min-width: 2.25rem; }
+.invoicex-canvas .max-w-\[calc\(100vw-2rem\)\] { max-width: calc(100vw - 2rem); }
+.invoicex-canvas .w-56 { width: 14rem; }
+.invoicex-canvas .w-64 { width: 16rem; }
+.invoicex-canvas .min-w-6 { min-width: 1.5rem; }
+.invoicex-canvas .max-h-48 { max-height: 12rem; }
 .invoicex-canvas .h-6 { height: 1.5rem; }
 .invoicex-canvas .w-7 { width: 1.75rem; }
 .invoicex-canvas .h-7 { height: 1.75rem; }
@@ -92,7 +101,9 @@
 .invoicex-canvas .flex-col { flex-direction: column; }
 .invoicex-canvas .flex-wrap { flex-wrap: wrap; }
 .invoicex-canvas .items-center { align-items: center; }
+.invoicex-canvas .items-end { align-items: flex-end; }
 .invoicex-canvas .justify-center { justify-content: center; }
+.invoicex-canvas .justify-between { justify-content: space-between; }
 .invoicex-canvas .gap-0\.5 { gap: 0.125rem; }
 .invoicex-canvas .gap-1 { gap: 0.25rem; }
 .invoicex-canvas .gap-1\.5 { gap: 0.375rem; }
@@ -102,27 +113,33 @@
 .invoicex-canvas .p-1 { padding: 0.25rem; }
 .invoicex-canvas .p-0\.5 { padding: 0.125rem; }
 .invoicex-canvas .p-2 { padding: 0.5rem; }
+.invoicex-canvas .p-2\.5 { padding: 0.625rem; }
 .invoicex-canvas .p-3 { padding: 0.75rem; }
 .invoicex-canvas .p-4 { padding: 1rem; }
 .invoicex-canvas .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
 .invoicex-canvas .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
 .invoicex-canvas .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.invoicex-canvas .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
 .invoicex-canvas .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
 .invoicex-canvas .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
 .invoicex-canvas .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
 .invoicex-canvas .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.invoicex-canvas .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
 .invoicex-canvas .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
 .invoicex-canvas .pt-1\.5 { padding-top: 0.375rem; }
 .invoicex-canvas .pt-2 { padding-top: 0.5rem; }
 .invoicex-canvas .pl-2 { padding-left: 0.5rem; }
 .invoicex-canvas .pr-2 { padding-right: 0.5rem; }
 .invoicex-canvas .pr-7 { padding-right: 1.75rem; }
+.invoicex-canvas .mt-0\.5 { margin-top: 0.125rem; }
 .invoicex-canvas .mt-1 { margin-top: 0.25rem; }
+.invoicex-canvas .mt-2 { margin-top: 0.5rem; }
 .invoicex-canvas .mb-2 { margin-bottom: 0.5rem; }
 .invoicex-canvas .mr-1 { margin-right: 0.25rem; }
 .invoicex-canvas .right-1\.5 { right: 0.375rem; }
 .invoicex-canvas .top-10 { top: 2.5rem; }
 .invoicex-canvas .overflow-hidden { overflow: hidden; }
+.invoicex-canvas .overflow-y-auto { overflow-y: auto; }
 .invoicex-canvas .overflow-visible { overflow: visible; }
 .invoicex-canvas .overflow-x-auto { overflow-x: auto; }
 .invoicex-canvas .whitespace-nowrap { white-space: nowrap; }
@@ -188,6 +205,7 @@
 .invoicex-canvas .border-r { border-right-width: 1px; border-right-style: solid; }
 .invoicex-canvas .border-white\/10 { border-color: var(--canvas-white-10); }
 .invoicex-canvas .border-slate-200 { border-color: var(--canvas-slate-200); }
+.invoicex-canvas .border-white { border-color: #ffffff; }
 .invoicex-canvas .border-slate-100 { border-color: var(--canvas-slate-100); }
 .invoicex-canvas .border-slate-300 { border-color: var(--canvas-slate-300); }
 .invoicex-canvas .border-slate-600 { border-color: var(--canvas-slate-600); }
@@ -205,13 +223,20 @@
 .invoicex-canvas .shadow-md { box-shadow: var(--canvas-shadow-md); }
 .invoicex-canvas .shadow-lg { box-shadow: var(--canvas-shadow-lg); }
 .invoicex-canvas .shadow-xl { box-shadow: var(--canvas-shadow-xl); }
+.invoicex-canvas .z-20 { z-index: 20; }
+.invoicex-canvas .z-30 { z-index: 30; }
 .invoicex-canvas .z-40 { z-index: 40; }
 .invoicex-canvas .z-50 { z-index: 50; }
+.invoicex-canvas .top-3 { top: 0.75rem; }
+.invoicex-canvas .right-3 { right: 0.75rem; }
+.invoicex-canvas .bottom-3 { bottom: 0.75rem; }
+.invoicex-canvas .cursor-crosshair { cursor: crosshair; }
 .invoicex-canvas .h-7 { height: 1.75rem; }
 .invoicex-canvas .h-6 { height: 1.5rem; }
 .invoicex-canvas .text-decoration-underline { text-decoration: underline; }
 .invoicex-canvas .hover\:bg-blue-500:hover { background-color: var(--canvas-blue-500); }
 .invoicex-canvas .hover\:bg-blue-50:hover { background-color: var(--canvas-blue-50); }
+.invoicex-canvas .hover\:opacity-100:hover { opacity: 1; }
 .invoicex-canvas .hover\:bg-slate-800:hover:not(:disabled) { background-color: var(--canvas-slate-800); }
 .invoicex-canvas .hover\:bg-slate-100:hover:not(:disabled) { background-color: var(--canvas-slate-100); }
 .invoicex-canvas .hover\:bg-slate-50:hover { background-color: var(--canvas-slate-50); }
@@ -223,7 +248,10 @@
 .invoicex-canvas .focus-visible\:outline:focus-visible { outline-style: solid; }
 .invoicex-canvas .focus-visible\:outline-2:focus-visible { outline-width: 2px; }
 .invoicex-canvas .focus-visible\:outline-offset-2:focus-visible { outline-offset: 2px; }
+.invoicex-canvas .focus-visible\:outline-offset-1:focus-visible { outline-offset: 1px; }
 .invoicex-canvas .focus-visible\:outline-blue-500:focus-visible { outline-color: var(--canvas-blue-500); }
+/* The floating bar's buttons use the 600 shade; without this rule they had no visible focus colour. */
+.invoicex-canvas .focus-visible\:outline-blue-600:focus-visible { outline-color: var(--canvas-blue-600); }
 .invoicex-canvas .-inset-0\.5 { inset: -0.125rem; }
 .invoicex-canvas .w-3\.5 { width: 0.875rem; }
 .invoicex-canvas .h-3\.5 { height: 0.875rem; }

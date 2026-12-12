@@ -13,6 +13,14 @@ export declare function sanitizeCanvasHtml(input: string): string;
  * against a host application's state-changing endpoint.
  */
 export declare function validateCanvasAssetUrl(value: string): string;
+/**
+ * Validate a web link attached to a shape. Unlike an asset URL, a link must
+ * be an ordinary HTTP(S) address — no blob:, no data:, no relative paths —
+ * and it is bounded (`CANVAS_META_LIMITS.linkLength`) so untrusted
+ * collaborators cannot smuggle a megabyte-long string into the document. The
+ * bound applies to the normalized URL too, since percent-encoding can grow it.
+ */
+export declare function validateCanvasLinkUrl(value: string): string;
 /** Validate a user-controlled color before it reaches an inline style or SVG. */
 export declare function validateCanvasCssColor(value: string): string;
 /** Keep custom font stacks free of CSS declarations and control characters. */

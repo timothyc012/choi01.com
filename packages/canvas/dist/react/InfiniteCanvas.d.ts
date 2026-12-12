@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CanvasColorKey, CanvasShape as DocumentCanvasShape, CanvasStrokeWidth, CanvasTool as CoreCanvasTool, OrthogonalVariant } from '../core/index.js';
+import type { CanvasColorKey, CanvasComment, CanvasShape as DocumentCanvasShape, CanvasStrokeWidth, CanvasTool as CoreCanvasTool, OrthogonalVariant } from '../core/index.js';
 import { type CanvasPreferenceOptions } from './useCanvasPreferences';
 /**
  * Self-contained infinite canvas engine.
@@ -14,11 +14,18 @@ export { CANVAS_COLORS, CANVAS_COLOR_KEYS, CANVAS_FONTS, SHAPE_TOOLS } from '../
 export type { CanvasColorKey, CanvasFontKey, CanvasShapeType, CanvasTextAlign, OrthogonalVariant } from '../core/index.js';
 export { diagramTemplate, getInspectorGroups, isDiagramShape } from './canvasDiagram';
 export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
+export { CANVAS_TEMPLATES, MAX_NOTES_FROM_LINES, TABLE_LIMITS, notesFromLines, tableShapes } from './canvasTemplates';
+export { applyCanvasChanges, diffCanvasShapes, isEmptyCanvasChanges } from './canvasRemoteChanges';
+export type { CanvasShapeChanges, RemoteApplyResult } from './canvasRemoteChanges';
+import type { RemoteApplyResult } from './canvasRemoteChanges';
+export type { CanvasTemplate } from './canvasTemplates';
 export type CanvasTool = CoreCanvasTool | 'highlighter';
-type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape ? Omit<Shape, 'id' | 'points' | 'pressures' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
+type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape ? Omit<Shape, 'id' | 'points' | 'pressures' | 'tags' | 'comments' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
     id: string;
     points?: [number, number][];
     pressures?: number[];
+    tags?: string[];
+    comments?: CanvasComment[];
     fromId?: string;
     toId?: string;
     bend?: number;
@@ -71,6 +78,38 @@ export interface InfiniteCanvasHandle {
     }[]) => void;
     addImage: (src: string, fileName: string, w: number, h: number) => void;
     addFileCard: (fileName: string, src: string, label: string) => void;
+    /** Add a mind-map child to the selected node and open its text editor. */
+    addMindMapChild: () => void;
+    /** Add a mind-map sibling to the selected node and open its text editor. */
+    addMindMapSibling: () => void;
+    /**
+     * Insert a prepared set of shapes (a template from `CANVAS_TEMPLATES`,
+     * `notesFromLines`, `tableShapes`, or the host's own) centred in the view.
+     * Every shape gets a fresh id; `fromId`/`toId`/`parentId`/`groupId` are
+     * remapped inside the set, and references outside it are dropped. Invalid
+     * shapes are skipped. One undo step; the new shapes are selected, and the
+     * camera zooms out only if the set does not fit. Returns the new ids.
+     */
+    insertShapes: (shapes: readonly unknown[], options?: {
+        announcement?: string;
+    }) => readonly string[];
+    /**
+     * Apply edits relayed from another device (`{ upserts, removes }`, as made
+     * by `diffCanvasShapes`). Upserts are validated; the camera, tool and
+     * selection stay, minus removed shapes. No undo step and no `onDirty`, so the
+     * host neither echoes nor re-saves them, and undo/redo history is rebased so
+     * local undo never reverts them (history entries that become identical are
+     * dropped). Removing a shape also removes its bound connectors and children.
+     * The shape whose text is being edited keeps the local editor: its change is
+     * reported in `skipped`; invalid upserts are reported in `rejected`. In
+     * controlled mode the change reaches the parent through `onShapesChange`.
+     *
+     * Limits: concurrent edits of one shape are last-writer-wins per device and
+     * can differ between devices until the next load; paint-order changes are
+     * not part of a change set; a drag in progress may overwrite a remote edit
+     * of the shape being dragged.
+     */
+    applyRemoteChanges: (changes: unknown) => RemoteApplyResult;
     updateShapeText: (id: string, text: string) => void;
     setSelectedStrokeWidth: (strokeWidth: CanvasStrokeWidth) => void;
     setActiveColor: (color: CanvasColorKey) => void;
@@ -97,6 +136,12 @@ export interface InfiniteCanvasHandle {
     }[];
     /** Fit the camera to a shape (frames included), zoom capped at 100%. */
     focusShape: (id: string) => void;
+    /** Start Miro-style frame presentation at a frame (or the first frame). */
+    startPresentation: (frameId?: string) => void;
+    /** End frame presentation and restore the pre-presentation camera. */
+    stopPresentation: () => void;
+    /** True while frame presentation is active. */
+    isPresenting: () => boolean;
     autoLayout: () => void;
     exportSvg: () => string | null;
     exportPng: () => Promise<Blob | null>;
@@ -161,6 +206,16 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
      * iPad Photos app) or download.
      */
     onSaveSelectionImage?: (image: Blob) => void | Promise<void>;
+    /**
+     * Fires when frame presentation starts (true) or ends (false), so the host
+     * can hide its own chrome and enter fullscreen around the slideshow.
+     */
+    onPresentationChange?: (active: boolean) => void;
+    /**
+     * Name recorded as the author of new shape comments (link/tag/vote/comment
+     * metadata). Empty when the host has no signed-in identity.
+     */
+    currentUserName?: string;
 }
 /** Where recognized text replaces ink: the ink's box, at least one text line tall. */
 export declare function inkTextBox(ink: readonly CanvasShape[], text: string): {

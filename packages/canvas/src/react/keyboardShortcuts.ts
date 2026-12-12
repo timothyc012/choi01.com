@@ -37,3 +37,30 @@ export function toolShortcutFromKeyboardEvent(event: CanvasShortcutEvent): Canva
       return null;
   }
 }
+
+export type CanvasPresentationAction = 'next' | 'previous' | 'first' | 'last' | 'end';
+
+/** Presentation keys work unmodified: arrows/Space/PageUp/PageDown step, Home/End jump, Esc ends. */
+export function presentationShortcutFromKeyboardEvent(event: CanvasShortcutEvent): CanvasPresentationAction | null {
+  if (event.altKey || event.ctrlKey || event.metaKey) return null;
+
+  switch (event.code) {
+    case 'Space':
+      // Shift+Space goes back, as in slideshow apps.
+      return event.shiftKey ? 'previous' : 'next';
+    case 'ArrowRight':
+    case 'PageDown':
+      return 'next';
+    case 'ArrowLeft':
+    case 'PageUp':
+      return 'previous';
+    case 'Home':
+      return 'first';
+    case 'End':
+      return 'last';
+    case 'Escape':
+      return 'end';
+    default:
+      return null;
+  }
+}

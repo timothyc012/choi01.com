@@ -70,6 +70,8 @@ export function useCanvasViewInteractions({
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
+      // A presentation owns the camera: wheel and trackpad pinch do not move it.
+      if (el.dataset.canvasPresenting === 'true') return;
       if (e.ctrlKey || e.metaKey) {
         const rect = el.getBoundingClientRect();
         setCamera(cam => {

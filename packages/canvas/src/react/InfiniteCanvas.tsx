@@ -9,8 +9,8 @@ if (typeof document !== 'undefined' && !document.querySelector('style[data-invoi
   document.head.appendChild(style);
 }
 import {
-  AlignCenter, AlignLeft, AlignRight, Bold, ChevronDown, Italic, List, ListOrdered,
-  Minus, Palette, Plus, Underline,
+  AlignCenter, AlignLeft, AlignRight, Bold, ChevronDown, ChevronLeft, ChevronRight,
+  Italic, List, ListOrdered, Minus, Palette, Plus, Underline, X,
 } from 'lucide-react';
 import {
   CANVAS_COLORS,
@@ -25,6 +25,7 @@ import {
 } from '../core/index.ts';
 import type {
   CanvasColorKey,
+  CanvasComment,
   CanvasFontKey,
   CanvasShape as DocumentCanvasShape,
   CanvasShapeType,
@@ -64,13 +65,16 @@ import {
   boundsVisible,
   cameraCentering,
   cameraFitting,
+  cameraFittingWithPad,
   findShapeIds,
+  listCanvasFrames,
   nextShapeId,
   shapesBounds,
 } from './canvasView';
-import type { CanvasViewActions } from './useCanvasKeyboardInteractions';
+import type { CanvasPresentationActions, CanvasViewActions } from './useCanvasKeyboardInteractions';
 import { bounds } from './canvasGeometry';
 import { buildSelectionCanvasSvg, exportCanvasPng } from './canvasExport';
+import { buildMindMapChild, buildMindMapSibling, isMindMapNode, type MindMapBuild } from './canvasMindMap';
 
 /**
  * Self-contained infinite canvas engine.
@@ -86,13 +90,20 @@ export { CANVAS_COLORS, CANVAS_COLOR_KEYS, CANVAS_FONTS, SHAPE_TOOLS } from '../
 export type { CanvasColorKey, CanvasFontKey, CanvasShapeType, CanvasTextAlign, OrthogonalVariant } from '../core/index.ts';
 export { diagramTemplate, getInspectorGroups, isDiagramShape } from './canvasDiagram';
 export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
+export { CANVAS_TEMPLATES, MAX_NOTES_FROM_LINES, TABLE_LIMITS, notesFromLines, tableShapes } from './canvasTemplates';
+export { applyCanvasChanges, diffCanvasShapes, isEmptyCanvasChanges } from './canvasRemoteChanges';
+export type { CanvasShapeChanges, RemoteApplyResult } from './canvasRemoteChanges';
+import type { RemoteApplyResult } from './canvasRemoteChanges';
+export type { CanvasTemplate } from './canvasTemplates';
 export type CanvasTool = CoreCanvasTool | 'highlighter';
 
 type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape
-  ? Omit<Shape, 'id' | 'points' | 'pressures' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
+  ? Omit<Shape, 'id' | 'points' | 'pressures' | 'tags' | 'comments' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
       id: string;
       points?: [number, number][];
       pressures?: number[];
+      tags?: string[];
+      comments?: CanvasComment[];
       fromId?: string;
       toId?: string;
       bend?: number;
@@ -190,6 +201,36 @@ export interface InfiniteCanvasHandle {
   addImages: (images: readonly { readonly src: string; readonly fileName: string; readonly w: number; readonly h: number }[]) => void;
   addImage: (src: string, fileName: string, w: number, h: number) => void;
   addFileCard: (fileName: string, src: string, label: string) => void;
+  /** Add a mind-map child to the selected node and open its text editor. */
+  addMindMapChild: () => void;
+  /** Add a mind-map sibling to the selected node and open its text editor. */
+  addMindMapSibling: () => void;
+  /**
+   * Insert a prepared set of shapes (a template from `CANVAS_TEMPLATES`,
+   * `notesFromLines`, `tableShapes`, or the host's own) centred in the view.
+   * Every shape gets a fresh id; `fromId`/`toId`/`parentId`/`groupId` are
+   * remapped inside the set, and references outside it are dropped. Invalid
+   * shapes are skipped. One undo step; the new shapes are selected, and the
+   * camera zooms out only if the set does not fit. Returns the new ids.
+   */
+  insertShapes: (shapes: readonly unknown[], options?: { announcement?: string }) => readonly string[];
+  /**
+   * Apply edits relayed from another device (`{ upserts, removes }`, as made
+   * by `diffCanvasShapes`). Upserts are validated; the camera, tool and
+   * selection stay, minus removed shapes. No undo step and no `onDirty`, so the
+   * host neither echoes nor re-saves them, and undo/redo history is rebased so
+   * local undo never reverts them (history entries that become identical are
+   * dropped). Removing a shape also removes its bound connectors and children.
+   * The shape whose text is being edited keeps the local editor: its change is
+   * reported in `skipped`; invalid upserts are reported in `rejected`. In
+   * controlled mode the change reaches the parent through `onShapesChange`.
+   *
+   * Limits: concurrent edits of one shape are last-writer-wins per device and
+   * can differ between devices until the next load; paint-order changes are
+   * not part of a change set; a drag in progress may overwrite a remote edit
+   * of the shape being dragged.
+   */
+  applyRemoteChanges: (changes: unknown) => RemoteApplyResult;
   updateShapeText: (id: string, text: string) => void;
   setSelectedStrokeWidth: (strokeWidth: CanvasStrokeWidth) => void;
   setActiveColor: (color: CanvasColorKey) => void;
@@ -213,6 +254,12 @@ export interface InfiniteCanvasHandle {
   listFrames: () => readonly { id: string; name: string }[];
   /** Fit the camera to a shape (frames included), zoom capped at 100%. */
   focusShape: (id: string) => void;
+  /** Start Miro-style frame presentation at a frame (or the first frame). */
+  startPresentation: (frameId?: string) => void;
+  /** End frame presentation and restore the pre-presentation camera. */
+  stopPresentation: () => void;
+  /** True while frame presentation is active. */
+  isPresenting: () => boolean;
   autoLayout: () => void;
   exportSvg: () => string | null;
   exportPng: () => Promise<Blob | null>;
@@ -269,6 +316,16 @@ interface InfiniteCanvasProps extends CanvasPreferenceOptions {
    * iPad Photos app) or download.
    */
   onSaveSelectionImage?: (image: Blob) => void | Promise<void>;
+  /**
+   * Fires when frame presentation starts (true) or ends (false), so the host
+   * can hide its own chrome and enter fullscreen around the slideshow.
+   */
+  onPresentationChange?: (active: boolean) => void;
+  /**
+   * Name recorded as the author of new shape comments (link/tag/vote/comment
+   * metadata). Empty when the host has no signed-in identity.
+   */
+  currentUserName?: string;
 }
 
 /** Where recognized text replaces ink: the ink's box, at least one text line tall. */
@@ -287,9 +344,9 @@ function uid(prefix = 's'): string {
 
 export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasProps>(function InfiniteCanvas(
   { boardIdentity = 'standalone', isDarkMode, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, drawStrokeWidth: propDrawStrokeWidth, onDrawStrokeWidthChange, onToolChange, onDirty, onZoomChange, onSelectionChange,
-    shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting, onSaveSelectionImage,
+    shapes: controlledShapes, onShapesChange, peerCursors, onLocalCursor, renderDiagram, onRecognizeHandwriting, onSaveSelectionImage, onPresentationChange,
     drawInkStyle: propDrawInkStyle, onDrawInkStyleChange, objectSnapEnabled: propObjectSnapEnabled, onObjectSnapEnabledChange,
-    showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange }, ref
+    showGrid: propShowGrid, onShowGridChange, showMinimap: propShowMinimap, onShowMinimapChange, currentUserName }, ref
 ) {
   const {
     drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled, eraserSettings, holdToShape,
@@ -364,6 +421,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     pendingDrawsRef,
     queuedDrawIdsRef,
     commitDrawBatch,
+    applyRemoteChanges,
   } = useCanvasEditorState({
     boardIdentity, tool, activeColor: propActiveColor, defaultActiveColor, onActiveColorChange, controlledShapes, onShapesChange, onDirty,
     defaultDrawStrokeWidth: propDrawStrokeWidth,
@@ -495,6 +553,163 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     smartZoom,
     revealShape,
   };
+
+  // --- Frame presentation (Miro-style slide stepping) ----------------------
+  const [presenting, setPresenting] = React.useState(false);
+  const [presentIndex, setPresentIndex] = React.useState(0);
+  const presentingRef = React.useRef(false);
+  const presentIndexRef = React.useRef(0);
+  const presentSwipeRef = React.useRef<{ pointerId: number; startX: number; startY: number } | null>(null);
+  const presentRef = React.useRef<{ frames: { id: string; name: string }[]; restoreCamera: Camera }>({
+    frames: [],
+    restoreCamera: { x: -400, y: -300, z: 1 },
+  });
+  const onPresentationChangeRef = React.useRef(onPresentationChange);
+  onPresentationChangeRef.current = onPresentationChange;
+
+  /** Room kept free at the bottom for the control bar, so it never covers the slide. */
+  const PRESENTATION_BAR_SPACE = 72;
+  /** Fit one frame into the area above the control bar with ~24px padding; zoom is not capped at 100%. */
+  const fitFrame = React.useCallback((frameId: string) => {
+    const shape = shapesRef.current.find(s => s.id === frameId);
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!shape || !rect || rect.width <= 0 || rect.height <= PRESENTATION_BAR_SPACE) return;
+    setCamera(cameraFittingWithPad(bounds(shape), rect.width, rect.height - PRESENTATION_BAR_SPACE, MIN_ZOOM, MAX_ZOOM, 24));
+  }, [containerRef, setCamera, shapesRef]);
+
+  const presentJump = React.useCallback((index: number) => {
+    const frames = presentRef.current.frames;
+    if (frames.length === 0) return;
+    const clamped = Math.max(0, Math.min(frames.length - 1, index));
+    presentIndexRef.current = clamped;
+    setPresentIndex(clamped);
+    fitFrame(frames[clamped].id);
+    setAnnouncement(`${clamped + 1} / ${frames.length} ${frames[clamped].name}`.trim());
+  }, [fitFrame, setAnnouncement]);
+
+  const presentStep = React.useCallback((direction: number) => {
+    presentJump(presentIndexRef.current + direction);
+  }, [presentJump]);
+
+  const startPresentation = React.useCallback((frameId?: string) => {
+    const frames = listCanvasFrames(shapesRef.current);
+    if (frames.length === 0) {
+      setAnnouncement('발표할 프레임이 없습니다');
+      return;
+    }
+    let index = 0;
+    if (frameId) {
+      const found = frames.findIndex(frame => frame.id === frameId);
+      if (found >= 0) index = found;
+    }
+    // Already presenting: just jump; keep the camera to restore and do not re-notify the host.
+    if (presentingRef.current) {
+      presentRef.current.frames = frames;
+      presentJump(index);
+      return;
+    }
+    presentRef.current.frames = frames;
+    presentRef.current.restoreCamera = { ...cameraRef.current };
+    // Read-only: drop selection, the editor and the find bar so nothing lingers on stage.
+    selectNow(new Set());
+    setEditingId(null);
+    setFindOpen(false);
+    presentingRef.current = true;
+    setPresenting(true);
+    onPresentationChangeRef.current?.(true);
+    presentJump(index);
+    // Keys must work at once, even when a host button that started the show disappears.
+    containerRef.current?.focus();
+  }, [cameraRef, containerRef, presentJump, selectNow, setAnnouncement, setEditingId, shapesRef]);
+
+  const stopPresentation = React.useCallback(() => {
+    if (!presentingRef.current) return;
+    presentSwipeRef.current = null;
+    presentingRef.current = false;
+    setPresenting(false);
+    setCamera(presentRef.current.restoreCamera);
+    onPresentationChangeRef.current?.(false);
+    setAnnouncement('발표를 끝냈습니다');
+    containerRef.current?.focus();
+  }, [containerRef, setAnnouncement, setCamera]);
+
+  // Frames edited during the show (deleted, moved, added, or a whole new
+  // board loaded): follow the live document instead of a stale snapshot.
+  React.useEffect(() => {
+    if (!presentingRef.current) return;
+    const frames = listCanvasFrames(shapes);
+    if (frames.length === 0) { stopPresentation(); return; }
+    const currentId = presentRef.current.frames[presentIndexRef.current]?.id;
+    presentRef.current.frames = frames;
+    const kept = frames.findIndex(frame => frame.id === currentId);
+    const index = kept >= 0 ? kept : Math.min(presentIndexRef.current, frames.length - 1);
+    presentIndexRef.current = index;
+    setPresentIndex(index);
+    fitFrame(frames[index].id);
+  }, [fitFrame, shapes, stopPresentation]);
+
+  // Unmounting mid-show must still release the host (its hidden chrome, fullscreen).
+  React.useEffect(() => () => {
+    if (presentingRef.current) {
+      presentingRef.current = false;
+      onPresentationChangeRef.current?.(false);
+    }
+  }, []);
+
+  const isPresenting = React.useCallback(() => presentingRef.current, []);
+
+  const presentationActionsRef = React.useRef<CanvasPresentationActions | undefined>(undefined);
+  presentationActionsRef.current = {
+    next: () => presentStep(1),
+    previous: () => presentStep(-1),
+    first: () => presentJump(0),
+    last: () => presentJump(presentRef.current.frames.length - 1),
+    end: stopPresentation,
+  };
+
+  // The viewport changes size during a presentation (a host entering
+  // fullscreen right after it starts, a rotated iPad): refit the slide.
+  React.useEffect(() => {
+    if (!presenting) return;
+    const refit = () => {
+      const frame = presentRef.current.frames[presentIndexRef.current];
+      if (frame) fitFrame(frame.id);
+    };
+    const container = containerRef.current;
+    const observer = typeof ResizeObserver !== 'undefined' && container ? new ResizeObserver(refit) : null;
+    if (observer && container) observer.observe(container);
+    window.addEventListener('resize', refit);
+    document.addEventListener('fullscreenchange', refit);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', refit);
+      document.removeEventListener('fullscreenchange', refit);
+    };
+  }, [containerRef, fitFrame, presenting]);
+
+  // One-finger horizontal swipe over 60px steps the slides; mouse drags are
+  // ignored. A second finger (a pinch) cancels the swipe.
+  const presentTouchesRef = React.useRef(new Set<number>());
+  const onPresentationPointerDown = React.useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'touch') return;
+    presentTouchesRef.current.add(event.pointerId);
+    if (presentTouchesRef.current.size > 1) { presentSwipeRef.current = null; return; }
+    presentSwipeRef.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY };
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* capture is optional */ }
+  }, []);
+  const onPresentationPointerUp = React.useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    presentTouchesRef.current.delete(event.pointerId);
+    const swipe = presentSwipeRef.current;
+    if (!swipe || swipe.pointerId !== event.pointerId) return;
+    presentSwipeRef.current = null;
+    const dx = event.clientX - swipe.startX;
+    const dy = event.clientY - swipe.startY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) presentStep(dx < 0 ? 1 : -1);
+  }, [presentStep]);
+  const onPresentationPointerCancel = React.useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    presentTouchesRef.current.delete(event.pointerId);
+    if (presentSwipeRef.current?.pointerId === event.pointerId) presentSwipeRef.current = null;
+  }, []);
 
   useLayoutEffect(() => {
     const canvas = liveStrokeCanvasRef.current;
@@ -665,6 +880,31 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
       .catch(() => setAnnouncement('이미지를 복사하지 못했습니다'));
   }, [selectedRef, setAnnouncement, shapesRef]);
 
+  /**
+   * Mind-map branching: add a child or sibling to the single selected node,
+   * then select the new node and open its editor. One `commit` covers the node
+   * and its arrow, so the whole action is a single undo step.
+   */
+  const addMindMapNode = React.useCallback((
+    build: (shapes: readonly CanvasShape[], node: CanvasShape, createId: (prefix?: string) => string) => MindMapBuild,
+    announcement: string,
+  ): boolean => {
+    const sel = selectedRef.current;
+    if (sel.size !== 1) return false;
+    const selectedId = [...sel][0];
+    const node = shapesRef.current.find(s => s.id === selectedId);
+    if (!node || node.locked || !isMindMapNode(node.type)) return false;
+    const built = build(shapesRef.current, node, uid);
+    commit(prev => [...prev, ...built.additions]);
+    selectNow(new Set([built.nodeId]));
+    const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn: () => void) => { fn(); };
+    raf(() => setEditingId(built.nodeId));
+    setAnnouncement(announcement);
+    return true;
+  }, [commit, selectNow, selectedRef, setAnnouncement, setEditingId, shapesRef]);
+  const addMindMapChild = React.useCallback(() => addMindMapNode(buildMindMapChild, '하위 가지 추가됨'), [addMindMapNode]);
+  const addMindMapSibling = React.useCallback(() => addMindMapNode(buildMindMapSibling, '같은 단계 추가됨'), [addMindMapNode]);
+
   const {
     onPointerDown,
     onResizeHandleDown,
@@ -731,12 +971,20 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
     expandToGroups,
     toPage,
     createId: uid,
+    addMindMapChild,
+    addMindMapSibling,
     liveStrokeCanvasRef,
     activeDrawRef,
     pendingDrawsRef,
     queuedDrawIdsRef,
     commitDrawBatch,
     setIsPenMode,
+    presentingRef,
+    presentationActionsRef,
+    startPresentation,
+    stopPresentation,
+    isPresenting,
+    applyRemoteChanges,
   });
 
   // --- Rendering -----------------------------------------------------------
@@ -871,9 +1119,12 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
   return (
     <div
       ref={containerRef}
-      onPointerDown={onPointerDown}
-      onPointerMove={onContainerPointerMove}
-      onPointerLeave={onContainerPointerLeave}
+      onPointerDown={presenting ? onPresentationPointerDown : onPointerDown}
+      onPointerUp={presenting ? onPresentationPointerUp : undefined}
+      onPointerCancel={presenting ? onPresentationPointerCancel : undefined}
+      data-canvas-presenting={presenting ? 'true' : undefined}
+      onPointerMove={presenting ? undefined : onContainerPointerMove}
+      onPointerLeave={presenting ? undefined : onContainerPointerLeave}
       role="application"
       data-canvas-board-id={boardIdentity}
       data-canvas-active-tool={tool}
@@ -954,7 +1205,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         text inputs (HEX colour, card TYPE, custom font). Keep these inactive
         while drawing instead of exposing nearby native handwriting targets.
       */}
-      {inspectorShape && (inspectorOpen || Boolean(editingId)) && tool !== 'draw' && tool !== 'highlighter' && tool !== 'eraser' && (
+      {!presenting && inspectorShape && (inspectorOpen || Boolean(editingId)) && tool !== 'draw' && tool !== 'highlighter' && tool !== 'eraser' && (
         <CanvasInspector
           shape={inspectorShape}
           selection={inspectorSelection}
@@ -976,7 +1227,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         />
       )}
 
-      {inspectorShape && !inspectorOpen && !editingId && interaction.kind === 'none'
+      {!presenting && inspectorShape && !inspectorOpen && !editingId && interaction.kind === 'none'
         && tool !== 'draw' && tool !== 'highlighter' && tool !== 'eraser' && (
         <CanvasFloatingBar
           selection={inspectorSelection}
@@ -986,6 +1237,9 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
           onSaveImage={onSaveSelectionImage ? saveSelectionImage : undefined}
           savingImage={savingImage}
           onCopyImage={canCopyImage ? copySelectionImage : undefined}
+          addMindMapChild={addMindMapChild}
+          addMindMapSibling={addMindMapSibling}
+          currentUserName={currentUserName}
           camera={camera}
           canvasSize={{ width: containerRef.current?.clientWidth ?? 380, height: containerRef.current?.clientHeight ?? 190 }}
           isDarkMode={isDarkMode}
@@ -995,10 +1249,11 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         />
       )}
 
-      {isPenMode && (
+      {!presenting && isPenMode && (
         <CanvasPenModeExit isDarkMode={isDarkMode} onExit={exitPenMode} />
       )}
 
+      {!presenting && (
       <CanvasPenPalette
         tool={tool}
         activeColor={drawColor}
@@ -1019,8 +1274,9 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         holdToShape={holdToShape}
         onSelectHoldToShape={selectHoldToShape}
       />
+      )}
 
-      {findOpen && (
+      {findOpen && !presenting && (
         <div
           data-canvas-find="true"
           className={`absolute z-40 top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-xl border shadow-lg backdrop-blur-sm ${isDarkMode ? 'bg-slate-900/95 border-slate-700 text-slate-200' : 'bg-white/95 border-slate-300 text-slate-800'}`}
@@ -1058,6 +1314,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         </div>
       )}
 
+      {!presenting && (
       <div className="absolute z-30 right-3 bottom-3 flex flex-col items-end gap-1.5">
         {minimapEnabled && shapes.length > 0 && (
           <CanvasMinimap
@@ -1077,6 +1334,50 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
           className={`h-6 px-2 rounded-md text-[10px] font-semibold border shadow-sm ${isDarkMode ? 'bg-slate-900/90 border-slate-700 text-slate-300 hover:bg-slate-800' : 'bg-white/90 border-slate-300 text-slate-600 hover:bg-slate-50'} ${minimapEnabled ? '' : 'opacity-60'}`}
         >미니맵</button>
       </div>
+      )}
+
+      {presenting && presentRef.current.frames.length > 0 && (
+        <div
+          role="toolbar"
+          aria-label="발표 조작"
+          data-canvas-presentation-controls="true"
+          className={`absolute z-50 bottom-4 flex items-center gap-1 px-2 py-1.5 rounded-xl border shadow-xl backdrop-blur-md ${isDarkMode ? 'bg-slate-900/95 border-slate-700 text-slate-200' : 'bg-white/95 border-slate-300 text-slate-800'}`}
+          style={{ left: '50%', transform: 'translateX(-50%)', maxWidth: 'calc(100% - 24px)' }}
+          onPointerDown={event => event.stopPropagation()}
+          onClick={event => event.stopPropagation()}
+        >
+          {/* aria-disabled, not disabled: a disabled button drops keyboard focus to <body>. */}
+          {([
+            { label: '이전 프레임', title: '이전 (← · PageUp · Shift+Space)', Icon: ChevronLeft, off: presentIndex === 0, run: () => presentStep(-1) },
+            { label: '다음 프레임', title: '다음 (→ · Space · PageDown)', Icon: ChevronRight, off: presentIndex === presentRef.current.frames.length - 1, run: () => presentStep(1) },
+          ] as const).map(({ label, title, Icon, off, run }, index) => (
+            <React.Fragment key={label}>
+              {index === 1 && (
+                <span className="px-1 text-sm font-semibold tabular-nums whitespace-nowrap" style={{ overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '40vw' }}>
+                  {presentIndex + 1} / {presentRef.current.frames.length}
+                  <span className="opacity-70"> {presentRef.current.frames[presentIndex]?.name ?? ''}</span>
+                </span>
+              )}
+              <button
+                type="button"
+                aria-label={label}
+                title={title}
+                aria-disabled={off}
+                className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${isDarkMode ? 'hover:bg-slate-800' : 'hover:bg-slate-100'}`}
+                style={off ? { opacity: 0.35 } : undefined}
+                onClick={() => { if (!off) run(); }}
+              ><Icon className="w-4 h-4" /></button>
+            </React.Fragment>
+          ))}
+          <button
+            type="button"
+            aria-label="발표 끝내기"
+            title="끝내기 (Esc)"
+            className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${isDarkMode ? 'hover:bg-slate-800' : 'hover:bg-slate-100'}`}
+            onClick={stopPresentation}
+          ><X className="w-4 h-4" /></button>
+        </div>
+      )}
     </div>
   );
 });

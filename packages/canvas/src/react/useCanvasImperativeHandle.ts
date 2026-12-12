@@ -2,12 +2,14 @@ import { useCallback, useImperativeHandle } from 'react';
 import type { Dispatch, ForwardedRef, RefObject, SetStateAction } from 'react';
 import type { CanvasColorKey, CanvasStrokeWidth, CanvasTool } from '../core/index.ts';
 import type { CanvasShape, CanvasSnapshot, InfiniteCanvasHandle } from './InfiniteCanvas';
-import { bounds, sanitizeShapeForCanvas, shapePlainText } from './canvasGeometry';
-import { cameraFitting } from './canvasView';
+import { bounds, sanitizeShapeForCanvas } from './canvasGeometry';
+import { cameraFitting, listCanvasFrames } from './canvasView';
+import { placedBounds } from './canvasShapeClone';
 import { buildCanvasSvg, buildSelectionCanvasSvg, exportCanvasPng } from './canvasExport';
 import { autoLayoutCanvas } from './canvasAutoLayout';
 import { loadCanvasSnapshot } from './canvasSnapshot';
 import type { CanvasSelectionActions } from './useCanvasSelectionActions';
+import type { RemoteApplyResult } from './canvasRemoteChanges';
 
 type Camera = CanvasSnapshot['camera'];
 
@@ -51,10 +53,19 @@ interface UseCanvasImperativeHandleOptions {
   setEditingId: Dispatch<SetStateAction<string | null>>;
   setAnnouncement: Dispatch<SetStateAction<string>>;
   createId: (prefix?: string) => string;
+  /** Mind-map branching, wired by the parent so the bar and keys share one path. */
+  addMindMapChild: () => void;
+  addMindMapSibling: () => void;
   /** Gesture state behind `isInteracting`; optional for older wiring. */
   interactionRef?: RefObject<{ kind: string }>;
   activeDrawRef?: RefObject<CanvasShape | null>;
   pendingDrawsRef?: RefObject<CanvasShape[]>;
+  /** Frame presentation, wired by the parent component. */
+  startPresentation: (frameId?: string) => void;
+  stopPresentation: () => void;
+  isPresenting: () => boolean;
+  /** Remote edits, owned by the editor state that holds the history. */
+  applyRemoteChanges: (changes: unknown) => RemoteApplyResult;
 }
 
 export function useCanvasImperativeHandle({
@@ -87,9 +98,15 @@ export function useCanvasImperativeHandle({
   setEditingId,
   setAnnouncement,
   createId,
+  addMindMapChild,
+  addMindMapSibling,
   interactionRef,
   activeDrawRef,
   pendingDrawsRef,
+  startPresentation,
+  stopPresentation,
+  isPresenting,
+  applyRemoteChanges,
 }: UseCanvasImperativeHandleOptions): void {
   // --- Imperative API used by the toolbar -----------------------------------
   const addAtCentre = useCallback((shape: Omit<CanvasShape, 'id' | 'x' | 'y'> & { x?: number; y?: number }) => {
@@ -205,6 +222,25 @@ export function useCanvasImperativeHandle({
     group: selectionActions.group,
     ungroup: selectionActions.ungroup,
     reorderSelected: selectionActions.reorderSelected,
+    addMindMapChild,
+    addMindMapSibling,
+    insertShapes: (shapes, options) => {
+      // Tool first, so nothing it resets can clear the new selection.
+      onToolChange('select');
+      const inserted = selectionActions.insertShapesAtCentre(shapes, options?.announcement);
+      if (inserted.length === 0) return [];
+      // The set is centred already; zoom out only when it does not fit (a
+      // week plan on a phone), never zoom in.
+      const rect = containerRef.current?.getBoundingClientRect();
+      const box = placedBounds(inserted);
+      if (rect && box && rect.width > 0 && rect.height > 0) {
+        setCamera(cam => {
+          const fitted = cameraFitting(box, rect.width, rect.height, minZoom, maxZoom);
+          return fitted.z < cam.z ? fitted : cam;
+        });
+      }
+      return inserted.map(shape => shape.id);
+    },
     zoomBy: (factor) => {
       setCamera(cam => {
         const rect = containerRef.current?.getBoundingClientRect();
@@ -254,9 +290,10 @@ export function useCanvasImperativeHandle({
         z,
       });
     },
-    listFrames: () => shapesRef.current
-      .filter(shape => shape.type === 'frame')
-      .map(shape => ({ id: shape.id, name: shapePlainText(shape) })),
+    listFrames: () => listCanvasFrames(shapesRef.current),
+    startPresentation,
+    stopPresentation,
+    isPresenting,
     focusShape: id => {
       const shape = shapesRef.current.find(s => s.id === id);
       const rect = containerRef.current?.getBoundingClientRect();
@@ -272,6 +309,7 @@ export function useCanvasImperativeHandle({
     exportPng: () => exportCanvasPng(buildSvg),
     exportSvgForSelection: buildSelectionSvg,
     exportPngForSelection: () => exportCanvasPng(buildSelectionSvg),
+    applyRemoteChanges,
     getSnapshot: () => ({ version: 'canvas-v1', shapes: shapesRef.current, camera: cameraRef.current }),
     isInteracting: () => (interactionRef?.current.kind ?? 'none') !== 'none'
       || Boolean(activeDrawRef?.current)
@@ -286,8 +324,9 @@ export function useCanvasImperativeHandle({
       setEditingId,
     }),
   }), [
-    addAtCentre, buildSvg, buildSelectionSvg, commit, createId, isDarkMode, maxZoom, minZoom, onDirty,
+    addAtCentre, addMindMapChild, addMindMapSibling, buildSvg, buildSelectionSvg, commit, createId, isDarkMode, maxZoom, minZoom, onDirty,
     onToolChange, selectionActions, selectNow, setCamera, setEditingId, setLocalShapes,
     setSelectedStrokeWidth, setShapes, setAnnouncement, viewportCentre, controlled,
+    startPresentation, stopPresentation, isPresenting, applyRemoteChanges,
   ]);
 }

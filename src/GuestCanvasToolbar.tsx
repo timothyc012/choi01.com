@@ -3,11 +3,12 @@ import {
   MousePointer, Hand, StickyNote, RectangleHorizontal, Circle, Triangle, Diamond, Hexagon, Star,
   Frame, Type, GitCommit, PenTool, Eraser,
   Undo2, Redo2, ClipboardPaste,
-  FileCode, GripHorizontal,
+  FileCode, GripHorizontal, LayoutTemplate,
 } from 'lucide-react';
 import { CANVAS_COLORS, type InfiniteCanvasHandle, type CanvasTool, type CanvasColorKey } from 'chois-canvas/react';
 import { useToolbarPosition } from './useToolbarPosition';
 import { CanvasAttachmentButton } from './CanvasAttachmentButton';
+import { CanvasInsertMenu } from './CanvasInsertMenu';
 export type GuestCanvasTool = CanvasTool | 'highlighter';
 const STICKY_COLORS: CanvasColorKey[] = ['yellow', 'pink', 'purple', 'blue', 'green', 'peach'];
 
@@ -65,6 +66,7 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, menu, 
  const showSelectMenu = menu === 'select';
  const showStickyPalette = menu === 'sticky';
  const showShapesMenu = menu === 'shapes';
+ const showInsertMenu = menu === 'insert';
  // Each grouped rail button keeps the icon of the tool last used in its group,
  // even after the active tool moves to another group (e.g. via shortcut).
  const [selectGroupTool, setSelectGroupTool] = useState<(typeof SELECT_MENU_TOOLS)[number]>('select');
@@ -248,6 +250,25 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, menu, 
           <button type="button" onClick={() => setActiveTool('frame')} className={toolButtonClass('frame')} title="프레임 (F) — 드래그해서 그리기" aria-label="프레임">
             <Frame className="gc-icon" />
           </button>
+
+          {/* 넣기 — 템플릿 · 메모지 여러 장 · 표 */}
+          <div className="gc-popover-anchor">
+            <button
+              type="button"
+              onClick={() => setMenu(showInsertMenu ? null : 'insert')}
+              className={`gc-tool${showInsertMenu ? ' is-active' : ''}`}
+              title="넣기 — 템플릿 · 메모지 여러 장 · 표"
+              aria-label="넣기"
+              aria-haspopup="dialog"
+              aria-expanded={showInsertMenu}
+            >
+              <LayoutTemplate className="gc-icon" />
+              <span className="gc-tool-caret" aria-hidden="true" />
+            </button>
+            {showInsertMenu && (
+              <CanvasInsertMenu canvasRef={canvasRef} onInserted={() => { setActiveTool('select'); setMenu(null); }} />
+            )}
+          </div>
 
           {/* 올리기 — PDF·이미지 첨부 */}
           <CanvasAttachmentButton canvasRef={canvasRef} />

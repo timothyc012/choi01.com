@@ -14,6 +14,7 @@
     "meal:flyer-evidence": "node scripts/collect-meal-flyer-evidence.mjs",
     "meal:store-evidence": "node scripts/collect-store-source-evidence.mjs",
     "doctor": "react-doctor --no-supply-chain --no-dead-code --no-lint .",
+    "deploy:realtime": "wrangler deploy --config workers/realtime/wrangler.toml",
     "verify:canvas-vendor": "node scripts/verify-canvas-vendor.mjs packages/canvas",
     "build:oxide-geometry": "node scripts/build-oxide-classic-geometry.mjs",
     "predev": "npm run build:oxide-geometry",

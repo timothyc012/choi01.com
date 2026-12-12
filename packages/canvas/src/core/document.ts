@@ -7,6 +7,7 @@ import {
   type CanvasColorKey,
   type CanvasDrawMode,
   type CanvasInkStyle,
+  type CanvasComment,
   type CanvasDocument,
   type CanvasShapeBase,
   type CanvasShape,
@@ -15,12 +16,14 @@ import {
   type CanvasSnapshot,
   type CanvasStrokeWidth,
   type CanvasTextAlign,
+  CANVAS_META_LIMITS,
 } from './model.ts';
 import {
   sanitizeCanvasFontFamily,
   sanitizeCanvasHtml,
   validateCanvasAssetUrl,
   validateCanvasCssColor,
+  validateCanvasLinkUrl,
 } from './security.ts';
 
 export type CanvasCommand =
@@ -254,6 +257,12 @@ function parseCommonShape(
     strokeColor: readOptionalCssColor(input, 'strokeColor'),
     textColor: readOptionalCssColor(input, 'textColor'),
     strokeStyle: readOptionalStrokeStyle(input, 'strokeStyle'),
+    // Shape metadata is decoration: a bad value drops that field, never the
+    // whole shape, mirroring the `pressures` rule for ink.
+    link: readOptionalLink(input),
+    tags: readOptionalTags(input),
+    votes: readOptionalVotes(input),
+    comments: readOptionalComments(input),
   };
 }
 
@@ -266,6 +275,82 @@ function readOptionalAssetUrl(input: Record<string, unknown>, key: string): stri
 function readOptionalHtml(input: Record<string, unknown>, key: string): string | undefined {
   const value = readOptionalString(input, key);
   return value === undefined ? undefined : sanitizeCanvasHtml(value);
+}
+
+// --- shape metadata (link / tags / votes / comments) ------------------------
+// Like `pressures`, bad metadata never rejects the shape: an invalid link or
+// vote count drops that field, and an invalid tag or comment drops only that
+// entry (the field disappears when no entry survives). Limits match what the
+// editor lets a user create.
+
+const {
+  tags: MAX_TAGS,
+  tagLength: TAG_MAX_LENGTH,
+  votes: MAX_VOTES,
+  comments: MAX_COMMENTS,
+  commentLength: COMMENT_TEXT_MAX_LENGTH,
+  commentAuthorLength: COMMENT_AUTHOR_MAX_LENGTH,
+  commentIdLength: COMMENT_ID_MAX_LENGTH,
+} = CANVAS_META_LIMITS;
+const TAG_MIN_LENGTH = 1;
+/** ISO 8601 timestamp as written by `Date.prototype.toISOString` (offsets allowed). */
+const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,9})?)?(Z|[+-]\d{2}:\d{2})$/;
+
+function readOptionalLink(input: Record<string, unknown>): string | undefined {
+  const value = input.link;
+  if (typeof value !== 'string') return undefined;
+  try {
+    return validateCanvasLinkUrl(value);
+  } catch {
+    return undefined;
+  }
+}
+
+function readOptionalTags(input: Record<string, unknown>): readonly string[] | undefined {
+  const value = input.tags;
+  if (!Array.isArray(value)) return undefined;
+  const seen = new Set<string>();
+  const tags: string[] = [];
+  for (const raw of value) {
+    if (typeof raw !== 'string') continue;
+    const tag = raw.trim().normalize('NFC');
+    if (tag.length < TAG_MIN_LENGTH || tag.length > TAG_MAX_LENGTH) continue;
+    if (seen.has(tag)) continue;
+    seen.add(tag);
+    tags.push(tag);
+    if (tags.length === MAX_TAGS) break;
+  }
+  return tags.length > 0 ? tags : undefined;
+}
+
+function readOptionalVotes(input: Record<string, unknown>): number | undefined {
+  const value = input.votes;
+  if (typeof value !== 'number' || !Number.isFinite(value)) return undefined;
+  return Math.min(MAX_VOTES, Math.max(0, Math.trunc(value)));
+}
+
+function readOptionalComments(input: Record<string, unknown>): readonly CanvasComment[] | undefined {
+  const value = input.comments;
+  if (!Array.isArray(value)) return undefined;
+  const comments: CanvasComment[] = [];
+  const seenIds = new Set<string>();
+  for (const raw of value) {
+    if (!isRecord(raw)) continue;
+    const id = raw.id;
+    // Ids address a comment for deletion, so a repeated id keeps only its first comment.
+    if (typeof id !== 'string' || id.length === 0 || id.length > COMMENT_ID_MAX_LENGTH || seenIds.has(id)) continue;
+    const text = raw.text;
+    if (typeof text !== 'string' || text.trim().length === 0 || text.length > COMMENT_TEXT_MAX_LENGTH) continue;
+    const createdAt = raw.createdAt;
+    if (typeof createdAt !== 'string' || !ISO_TIMESTAMP.test(createdAt) || !Number.isFinite(Date.parse(createdAt))) continue;
+    // The author is display-only and optional: a bad author drops the name, not the comment.
+    const author = raw.author;
+    const validAuthor = typeof author === 'string' && author.length > 0 && author.length <= COMMENT_AUTHOR_MAX_LENGTH ? author : undefined;
+    seenIds.add(id);
+    comments.push({ id, text, createdAt, author: validAuthor });
+    if (comments.length === MAX_COMMENTS) break;
+  }
+  return comments.length > 0 ? comments : undefined;
 }
 
 function parsePoints(input: unknown[]): readonly (readonly [number, number])[] {

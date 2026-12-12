@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { clipboardDataContent } from './canvasClipboardMedia';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
 import type { CanvasShapeType, CanvasTool } from '../core/index.ts';
-import { historyShortcutFromKeyboardEvent, toolShortcutFromKeyboardEvent } from './keyboardShortcuts';
+import { historyShortcutFromKeyboardEvent, presentationShortcutFromKeyboardEvent, toolShortcutFromKeyboardEvent } from './keyboardShortcuts';
 import type { CanvasShape } from './InfiniteCanvas';
 import type { CanvasSelectionActions } from './useCanvasSelectionActions';
 import { shapePlainText } from './canvasGeometry';
@@ -18,6 +18,15 @@ export interface CanvasViewActions {
   smartZoom?: (direction: number) => void;
   /** Select a shape and centre the camera on it when it is off screen. */
   revealShape?: (id: string) => void;
+}
+
+/** Presentation slide navigation, wired by the parent component while presenting. */
+export interface CanvasPresentationActions {
+  next?: () => void;
+  previous?: () => void;
+  first?: () => void;
+  last?: () => void;
+  end?: () => void;
 }
 
 type ShapeUpdater = CanvasShape[] | ((prev: CanvasShape[]) => CanvasShape[]);
@@ -45,8 +54,15 @@ interface KeyboardInteractionOptions {
   onToolChange: (tool: CanvasTool) => void;
   createId: (prefix?: string) => string;
   selectionActions: CanvasSelectionActions;
+  /** Mind-map branching, wired by the parent so the bar and keys share one path; true when a node was added. */
+  addMindMapChild: () => boolean;
+  addMindMapSibling: () => boolean;
   /** Camera/find actions wired by the parent component. */
   viewActionsRef?: RefObject<CanvasViewActions | undefined>;
+  /** True while frame presentation is active: only presentation keys are handled. */
+  presentingRef?: RefObject<boolean>;
+  /** Slide navigation wired by the parent component for presentation keys. */
+  presentationActionsRef?: RefObject<CanvasPresentationActions | undefined>;
 }
 
 /** Installs keyboard shortcuts and canvas-level editing/navigation semantics. */
@@ -74,6 +90,10 @@ export function useCanvasKeyboardInteractions({
   viewActionsRef,
   createId,
   selectionActions,
+  addMindMapChild,
+  addMindMapSibling,
+  presentingRef,
+  presentationActionsRef,
 }: KeyboardInteractionOptions): void {
   const nudge = useCallback((dx: number, dy: number) => {
     const sel = selectedRef.current;
@@ -102,6 +122,30 @@ export function useCanvasKeyboardInteractions({
       const eventInsideCanvas = e.target instanceof Node && !!canvas?.contains(e.target);
       const focusInsideCanvas = !!canvas && (activeElement === canvas || canvas.contains(activeElement));
       if (!eventInsideCanvas && !focusInsideCanvas) return;
+      // Frame presentation is read-only: only the presentation keys are
+      // handled, and every other shortcut is swallowed. This runs before the
+      // interactive-control gate so arrow keys keep stepping while a control
+      // bar button still has focus after a click.
+      if (presentingRef?.current) {
+        // A focused control-bar button keeps its own Space/Enter activation.
+        if (isInteractiveControl(e.target) && (e.code === 'Space' || e.key === 'Enter')) return;
+        // Tab reaches the control bar; modified keys stay with the browser
+        // (find in page, copy, reload). Neither reaches the editor either.
+        if (e.key === 'Tab' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const action = presentationShortcutFromKeyboardEvent(e);
+        if (action) {
+          e.preventDefault();
+          const actions = presentationActionsRef?.current;
+          if (action === 'next') actions?.next?.();
+          else if (action === 'previous') actions?.previous?.();
+          else if (action === 'first') actions?.first?.();
+          else if (action === 'last') actions?.last?.();
+          else actions?.end?.();
+        } else if (!isInteractiveControl(e.target)) {
+          e.preventDefault();
+        }
+        return;
+      }
       // Inspector controls own their native keyboard semantics. In particular,
       // arrows must move through a select and Space/Enter must activate a
       // button instead of nudging or changing the canvas tool.
@@ -198,6 +242,16 @@ export function useCanvasKeyboardInteractions({
       if (e.key === 'Delete' || e.key === 'Backspace') {
         if (deleteSelection(sel)) e.preventDefault();
         return;
+      }
+
+      // Mind-map branching: Alt (⌥)+→ child, Alt+↓ sibling. Text editing
+      // already returned above. The key is only taken when a node was really
+      // added; otherwise it falls through to the nudge below like the other
+      // Alt+arrows. A held key does not build a chain.
+      if (e.altKey && !e.metaKey && !e.ctrlKey && (e.code === 'ArrowRight' || e.code === 'ArrowDown')) {
+        if (e.repeat) { e.preventDefault(); return; }
+        const added = e.code === 'ArrowRight' ? addMindMapChild() : addMindMapSibling();
+        if (added) { e.preventDefault(); return; }
       }
 
       if (e.key.startsWith('Arrow')) {
@@ -323,7 +377,7 @@ export function useCanvasKeyboardInteractions({
       window.removeEventListener('keyup', onKeyUp);
       document.removeEventListener('paste', onPaste);
     };
-  }, [commit, containerRef, createId, deleteSelection, editingIdRef, editorRef, future, nudge, onDirty,
+  }, [addMindMapChild, addMindMapSibling, commit, containerRef, createId, deleteSelection, editingIdRef, editorRef, future, nudge, onDirty,
     onToolChange, past, selectNow, selectedRef, setAnnouncement, setEditingId, setIsSpaceDown, setShapes,
     selectionActions, shapesRef, textualTypes, toolRef]);
 }

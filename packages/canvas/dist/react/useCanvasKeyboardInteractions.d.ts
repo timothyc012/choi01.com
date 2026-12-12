@@ -13,6 +13,14 @@ export interface CanvasViewActions {
     /** Select a shape and centre the camera on it when it is off screen. */
     revealShape?: (id: string) => void;
 }
+/** Presentation slide navigation, wired by the parent component while presenting. */
+export interface CanvasPresentationActions {
+    next?: () => void;
+    previous?: () => void;
+    first?: () => void;
+    last?: () => void;
+    end?: () => void;
+}
 type ShapeUpdater = CanvasShape[] | ((prev: CanvasShape[]) => CanvasShape[]);
 interface KeyboardInteractionOptions {
     containerRef: RefObject<HTMLDivElement | null>;
@@ -37,10 +45,17 @@ interface KeyboardInteractionOptions {
     onToolChange: (tool: CanvasTool) => void;
     createId: (prefix?: string) => string;
     selectionActions: CanvasSelectionActions;
+    /** Mind-map branching, wired by the parent so the bar and keys share one path; true when a node was added. */
+    addMindMapChild: () => boolean;
+    addMindMapSibling: () => boolean;
     /** Camera/find actions wired by the parent component. */
     viewActionsRef?: RefObject<CanvasViewActions | undefined>;
+    /** True while frame presentation is active: only presentation keys are handled. */
+    presentingRef?: RefObject<boolean>;
+    /** Slide navigation wired by the parent component for presentation keys. */
+    presentationActionsRef?: RefObject<CanvasPresentationActions | undefined>;
 }
 /** Installs keyboard shortcuts and canvas-level editing/navigation semantics. */
-export declare function useCanvasKeyboardInteractions({ containerRef, editorRef, shapesRef, selectedRef, editingIdRef, interactionRef, applyInteraction, toolRef, past, future, textualTypes, setIsSpaceDown, setEditingId, setShapes, setAnnouncement, commit, deleteSelection, selectNow, onDirty, onToolChange, viewActionsRef, createId, selectionActions, }: KeyboardInteractionOptions): void;
+export declare function useCanvasKeyboardInteractions({ containerRef, editorRef, shapesRef, selectedRef, editingIdRef, interactionRef, applyInteraction, toolRef, past, future, textualTypes, setIsSpaceDown, setEditingId, setShapes, setAnnouncement, commit, deleteSelection, selectNow, onDirty, onToolChange, viewActionsRef, createId, selectionActions, addMindMapChild, addMindMapSibling, presentingRef, presentationActionsRef, }: KeyboardInteractionOptions): void;
 export {};
 //# sourceMappingURL=useCanvasKeyboardInteractions.d.ts.map
