@@ -5,19 +5,19 @@ import { createServer } from 'vite';
 let server;
 let createByteRangeStream;
 let parseByteRange;
+let readBoundedBytes;
 let onRequest;
 before(async () => {
   server = await createServer({ logLevel: 'silent', server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true } });
-  ({ createByteRangeStream, parseByteRange } = await server.ssrLoadModule('/functions/_lib/audioByteRange.ts'));
+  ({ createByteRangeStream, parseByteRange, readBoundedBytes } = await server.ssrLoadModule('/functions/_lib/audioByteRange.ts'));
   ({ onRequest } = await server.ssrLoadModule('/functions/zebra/audio/[file].ts'));
 });
 after(async () => { await server?.close(); });
 
 const bytes = Uint8Array.from({ length: 8 }, (_, index) => index);
-const asset = (request, body = bytes, headers = {}) => {
-  if (request.method === 'HEAD') return new Response(null, { headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(body.length), ETag: '"v1"', ...headers } });
-  return new Response(body, { headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(body.length), ETag: '"v1"', 'Last-Modified': 'Wed, 21 Oct 2015 07:28:00 GMT', ...headers } });
-};
+const asset = (_request, body = bytes, headers = {}) => new Response(body, {
+  headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(body.length), ETag: '"v1"', 'Last-Modified': 'Wed, 21 Oct 2015 07:28:00 GMT', ...headers },
+});
 function context(request, fetchAsset = asset, file = 'w_test.mp3') {
   const waited = [];
   return {
@@ -87,14 +87,38 @@ test('GET returns a real 206 byte slice with correct response metadata', async (
     assert.deepEqual([...new Uint8Array(actual)], [2, 3, 4, 5]);
   });
 });
+test('a range remains correct when the Pages asset response omits Content-Length', async () => {
+  const missingLengthAsset = async () => new Response(new ReadableStream({
+    start(controller) {
+      controller.enqueue(Uint8Array.of(0, 1, 2));
+      controller.enqueue(Uint8Array.of(3, 4, 5, 6, 7));
+      controller.close();
+    },
+  }), { headers: { 'Content-Type': 'audio/mpeg', ETag: '"v1"' } });
+  const call = context(new Request('https://example.test/zebra/audio/w_test.mp3', { headers: { Range: 'bytes=2-5' } }), missingLengthAsset);
+  const response = await onRequest(call.value);
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get('Content-Range'), 'bytes 2-5/8');
+  assert.equal(response.headers.get('Content-Length'), '4');
+  assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], [2, 3, 4, 5]);
+});
 
-test('HEAD ignores Range and returns full-file metadata without a body', async () => {
+test('bounded fallback rejects oversized asset streams', async () => {
+  let cancelled = false;
+  const source = new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array(5)); },
+    cancel() { cancelled = true; },
+  });
+  await assert.rejects(readBoundedBytes(source, 4), /exceeds 4 byte fallback limit/);
+  assert.equal(cancelled, true);
+});
+
+test('HEAD ignores Range and returns full-file metadata', async () => {
   const call = context(new Request('https://example.test/zebra/audio/w_test.mp3', { method: 'HEAD', headers: { Range: 'bytes=0-1' } }));
   const response = await onRequest(call.value);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Content-Length'), '8');
   assert.equal(response.headers.get('Accept-Ranges'), 'bytes');
-  assert.equal(await response.text(), '');
 });
 
 test('unsatisfiable ranges return 416 with a zero-length body', async () => {

@@ -1,6 +1,45 @@
 export type ByteRange = { start: number; end: number };
 export type ByteRangeResult = ByteRange | { unsatisfiable: true } | null;
 
+export const MAX_BUFFERED_AUDIO_BYTES = 1024 * 1024;
+
+export class AudioSizeLimitError extends RangeError {}
+
+/** Collect an asset only when its byte length is unavailable, with a strict memory bound. */
+export async function readBoundedBytes(source: ReadableStream<Uint8Array>, limit = MAX_BUFFERED_AUDIO_BYTES): Promise<Uint8Array> {
+  const reader = source.getReader();
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (!value?.byteLength) continue;
+      if (value.byteLength > limit - length) {
+        await reader.cancel();
+        throw new AudioSizeLimitError(`Audio asset exceeds ${limit} byte fallback limit`);
+      }
+      chunks.push(value);
+      length += value.byteLength;
+    }
+    if (chunks.length === 0) return new Uint8Array();
+    if (chunks.length === 1) return chunks[0].subarray(0, length);
+    const bytes = new Uint8Array(length);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return bytes;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export function isSingleByteRange(header: string | null): boolean {
+  return Boolean(header && /^bytes=(?:\d+-\d*|-\d+)$/i.test(header.trim()));
+}
+
 /** Parse a single RFC 9110 byte range. null means ignore the header; unsatisfiable is a 416. */
 export function parseByteRange(header: string | null, size: number): ByteRangeResult {
   if (!header || !Number.isSafeInteger(size) || size < 0) return null;

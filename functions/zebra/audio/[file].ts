@@ -1,10 +1,20 @@
-import { createByteRangeStream, parseByteRange } from '../../_lib/audioByteRange';
+import {
+  AudioSizeLimitError,
+  createByteRangeStream,
+  isSingleByteRange,
+  MAX_BUFFERED_AUDIO_BYTES,
+  parseByteRange,
+  readBoundedBytes,
+} from '../../_lib/audioByteRange';
 
 const AUDIO_NAME = /^(?:w|s|sent|letter)_[a-z0-9]+(?:_[a-z0-9]+)*\.mp3$/;
 
-
 function notFound(): Response {
   return new Response(null, { status: 404, headers: { 'Content-Length': '0' } });
+}
+
+function badGateway(message: string): Response {
+  return new Response(message, { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
 
 function audioHeaders(source: Response): Headers {
@@ -40,7 +50,7 @@ export const onRequest: PagesFunction = async (context) => {
     const value = request.headers.get(name);
     if (value) assetHeaders.set(name, value);
   }
-  const assetRequest = new Request(assetUrl, { method: request.method, headers: assetHeaders });
+  const assetRequest = new Request(assetUrl, { method: 'GET', headers: assetHeaders });
   const asset = await context.env.ASSETS.fetch(assetRequest);
 
   if (asset.status === 304) {
@@ -59,26 +69,44 @@ export const onRequest: PagesFunction = async (context) => {
   }
 
   const headers = audioHeaders(asset);
-  if (request.method === 'HEAD') {
-    await asset.body?.cancel();
-    return new Response(null, { status: 200, headers });
-  }
+  const sizeHeader = headers.get('Content-Length');
+  const parsedSize = sizeHeader && /^\d+$/.test(sizeHeader) ? Number(sizeHeader) : Number.NaN;
+  const hasSize = Number.isSafeInteger(parsedSize) && parsedSize >= 0;
+  const rangeHeader = request.method === 'GET' ? request.headers.get('Range') : null;
+  const ifRangeHeader = request.method === 'GET' ? request.headers.get('If-Range') : null;
+  const useRange = Boolean(rangeHeader && isSingleByteRange(rangeHeader))
+    && !(ifRangeHeader && !ifRangeMatches(ifRangeHeader, headers.get('ETag'), headers.get('Last-Modified')));
 
-  const rangeHeader = request.headers.get('Range');
-  const ifRangeHeader = request.headers.get('If-Range');
-  if (!rangeHeader || (ifRangeHeader && !ifRangeMatches(ifRangeHeader, headers.get('ETag'), headers.get('Last-Modified')))) {
+  if (request.method === 'GET' && !useRange) {
+    if (!asset.body && (!hasSize || parsedSize > 0)) return badGateway('Audio asset body is unavailable');
     return new Response(asset.body, { status: 200, statusText: asset.statusText, headers });
   }
 
-  const sizeHeader = headers.get('Content-Length');
-  const size = sizeHeader && /^\d+$/.test(sizeHeader) ? Number(sizeHeader) : Number.NaN;
-  if (!Number.isSafeInteger(size) || size < 0) {
-    await asset.body?.cancel();
-    return new Response('Audio asset has no valid byte length', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  let bytes: Uint8Array | undefined;
+  let size = hasSize ? parsedSize : Number.NaN;
+  if (request.method === 'HEAD' || !hasSize) {
+    if (!asset.body) {
+      if (hasSize && parsedSize === 0) bytes = new Uint8Array();
+      else return badGateway('Audio asset body is unavailable');
+    } else {
+      try {
+        bytes = await readBoundedBytes(asset.body, MAX_BUFFERED_AUDIO_BYTES);
+      } catch (error) {
+        if (error instanceof AudioSizeLimitError) return badGateway(`Audio asset exceeds ${MAX_BUFFERED_AUDIO_BYTES} byte fallback limit`);
+        throw error;
+      }
+    }
+    size = bytes.byteLength;
+    headers.set('Content-Length', String(size));
+    if (request.method === 'HEAD') return new Response(bytes, { status: 200, headers });
   }
 
   const range = parseByteRange(rangeHeader, size);
-  if (range === null) return new Response(asset.body, { status: 200, statusText: asset.statusText, headers });
+  if (range === null) {
+    if (bytes) return new Response(bytes, { status: 200, statusText: asset.statusText, headers });
+    if (!asset.body && size > 0) return badGateway('Audio asset body is unavailable');
+    return new Response(asset.body, { status: 200, statusText: asset.statusText, headers });
+  }
   if ('unsatisfiable' in range) {
     await asset.body?.cancel();
     headers.set('Content-Range', `bytes */${size}`);
@@ -86,14 +114,14 @@ export const onRequest: PagesFunction = async (context) => {
     return new Response(null, { status: 416, headers });
   }
 
-  if (!asset.body) {
-    return new Response('Audio asset body is unavailable', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-  }
   const length = range.end - range.start + 1;
+  headers.set('Content-Range', `bytes ${range.start}-${range.end}/${size}`);
+  headers.set('Content-Length', String(length));
+  if (bytes) return new Response(bytes.subarray(range.start, range.end + 1), { status: 206, headers });
+  if (!asset.body) return badGateway('Audio asset body is unavailable');
+
   const fixed = new FixedLengthStream(length);
   const pump = createByteRangeStream(asset.body, range.start, range.end).pipeTo(fixed.writable);
   context.waitUntil(pump);
-  headers.set('Content-Range', `bytes ${range.start}-${range.end}/${size}`);
-  headers.set('Content-Length', String(length));
   return new Response(fixed.readable, { status: 206, headers });
 };
