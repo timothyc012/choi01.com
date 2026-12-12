@@ -196,9 +196,9 @@ export function CanvasInspector({
             <button type="button" role="tab" aria-selected={colorTarget === 'text'} onClick={() => setColorTarget('text')} className={colorTarget === 'text' ? 'is-active' : ''}>글씨</button>
           </div>}
           <div className="canvas-color-presets" aria-label="기본 색상">
-            {CANVAS_COLOR_KEYS.map(key => <button key={key} type="button" title={CANVAS_COLORS[key].label} aria-label={`색 ${CANVAS_COLORS[key].label}`} onClick={() => applyPresetColor(key)} className="canvas-color-preset" style={{ background: CANVAS_COLORS[key].bg, borderColor: CANVAS_COLORS[key].border, outline: s.color === key && !s.fillColor && !s.strokeColor ? `2px solid ${CANVAS_UI_COLORS.blue}` : undefined, outlineOffset: 1 }} />)}
+            {CANVAS_COLOR_KEYS.map(key => <button key={key} type="button" title={CANVAS_COLORS[key].label} aria-label={`색 ${CANVAS_COLORS[key].label}`} onClick={() => applyPresetColor(key)} className="canvas-color-preset" style={{ background: CANVAS_COLORS[key][colorTarget === 'stroke' ? 'border' : colorTarget === 'text' ? 'text' : 'bg'], borderColor: CANVAS_COLORS[key].border, outline: s.color === key && !s.fillColor && !s.strokeColor ? `2px solid ${CANVAS_UI_COLORS.blue}` : undefined, outlineOffset: 1 }} />)}
           </div>
-          <CanvasColorWheel value={colorValue} onChange={applyCustomColor} />
+          <CanvasColorWheel value={colorValue} onChange={applyCustomColor} onPickWhite={() => setShowPalette(false)} />
           <label className="canvas-color-hex">
             <span>#</span>
             <input

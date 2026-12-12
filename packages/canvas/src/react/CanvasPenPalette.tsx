@@ -397,8 +397,8 @@ export function CanvasPenPalette({
                     style={{
                       width: SWATCH, height: SWATCH, flex: 'none',
                       backgroundColor: colorDef.border,
-                      border: `1px solid ${colorDef.border}`,
-                      ...(isSelected ? selectedSwatchRing(colorDef.border, isDarkMode) : {}),
+                      border: isDarkMode ? '1px solid #ffffff66' : `1px solid ${colorDef.border}`,
+                      ...(isSelected ? selectedSwatchRing(isDarkMode && key === 'ink' ? '#e2e8f0' : colorDef.border, isDarkMode) : {}),
                     }}
                   />
                 );
@@ -535,34 +535,25 @@ export function CanvasPenPalette({
               : vertical
               ? (opensLeft ? { top: 0, right: 'calc(100% + 8px)' } : { top: 0, left: 'calc(100% + 8px)' })
               : { top: 'calc(100% + 8px)', left: '50%', transform: 'translateX(-50%)' }),
-            padding: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
+            padding: 10, display: 'flex', flexDirection: settingsBelow ? 'row' : 'column',
+            flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 12,
             ...(!settingsBelow ? { borderRadius: 16 } : {}),
           }}
         >
           {panel === 'wheel' && onSelectCustomColor && (
-            <CanvasColorWheel value={currentColor} onChange={onSelectCustomColor} />
+            <CanvasColorWheel value={currentColor} onChange={onSelectCustomColor} onPickWhite={() => setOpenPanel(null)} />
           )}
           {panel === 'settings' && (
             <>
-              <div className="flex items-center justify-between" style={{ alignSelf: 'stretch' }}>
-                <span role="heading" aria-level={2} className="text-sm font-semibold">펜 도구</span>
-                <button
-                  type="button"
-                  aria-label="펜 도구 닫기"
-                  onClick={closeSettings}
-                  className={`rounded-lg flex items-center justify-center ${focusRing} ${plainButton}`}
-                  style={{ width: CONTROL, height: CONTROL }}
-                ><X className="w-4 h-4" aria-hidden="true" /></button>
-              </div>
               <div className="flex flex-wrap items-center justify-center" style={{ gap: 8 }}>
                 <svg
-                  width={220}
-                  height={56}
+                  width={150}
+                  height={44}
                   viewBox="0 0 220 56"
                   role="img"
                   aria-label="필기 미리보기"
                   data-canvas-pen-preview="true"
-                  style={{ display: 'block' }}
+                  style={{ display: 'block', borderRadius: 8, background: 'linear-gradient(90deg, #f8fafc 50%, #1e293b 50%)' }}
                 >
                   {penPreview && (penPreview.filled ? (
                     <path d={penPreview.d} fill={penPreview.color} fillOpacity={penPreview.opacity} />
@@ -596,7 +587,7 @@ export function CanvasPenPalette({
                 </div>
               </div>
 
-              <div className="flex flex-wrap justify-center" style={{ maxWidth: 240 }}>
+              <div className="flex flex-wrap justify-center" style={{ gap: 6, maxWidth: settingsBelow ? 340 : 220 }}>
                 {onSelectHoldToShape && textToggle('멈추면 도형', Boolean(holdToShape), () => onSelectHoldToShape(!holdToShape),
                   '그리고 펜을 잠깐 멈추면 직선·원·사각형·삼각형으로 바꿉니다')}
                 {textToggle('개체 정렬', objectSnapEnabled, () => onSelectObjectSnap(!objectSnapEnabled),
@@ -604,6 +595,13 @@ export function CanvasPenPalette({
                 {fastPenInput !== undefined && onSelectFastPenInput && textToggle('빠른 필기 (실험)', Boolean(fastPenInput), () => onSelectFastPenInput(!fastPenInput),
                   '예측 점과 저지연 캔버스로 펜 지연을 줄입니다. 아이패드에서 비교해 보세요.')}
               </div>
+                <button
+                  type="button"
+                  aria-label="펜 도구 닫기"
+                  onClick={closeSettings}
+                  className={`rounded-lg flex items-center justify-center ${focusRing} ${plainButton}`}
+                  style={{ width: CONTROL, height: CONTROL }}
+                ><X className="w-4 h-4" aria-hidden="true" /></button>
             </>
           )}
         </div>

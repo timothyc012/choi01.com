@@ -1040,6 +1040,12 @@ body {
 
 /* ---------- Small screens ---------- */
 
+/* Keep the save badge clear of the action buttons on landscape tablets. */
+@media (min-width: 901px) and (max-width: 1320px) {
+  .gc-brand-label { display: none; }
+  .gc-chrome-right .gc-button:not(.gc-button-primary) span:not(.gc-frames-count) { display: none; }
+}
+
 /* Icon-only chrome once both pills can no longer share the top row. */
 @media (max-width: 900px) {
   .gc-ephemeral-badge { display: none; }

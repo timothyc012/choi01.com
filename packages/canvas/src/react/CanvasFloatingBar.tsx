@@ -359,6 +359,19 @@ export function CanvasFloatingBar({
           style={{ top: position.placement === 'above' ? '100%' : undefined, bottom: position.placement === 'below' ? '100%' : undefined }}
         >
           <div className="canvas-color-presets" aria-label="기본 색상" style={{ width: 180 }}>
+            {allDraw && (
+              <button
+                type="button"
+                aria-label="흰색"
+                aria-pressed={selection.every(shape => shape.strokeColor === '#ffffff')}
+                className="canvas-color-preset"
+                style={{ background: '#ffffff', borderColor: '#94a3b8' }}
+                onClick={() => {
+                  patchSelected({ strokeColor: '#ffffff' });
+                  setShowPalette(false);
+                }}
+              />
+            )}
             {CANVAS_COLOR_KEYS.map(key => {
               const isCurrent = currentPreset === key;
               return (
@@ -371,7 +384,7 @@ export function CanvasFloatingBar({
                   onClick={() => applyPresetColor(key)}
                   className="canvas-color-preset"
                   style={{
-                    background: CANVAS_COLORS[key].bg,
+                    background: allDraw ? CANVAS_COLORS[key].border : CANVAS_COLORS[key].bg,
                     borderColor: CANVAS_COLORS[key].border,
                     ...(isCurrent ? selectedSwatchRing(CANVAS_COLORS[key].border, isDarkMode) : {}),
                   }}

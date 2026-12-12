@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 
 export interface CanvasColorWheelProps {
   value: string;
+  onPickWhite?: () => void;
   onChange: (value: string) => void;
 }
 
@@ -96,7 +97,7 @@ function sameHsv(a: HsvColor, b: HsvColor): boolean {
     && Math.abs(a.value - b.value) < 0.001;
 }
 
-export function CanvasColorWheel({ value, onChange }: CanvasColorWheelProps) {
+export function CanvasColorWheel({ value, onChange, onPickWhite }: CanvasColorWheelProps) {
   const [hsv, setHsv] = useState<HsvColor>(() => hexToHsv(value));
   const hueRef = useRef<HTMLDivElement>(null);
   const svRef = useRef<HTMLDivElement>(null);
@@ -215,8 +216,11 @@ export function CanvasColorWheel({ value, onChange }: CanvasColorWheelProps) {
           type="button"
           className="canvas-color-preset"
           aria-pressed={colorToHex(value) === '#ffffff'}
-          onClick={() => emit({ ...hsv, saturation: 0, value: 1 })}
-          style={{ marginInlineStart: 'auto', background: '#ffffff', color: '#0f172a', width: 'auto', paddingInline: 8 }}
+          onClick={() => {
+            emit({ ...hsv, saturation: 0, value: 1 });
+            onPickWhite?.();
+          }}
+          style={{ marginInlineStart: 'auto', background: '#ffffff', color: '#0f172a', width: 'auto', height: 36, paddingInline: 14, fontSize: 13 }}
         >흰색</button>
       </div>
     </div>
