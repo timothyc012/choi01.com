@@ -21,6 +21,8 @@ type DrawingOptions = Pick<PointerLifecycleOptions,
   holdToShape?: boolean;
   /** Told what a held stroke became, for screen-reader announcements. */
   onShapeRecognized?: (kind: RecognizedShapeKind) => void;
+  /** Experimental: predicted-point tail + desynchronized live canvas. */
+  fastPenInput?: boolean;
 };
 
 /** How long the pen must rest, and how still (screen px), before a stroke becomes a shape. */
@@ -36,6 +38,8 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
   const pendingPoints = useRef<[number, number][]>([]);
   /** Parallel to `pendingPoints`; NaN where a sample carried no pen pressure. */
   const pendingPressures = useRef<number[]>([]);
+  /** Predicted pen tail in page space; drawn on the live canvas only. */
+  const predictedTail = useRef<[number, number][]>([]);
   const paintFrame = useRef<number | null>(null);
   const commitFrame = useRef<number | null>(null);
   const session = useRef<{
@@ -64,6 +68,7 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
       const shape = recognizeShape(active.points, HOLD_MIN_SIZE_PX / zoom);
       if (!shape) return;
       owner.snapped = true;
+      predictedTail.current = [];
       // Pressure on a tidy shape would only reintroduce the wobble: keep the
       // stroke's average weight, evenly.
       if (active.pressures && active.pressures.length > 0) {
@@ -85,7 +90,8 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
     const repaint = () => {
       const o = latest.current;
       paintLiveStrokes(o.liveStrokeCanvasRef.current, o.pendingDrawsRef.current,
-        o.activeDrawRef.current, o.cameraRef.current, window.devicePixelRatio || 1);
+        o.activeDrawRef.current, o.cameraRef.current, window.devicePixelRatio || 1,
+        predictedTail.current, o.fastPenInput);
     };
     const clearPaint = () => {
       if (paintFrame.current !== null) cancelAnimationFrame(paintFrame.current);
@@ -115,6 +121,7 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
       const o = latest.current;
       clearHold();
       clearPaint();
+      predictedTail.current = [];
       // A recognised shape is final: samples after the hold are not ink.
       if (owner?.snapped) pendingPoints.current = [];
       if (owner?.snapped) pendingPressures.current = [];
@@ -147,6 +154,7 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
         clearPaint();
         pendingPoints.current = [];
         pendingPressures.current = [];
+        predictedTail.current = [];
         clearHold();
         session.current = { shapeId: shape.id, pointerId: event.pointerId, raw: false, anchor: null, snapped: false };
         latest.current.activeDrawRef.current = shape;
@@ -174,16 +182,34 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
           clearPaint();
           pendingPoints.current = [];
           pendingPressures.current = [];
+          predictedTail.current = [];
           const p = o.toPage(event.clientX, event.clientY);
           active.points = [active.points[0], [p.x, p.y]];
           if (active.pressures) active.pressures = [active.pressures[0], active.pressures[active.pressures.length - 1]];
           repaint();
           return;
         }
+        predictedTail.current = [];
         for (const sample of pointerSamples(event)) {
           const p = o.toPage(sample.clientX, sample.clientY);
           pendingPoints.current.push([p.x, p.y]);
           pendingPressures.current.push(sample.pointerType === 'pen' && sample.pressure > 0 ? sample.pressure : Number.NaN);
+        }
+        // Predicted points stay on the live canvas only; they never join the stroke.
+        if (o.fastPenInput && event.pointerType === 'pen' && typeof event.getPredictedEvents === 'function') {
+          let predictions: PointerEvent[] = [];
+          try { predictions = event.getPredictedEvents(); } catch { predictions = []; }
+          const tail: [number, number][] = [];
+          for (const predicted of predictions) {
+            if (!Number.isFinite(predicted.clientX) || !Number.isFinite(predicted.clientY)) continue;
+            // A prediction far from the real pen tip is a bad one: stop, never
+            // draw a long stray line. Measured on screen, so zoom does not change it.
+            if (Math.hypot(predicted.clientX - event.clientX, predicted.clientY - event.clientY) > 24) break;
+            const point = o.toPage(predicted.clientX, predicted.clientY);
+            tail.push([point.x, point.y]);
+            if (tail.length >= 4) break;
+          }
+          predictedTail.current = tail;
         }
         // Each real movement restarts the hold countdown.
         if (Number.isFinite(event.clientX) && Number.isFinite(event.clientY)) armHold(event.clientX, event.clientY);
@@ -200,6 +226,7 @@ export function useCanvasDrawing(options: DrawingOptions): CanvasDrawingHandlers
         clearPaint();
         pendingPoints.current = [];
         pendingPressures.current = [];
+        predictedTail.current = [];
         const o = latest.current;
         const owner = session.current;
         if (owner && o.activeDrawRef.current?.id === owner.shapeId) {

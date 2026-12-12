@@ -16,6 +16,8 @@ type DrawingOptions = Pick<PointerLifecycleOptions, 'containerRef' | 'pointers' 
     holdToShape?: boolean;
     /** Told what a held stroke became, for screen-reader announcements. */
     onShapeRecognized?: (kind: RecognizedShapeKind) => void;
+    /** Experimental: predicted-point tail + desynchronized live canvas. */
+    fastPenInput?: boolean;
 };
 /** How long the pen must rest, and how still (screen px), before a stroke becomes a shape. */
 export declare const HOLD_TO_SHAPE_MS = 550;

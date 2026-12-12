@@ -58,6 +58,8 @@ interface PointerDownOptions {
   drawStrokeWidth: CanvasStrokeWidth;
   drawInkStyle: CanvasInkStyle;
   eraserSettings?: CanvasEraserSettings;
+  /** Experimental predicted-point tail and desynchronized live canvas. */
+  fastPenInput?: boolean;
   camera: Camera;
   shapes: CanvasShape[];
   selected: Set<string>;
@@ -110,6 +112,7 @@ export function useCanvasPointerDown({
   drawStrokeWidth,
   drawInkStyle,
   eraserSettings,
+  fastPenInput,
   camera,
   shapes,
   selected,
@@ -211,6 +214,8 @@ export function useCanvasPointerDown({
         null,
         cameraRef.current,
         window.devicePixelRatio || 1,
+        null,
+        fastPenInput,
       );
       applyInteraction({ kind: 'none' });
       if (activeTool !== 'draw' && activeTool !== 'highlighter' && activeTool !== 'eraser') {

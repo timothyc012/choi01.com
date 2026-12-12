@@ -232,15 +232,26 @@ export function prepareLiveStrokeCanvas(
   return dpr;
 }
 
+/**
+ * @param tail Predicted pen tail, appended to the active stroke on this live
+ *   canvas only; it never becomes part of the committed shape.
+ * @param desynchronized Pass `{ desynchronized: true }` to `getContext`. Context
+ *   attributes are fixed by the first `getContext` call on an element, so every
+ *   repaint of a fast-pen canvas requests the same options.
+ */
 export function paintLiveStrokes(
   canvas: HTMLCanvasElement | null,
   pending: readonly CanvasShape[],
   active: CanvasShape | null,
   camera: Camera,
   devicePixelRatio = 1,
+  tail: readonly [number, number][] | null = null,
+  desynchronized = false,
 ): void {
   if (!canvas) return;
-  const context = canvas.getContext?.('2d');
+  const context = desynchronized
+    ? canvas.getContext?.('2d', { desynchronized: true })
+    : canvas.getContext?.('2d');
   if (!context) return;
   const dpr = Math.max(1, Math.min(2, devicePixelRatio || 1));
   context.setTransform(1, 0, 0, 1, 0, 0);
@@ -248,5 +259,15 @@ export function paintLiveStrokes(
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
   for (const stroke of pending) drawStroke(context, stroke, camera);
   if (active) drawStroke(context, active, camera);
+  // The predicted tail runs on from the pen's last real point with the same
+  // style but no pressure data (predictions carry none).
+  if (active && active.type === 'draw' && tail && tail.length > 0 && active.points && active.points.length > 0) {
+    const tailShape: CanvasShape = {
+      ...active,
+      points: [active.points[active.points.length - 1], ...tail],
+      pressures: undefined,
+    };
+    drawStroke(context, tailShape, camera);
+  }
   context.setTransform(1, 0, 0, 1, 0, 0);
 }

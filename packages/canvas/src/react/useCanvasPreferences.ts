@@ -8,6 +8,7 @@ const SHOW_GRID_KEY = 'chois_canvas_show_grid';
 const SHOW_MINIMAP_KEY = 'chois_canvas_show_minimap';
 const ERASER_KEY = 'chois_canvas_eraser';
 const HOLD_TO_SHAPE_KEY = 'chois_canvas_hold_to_shape';
+const FAST_PEN_INPUT_KEY = 'chois_canvas_fast_pen_input';
 
 function readEraserSettings(): CanvasEraserSettings {
   try {
@@ -47,6 +48,12 @@ export interface CanvasPreferenceOptions {
   /** Bottom-right minimap; enabled by default. */
   showMinimap?: boolean;
   onShowMinimapChange?: (enabled: boolean) => void;
+  /**
+   * Experimental fast pen input: predicted-point tail and a desynchronized
+   * live-stroke canvas. Off by default so the owner can compare on an iPad.
+   */
+  fastPenInput?: boolean;
+  onFastPenInputChange?: (enabled: boolean) => void;
 }
 
 /** Preferences never mutate the document or the stroke already under the pen. */
@@ -66,6 +73,9 @@ export function useCanvasPreferences(options: CanvasPreferenceOptions) {
   useEffect(() => savePreference(SHOW_MINIMAP_KEY, String(showMinimap)), [showMinimap]);
   const [holdToShape, setHoldToShape] = useState(() => readPreference(HOLD_TO_SHAPE_KEY) !== 'false');
   useEffect(() => savePreference(HOLD_TO_SHAPE_KEY, String(holdToShape)), [holdToShape]);
+  const [localFastPenInput, setLocalFastPenInput] = useState(() => readPreference(FAST_PEN_INPUT_KEY) === 'true');
+  const fastPenInput = options.fastPenInput ?? localFastPenInput;
+  useEffect(() => savePreference(FAST_PEN_INPUT_KEY, String(fastPenInput)), [fastPenInput]);
   const [eraserSettings, setEraserSettings] = useState<CanvasEraserSettings>(readEraserSettings);
   useEffect(() => savePreference(ERASER_KEY, JSON.stringify(eraserSettings)), [eraserSettings]);
   const selectEraserSettings = (patch: Partial<CanvasEraserSettings>) => setEraserSettings(prev => ({ ...prev, ...patch }));
@@ -86,8 +96,12 @@ export function useCanvasPreferences(options: CanvasPreferenceOptions) {
     if (options.showMinimap === undefined) setLocalShowMinimap(enabled);
     options.onShowMinimapChange?.(enabled);
   };
+  const selectFastPenInput = (enabled: boolean) => {
+    if (options.fastPenInput === undefined) setLocalFastPenInput(enabled);
+    options.onFastPenInputChange?.(enabled);
+  };
   return {
-    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled: showMinimap, eraserSettings, holdToShape,
-    selectInkStyle, selectObjectSnap, selectShowGrid, selectMinimap, selectEraserSettings, selectHoldToShape: setHoldToShape,
+    drawInkStyle, objectSnapEnabled, showGrid, minimapEnabled: showMinimap, eraserSettings, holdToShape, fastPenInput,
+    selectInkStyle, selectObjectSnap, selectShowGrid, selectMinimap, selectEraserSettings, selectHoldToShape: setHoldToShape, selectFastPenInput,
   };
 }

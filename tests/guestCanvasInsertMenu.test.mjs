@@ -74,3 +74,14 @@ it('inserts a table of the chosen size, clamped to the limits', async () => {
   await act(async () => { submit.click(); });
   assert.equal(announced(), '2×10 표 추가됨', 'columns clamp to 10');
 });
+
+it('the pen button picks the pen first, and a second tap opens 펜 도구', async () => {
+  const pen = () => container.querySelector('.gc-toolbar button[aria-label="펜"]');
+  const dialog = () => container.querySelector('[role="dialog"][aria-label="펜 도구"]');
+  await act(async () => { pen().click(); });
+  assert.equal(dialog(), null, 'the first tap only selects the pen');
+  await act(async () => { pen().click(); });
+  assert.ok(dialog(), 'the second tap opens the pen tool panel');
+  await act(async () => { pen().click(); });
+  assert.equal(dialog(), null, 'and a third closes it');
+});

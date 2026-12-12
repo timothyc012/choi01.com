@@ -232,9 +232,15 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, menu, 
           {/* 필기 — 아이콘은 고정, 누르면 마지막에 쓰던 펜·형광펜·올가미로. 색·굵기는 위쪽 막대 */}
           <button
             type="button"
-            onClick={() => { setActiveTool(lastInkTool); setMenu(null); }}
+            onClick={() => {
+              setMenu(null);
+              // Noteful-style: the first tap returns to the last writing tool;
+              // tapping again while the pen or highlighter is active opens 펜 도구.
+              if (activeTool === 'draw' || activeTool === 'highlighter') canvasRef.current?.togglePenSettings();
+              else setActiveTool(lastInkTool);
+            }}
             className={`gc-tool${inkEntryActive ? ' is-active' : ''}`}
-            title="필기 (P) — 펜·형광펜·올가미, 색과 굵기는 위쪽 막대에서"
+            title="필기 (P) — 한 번 더 누르면 펜 도구(종류·두께), 색은 위쪽 막대에서"
             aria-label="펜"
             aria-pressed={inkEntryActive}
           >
