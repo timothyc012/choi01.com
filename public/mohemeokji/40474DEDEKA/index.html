@@ -11,6 +11,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>Choi01 · 모해먹지?</title>
+    <script>
+      // Keep direct links to saved plans, stores and historical dates usable.
+      const weeklyEntry = /^\/mohemeokji(?:\/44369DONETTO)?(?:\/index\.html|\/)?$/i;
+      if (weeklyEntry.test(location.pathname) && !location.search && !location.hash) {
+        location.replace('/mohemeokji/menu-2026-12-14.html');
+      }
+    </script>
     <style>
       :root {
         --canvas: #ffffff;
@@ -775,6 +782,7 @@
           <p class="eyebrow mono">DISCOUNT TO DINNER</p>
           <h1 id="pageTitle">모해먹지?</h1>
           <p class="lede">할인 재료로 시작하는 한 끼. 메뉴를 고르고, 식단표에 담고, 없는 재료만 장보세요.</p>
+          <p class="lede"><a href="/mohemeokji/menu-2026-12-14.html">도르트문트 12월 14~20일 식단 · 아침·점심·저녁 한식과 양식 →</a></p>
         </div>
         <nav class="workspace-context-nav" aria-label="작업 영역">
           <button type="button" data-context-target="plan" aria-pressed="true">식단 계획</button>
@@ -785,8 +793,8 @@
       <section class="source-bar" aria-label="선택한 할인자료와 추천 설정">
         <div class="status-line" aria-live="polite">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="sourceStatus">새 행사 데이터 · 44369 Dortmund · 음식 재료 연결됨</span>
-          <span class="status-check" id="sourceCheck">· 저장된 포장 가격 기준</span>
+          <span id="sourceStatus">선택한 지점의 전단을 불러오는 중</span>
+          <span class="status-check" id="sourceCheck"></span>
         </div>
         <div class="meal-conditions" aria-label="모든 추천에 적용할 조건">
           <label>장보기 날짜<input type="date" id="mealDate" aria-label="장보기 날짜"></label>
@@ -1057,14 +1065,14 @@
         else showContext(location.hash==='#groceries'?'shop':'plan');
       })();
     </script>
-    <script src="/mohemeokji/ontology-recipe-details.js?v=e2bd9f5f681f"></script>
-    <script src="/mohemeokji/ontology-recipe-popular.js?v=e2bd9f5f681f"></script>
-    <script src="/mohemeokji/meal-verified-evidence.js?v=e2bd9f5f681f"></script>
-    <script src="./meal-planner-recipe-data.js?v=e2bd9f5f681f"></script>
-    <script src="/mohemeokji/meal-data-loader.js?v=e2bd9f5f681f"></script>
-    <script src="/mohemeokji/meal-shopping.js?v=e2bd9f5f681f"></script>
-    <script src="/mohemeokji/meal-nutrition-policy.js?v=e2bd9f5f681f"></script>
-    <script src="/mohemeokji/meal-recommendations.js?v=e2bd9f5f681f"></script>
+    <script src="/mohemeokji/ontology-recipe-details.js?v=f8b7ee9bf5d3"></script>
+    <script src="/mohemeokji/ontology-recipe-popular.js?v=f8b7ee9bf5d3"></script>
+    <script src="/mohemeokji/meal-verified-evidence.js?v=f8b7ee9bf5d3"></script>
+    <script src="./meal-planner-recipe-data.js?v=f8b7ee9bf5d3"></script>
+    <script src="/mohemeokji/meal-data-loader.js?v=f8b7ee9bf5d3"></script>
+    <script src="/mohemeokji/meal-shopping.js?v=f8b7ee9bf5d3"></script>
+    <script src="/mohemeokji/meal-nutrition-policy.js?v=f8b7ee9bf5d3"></script>
+    <script src="/mohemeokji/meal-recommendations.js?v=f8b7ee9bf5d3"></script>
     <script>
       const legacySnapshot = window.MealRecipeData.legacyEnabled(location.search);
       if (!legacySnapshot) {

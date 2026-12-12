@@ -1137,8 +1137,8 @@
 
       byId('targetServings').value=String(preferences.targetServings);
       renderModeControls();renderMealMomentControls();renderToday();renderPlanAndBind();renderPantry();showPlanCoverage();renderMenu();bindDetailTriggers();bindMenuActions();renderGroceries();
-      byId('sourceStatus').textContent=activeArea+' · '+activeStore+' · '+berlinDate+' 기준';
-      byId('sourceCheck').textContent='· 스냅샷 '+manifest.weekStart+' · '+(activeBranch.branch||activeBranch.branchId)+(location.sourceCoverage?' · '+location.sourceCoverage.status:'');
+      byId('sourceStatus').textContent=activeArea+' · '+activeStore+' · 장보기 날짜 '+berlinDate;
+      byId('sourceCheck').textContent='· 전단 주간 시작일 '+manifest.weekStart+' · '+(activeBranch.branch||activeBranch.branchId)+(location.sourceCoverage?' · '+location.sourceCoverage.status:'');
       if(berlinDate<manifest.weekStart)byId('sourceCheck').textContent+=' · '+manifest.weekStart+'부터 시작하는 다음 주 자료입니다.';
       byId('sourceStatus').dataset.snapshotState=location.coverage?.sparse?'sparse':'ready';
       const lastOfferDay=sourceLocation.offers.map((offer)=>offer.validThrough).filter(Boolean).sort().at(-1);

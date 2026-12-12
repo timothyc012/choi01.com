@@ -1,0 +1,2037 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>도르트문트 12월 14~20일 식단 · 모해먹지?</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #202b23; background: #fafaf6; font: 1rem/1.6 system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    main { max-width: 62rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+    a, summary { color: #135c40; text-underline-offset: .2em; }
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.2; margin: .4rem 0; }
+    h2 { border-bottom: 2px solid #47745b; margin: 2rem 0 0; padding-bottom: .3rem; }
+    h3 { margin: 0; font-size: 1rem; }
+    p { margin: .4rem 0; }
+    nav { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.2rem 0; }
+    nav a { padding: .2rem .55rem; background: #e8efe7; border-radius: .3rem; }
+    article { display: grid; grid-template-columns: 3rem 1fr 1fr; gap: .8rem; padding: .9rem 0; border-bottom: 1px solid #d5ded2; }
+    small { display: block; color: #44594c; } summary { cursor: pointer; font-weight: 650; }
+    .note { color: #57461d; } footer { margin-top: 2rem; }
+    @media(max-width: 620px) { article { grid-template-columns: 1fr; gap: .5rem; } article h3 { color: #414e43; } }
+    h4 { margin: 0 0 .45rem; color: #48584b; font-size: .9rem; }
+    .dish { margin: 0 0 .7rem; }
+    .dish small { font-size: .8rem; font-weight: normal; }
+    [hidden] { display: none !important; }
+    .picker { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-top: 1.4rem; }
+    .picker label { display: grid; gap: .3rem; font-weight: 650; }
+    select, button { padding: .6rem .9rem; font: inherit; color: #135c40; background: white; border: 1px solid #9ab5a5; border-radius: .45rem; }
+    button { cursor: pointer; }
+    #quick { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+    #quick button { padding: .35rem .7rem; min-height: 44px; }
+    .picker label, .picker select { max-width: 100%; min-width: 0; }
+    #quick [aria-pressed="true"] { background: #135c40; color: white; }
+    #selection h2 { margin-top: 1.3rem; }
+    #choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin-top: 1.4rem; }
+    #choices h3 { font-size: 1.15rem; }
+    #choices details { border-top: 1px solid #d5ded2; padding-top: .8rem; margin-top: .8rem; }
+    #choices small { font-size: .9rem; }
+    .slot .cuisine:nth-child(4) { grid-column: 2 / -1; }
+    @media(max-width:620px) { .slot .cuisine:nth-child(4) { grid-column: 1; } }
+    #meal-board { background: #fafaf6; padding: .6rem 0; border-block: 1px solid #bdcfc2; margin-top: 1rem; }
+    #board-status { font-weight: normal; font-size: .86rem; }
+    .plan-scroll { overflow-x: auto; margin: .4rem 0; }
+    .plan-grid { display: grid; grid-template-columns: 2.5rem repeat(7, minmax(0, 1fr)); min-width: 46rem; gap: .25rem; text-align: center; align-items: center; font-size: .85rem; }
+    .plan-grid button { align-self: stretch; padding: .25rem; min-height: 2.7rem; font-size: .8rem; line-height: 1.3; }
+    .plan-grid button[draggable=true] { cursor: grab; background: #e8efe7; }
+    .plan-grid button.receiving { color: white; background: #135c40; }
+    .dish summary { cursor: grab; min-height: 2.8rem; }
+    .place-dish { float: right; padding: .25rem .55rem; margin-left: .4rem; font-size: .85rem; }
+    dialog { border: 1px solid #9ab5a5; border-radius: .8rem; width: min(94vw, 26rem); color: inherit; }
+    dialog::backdrop { background: #122c2266; }
+    dialog label { display: grid; gap: .2rem; margin-top: .6rem; }
+    dialog select { min-width: 0; width: 100%; }
+    #place-action { background: #135c40; color: white; }
+    @media(min-width: 760px) and (min-height: 650px) {
+      #meal-board { position: sticky; top: 0; z-index: 1; }
+      html { scroll-padding-top: 20rem; }
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1rem 0; }
+    .primary { background: #135c40; color: white; border-color: #135c40; }
+    button:disabled { opacity: .55; cursor: default; }
+    #shopping-panel { scroll-margin-top: 1rem; }
+    #shopping-items h3 { margin-top: 1.6rem; padding-bottom: .45rem; border-bottom: 2px solid #47745b; }
+    .grocery-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: .75rem; border-bottom: 1px solid #d5ded2; padding: .8rem 0; }
+    .grocery-row label { display: flex; gap: .4rem; align-items: center; min-height: 44px; cursor: pointer; }
+    .grocery-row input { width: 1.2rem; height: 1.2rem; accent-color: #135c40; }
+    .grocery-row summary { font-size: .88rem; font-weight: normal; }
+    @media(max-width: 640px) {
+      .grocery-row { grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+      .grocery-row > div { grid-column: 1 / -1; }
+      .plan-grid { min-width: 0; grid-template-columns: 2.7rem repeat(3,minmax(0,1fr)); }
+      .plan-grid button { min-height: 3rem; }
+      .plan-grid > * { grid-column: var(--col); grid-row: var(--row); }
+      .plan-grid strong { font-size: .78rem; }
+      main { padding-top: 1rem; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white; color: black; font-size: 10pt; line-height: 1.35; }
+      main { padding: 0; }
+      #shopping-panel:not([hidden]) ~ #plan-view, .actions, .handled, .grocery-row label,
+      .grocery-row details, header > a, header h1, header p:last-child { display: none !important; }
+      .grocery-row { break-inside: avoid; padding: .18rem 0; display: flex; }
+      .grocery-row::before { content: "□"; font-size: 14pt; }
+      #shopping-panel { scroll-margin-top: 1rem; }
+    #shopping-items h3 { break-after: avoid; }
+    }
+    .recipe-steps { padding-left: 1.6rem; margin: .5rem 0 1rem; }
+    .recipe-steps li { padding: .3rem .1rem; }
+    .recipe-steps li::marker { color: #135c40; font-weight: 700; }
+    .dish[open] { background: white; padding: 1rem; border-radius: .6rem; }
+    .dish[open] summary { padding-bottom: .5rem; border-bottom: 1px solid #d5ded2; }
+    .dish h5, #selected-recipe h5 { margin: .75rem 0 .25rem; font-size: 1rem; }
+    #selected-recipe { margin-block: .75rem; }
+    #selected-recipe[open] { border-block: 1px solid #d5ded2; padding-block: .7rem; }
+    #selected-recipe summary { font-size: 1.05rem; }
+    #place-dialog { max-height: 90dvh; overflow-y: auto; }
+    #place-dialog form { min-width: 0; }
+    .nutrition { padding: .7rem; background: #edf4ec; border-radius: .45rem; margin-block: .75rem; }
+    .nutrition summary { font-size: .9rem; }
+    .nutrition small { margin-top: .5rem; }
+    .nutrition a { margin-right: .4rem; }
+    .picker { margin-top: .85rem; }
+    #store-alert { color: #725217; }
+  </style>
+</head>
+<body><main>
+<header><a href="/">Choi01</a> · 모해먹지?
+<h1>이번 주, 뭐 해 먹지?</h1>
+<p><strong>식단 2026년 12월 14일(월)~20일(일)</strong> · 44369 Dortmund · 2인분</p>
+<p>전단 확인일 12월 12일 · 전단 주간 12월 14~19일 · REWE 품목별 종료일은 매장에서 확인하세요. 토요일까지 장보고 일요일 메뉴를 만들어요.</p>
+<p>조리 시간은 밥을 지어둔 경우 기준이에요. 양념은 2인분 권장량으로, 기호에 맞게 조절하세요.</p></header>
+<section id="shopping-panel" hidden>
+  <h2>주간 장보기</h2>
+  <p id="shopping-status" role="status" tabindex="-1"></p>
+  <p id="list-reminders" class="note"></p>
+  <div class="actions">
+    <button id="back-to-plan">식단으로 돌아가기</button>
+    <button class="primary" id="print-list">살 것만 인쇄 / PDF</button>
+  </div>
+  <p id="shopping-warning" role="status"></p>
+  <small>굵은 글씨는 주간 사용량이에요. 1큰술은 15ml, 1작은술은 5ml로 합산해요. 전단 가격은 판매 단위 기준이에요. 집에 있거나 카트에 담은 품목은 인쇄에서 빠져요. 식단을 바꿔 필요한 양이 달라지면 다시 체크하세요.</small>
+  <div id="shopping-items"></div>
+</section>
+<div id="plan-view">
+<div class="actions" id="plan-actions" hidden>
+  <button id="fill-week">빈칸 자동 채우기</button>
+  <button id="undo-fill" hidden>자동 채우기 되돌리기</button>
+  <button class="primary" id="shopping-button">주간 장보기</button>
+</div>
+<details id="meal-board" data-week="2026-12-14" hidden>
+  <summary>내 주간 식단표　<span id="board-status" role="status"></span></summary>
+  <small>메뉴를 끌어 놓거나 ‘담기’를 누르세요. 채운 칸을 누르면 조리법을 보거나 메뉴를 바꿀 수 있어요.</small>
+  <div class="plan-scroll"><div class="plan-grid"></div></div>
+  <small id="buy-notes" class="note"></small>
+</details>
+<dialog id="place-dialog" aria-labelledby="place-heading">
+  <form>
+    <h3 id="place-heading">식단표에 담기</h3>
+    <label>메뉴<select id="place-name" required><option value="">메뉴 선택</option></select></label>
+    <details id="selected-recipe" hidden><summary>재료 및 조리법 보기</summary><div></div></details>
+    <label>요일<select id="place-day"></select></label>
+    <label>끼니<select id="place-time"></select></label>
+    <p id="place-current"></p>
+    <button id="place-action" type="submit">담기</button>
+    <button id="remove-meal" type="button">원래 칸 비우기</button>
+    <button id="cancel-meal" type="button">취소</button>
+  </form>
+</dialog>
+<div id="chooser" hidden>
+  <div class="picker"><label>장볼 마트
+    <select id="shop-filter">
+      <option value="">전체 마트</option>
+      <option>Netto</option><option>REWE</option><option>EDEKA</option><option>Lidl</option><option>ALDI Nord</option>
+    </select>
+  </label><label>할인 주재료
+    <select id="main-ingredient">
+      <option value="226">돼지 목살 (10)</option>
+      <option value="227">닭안심 (6)</option>
+      <option value="203">닭다리 (5)</option>
+      <option value="201">칠면조 가슴살 (10)</option>
+      <option value="218">생연어 (8)</option>
+      <option value="87">소고기 룰라덴용 (11)</option>
+      <option value="202">돼지 뒷다리살 (8)</option>
+      <option value="204">소·돼지 혼합 다짐육 (5)</option>
+      <option value="205">오리가슴살 (4)</option>
+      <option value="206">소고기 굴라시용 (3)</option>
+      <option value="215">참치캔 (7)</option>
+      <option value="207">익힌 햄 (9)</option>
+      <option value="221">국물용 닭 (1)</option>
+      <option value="225">냉동 생선구이 (1)</option>
+      <option value="100">감자 (9)</option>
+      <option value="94">양송이 (10)</option>
+      <option value="95">브로콜리 (6)</option>
+      <option value="99">단호박 (5)</option>
+      <option value="92">방울토마토 (3)</option>
+      <option value="96">당근 (2)</option>
+      <option value="93">오이 (1)</option>
+      <option value="98">사과 (4)</option>
+      <option value="88">딸기 (3)</option>
+      <option value="89">바나나 (3)</option>
+      <option value="90">포도 (1)</option>
+      <option value="86">슬라이스 치즈 (2)</option>
+      <option value="213">감자경단 반죽 (2)</option>
+      <option value="150">파스타 (1)</option>
+      <option value="211">냉장 생면 (1)</option>
+      <option value="222">밀크라이스 (1)</option>
+      <option value="300">닭가슴살 · REWE</option>
+      <option value="301">소 다짐육 · REWE</option>
+      <option value="302">배추 · REWE</option>
+      <option value="310">방울토마토 · REWE</option>
+      <option value="329">아보카도 · EDEKA</option>
+      <option value="320">돼지안심 · EDEKA</option>
+      <option value="322">닭다리 · EDEKA</option>
+      <option value="324">당근 · EDEKA</option>
+      <option value="326">파스타 · EDEKA</option>
+      <option value="321">혼합 다짐육 · EDEKA</option>
+      <option value="325">브로콜리 · EDEKA</option>
+      <option value="323">양배추 · EDEKA</option>
+      <option value="328">오렌지 · EDEKA</option>
+      <option value="400">브로콜리 · ALDI Nord</option>
+      <option value="405">칠면조 다짐육 · ALDI Nord</option>
+      <option value="406">소안심 · ALDI Nord</option>
+      <option value="404">포도 · ALDI Nord</option>
+      <option value="403">감자 · ALDI Nord</option>
+      <option value="408">냉동 생선구이 · ALDI Nord</option>
+      <option value="401">로마토마토 · ALDI Nord</option>
+      <option value="402">당근 · ALDI Nord</option>
+      <option value="407">혼합 다짐육 · ALDI Nord</option>
+      <option value="410">골드키위 · Lidl</option>
+      <option value="415">닭가슴살 · Lidl</option>
+      <option value="416">소 다짐육 · Lidl</option>
+      <option value="417">해동 연어 · Lidl</option>
+      <option value="419">닭윗다리 · Lidl</option>
+      <option value="414">토마토 · Lidl</option>
+      <option value="413">빨간 파프리카 · Lidl</option>
+      <option value="418">오렌지 · Lidl</option>
+      <option value="week">일주일 식단 전체</option>
+    </select>
+  </label>
+  <button type="button" id="week-button">요일별 메뉴 보기</button></div>
+  <div class="picker">
+    <label>식단 조건
+      <select id="meal-goal">
+        <option value="all">전체 메뉴</option>
+        <option value="estimated">영양 추정값 있는 메뉴</option>
+        <option value="variety">영양 고려 · 단백질 식품과 채소</option>
+        <option value="light">체중 관리 참고 · 채소와 찜·삶기·구이</option>
+      </select>
+    </label>
+  </div>
+  <small id="goal-note">필터는 재료와 조리법 기준이에요. 모든 재료를 환산할 수 있는 메뉴에만 1인분 추정값을 표시해요.</small>
+  <p id="store-alert" hidden>해당 체인의 전단 가격입니다. 선택 지점 적용 여부는 매장에서 확인하세요.</p>
+  <div id="quick" aria-label="자주 찾는 주재료">
+    <button value="405">칠면조 다짐육 · ALDI</button><button value="415">닭가슴살 · Lidl</button><button value="226">목살</button><button value="300">닭가슴살</button><button value="320">돼지안심</button><button value="150">파스타</button><button value="227">닭안심</button><button value="203">닭다리</button><button value="218">연어</button><button value="87">소고기</button><button value="94">양송이</button>
+  </div>
+  <div id="selection">
+    <h2 id="chosen-title"></h2>
+    <p id="chosen-price"></p>
+    <a href="#offers">지점과 공식 전단 보기</a>
+    <div id="choices"></div>
+  </div>
+</div>
+<div id="weekly">
+<label hidden id="weekly-filter">재료 조건 <select id="ingredient-filter"><option value="all">전체 메뉴</option><option value="only">행사 재료만</option><option value="basic">양념 추가까지</option></select></label>
+<span id="match-count" aria-live="polite"></span>
+<nav aria-label="요일 바로가기"><a href="#day-14">월</a><a href="#day-15">화</a><a href="#day-16">수</a><a href="#day-17">목</a><a href="#day-18">금</a><a href="#day-19">토</a><a href="#day-20">일</a><a href="#offers">전단 가격</a></nav>
+<section class="day" id="day-14"><h2>12월 14일 월요일</h2>
+<article class="slot"><h3>아침</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="94" data-kind="more"><summary>양송이 달걀죽 <small>Netto · 15분 · 별도 준비 · 밥 1½공기, 달걀 2개</small></summary>
+<p><b>별도 준비</b>　밥 1½공기, 달걀 2개, 참기름 5ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-94">양송이 120g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>잘게 썬 버섯을 참기름에 볶고 밥과 물 600ml를 넣어 끓여요.</li><li>밥알이 풀어지면 달걀을 풀어 넣고 익혀요.</li></ol></details>
+<details class="dish" data-main="100" data-kind="only"><summary>감자채 햄볶음과 밥 <small>Netto · 15분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-100">감자 2개</a> · <a href="#item-207">익힌 햄 80g</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a> · <a href="#item-219">가염버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>팬에 가염버터를 녹이고 가늘게 채 썬 감자를 볶아요.</li><li>감자가 익으면 햄채를 더해 가장자리를 노릇하게 익히고 밥과 내요.</li></ol></details>
+<details class="dish" data-main="87" data-kind="spices"><summary>소고기 버섯장국밥 <small>Netto · 20분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　국간장 10ml, 마늘 6g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 100g</a> · <a href="#item-94">양송이 100g</a> · <a href="#item-97">양파 ¼개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>얇게 썬 고기와 버섯을 참기름에 볶고 물 600ml와 양파를 넣어 끓여요.</li><li>국간장과 마늘로 간해서 뜨거운 밥에 부어요.</li></ol></details>
+<details class="dish" data-main="300" data-kind="more"><summary>닭가슴살 배추죽 <small>REWE · 20분 · 별도 준비 · 밥 1공기, 참기름, 국간장</small></summary>
+<p><b>별도 준비</b>　밥 1공기, 참기름 5ml, 국간장 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-300">닭가슴살 120g</a> · <a href="#item-302">배추 150g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>잘게 썬 닭고기를 참기름에 볶고 물 600ml와 밥을 넣어 끓여요.</li><li>배추를 잘게 썰어 넣고 닭이 익으면 국간장으로 마무리해요.</li></ol></details>
+<details class="dish" data-main="400" data-kind="more" data-cooking="steam-boil-roast"><summary>브로콜리 두부 달걀찜 <small>ALDI Nord · 20분 · 별도 준비 · 달걀 3개, 두부 150g, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-400">브로콜리 150g</a> · <a href="#item-402">당근 ½개</a></p>
+<p><b>별도 준비</b>　달걀 3개, 두부 150g, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 작은 송이로 나눈 뒤 줄기의 단단한 껍질을 벗겨 얇게 썰어요.</li><li>브로콜리를 잘게 자르고 당근과 두부를 다져요.</li><li>달걀과 물 100ml를 풀어 건더기를 넣고 내열 그릇에 담아요.</li><li>김이 오른 찜기에 올려 중약불로 12~15분, 가운데가 흔들리지 않을 때까지 쪄요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="98" data-kind="more"><summary>사과 시나몬 오트밀 <small>Netto · 10분 · 별도 준비 · 오트밀 90g, 우유 400ml</small></summary>
+<p><b>별도 준비</b>　오트밀 90g, 우유 400ml, 계피 1g</p>
+<p><b>할인 재료</b>　<a href="#item-98">사과 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>사과 반은 잘게 썰어 오트밀·우유와 함께 부드럽게 끓이고, 나머지는 얇게 썰어 계피와 함께 올려요.</li></ol></details>
+<details class="dish" data-main="88" data-kind="only"><summary>딸기 쿼크 브뢰첸 <small>Netto · 10분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-200">바게트롤 2개</a> · <a href="#item-210">쿼크 150g</a> · <a href="#item-88">딸기 120g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>딸기는 씻어 물기를 닦고 꼭지를 떼어 3mm 두께로 썰어요.</li><li>롤을 포장 안내대로 구워 반 가르고 쿼크를 두껍게 발라요.</li><li>얇게 썬 딸기를 겹쳐 올려요.</li></ol></details>
+<details class="dish" data-main="207" data-kind="only"><summary>햄·토마토 브레드 그라탱 <small>Netto · 25분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-92">방울토마토 200g</a> · <a href="#item-207">익힌 햄 100g</a> · <a href="#item-94">양송이 100g</a> · <a href="#item-200">바게트롤 2개</a> · <a href="#item-219">가염버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>방울토마토를 반으로 갈라 버터를 바른 오븐 그릇에 펼치고 잘게 다진 버섯과 햄을 덮어요.</li><li>잘게 뜯은 롤 한 개를 뿌려 200℃에서 노릇하게 굽고 나머지 빵과 나눠 먹어요.</li></ol></details>
+<details class="dish" data-main="329" data-kind="more"><summary>아보카도 레몬 토스트 <small>EDEKA · 10분 · 별도 준비 · 통밀빵 4장, 달걀 2개, 후추</small></summary>
+<p><b>별도 준비</b>　통밀빵 4장, 달걀 2개, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-329">아보카도 1개</a> · <a href="#item-330">레몬 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀은 끓는 물에 10~12분 익혀 찬물에 식힌 뒤 껍질을 벗기고 둥글게 썰어요.</li><li>아보카도는 씨를 빼고 과육을 떠요. 빵은 마른 팬에 중불로 앞뒤 1분씩 구워요.</li><li>아보카도를 레몬즙에 으깨 구운 빵에 바르고 삶은 달걀을 썰어 올려요.</li></ol></details>
+<details class="dish" data-main="410" data-kind="more"><summary>키위 석류 오트볼 <small>Lidl · 10분 · 별도 준비 · 오트밀 90g, 플레인 요거트 300g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-410">골드키위 2개</a> · <a href="#item-411">석류 ½개</a></p>
+<p><b>별도 준비</b>　오트밀 90g, 플레인 요거트 300g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>키위는 작은 주사위 모양으로 썰고 석류는 알만 발라요.</li><li>요거트에 오트밀을 섞어 5분 두어요.</li><li>과일을 절반씩 나눠 얹어요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>점심</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="87" data-kind="spices"><summary>소고기 오이 비빔밥 <small>Netto · 20분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　간장 15ml, 고추장 20g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 200g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>얇은 고기를 결 반대로 썰어 간장에 볶아요.</li><li>채 썬 오이와 당근을 밥에 올리고 고추장과 참기름으로 비벼요.</li></ol></details>
+<details class="dish" data-main="201" data-kind="more"><summary>칠면조 고추장불고기 쌈밥 <small>Netto · 20분 · 별도 준비 · 쌈채소</small></summary>
+<p><b>별도 준비</b>　쌈채소 100g, 고추장 20g, 간장 15ml, 마늘 6g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-201">칠면조 가슴살 250g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조와 양파를 고추장·간장·마늘에 버무려 팬에서 속까지 익혀요.</li><li>오이를 길게 썰어 밥·고기와 함께 쌈채소에 올려요.</li></ol></details>
+<details class="dish" data-main="207" data-kind="more"><summary>김치 햄 주먹밥구이 <small>Netto · 20분 · 별도 준비 · 밥 2공기, 김치 80g</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 김치 80g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-207">익힌 햄 100g</a> · <a href="#item-86">치즈 2장</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>잘게 썬 김치와 햄을 볶아 밥과 섞어요.</li><li>치즈를 가운데 넣어 납작하게 빚고 팬에서 양면에 누룽지가 생기도록 구워요.</li></ol></details>
+<details class="dish" data-main="320" data-kind="more"><summary>돼지안심 양배추 덮밥 <small>EDEKA · 20분 · 별도 준비 · 밥 2공기, 간장, 생강, 식용유</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 간장 15ml, 생강 3g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-320">돼지안심 250g</a> · <a href="#item-323">양배추 200g</a> · <a href="#item-324">당근 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 가늘게 썰어 볶다가 채 썬 양배추와 당근을 더해요.</li><li>생강과 간장을 넣고 고기 속까지 익혀 밥에 올려요.</li></ol></details>
+<details class="dish" data-main="415" data-kind="more" data-cooking="steam-boil-roast"><summary>닭가슴살 양상추 쌈밥 <small>Lidl · 25분 · 별도 준비 · 밥 2공기, 쌈장 30g, 식용유 10ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-415">닭가슴살 250g</a> · <a href="#item-412">양상추 ½개</a> · <a href="#item-413">빨간 파프리카 100g</a></p>
+<p><b>별도 준비</b>　밥 2공기, 쌈장 30g, 식용유 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 필요한 만큼 덜어 두꺼운 부분을 가로로 갈라요. 나머지 팩은 이번 조리분과 분리해요.</li><li>닭을 얇게 저며 중불에서 양면을 구워 속까지 익혀요.</li><li>양상추를 한 장씩 씻어 물기를 빼고 파프리카를 채 썰어요.</li><li>밥과 닭, 채소를 나눠 얹고 쌈장을 조금씩 올려요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="92" data-kind="more"><summary>토마토 치즈 멜트 <small>Netto · 12분 · 별도 준비 · 식빵 4장</small></summary>
+<p><b>별도 준비</b>　식빵 4장, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-92">방울토마토 150g</a> · <a href="#item-86">치즈 4장</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>토마토는 씻고 물기를 닦아요. 빵이 젖지 않도록 토마토에서 흘러나온 즙은 덜어내요.</li><li>토마토를 반 갈라 팬에 볶아 물기를 날려요.</li><li>빵 사이에 치즈와 토마토를 넣고 약불에서 앞뒤로 눌러 구워요.</li></ol></details>
+<details class="dish" data-main="100" data-kind="spices"><summary>그리스식 감자·양젖치즈 샐러드 <small>Netto · 25분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　올리브유 10ml, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-100">감자 400g</a> · <a href="#item-208">양젖치즈 100g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-92">방울토마토 120g</a> · <a href="#item-91">레몬 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자를 한입 크기로 삶아 따뜻할 때 레몬즙과 기름을 섞어요.</li><li>한김 식으면 오이와 토마토를 넣고 양젖치즈를 손으로 부숴 올려요.</li></ol></details>
+<details class="dish" data-main="201" data-kind="more"><summary>칠면조 커틀릿 바게트롤 <small>Netto · 25분 · 별도 준비 · 밀가루, 달걀 1개, 빵가루</small></summary>
+<p><b>별도 준비</b>　밀가루 30g, 달걀 1개, 빵가루 60g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-201">칠면조 가슴살 220g</a> · <a href="#item-200">바게트롤 2개</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-209">크림치즈 40g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조 조각에 밀가루·달걀·빵가루를 차례로 입혀 속까지 바삭하게 익혀요.</li><li>구운 롤에 크림치즈를 바르고 오이와 고기를 끼워요.</li></ol></details>
+<details class="dish" data-main="301" data-kind="spices"><summary>소고기 치즈 파프리카 보트 <small>REWE · 30분 · 별도 준비 · 후추</small></summary>
+<p><b>별도 준비</b>　후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-301">소 다짐육 200g</a> · <a href="#item-303">빨간 파프리카 180g</a> · <a href="#item-307">치즈 60g</a> · <a href="#item-306">토마토소스 100g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다짐육을 완전히 볶아 소스와 섞어요.</li><li>세로로 자른 파프리카에 채우고 치즈를 얹어 200℃에서 부드럽게 구워요.</li></ol></details>
+<details class="dish" data-main="405" data-kind="spices"><summary>칠면조 미트볼 토마토수프 <small>ALDI Nord · 30분 · 별도 준비 · 마늘 6g, 올리브유 10ml, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-405">칠면조 다짐육 250g</a> · <a href="#item-401">로마토마토 350g</a> · <a href="#item-402">당근 1개</a></p>
+<p><b>별도 준비</b>　마늘 6g, 올리브유 10ml, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 다짐육은 조리 직전에 꺼내 물기를 가볍게 눌러 닦아요. 다른 재료를 먼저 손질해 두세요.</li><li>칠면조 다짐육을 간해 지름 2cm로 빚어요.</li><li>냄비에 마늘과 잘게 썬 당근을 볶고 다진 토마토와 물 350ml를 넣어요.</li><li>끓으면 완자를 넣고 속까지 익혀 국물이 살짝 걸쭉해지게 해요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>저녁</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="94" data-kind="more"><summary>버섯 들깨수제비 <small>Netto · 30분 · 별도 준비 · 밀가루 160g, 들깻가루 3큰술, 육수 750ml</small></summary>
+<p><b>별도 준비</b>　밀가루 160g, 들깻가루 3큰술, 육수 750ml, 국간장 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-94">양송이 200g</a> · <a href="#item-100">감자 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>밀가루에 물 약 90ml를 조금씩 섞어 반죽해요.</li><li>육수에 감자와 버섯을 끓이다 반죽을 얇게 떼어 넣고 속까지 익으면 들깻가루를 풀어요.</li></ol></details>
+<details class="dish" data-main="203" data-kind="spices"><summary>닭다리 간장찜 <small>Netto · 45분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　간장 3큰술, 설탕 1큰술, 마늘 6g</p>
+<p><b>할인 재료</b>　<a href="#item-203">뼈 있는 닭다리 600g</a> · <a href="#item-100">감자 2개</a> · <a href="#item-96">당근 1개</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>뼈가 있는 닭다리는 뼛조각이 남았는지 확인하고 두꺼운 살에 칼집을 넣어 뼈 주변까지 고르게 익혀요.</li><li>닭 껍질을 팬에서 먼저 굽고 큼직하게 썬 채소를 넣어요.</li><li>물 350ml와 양념을 더해 닭 속까지 익히고 마지막에 뚜껑을 열어 국물을 졸여요.</li></ol></details>
+<details class="dish" data-main="204" data-kind="more"><summary>다짐육 두부조림 <small>Netto · 25분 · 별도 준비 · 두부 300g</small></summary>
+<p><b>별도 준비</b>　두부 300g, 간장 15ml, 고춧가루 5g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-204">혼합 다짐육 180g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>물기를 닦은 두부를 양면에 지져요.</li><li>다짐육과 양파를 따로 볶아 두부 위에 올리고 간장·고춧가루·물 반 컵을 부어 고기가 완전히 익도록 조려요.</li></ol></details>
+<details class="dish" data-main="226" data-kind="more"><summary>매운 목살 대파볶음<small>Netto · 20분 · 매콤</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">목살 300g</a> · <a href="#item-97">양파 ½개</a></p>
+<p><b>별도 준비</b>　대파 2대, 고춧가루 1큰술, 간장 1½큰술, 마늘 6g, 설탕 1작은술</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>목살은 결 반대로 얇게 썰어요. 대파는 흰 부분과 초록 부분을 나눠 4cm 길이로 썰고 양파는 채 썰어요.</li><li>간장·고춧가루·설탕·다진 마늘에 물 2큰술을 섞어 양념을 풀어요.</li><li>중강불로 달군 팬에 목살을 겹치지 않게 놓고 양면에 갈색이 나도록 볶아요.</li><li>대파 흰 부분과 양파를 넣고 2분 더 볶아요. 불을 중불로 낮춰 양념을 넣고 목살 속까지 익혀요.</li><li>대파 초록 부분을 넣고 센 불에서 30초 정도 볶아 팬 바닥에 국물이 거의 없을 때 담아요.</li></ol></details>
+<details class="dish" data-main="302" data-kind="more" data-cooking="steam-boil-roast"><summary>배추 소고기 밀푀유찜 <small>REWE · 25분 · 별도 준비 · 간장, 마늘, 육수 250ml</small></summary>
+<p><b>별도 준비</b>　간장 15ml, 마늘 6g, 육수 250ml</p>
+<p><b>할인 재료</b>　<a href="#item-302">배추 400g</a> · <a href="#item-301">소 다짐육 200g</a> · <a href="#item-304">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다짐육을 간장과 마늘로 양념해 배춧잎 사이에 얇게 펴요.</li><li>냄비에 양파를 깔고 배추를 세워 담아 육수를 붓고 속까지 쪄요.</li></ol></details>
+<details class="dish" data-main="406" data-kind="more"><summary>소안심 감자볶음 <small>ALDI Nord · 25분 · 별도 준비 · 간장 15ml, 마늘 6g, 식용유 10ml, 밥 2공기</small></summary>
+<p><b>할인 재료</b>　<a href="#item-406">소안심 240g</a> · <a href="#item-403">감자 300g</a></p>
+<p><b>별도 준비</b>　간장 15ml, 마늘 6g, 식용유 10ml, 밥 2공기</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 5mm 두께로 썰어 끓는 물에 4분 데쳐요.</li><li>안심은 굵게 채 썰어 센 불에 빠르게 구워 덜어요.</li><li>감자와 마늘을 노릇하게 볶고 고기를 돌려 넣어 간장에 버무려요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="150" data-kind="spices"><summary>페스토 파스타 <small>Lidl · 15분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-150">파스타 200g</a> · <a href="#item-154">페스토 4큰술</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>냄비에 물 2L를 끓이고 준비한 소금을 넣어요. 페스토는 큰 볼에 덜어 둬요.</li><li>끓는 물에 면을 넣고 처음 1분은 저어 붙지 않게 해요. 포장 권장 시간보다 1분 먼저 한 가닥을 먹어 보고 익힘을 맞춰요.</li><li>면수 100ml를 덜어 두고 면을 건져요. 찬물로 헹구지 않고 바로 볼에 옮겨요.</li><li>불에서 내린 상태로 페스토와 면수 2큰술을 섞어요. 뻑뻑하면 면수를 한 숟갈씩 더해 소스가 면을 얇게 감싸면 바로 담아요.</li></ol></details>
+<details class="dish" data-main="205" data-kind="only"><summary>오렌지 오리가슴살과 으깬 감자 <small>Netto · 35분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-205">오리가슴살 약 400g</a> · <a href="#item-85">오렌지 1개</a> · <a href="#item-100">감자 400g</a> · <a href="#item-219">가염버터 20g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오리가슴살은 물기를 닦고 껍질에만 격자 모양으로 칼집을 내요. 살까지 깊게 자르지 않아요.</li><li>감자를 물에 삶아 버터와 으깨요.</li><li>오리는 껍질 쪽부터 팬에서 노릇하게 굽고 뒤집어 속까지 익혀 덜어요.</li><li>팬에 오렌지즙을 졸여 썬 고기와 감자에 곁들여요.</li></ol></details>
+<details class="dish" data-main="204" data-kind="spices"><summary>미트볼 토마토 오븐구이 <small>Netto · 40분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　올리브유 10ml, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-204">혼합 다짐육 280g</a> · <a href="#item-92">방울토마토 350g</a> · <a href="#item-212">모차렐라 125g</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>고기를 소금·후추로 간해 작게 빚어요.</li><li>팬에 양파와 토마토를 익혀 으깨고 미트볼을 굴려 넣어요.</li><li>치즈를 덮어 200℃에서 미트볼 속까지 익혀요.</li></ol></details>
+<details class="dish" data-main="226" data-kind="spices"><summary>목살 스테이크와 사과 버터소스<small>Netto · 30분 · 순한맛</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">목살 2장 360g</a> · <a href="#item-98">사과 1개</a> · <a href="#item-219">가염버터 15g</a></p>
+<p><b>별도 준비</b>　후추 0.5g, 머스터드 1작은술</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>목살은 표면의 물기를 닦고 두꺼운 지방 부분에 얕게 칼집을 내요. 통으로 익힐 때는 덩어리 모양을 유지해요.</li><li>도톰한 목살을 양면부터 노릇하게 구운 뒤 불을 줄여 속까지 익혀 덜어요.</li><li>같은 팬에 사과를 얇게 썰어 버터와 굽고 머스터드와 물 두 숟갈을 섞어 고기에 끼얹어요.</li></ol></details>
+<details class="dish" data-main="322" data-kind="spices" data-cooking="steam-boil-roast"><summary>오렌지 로스트 치킨 <small>EDEKA · 50분 · 별도 준비 · 소금, 후추</small></summary>
+<p><b>별도 준비</b>　소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-322">닭다리 700g</a> · <a href="#item-328">오렌지 1개</a> · <a href="#item-324">당근 2개</a> · <a href="#item-327">버터 15g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>닭다리에 오렌지즙과 녹인 버터를 바르고 당근과 함께 200℃에서 구워요.</li><li>중간에 팬의 즙을 끼얹으며 뼈 주변까지 익혀요.</li></ol></details>
+</div>
+</article>
+</section>
+<section class="day" id="day-15"><h2>12월 15일 화요일</h2>
+<p class="note">Netto 단호박 €0.88/kg은 화요일 하루 행사예요.</p>
+<article class="slot"><h3>아침</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="99" data-kind="only"><summary>단호박죽 <small>Netto · 25분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-99">단호박 600g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>단호박은 반으로 갈라 씨와 섬유질을 숟가락으로 긁어내요. 꼭지 주변은 잘라내고 과육의 무게를 맞춰요.</li><li>씨를 빼고 작게 썬 단호박을 물 400ml에 뭉근히 익혀요.</li><li>한 숟갈 분량은 건더기로 남기고 나머지를 으깨 조금 더 끓이면 단호박 자체로 걸쭉해져요.</li></ol></details>
+<details class="dish" data-main="99" data-kind="spices"><summary>단호박 감자범벅 <small>Netto · 25분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-99">단호박 350g</a> · <a href="#item-100">감자 1개</a> · <a href="#item-89">바나나 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>단호박은 반으로 갈라 씨와 섬유질을 숟가락으로 긁어내요. 꼭지 주변은 잘라내고 과육의 무게를 맞춰요.</li><li>감자와 단호박을 작게 잘라 쪄요.</li><li>감자는 굵게 으깨고 호박과 바나나는 곱게 으깨 한데 섞어 따뜻하게 나눠요.</li></ol></details>
+<details class="dish" data-main="94" data-kind="more"><summary>버섯 메밀전병 <small>Netto · 25분 · 별도 준비 · 메밀가루 100g, 김치 80g</small></summary>
+<p><b>별도 준비</b>　메밀가루 100g, 김치 80g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-94">양송이 180g</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>버섯·당근·양파와 물기를 짠 김치를 다져 볶아요.</li><li>묽은 메밀 반죽을 얇게 부쳐 속을 넣고 돌돌 말아 먹기 좋게 잘라요.</li></ol></details>
+<details class="dish" data-main="324" data-kind="more"><summary>당근 아보카도 김밥 <small>EDEKA · 20분 · 별도 준비 · 밥 2공기, 김 3장, 참기름, 소금</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 김 3장, 참기름 5ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-324">당근 1개</a> · <a href="#item-329">아보카도 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>당근을 가늘게 채 썰어 소금에 볶아요.</li><li>김에 참기름으로 간한 밥을 펴고 당근과 아보카도를 올려 말아요.</li></ol></details>
+<details class="dish" data-main="416" data-kind="more"><summary>소고기 파프리카 달걀밥 <small>Lidl · 15분 · 별도 준비 · 달걀 2개, 밥 2공기, 간장 15ml, 참기름 5ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-416">소 다짐육 150g</a> · <a href="#item-413">빨간 파프리카 100g</a></p>
+<p><b>별도 준비</b>　달걀 2개, 밥 2공기, 간장 15ml, 참기름 5ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>고기를 뭉치지 않게 풀어 볶고 다진 파프리카를 넣어요.</li><li>고기가 완전히 익으면 간장으로 간하고 달걀을 부어 저어요.</li><li>달걀이 익으면 밥 위에 올려 참기름을 둘러요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="89" data-kind="more"><summary>바나나 오트 팬케이크 <small>Netto · 15분 · 별도 준비 · 달걀 2개, 잘게 간 오트밀 80g</small></summary>
+<p><b>별도 준비</b>　달걀 2개, 오트밀 80g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-89">바나나 2개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>잘 익은 바나나를 으깨 달걀과 오트밀을 섞어요.</li><li>작은 원 모양으로 반죽을 떠서 약불에 양면을 구워요.</li></ol></details>
+<details class="dish" data-main="222" data-kind="only"><summary>따뜻한 사과 밀크라이스 <small>Netto · 10분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-222">밀크라이스 2컵</a> · <a href="#item-98">사과 1개</a> · <a href="#item-219">버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>잘게 썬 사과를 버터에 볶아요.</li><li>밀크라이스를 그릇에 덜고 포장 안내에 맞게 데워 사과를 얹어요.</li></ol></details>
+<details class="dish" data-main="207" data-kind="more"><summary>햄 치즈 크레프 <small>Netto · 20분 · 별도 준비 · 밀가루 80g, 달걀 1개, 우유 180ml</small></summary>
+<p><b>별도 준비</b>　밀가루 80g, 달걀 1개, 우유 180ml</p>
+<p><b>할인 재료</b>　<a href="#item-207">익힌 햄 80g</a> · <a href="#item-86">치즈 2장</a> · <a href="#item-219">버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>밀가루에 우유를 두 번에 나눠 섞고 달걀을 풀어요. 덩어리가 있으면 체에 한 번 걸러요.</li><li>버터를 두른 팬에 반죽을 얇게 펼쳐 중약불로 가장자리가 들릴 때까지 익혀요.</li><li>뒤집어서 햄과 치즈를 놓고 반으로 접어 치즈를 녹여요.</li></ol></details>
+<details class="dish" data-main="310" data-kind="more"><summary>토마토 치즈 달걀팬 <small>REWE · 15분 · 별도 준비 · 달걀 4개, 식빵 2장</small></summary>
+<p><b>별도 준비</b>　달걀 4개, 식빵 2장</p>
+<p><b>할인 재료</b>　<a href="#item-310">방울토마토 150g</a> · <a href="#item-307">치즈 60g</a> · <a href="#item-308">버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>버터에 반 가른 토마토를 볶고 달걀물을 부어요.</li><li>치즈를 뿌리고 뚜껑을 덮어 익힌 뒤 빵에 얹어요.</li></ol></details>
+<details class="dish" data-main="404" data-kind="more"><summary>포도 리코타 토스트 <small>ALDI Nord · 10분 · 별도 준비 · 통밀빵 4장, 리코타 120g, 호두 20g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-404">포도 150g</a></p>
+<p><b>별도 준비</b>　통밀빵 4장, 리코타 120g, 호두 20g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>포도를 반 갈라 마른 팬에 단면을 아래로 놓고 중불에 2분 구워요.</li><li>빵은 바삭하게 굽고 리코타를 펴 발라요.</li><li>따뜻한 포도와 잘게 부순 호두를 얹어요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>점심</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="95" data-kind="more"><summary>브로콜리 두부 비빔밥 <small>Netto · 15분 · 별도 준비 · 두부 200g</small></summary>
+<p><b>별도 준비</b>　두부 200g, 고추장 20g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-95">브로콜리 250g</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>브로콜리는 데쳐 잘게 자르고 당근은 채 썰어요.</li><li>두부를 으깨 팬에서 수분을 날린 뒤 밥에 모두 얹고 양념에 비벼요.</li></ol></details>
+<details class="dish" data-main="99" data-kind="more"><summary>단호박채전과 양송이무침 <small>Netto · 25분 · 별도 준비 · 밀가루 4큰술</small></summary>
+<p><b>별도 준비</b>　밀가루 4큰술, 식용유 10ml, 간장 15ml, 식초 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-99">단호박 350g</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-94">양송이 150g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>단호박은 반으로 갈라 씨와 섬유질을 숟가락으로 긁어내요. 꼭지 주변은 잘라내고 과육의 무게를 맞춰요.</li><li>호박·당근을 가늘게 채 썰어 밀가루와 물 조금으로 묶어 얇게 부쳐요.</li><li>버섯은 팬에 구워 간장과 식초에 가볍게 무쳐요.</li></ol></details>
+<details class="dish" data-main="202" data-kind="more"><summary>돼지고기 마늘쫑 볶음밥 <small>Netto · 20분 · 별도 준비 · 마늘쫑 80g</small></summary>
+<p><b>별도 준비</b>　마늘쫑 80g, 간장 15ml, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-202">돼지고기 180g</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>슈니첼용 돼지 뒷다리살은 겉의 물기를 닦고 가장자리의 질긴 막에 칼집을 넣어 오그라들지 않게 해요.</li><li>돼지고기를 작게 썰어 볶고 마늘쫑과 잘게 썬 당근을 넣어요.</li><li>고기가 익으면 밥을 넣고 팬 가장자리에서 간장을 끓여 섞어요.</li></ol></details>
+<details class="dish" data-main="226" data-kind="more"><summary>목살 김치 두루치기<small>Netto · 25분 · 매콤</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">목살 300g</a> · <a href="#item-97">양파 ½개</a></p>
+<p><b>별도 준비</b>　신김치 200g, 김칫국물 3큰술, 고추장 1작은술, 두부 150g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>목살은 한입 크기로, 김치는 4cm 길이로 썰어요. 양파는 채 썰고 두부는 1cm 두께로 잘라요.</li><li>김칫국물과 고추장에 물 100ml를 넣어 풀어 둬요.</li><li>중강불 팬에 목살을 펴서 양면을 지져요. 기름이 나오면 김치와 양파를 넣고 김치가 살짝 투명해질 때까지 3분 볶아요.</li><li>양념물을 붓고 중불로 줄여 고기가 속까지 익도록 끓여요. 국물이 팬 바닥에 얕게 남을 때 불을 꺼요.</li><li>두부는 뜨거운 물에 데쳐 물기를 빼요. 접시 가장자리에 두부를 놓고 중앙에 두루치기를 담아요.</li></ol></details>
+<details class="dish" data-main="300" data-kind="more" data-cooking="steam-boil-roast"><summary>닭가슴살 초계국수 <small>REWE · 25분 · 별도 준비 · 소면 180g, 식초, 연겨자, 간장, 차가운 육수 500ml</small></summary>
+<p><b>별도 준비</b>　소면 180g, 식초 10ml, 연겨자 5g, 간장 15ml, 육수 500ml</p>
+<p><b>할인 재료</b>　<a href="#item-300">닭가슴살 220g</a> · <a href="#item-305">레몬 ½개</a> · <a href="#item-302">배추 100g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 완전히 삶아 찢고 배추를 가늘게 썰어요.</li><li>삶아 헹군 소면에 얹고 레몬즙과 겨자, 식초, 간장으로 간한 육수를 부어요.</li></ol></details>
+<details class="dish" data-main="403" data-kind="more"><summary>감자 당근 고추장짜글이 <small>ALDI Nord · 30분 · 별도 준비 · 고추장 20g, 대파 ½대, 밥 2공기</small></summary>
+<p><b>할인 재료</b>　<a href="#item-403">감자 400g</a> · <a href="#item-407">혼합 다짐육 150g</a> · <a href="#item-402">당근 ½개</a></p>
+<p><b>별도 준비</b>　고추장 20g, 대파 ½대, 밥 2공기</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자와 당근을 1cm 크기로 깍둑썰어요.</li><li>다짐육을 냄비에서 볶아 기름이 나오면 채소와 고추장을 섞어요.</li><li>물 350ml를 붓고 중불에서 감자가 으깨질 때까지 끓인 뒤 대파를 넣어요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="99" data-kind="more"><summary>단호박 당근 수프와 토스트 <small>Netto · 30분 · 별도 준비 · 우유 150ml, 식빵 2장</small></summary>
+<p><b>별도 준비</b>　우유 150ml, 식용유 10ml, 소금 1g, 식빵 2장</p>
+<p><b>할인 재료</b>　<a href="#item-99">단호박 400g</a> · <a href="#item-96">당근 1개</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>단호박은 반으로 갈라 씨와 섬유질을 숟가락으로 긁어내요. 꼭지 주변은 잘라내고 과육의 무게를 맞춰요.</li><li>잘게 썬 양파를 볶고 단호박과 당근, 물 400ml를 넣어 푹 익혀요.</li><li>으깨거나 갈아 우유를 섞고 구운 빵을 곁들여요.</li></ol></details>
+<details class="dish" data-main="99" data-kind="spices"><summary>호박과 양젖치즈 오븐 플래터 <small>Netto · 35분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　올리브유 10ml, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-99">단호박 500g</a> · <a href="#item-208">양젖치즈 120g</a> · <a href="#item-97">양파 1개</a> · <a href="#item-200">바게트롤 2개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>단호박은 반으로 갈라 씨와 섬유질을 숟가락으로 긁어내요. 꼭지 주변은 잘라내고 과육의 무게를 맞춰요.</li><li>호박과 양파를 쐐기 모양으로 잘라 기름을 입혀 210℃에 구워요.</li><li>거의 익으면 치즈를 부숴 올리고 롤도 옆에 놓아 데워요.</li></ol></details>
+<details class="dish" data-main="201" data-kind="more"><summary>칠면조 오이 쿼크 피타 <small>Netto · 25분 · 별도 준비 · 피타빵 2개</small></summary>
+<p><b>별도 준비</b>　피타빵 2개, 마늘 6g, 식용유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-201">칠면조 가슴살 250g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-91">레몬 ½개</a> · <a href="#item-210">쿼크 100g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조를 한입 크기로 썰어 완전히 구워요.</li><li>쿼크에 다진 오이·레몬즙·마늘을 섞고 따뜻한 피타에 고기와 소스를 채워요.</li></ol></details>
+<details class="dish" data-main="326" data-kind="spices"><summary>브로콜리 레몬 파스타 <small>EDEKA · 20분 · 별도 준비 · 마늘, 소금, 후추</small></summary>
+<p><b>별도 준비</b>　마늘 6g, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-326">파스타 200g</a> · <a href="#item-325">브로콜리 250g</a> · <a href="#item-330">레몬 ½개</a> · <a href="#item-327">버터 20g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>면을 삶다가 마지막에 브로콜리를 같이 데쳐요.</li><li>버터에 마늘을 볶고 면·브로콜리·면수를 넣어 섞은 뒤 레몬즙을 더해요.</li></ol></details>
+<details class="dish" data-main="417" data-kind="more" data-cooking="steam-boil-roast"><summary>연어 오렌지 샐러드 <small>Lidl · 25분 · 별도 준비 · 식용유 10ml, 머스터드 10g, 식초 10ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-417">해동 연어 260g</a> · <a href="#item-418">오렌지 1개</a> · <a href="#item-412">양상추 ½개</a></p>
+<p><b>별도 준비</b>　식용유 10ml, 머스터드 10g, 식초 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>해동 연어는 가시를 확인하고 물기를 충분히 닦아요. 두꺼운 등 쪽과 얇은 배 쪽을 나눠 익힘을 맞춰요.</li><li>연어를 껍질부터 팬에 올려 앞뒤로 속까지 익히고 가시와 껍질을 제거해요.</li><li>오렌지 반은 즙을 내 머스터드와 식초에 섞어요.</li><li>남은 과육과 양상추에 연어를 올려 소스를 뿌려요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>저녁</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="87" data-kind="spices"><summary>소고기 버섯 간장볶음 <small>Netto · 20분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　간장 1½큰술, 설탕 1작은술, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 250g</a> · <a href="#item-94">양송이 200g</a> · <a href="#item-96">당근 1개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>얇은 소고기는 결 반대로 썰어 빠르게 볶아 덜어요.</li><li>채 썬 당근과 버섯을 볶다가 고기를 다시 넣고 간장·설탕에 버무려요.</li></ol></details>
+<details class="dish" data-main="202" data-kind="spices"><summary>사과 양념 돼지고추장구이 <small>Netto · 25분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　고추장 20g, 간장 15ml, 마늘 6g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-202">얇은 돼지 뒷다리살 280g</a> · <a href="#item-97">양파 1개</a> · <a href="#item-98">사과 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>슈니첼용 돼지 뒷다리살은 겉의 물기를 닦고 가장자리의 질긴 막에 칼집을 넣어 오그라들지 않게 해요.</li><li>사과를 갈아 고추장·간장·마늘과 섞고 얇게 썬 돼지고기에 발라요.</li><li>양파와 함께 센 불에 굽다가 불을 낮춰 고기 속까지 익혀요.</li></ol></details>
+<details class="dish" data-main="203" data-kind="spices"><summary>단호박 닭갈비 <small>Netto · 35분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　고추장 20g, 고춧가루 5g, 간장 15ml, 마늘 6g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-203">닭다리 600g</a> · <a href="#item-99">단호박 300g</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>뼈가 있는 닭다리는 뼛조각이 남았는지 확인하고 두꺼운 살에 칼집을 넣어 뼈 주변까지 고르게 익혀요.</li><li>뼈에서 발라낸 닭고기를 한입 크기로 썰어요.</li><li>얇은 호박과 양파를 넣고 양념과 물 조금을 더해 덮어 익힌 뒤 센 불에서 물기를 날려요.</li></ol></details>
+<details class="dish" data-main="321" data-kind="more"><summary>다짐육 양배추쌈 <small>EDEKA · 25분 · 별도 준비 · 밥 2공기, 된장, 마늘, 참기름</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 된장 20g, 마늘 6g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-321">혼합 다짐육 250g</a> · <a href="#item-323">양배추 350g</a> · <a href="#item-324">당근 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>양배추 잎을 부드럽게 찌고 다짐육과 잘게 썬 당근을 완전히 볶아요.</li><li>된장과 마늘을 넣고 밥과 함께 싸 먹어요.</li></ol></details>
+<details class="dish" data-main="419" data-kind="more" data-cooking="steam-boil-roast"><summary>닭다리살 고추장 석쇠풍 구이 <small>Lidl · 40분 · 별도 준비 · 고추장 25g, 마늘 6g, 간장 15ml, 밥 2공기</small></summary>
+<p><b>할인 재료</b>　<a href="#item-419">닭윗다리 600g</a> · <a href="#item-413">빨간 파프리카 150g</a></p>
+<p><b>별도 준비</b>　고추장 25g, 마늘 6g, 간장 15ml, 밥 2공기</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭 윗다리에서 뼈를 제거해 두께를 고르게 펴요.</li><li>중불에서 껍질부터 굽고 뒤집어 덮어서 익혀요.</li><li>닭이 익으면 양념을 얇게 발라 약불에서 파프리카와 함께 뒤집어 가며 구워요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="95" data-kind="more"><summary>브로콜리 감자 그라탱 <small>Netto · 40분 · 별도 준비 · 우유 180ml, 버터와 밀가루 각 1큰술</small></summary>
+<p><b>별도 준비</b>　우유 180ml, 버터 1큰술, 밀가루 1큰술, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-95">브로콜리 250g</a> · <a href="#item-100">감자 400g</a> · <a href="#item-86">치즈 3장</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>감자는 얇게 썰어 삶고 브로콜리도 데쳐요.</li><li>버터에 밀가루를 볶고 우유를 나눠 부어 소스를 만들어요.</li><li>채소에 소스와 치즈를 얹어 200℃에서 노릇해질 때까지 구워요.</li></ol></details>
+<details class="dish" data-main="202" data-kind="more"><summary>양파 그레이비와 돼지고기 스테이크 <small>Netto · 30분 · 별도 준비 · 밀가루 1작은술</small></summary>
+<p><b>별도 준비</b>　밀가루 1작은술, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-202">돼지고기 300g</a> · <a href="#item-97">양파 1개</a> · <a href="#item-100">감자 350g</a> · <a href="#item-219">버터 15g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>슈니첼용 돼지 뒷다리살은 겉의 물기를 닦고 가장자리의 질긴 막에 칼집을 넣어 오그라들지 않게 해요.</li><li>감자를 삶아 으깨요.</li><li>돼지고기를 팬에 구워 덜고 양파를 갈색으로 볶아요.</li><li>버터와 밀가루, 물을 섞어 걸쭉하게 끓이고 고기를 다시 넣어 완전히 익혀요.</li></ol></details>
+<details class="dish" data-main="211" data-kind="only"><summary>레몬 버터 생면과 구운 브로콜리 <small>Netto · 20분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-211">냉장 생면 250g</a> · <a href="#item-95">브로콜리 250g</a> · <a href="#item-91">레몬 ½개</a> · <a href="#item-219">버터 20g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리 줄기는 얇게, 꽃 부분은 한입 크기로 잘라요. 레몬은 즙을 내고 씨를 걸러요.</li><li>작게 자른 브로콜리를 팬에서 노릇하게 구워요.</li><li>포장대로 삶은 생면과 버터·면수를 넣어 코팅하듯 섞고 마지막에 레몬즙을 더해요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="226" data-kind="spices"><summary>레몬 허브 목살 꼬치<small>Netto · 30분 · 순한맛</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">목살 320g</a> · <a href="#item-97">양파 1개</a> · <a href="#item-91">레몬 ½개</a> · <a href="#item-92">방울토마토 100g</a></p>
+<p><b>별도 준비</b>　올리브유 10ml, 오레가노 1g, 소금 1g, 후추 0.5g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>목살은 표면의 물기를 닦고 두꺼운 지방 부분에 얕게 칼집을 내요. 통으로 익힐 때는 덩어리 모양을 유지해요.</li><li>주사위 모양으로 썬 목살을 레몬즙과 기름, 허브에 버무려요.</li><li>양파와 번갈아 끼워 돌려가며 속까지 굽고 마지막에 토마토도 구워 곁들여요.</li></ol></details>
+<details class="dish" data-main="301" data-kind="more"><summary>소고기 양파 라구 펜네 <small>REWE · 35분 · 별도 준비 · 펜네 180g, 올리브유, 후추</small></summary>
+<p><b>별도 준비</b>　펜네 180g, 올리브유 10ml, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-301">소 다짐육 220g</a> · <a href="#item-304">양파 1개</a> · <a href="#item-306">토마토소스 300g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다진 양파와 소고기를 갈색이 나도록 볶아요.</li><li>토마토소스를 넣어 15분 졸인 뒤 삶은 펜네와 섞어요.</li></ol></details>
+<details class="dish" data-main="408" data-kind="more" data-cooking="steam-boil-roast"><summary>생선 오븐구이와 브로콜리 매시 <small>ALDI Nord · 45분 · 별도 준비 · 우유 60ml, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-408">냉동 생선구이 1팩</a> · <a href="#item-400">브로콜리 200g</a> · <a href="#item-403">감자 300g</a></p>
+<p><b>별도 준비</b>　우유 60ml, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>냉동 생선은 포장 온도와 시간에 맞춰 속까지 구워요.</li><li>감자는 작게 썰어 삶고 마지막 4분에 브로콜리를 넣어요.</li><li>물기를 빼고 우유와 소금을 더해 굵게 으깨 생선 옆에 놓아요.</li></ol></details>
+</div>
+</article>
+</section>
+<section class="day" id="day-16"><h2>12월 16일 수요일</h2>
+<article class="slot"><h3>아침</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="96" data-kind="more"><summary>당근 달걀말이와 밥 <small>Netto · 15분 · 별도 준비 · 달걀 4개</small></summary>
+<p><b>별도 준비</b>　달걀 4개, 식용유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-96">당근 ½개</a> · <a href="#item-97">양파 ¼개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>곱게 다진 채소를 달걀물에 섞어요.</li><li>팬에 얇게 붓고 가장자리부터 말아가며 익혀 도톰하게 썰어요.</li></ol></details>
+<details class="dish" data-main="201" data-kind="more"><summary>칠면조 누룽지탕 <small>Netto · 25분 · 별도 준비 · 누룽지 120g</small></summary>
+<p><b>별도 준비</b>　누룽지 120g, 국간장 10ml, 마늘 6g</p>
+<p><b>할인 재료</b>　<a href="#item-201">칠면조 가슴살 150g</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-97">양파 ¼개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조와 채소를 잘게 썰어 물 700ml에 끓여요.</li><li>고기가 속까지 익으면 누룽지를 넣고 원하는 만큼 부드럽게 끓여요.</li></ol></details>
+<details class="dish" data-main="213" data-kind="only"><summary>치즈 감자호떡 <small>Netto · 25분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-213">감자경단 반죽 300g</a> · <a href="#item-86">슬라이스 치즈 3장</a> · <a href="#item-219">가염버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자경단 반죽을 네 덩이로 나눈 뒤 잘게 찢은 치즈를 넣고 납작하게 봉해요.</li><li>버터를 녹인 팬에서 약불로 덮어 속까지 익히고 뚜껑을 열어 양면을 바삭하게 구워요.</li></ol></details>
+<details class="dish" data-main="302" data-kind="more"><summary>배추 된장 달걀국밥 <small>REWE · 15분 · 별도 준비 · 달걀 2개, 밥 2공기, 된장, 육수 600ml</small></summary>
+<p><b>별도 준비</b>　달걀 2개, 밥 2공기, 된장 20g, 육수 600ml</p>
+<p><b>할인 재료</b>　<a href="#item-302">배추 250g</a> · <a href="#item-304">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>된장 푼 육수에 배추와 양파를 채 썰어 끓여요.</li><li>달걀을 풀어 완전히 익히고 밥과 내요.</li></ol></details>
+<details class="dish" data-main="403" data-kind="more"><summary>감자 양파채 국밥 <small>ALDI Nord · 20분 · 별도 준비 · 밥 2공기, 양파 ½개, 국간장 10ml, 육수 600ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-403">감자 250g</a> · <a href="#item-402">당근 ½개</a></p>
+<p><b>별도 준비</b>　밥 2공기, 양파 ½개, 국간장 10ml, 육수 600ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자를 가는 채로 썰어 헹구고 당근과 양파도 같은 굵기로 썰어요.</li><li>끓는 육수에 넣어 중불에서 8분 익혀요.</li><li>국간장으로 간해 밥에 부어요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="88" data-kind="more"><summary>딸기 바나나 요거트볼 <small>Netto · 5분 · 별도 준비 · 플레인 요거트 300g, 오트밀 60g</small></summary>
+<p><b>별도 준비</b>　플레인 요거트 300g, 오트밀 60g</p>
+<p><b>할인 재료</b>　<a href="#item-88">딸기 200g</a> · <a href="#item-89">바나나 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>요거트를 두 그릇에 나눠요.</li><li>딸기와 바나나를 썰어 올리고 오트밀을 뿌려 먹어요.</li></ol></details>
+<details class="dish" data-main="98" data-kind="only"><summary>사과 치즈 오픈롤 <small>Netto · 12분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-200">바게트롤 2개</a> · <a href="#item-98">사과 1개</a> · <a href="#item-86">치즈 2장</a> · <a href="#item-219">버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>사과는 씨를 제거한 뒤 껍질째 2mm 두께로 썰어요. 빵 위에 겹쳐 놓을 수 있도록 작은 조각으로 나눠요.</li><li>롤을 갈라 버터를 얇게 바르고 사과채와 치즈를 올려요.</li><li>그릴이나 덮은 팬에서 치즈가 녹을 때까지 데워요.</li></ol></details>
+<details class="dish" data-main="207" data-kind="only"><summary>햄과 감자 프리카세 <small>Netto · 25분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-207">익힌 햄 100g</a> · <a href="#item-100">감자 300g</a> · <a href="#item-209">크림치즈 70g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자를 작게 썰어 자작한 물에 삶아요.</li><li>감자가 익으면 잘게 썬 햄과 크림치즈를 넣고 소스가 감자에 묻을 만큼만 졸여요.</li></ol></details>
+<details class="dish" data-main="325" data-kind="more"><summary>브로콜리 당근 오믈렛 <small>EDEKA · 15분 · 별도 준비 · 달걀 4개, 소금, 빵 2장</small></summary>
+<p><b>별도 준비</b>　달걀 4개, 소금 1g, 빵 2장</p>
+<p><b>할인 재료</b>　<a href="#item-325">브로콜리 150g</a> · <a href="#item-324">당근 ½개</a> · <a href="#item-327">버터 15g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 끓는 물에 1분 데친 뒤 물기를 털고 당근은 작은 주사위 모양으로 썰어요.</li><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>잘게 다진 채소를 버터에 볶다가 달걀물을 붓고 약불로 익혀 반 접어 빵과 내요.</li></ol></details>
+<details class="dish" data-main="414" data-kind="more"><summary>토마토 페스토 토스트 <small>Lidl · 12분 · 별도 준비 · 식빵 4장, 모차렐라 80g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-414">토마토 180g</a> · <a href="#item-154">페스토 2큰술</a></p>
+<p><b>별도 준비</b>　식빵 4장, 모차렐라 80g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>토마토를 얇게 썰어 물기를 닦아요.</li><li>빵에 페스토를 바르고 토마토와 치즈를 얹어요.</li><li>덮은 팬에서 약불로 치즈가 녹을 때까지 구워요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>점심</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="93" data-kind="more"><summary>오이 비빔국수 <small>Netto · 15분 · 별도 준비 · 소면 180g</small></summary>
+<p><b>별도 준비</b>　소면 180g, 고추장 20g, 식초 10ml, 간장 15ml, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-93">오이 1개</a> · <a href="#item-98">사과 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>소면을 삶아 찬물에 헹궈요.</li><li>사과 반은 갈아 고추장·식초·간장과 섞고, 면과 채 썬 오이를 양념에 버무려요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="87" data-kind="more"><summary>소고기 감자 만둣국 <small>Netto · 30분 · 별도 준비 · 냉동 만두 8개</small></summary>
+<p><b>별도 준비</b>　냉동 만두 8개, 국간장 10ml, 마늘 6g</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 150g</a> · <a href="#item-100">감자 1개</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>고기와 얇게 썬 감자·양파로 국물을 끓여요.</li><li>감자가 반쯤 익으면 만두를 넣어 포장 시간대로 끓이고 간해요.</li></ol></details>
+<details class="dish" data-main="95" data-kind="more"><summary>브로콜리 참깨 두부면 <small>Netto · 15분 · 별도 준비 · 두부면 300g, 간 참깨 2큰술</small></summary>
+<p><b>별도 준비</b>　두부면 300g, 참깨 2큰술, 간장 15ml, 식초 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-95">브로콜리 250g</a> · <a href="#item-93">오이 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>브로콜리를 데쳐 잘게 썰고 오이를 채 썰어요.</li><li>참깨·간장·식초에 물을 섞어 소스를 만들고 두부면과 채소를 버무려요.</li></ol></details>
+<details class="dish" data-main="322" data-kind="more" data-cooking="steam-boil-roast"><summary>닭다리살 초무침 국수 <small>EDEKA · 35분 · 별도 준비 · 소면 180g, 고추장, 설탕, 식초</small></summary>
+<p><b>별도 준비</b>　소면 180g, 고추장 20g, 설탕 5g, 식초 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-322">닭다리 500g</a> · <a href="#item-323">양배추 150g</a> · <a href="#item-324">당근 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭을 삶는 동안 양배추와 당근을 곱게 채 썰고 고추장·설탕·식초를 먼저 섞어 둬요.</li><li>닭다리를 완전히 삶아 뼈를 발라내고 살을 찢어요.</li><li>삶아 헹군 면에 채 썬 채소와 닭살을 얹고 초고추장에 비벼요.</li></ol></details>
+<details class="dish" data-main="416" data-kind="more"><summary>소고기 양상추 비빔국수 <small>Lidl · 20분 · 별도 준비 · 소면 180g, 고추장 20g, 식초 15ml, 참기름 5ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-416">소 다짐육 200g</a> · <a href="#item-412">양상추 ½개</a></p>
+<p><b>별도 준비</b>　소면 180g, 고추장 20g, 식초 15ml, 참기름 5ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>다짐육을 중불에서 잘게 부숴 완전히 익혀요.</li><li>소면을 삶아 찬물에 헹구고 양상추를 가늘게 썰어요.</li><li>양념장에 면과 양상추를 버무린 다음 고기를 올려요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="86" data-kind="more"><summary>치즈 오믈렛과 토마토 샐러드 <small>Netto · 15분 · 별도 준비 · 달걀 4개, 빵 2장</small></summary>
+<p><b>별도 준비</b>　달걀 4개, 식용유 10ml, 소금 1g, 빵 2장</p>
+<p><b>할인 재료</b>　<a href="#item-86">치즈 2장</a> · <a href="#item-92">방울토마토 200g</a> · <a href="#item-91">레몬 ¼개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>달걀물을 약불에 익히다 치즈를 가운데 놓고 접어요.</li><li>반 가른 토마토에 레몬즙과 소금을 섞어 빵과 곁들여요.</li></ol></details>
+<details class="dish" data-main="92" data-kind="spices"><summary>토마토 모차렐라 판차넬라 <small>Netto · 15분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　올리브유 10ml, 식초 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-200">바게트롤 2개</a> · <a href="#item-92">방울토마토 250g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-212">모차렐라 125g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>토마토는 반으로 자르고 오이는 한입 크기로 썰어요. 모차렐라는 체에 받쳐 물기를 빼요.</li><li>빵을 뜯어 바삭하게 구워요.</li><li>토마토와 오이에 소금·식초·기름을 먼저 섞고 빵과 찢은 치즈를 넣어 잠시 적셔요.</li></ol></details>
+<details class="dish" data-main="201" data-kind="only"><summary>칠면조 레몬 감자 팬구이 <small>Netto · 25분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-201">칠면조 250g</a> · <a href="#item-100">감자 350g</a> · <a href="#item-91">레몬 ½개</a> · <a href="#item-219">가염버터 15g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>버터를 녹이고 감자는 얇게 썰어 덮은 팬에서 먼저 익혀요.</li><li>칠면조를 넣고 뒤집어가며 완전히 구운 뒤 레몬즙으로 팬 바닥의 구운 맛을 녹여 묻혀요.</li></ol></details>
+<details class="dish" data-main="300" data-kind="more" data-cooking="steam-boil-roast"><summary>레몬 치킨 샐러드 볼 <small>REWE · 20분 · 별도 준비 · 올리브유, 소금, 후추, 빵 2장</small></summary>
+<p><b>별도 준비</b>　올리브유 10ml, 소금 1g, 후추 0.5g, 빵 2장</p>
+<p><b>할인 재료</b>　<a href="#item-300">닭가슴살 250g</a> · <a href="#item-309">샐러드 채소 125g</a> · <a href="#item-305">레몬 ½개</a> · <a href="#item-310">방울토마토 100g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 얇게 펴서 간하고 완전히 구워 썰어요.</li><li>채소와 토마토에 레몬즙과 기름을 섞어 닭과 빵을 올려요.</li></ol></details>
+<details class="dish" data-main="401" data-kind="more"><summary>토마토 브로콜리 프리타타 <small>ALDI Nord · 20분 · 별도 준비 · 달걀 5개, 올리브유 10ml, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-401">로마토마토 180g</a> · <a href="#item-400">브로콜리 180g</a></p>
+<p><b>별도 준비</b>　달걀 5개, 올리브유 10ml, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리를 2분 데치고 토마토는 주사위 모양으로 썰어요.</li><li>기름 두른 팬에 토마토 수분을 날린 뒤 브로콜리와 달걀물을 넣어요.</li><li>약불로 덮어 가운데까지 익혀요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>일식</h4>
+<details class="dish" data-main="226" data-kind="spices"><summary>목살 데리야끼 덮밥<small>Netto · 20분 · 달콤짭짤</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">목살 280g</a> · <a href="#item-223">바스마티쌀 150g</a> · <a href="#item-97">양파 ½개</a></p>
+<p><b>별도 준비</b>　간장 2큰술, 맛술 2큰술, 설탕 1큰술, 생강 3g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>목살은 결을 가로질러 5mm 두께로 썰고 키친타월로 물기를 닦아요. 양파는 가늘게 채 썰어요.</li><li>간장·맛술·설탕에 생강과 물 2큰술을 섞어 설탕을 녹여요.</li><li>중불 팬에 양파를 3분 정도 볶아 두 그릇의 밥 위에 나눠 올려요.</li><li>목살을 한 겹으로 놓고 양면을 노릇하게 익혀요. 팬에 고인 기름은 조금만 남겨요.</li><li>불을 중약불로 줄이고 소스를 부어요. 고기를 뒤집으며 1~2분 졸여 윤기가 돌고 속이 익으면 밥에 올려요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>저녁</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="87" data-kind="spices"><summary>소고기 감자조림 덮밥 <small>Netto · 30분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　간장 2큰술, 설탕 1작은술, 마늘 6g</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 200g</a> · <a href="#item-100">감자 2개</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>감자와 양파를 한입 크기로 썰어 간장·설탕·물 한 컵에 조려요.</li><li>감자가 거의 익으면 가늘게 썬 소고기와 마늘을 넣고 익혀 밥에 얹어요.</li></ol></details>
+<details class="dish" data-main="202" data-kind="more"><summary>사과 양파 돼지고기 카레밥 <small>Netto · 35분 · 별도 준비 · 카레가루</small></summary>
+<p><b>별도 준비</b>　카레가루 40g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-202">돼지고기 220g</a> · <a href="#item-98">사과 ½개</a> · <a href="#item-97">양파 1개</a> · <a href="#item-100">감자 1개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>슈니첼용 돼지 뒷다리살은 겉의 물기를 닦고 가장자리의 질긴 막에 칼집을 넣어 오그라들지 않게 해요.</li><li>양파와 돼지고기를 볶고 잘게 썬 사과와 감자를 넣어요.</li><li>물을 붓고 익힌 뒤 카레가루를 풀어 밥에 부어요.</li></ol></details>
+<details class="dish" data-main="204" data-kind="spices"><summary>채소 떡갈비와 오이생채 <small>Netto · 30분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　간장 15ml, 설탕 5g, 마늘 6g, 식초 10ml, 고춧가루 5g</p>
+<p><b>할인 재료</b>　<a href="#item-204">혼합 다짐육 300g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다진 양파와 고기를 간장·설탕·마늘에 치대 납작하게 빚어 속까지 구워요.</li><li>오이는 식초와 고춧가루에 무쳐 밥과 곁들여요.</li></ol></details>
+<details class="dish" data-main="226" data-kind="spices"><summary>목살 감자 간장조림<small>Netto · 35분 · 달콤짭짤</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">목살 300g</a> · <a href="#item-100">감자 2개</a> · <a href="#item-96">당근 ½개</a></p>
+<p><b>별도 준비</b>　간장 3큰술, 올리고당 1큰술, 마늘 1작은술</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>목살은 표면의 물기를 닦고 두꺼운 지방 부분에 얕게 칼집을 내요. 통으로 익힐 때는 덩어리 모양을 유지해요.</li><li>목살을 큼직하게 썰어 겉을 지지고 물 300ml와 간장, 마늘을 부어요.</li><li>깍둑썬 감자와 당근을 넣고 감자가 익으면 올리고당을 더해 윤기가 나게 졸여요.</li></ol></details>
+<details class="dish" data-main="300" data-kind="more"><summary>고추장 닭가슴살 채소볶음 <small>REWE · 20분 · 별도 준비 · 밥 2공기, 고추장, 간장, 식용유, 마늘</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 고추장 20g, 간장 15ml, 식용유 10ml, 마늘 6g</p>
+<p><b>할인 재료</b>　<a href="#item-300">닭가슴살 280g</a> · <a href="#item-303">빨간 파프리카 120g</a> · <a href="#item-304">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 결 반대로 얇게 썰어 볶고 채소를 넣어요.</li><li>양념을 물에 풀어 부은 뒤 속까지 익혀 밥과 내요.</li></ol></details>
+<details class="dish" data-main="405" data-kind="more"><summary>칠면조 다짐육 약고추장 비빔밥 <small>ALDI Nord · 20분 · 별도 준비 · 밥 2공기, 고추장 25g, 참기름 5ml, 마늘 6g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-405">칠면조 다짐육 220g</a> · <a href="#item-402">당근 1개</a> · <a href="#item-400">브로콜리 120g</a></p>
+<p><b>별도 준비</b>　밥 2공기, 고추장 25g, 참기름 5ml, 마늘 6g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 다짐육은 조리 직전에 꺼내 물기를 가볍게 눌러 닦아요. 다른 재료를 먼저 손질해 두세요.</li><li>당근은 채 썰고 브로콜리는 데쳐 잘게 나눠요.</li><li>다짐육과 마늘을 볶아 속까지 익힌 뒤 고추장과 물 3큰술을 넣고 졸여요.</li><li>밥 위에 채소와 약고추장을 얹고 참기름을 둘러요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="94" data-kind="more"><summary>양송이 리소토 <small>Netto · 35분 · 별도 준비 · 쌀 150g, 따뜻한 육수 약 650ml</small></summary>
+<p><b>별도 준비</b>　쌀 150g, 육수 650ml, 식용유 10ml, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-94">양송이 250g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-86">치즈 1장</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>팬에 양송이를 구워 덜고 양파와 생쌀을 볶아요.</li><li>육수를 조금씩 부어 저으며 익힌 뒤 양송이와 잘게 찢은 치즈를 섞어요.</li></ol></details>
+<details class="dish" data-main="206" data-kind="more"><summary>쇠고기 굴라시와 감자경단 <small>Netto · 110분 · 별도 준비 · 토마토페이스트</small></summary>
+<p><b>별도 준비</b>　파프리카가루 3g, 토마토페이스트 30g, 식용유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-206">굴라시용 소고기 350g</a> · <a href="#item-97">양파 1개</a> · <a href="#item-213">감자경단 반죽 300g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>고기와 양파를 갈색이 나게 볶고 파프리카가루·페이스트·물을 넣어 약불에서 부드러워질 때까지 조려요.</li><li>반죽은 둥글게 빚어 포장대로 익혀요.</li></ol></details>
+<details class="dish" data-main="205" data-kind="only"><summary>사과 적양배추를 곁들인 구운 오리 <small>Netto · 35분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-205">오리가슴살 400g</a> · <a href="#item-98">사과 1개</a> · <a href="#item-214">적양배추 250g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>오리가슴살은 물기를 닦고 껍질에만 격자 모양으로 칼집을 내요. 살까지 깊게 자르지 않아요.</li><li>오리를 껍질부터 팬에 구워 속까지 익혀 쉬게 해요.</li><li>팬의 기름을 조금 남겨 사과 조각을 볶고 적양배추를 더해 데운 뒤 고기를 썰어 올려요.</li></ol></details>
+<details class="dish" data-main="320" data-kind="spices" data-cooking="steam-boil-roast"><summary>돼지안심 버터 메달리온 <small>EDEKA · 25분 · 별도 준비 · 소금, 후추</small></summary>
+<p><b>별도 준비</b>　소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-320">돼지안심 320g</a> · <a href="#item-325">브로콜리 250g</a> · <a href="#item-327">버터 20g</a> · <a href="#item-330">레몬 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 동그랗게 잘라 버터에 양면을 지지고 속까지 익혀요.</li><li>데친 브로콜리를 곁들여 레몬즙을 짜요.</li></ol></details>
+<details class="dish" data-main="415" data-kind="spices"><summary>닭가슴살 페스토 펜네 <small>Lidl · 25분 · 별도 준비 · 식용유 10ml, 소금 2g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-415">닭가슴살 240g</a> · <a href="#item-150">파스타 180g</a> · <a href="#item-154">페스토 3큰술</a> · <a href="#item-414">토마토 150g</a></p>
+<p><b>별도 준비</b>　식용유 10ml, 소금 2g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 필요한 만큼 덜어 두꺼운 부분을 가로로 갈라요. 나머지 팩은 이번 조리분과 분리해요.</li><li>면을 삶고 면수를 반 컵 덜어요.</li><li>작게 썬 닭을 중불에 완전히 익히고 토마토를 넣어 살짝 볶아요.</li><li>불을 끄고 면과 페스토를 넣어 면수로 농도를 맞춰요.</li></ol></details>
+</div>
+</article>
+</section>
+<section class="day" id="day-17"><h2>12월 17일 목요일</h2>
+<p class="note">참치캔·우유·퍼프페이스트리는 목~토 행사예요.</p>
+<article class="slot"><h3>아침</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="100" data-kind="more"><summary>감자 양파 된장국과 밥 <small>Netto · 20분 · 별도 준비 · 두부 150g, 육수 650ml</small></summary>
+<p><b>별도 준비</b>　된장 1½큰술, 두부 150g, 육수 650ml</p>
+<p><b>할인 재료</b>　<a href="#item-100">감자 2개</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>육수에 된장을 풀고 작게 썬 감자와 양파를 넣어요.</li><li>감자가 부드러워지면 두부를 넣어 한소끔 끓이고 밥과 내요.</li></ol></details>
+<details class="dish" data-main="215" data-kind="more"><summary>참치 채소 밥전 <small>Netto · 20분 · 별도 준비 · 밥 1½공기, 달걀 2개</small></summary>
+<p><b>별도 준비</b>　밥 1½공기, 달걀 2개, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-215">참치 1캔</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-97">양파 ¼개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>참치는 체에 밭쳐 국물을 빼고 덩어리가 너무 잘게 부서지지 않도록 포크로 가볍게 풀어요.</li><li>물기를 뺀 참치와 다진 채소를 밥·달걀과 섞어요.</li><li>작은 원으로 눌러 팬에서 양면을 구워요.</li></ol></details>
+<details class="dish" data-main="94" data-kind="more"><summary>버섯 감자 들깨탕과 밥 <small>Netto · 20분 · 별도 준비 · 들깻가루 3큰술</small></summary>
+<p><b>별도 준비</b>　들깻가루 3큰술, 국간장 10ml, 마늘 6g</p>
+<p><b>할인 재료</b>　<a href="#item-94">양송이 150g</a> · <a href="#item-100">감자 1개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>감자를 얇게 썰어 물 600ml에 먼저 끓여요.</li><li>버섯을 넣고 감자가 익으면 들깻가루를 물에 풀어 넣고 간해요.</li></ol></details>
+<details class="dish" data-main="321" data-kind="more"><summary>다짐육 당근 소보로밥 <small>EDEKA · 15분 · 별도 준비 · 밥 2공기, 달걀 2개, 간장, 설탕</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 달걀 2개, 간장 15ml, 설탕 5g</p>
+<p><b>할인 재료</b>　<a href="#item-321">혼합 다짐육 150g</a> · <a href="#item-324">당근 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다짐육과 다진 당근을 간장과 설탕에 바짝 볶아 익혀요.</li><li>달걀도 따로 잘게 볶아 밥에 나란히 얹어요.</li></ol></details>
+<details class="dish" data-main="415" data-kind="more"><summary>닭가슴살 참깨죽 <small>Lidl · 20분 · 별도 준비 · 밥 1½공기, 참깨 10g, 참기름 5ml, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-415">닭가슴살 150g</a></p>
+<p><b>별도 준비</b>　밥 1½공기, 참깨 10g, 참기름 5ml, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 필요한 만큼 덜어 두꺼운 부분을 가로로 갈라요. 나머지 팩은 이번 조리분과 분리해요.</li><li>닭을 잘게 다져 참기름에 볶아요.</li><li>밥과 물 650ml를 붓고 중약불에서 저어가며 닭과 밥알을 푹 익혀요.</li><li>갈아둔 참깨를 섞고 소금으로 간해요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="86" data-kind="more"><summary>치즈 스크램블 토스트 <small>Netto · 10분 · 별도 준비 · 달걀 3개, 식빵 2장</small></summary>
+<p><b>별도 준비</b>　달걀 3개, 식빵 2장</p>
+<p><b>할인 재료</b>　<a href="#item-86">치즈 2장</a> · <a href="#item-92">방울토마토 100g</a> · <a href="#item-219">가염버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>빵을 중불에 바삭하게 구워 접시에 놓고 치즈는 작은 조각으로 찢어 두세요.</li><li>달걀을 약불에서 저어 익히고 치즈를 섞어요.</li><li>구운 빵에 올리고 반 가른 토마토를 곁들여요.</li></ol></details>
+<details class="dish" data-main="90" data-kind="only"><summary>포도와 쿼크를 얹은 과일롤 <small>Netto · 10분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-200">바게트롤 2개</a> · <a href="#item-210">쿼크 120g</a> · <a href="#item-90">포도 150g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>포도는 줄기에서 떼어 씻고 씨가 있으면 제거해요. 과즙이 흐르므로 작은 그릇을 준비해요.</li><li>롤을 포장대로 데워 반 가르고 쿼크를 펴 발라요.</li><li>포도 절반은 으깨 즙을 내고 나머지는 잘라 함께 얹어요.</li></ol></details>
+<details class="dish" data-main="207" data-kind="more"><summary>햄 모차렐라 에그컵 <small>Netto · 25분 · 별도 준비 · 달걀 3개</small></summary>
+<p><b>별도 준비</b>　달걀 3개, 식용유 10ml, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-207">익힌 햄 100g</a> · <a href="#item-212">모차렐라 80g</a> · <a href="#item-92">방울토마토 80g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>기름 바른 머핀 틀에 햄을 깔고 달걀물·잘게 썬 토마토·치즈를 나눠 담아요.</li><li>180℃에서 달걀 가운데까지 익혀요.</li></ol></details>
+<details class="dish" data-main="301" data-kind="more"><summary>소고기 치즈 브렉퍼스트 머핀 <small>REWE · 20분 · 별도 준비 · 잉글리시 머핀 2개, 소금, 후추</small></summary>
+<p><b>별도 준비</b>　잉글리시 머핀 2개, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-301">소 다짐육 150g</a> · <a href="#item-307">치즈 2장</a> · <a href="#item-304">양파 ¼개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다짐육에 소금과 후추를 섞어 얇은 패티를 만들어 완전히 익혀요.</li><li>치즈와 구운 양파를 더해 데운 머핀에 끼워요.</li></ol></details>
+<details class="dish" data-main="402" data-kind="more"><summary>당근 사과 오트죽 <small>ALDI Nord · 15분 · 별도 준비 · 오트밀 90g, 사과 1개, 우유 400ml, 계피 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-402">당근 100g</a></p>
+<p><b>별도 준비</b>　오트밀 90g, 사과 1개, 우유 400ml, 계피 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>당근과 사과를 곱게 갈아요.</li><li>냄비에 오트밀과 우유를 넣고 채소와 과일을 섞어요.</li><li>약불에서 바닥을 저으면서 부드럽게 끓이고 계피를 뿌려요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>점심</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="87" data-kind="more"><summary>소고기 채소김밥 <small>Netto · 30분 · 별도 준비 · 밥 2공기, 김 3장</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 김 3장, 간장 15ml, 참기름 5ml, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 150g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-96">당근 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>고기는 가늘게 썰어 간장에 볶고 채 썬 당근도 볶아요.</li><li>김에 참기름으로 간한 밥을 펴고 오이채와 속재료를 넣어 말아요.</li></ol></details>
+<details class="dish" data-main="215" data-kind="spices"><summary>참치 오이 냉국밥 <small>Netto · 15분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　식초 10ml, 국간장 10ml, 참깨 5g</p>
+<p><b>할인 재료</b>　<a href="#item-215">참치 1캔</a> · <a href="#item-93">오이 1개</a> · <a href="#item-97">양파 ¼개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>참치는 체에 밭쳐 국물을 빼고 덩어리가 너무 잘게 부서지지 않도록 포크로 가볍게 풀어요.</li><li>오이와 양파를 가늘게 썰어 식초와 국간장에 무쳐요.</li><li>찬물 500ml를 붓고 물기 뺀 참치를 얹어 식힌 밥과 내요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="201" data-kind="more"><summary>칠면조 잔치국수 <small>Netto · 25분 · 별도 준비 · 소면 180g, 멸치육수 750ml</small></summary>
+<p><b>별도 준비</b>　소면 180g, 멸치육수 750ml, 국간장 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-201">칠면조 180g</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-94">양송이 100g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조와 채 썬 채소를 육수에 넣어 속까지 익혀요.</li><li>소면은 따로 삶아 헹군 뒤 뜨거운 국물을 부어요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="227" data-kind="more"><summary>닭안심 들깨칼국수<small>Netto · 25분 · 고소함</small></summary>
+<p><b>할인 재료</b>　<a href="#item-227">닭안심 200g</a> · <a href="#item-94">양송이 100g</a> · <a href="#item-97">양파 ½개</a></p>
+<p><b>별도 준비</b>　칼국수면 200g, 육수 800ml, 들깻가루 3큰술, 국간장 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>닭안심 끝의 흰 힘줄을 잡고 칼등으로 살을 밀어 힘줄을 빼요. 두꺼운 조각은 반으로 갈라 두께를 맞춰요.</li><li>육수에 닭안심을 삶아 속까지 익으면 건져 찢어요.</li><li>버섯과 양파, 면을 넣어 끓이다 들깻가루를 풀고 닭살을 올려요.</li></ol></details>
+<details class="dish" data-main="302" data-kind="more"><summary>배추 들깨 비빔밥 <small>REWE · 15분 · 별도 준비 · 밥 2공기, 들깻가루 2큰술, 간장, 참기름, 두부 150g</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 들깻가루 2큰술, 간장 15ml, 참기름 5ml, 두부 150g</p>
+<p><b>할인 재료</b>　<a href="#item-302">배추 300g</a> · <a href="#item-304">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>배추와 양파를 숨이 죽을 때까지 볶고 두부를 으깨 넣어요.</li><li>들깨와 간장을 넣어 밥 위에 담고 참기름으로 마무리해요.</li></ol></details>
+<details class="dish" data-main="406" data-kind="more"><summary>소안심 브로콜리 덮밥 <small>ALDI Nord · 20분 · 별도 준비 · 밥 2공기, 간장 15ml, 전분 5g, 식용유 10ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-406">소안심 220g</a> · <a href="#item-400">브로콜리 250g</a></p>
+<p><b>별도 준비</b>　밥 2공기, 간장 15ml, 전분 5g, 식용유 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>브로콜리는 한입 크기로 데치고 안심은 얇게 썰어요.</li><li>팬에 고기를 볶고 브로콜리와 간장, 물 120ml를 더해요.</li><li>찬물에 푼 전분을 저어 넣어 걸쭉해지면 밥에 부어요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="94" data-kind="spices"><summary>레몬 버섯 스파게티 <small>Netto · 20분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　마늘 6g, 올리브유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-94">양송이 250g</a> · <a href="#item-91">레몬 ½개</a> · <a href="#item-224">스파게티 200g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>면을 삶는 동안 버섯을 센 불에 노릇하게 볶아요.</li><li>마늘과 면, 면수 조금을 넣어 섞고 불을 끈 뒤 레몬즙을 더해요.</li></ol></details>
+<details class="dish" data-main="207" data-kind="only"><summary>햄 양파 플람쿠헨풍 타르트 <small>Netto · 30분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-217">퍼프페이스트리 1장</a> · <a href="#item-210">쿼크 100g</a> · <a href="#item-207">익힌 햄 100g</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>반죽은 차가울 때 펼치고 오븐은 포장지에 적힌 온도로 예열해요.</li><li>반죽 가장자리 1cm를 남기고 쿼크를 발라요.</li><li>얇게 썬 양파와 햄을 흩뿌리고 포장 온도에 맞춰 바닥까지 노릇하게 구워요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="215" data-kind="only"><summary>참치와 브로콜리 감자보트 <small>Netto · 35분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-215">참치 1캔</a> · <a href="#item-100">감자 2개</a> · <a href="#item-95">브로콜리 120g</a> · <a href="#item-86">치즈 2장</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>참치는 체에 밭쳐 국물을 빼고 덩어리가 너무 잘게 부서지지 않도록 포크로 가볍게 풀어요.</li><li>감자는 쪄서 반 가르고 속을 조금 파요.</li><li>으깬 속살에 데친 브로콜리와 참치를 섞어 다시 채운 뒤 치즈를 얹어 그릴에 녹여요.</li></ol></details>
+<details class="dish" data-main="329" data-kind="more"><summary>오렌지 아보카도 치킨 샐러드 <small>EDEKA · 40분 · 별도 준비 · 올리브유, 소금, 후추</small></summary>
+<p><b>별도 준비</b>　올리브유 10ml, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-329">아보카도 1개</a> · <a href="#item-328">오렌지 1개</a> · <a href="#item-322">닭다리 450g</a> · <a href="#item-323">양배추 120g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>양배추를 가늘게 채 썰어 찬물에 5분 담갔다 건져 물기를 빼요. 아보카도는 먹기 직전에 잘라요.</li><li>닭다리를 속까지 구워 살을 발라요.</li><li>채 썬 양배추에 아보카도와 오렌지, 닭살을 올리고 오렌지즙과 기름을 섞어 뿌려요.</li></ol></details>
+<details class="dish" data-main="413" data-kind="more"><summary>파프리카 로제 파스타 <small>Lidl · 25분 · 별도 준비 · 우유 120ml, 마늘 6g, 올리브유 10ml, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-413">빨간 파프리카 250g</a> · <a href="#item-150">파스타 180g</a> · <a href="#item-414">토마토 150g</a></p>
+<p><b>별도 준비</b>　우유 120ml, 마늘 6g, 올리브유 10ml, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>마늘과 채 썬 파프리카를 중불에서 부드럽게 볶아요.</li><li>토마토를 넣어 익힌 뒤 한김 식혀 우유와 갈아요.</li><li>삶은 면에 소스를 부어 약불로 데우며 버무려요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>저녁</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="87" data-kind="spices"><summary>브로콜리 소고기 고추장볶음 <small>Netto · 20분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　고추장 20g, 간장 15ml, 마늘 6g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 250g</a> · <a href="#item-95">브로콜리 250g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>브로콜리는 살짝 데쳐요.</li><li>결 반대로 썬 고기와 양파를 센 불에 볶고 브로콜리, 물에 푼 고추장과 간장을 넣어 마무리해요.</li></ol></details>
+<details class="dish" data-main="203" data-kind="more"><summary>닭다리 고추장 감자탕 <small>Netto · 45분 · 별도 준비 · 대파</small></summary>
+<p><b>별도 준비</b>　고추장 20g, 된장 20g, 마늘 6g, 대파 ½대</p>
+<p><b>할인 재료</b>　<a href="#item-203">뼈 있는 닭다리 650g</a> · <a href="#item-100">감자 2개</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>뼈가 있는 닭다리는 뼛조각이 남았는지 확인하고 두꺼운 살에 칼집을 넣어 뼈 주변까지 고르게 익혀요.</li><li>냄비에 닭과 물을 넣어 끓이다 거품을 걷어요.</li><li>감자·양파·고추장·된장을 넣고 고기와 감자가 부드러워질 때까지 끓인 뒤 대파를 얹어요.</li></ol></details>
+<details class="dish" data-main="202" data-kind="spices"><summary>돼지고기 토마토 두루치기 <small>Netto · 25분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　고춧가루 5g, 간장 15ml, 마늘 6g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-202">돼지고기 280g</a> · <a href="#item-92">방울토마토 180g</a> · <a href="#item-97">양파 1개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>슈니첼용 돼지 뒷다리살은 겉의 물기를 닦고 가장자리의 질긴 막에 칼집을 넣어 오그라들지 않게 해요.</li><li>돼지고기를 한입 크기로 잘라 양파와 볶아요.</li><li>반 가른 토마토를 넣어 즙이 나오면 고춧가루와 간장을 넣고 고기가 익도록 바짝 조려요.</li></ol></details>
+<details class="dish" data-main="226" data-kind="more"><summary>목살 애호박 고추장찌개<small>Netto · 30분 · 칼칼</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">목살 220g</a> · <a href="#item-100">감자 1개</a> · <a href="#item-97">양파 ½개</a></p>
+<p><b>별도 준비</b>　애호박 ½개, 고추장 1½큰술, 된장 ½큰술, 마늘 6g, 청양고추 1개</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>목살은 표면의 물기를 닦고 두꺼운 지방 부분에 얕게 칼집을 내요. 통으로 익힐 때는 덩어리 모양을 유지해요.</li><li>작게 썬 목살과 고추장을 약불에 볶고 물 600ml에 된장을 풀어요.</li><li>감자와 양파를 먼저 끓이고 애호박과 고추, 마늘을 넣어 한소끔 더 끓여요.</li></ol></details>
+<details class="dish" data-main="320" data-kind="more" data-cooking="steam-boil-roast"><summary>돼지안심 장조림과 밥 <small>EDEKA · 45분 · 별도 준비 · 밥 2공기, 간장 3큰술, 마늘, 설탕, 삶은 달걀 2개</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 간장 3큰술, 마늘 6g, 설탕 5g, 삶은 달걀 2개</p>
+<p><b>할인 재료</b>　<a href="#item-320">돼지안심 350g</a> · <a href="#item-324">당근 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 덩어리로 삶아 결대로 찢어요.</li><li>당근과 달걀을 넣고 삶은 물 한 컵에 간장과 설탕을 섞어 자작하게 조려요.</li></ol></details>
+<details class="dish" data-main="417" data-kind="more"><summary>연어 간장구이 덮밥 <small>Lidl · 25분 · 별도 준비 · 밥 2공기, 간장 20ml, 맛술 15ml, 생강 3g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-417">해동 연어 300g</a> · <a href="#item-412">양상추 ¼개</a></p>
+<p><b>별도 준비</b>　밥 2공기, 간장 20ml, 맛술 15ml, 생강 3g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>해동 연어는 가시를 확인하고 물기를 충분히 닦아요. 두꺼운 등 쪽과 얇은 배 쪽을 나눠 익힘을 맞춰요.</li><li>연어를 두 조각으로 나눠 중불에서 속까지 구워요.</li><li>간장·맛술·생강과 물 두 숟갈을 넣고 약불로 소스를 끼얹어요.</li><li>밥에 채 썬 양상추와 가시를 제거한 연어를 올려요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="100" data-kind="more"><summary>감자 양파 토르티야 <small>Netto · 30분 · 별도 준비 · 달걀 5개</small></summary>
+<p><b>별도 준비</b>　달걀 5개, 올리브유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-100">감자 350g</a> · <a href="#item-97">양파 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>얇게 썬 감자와 양파를 뚜껑 덮은 팬에서 부드럽게 익혀요.</li><li>달걀물을 붓고 약불에 익힌 뒤 접시를 대고 뒤집어 반대쪽도 익혀요.</li></ol></details>
+<details class="dish" data-main="201" data-kind="spices"><summary>칠면조 버섯 크림 볼로방 <small>Netto · 35분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　식용유 10ml, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-217">퍼프페이스트리 1장</a> · <a href="#item-201">칠면조 220g</a> · <a href="#item-94">양송이 150g</a> · <a href="#item-209">크림치즈 80g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>반죽을 사각형으로 잘라 가장자리 안쪽에 얕게 칼집을 내 포장대로 구워요.</li><li>속을 살짝 누르고, 익힌 칠면조와 버섯에 크림치즈·물을 섞어 만든 소를 채워요.</li></ol></details>
+<details class="dish" data-main="206" data-kind="more"><summary>쇠고기 당근 레드와인찜 <small>Netto · 110분 · 별도 준비 · 레드와인 150ml</small></summary>
+<p><b>별도 준비</b>　레드와인 150ml, 식용유 10ml, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-206">굴라시용 소고기 350g</a> · <a href="#item-96">당근 2개</a> · <a href="#item-97">양파 1개</a> · <a href="#item-100">감자 2개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>고기를 노릇하게 지지고 양파·와인·물을 넣어 약불에 조려요.</li><li>고기가 부드러워지기 시작하면 당근과 감자를 넣고 마저 익혀요.</li></ol></details>
+<details class="dish" data-main="227" data-kind="spices"><summary>레몬버터 닭안심과 브로콜리<small>Netto · 20분 · 상큼함</small></summary>
+<p><b>할인 재료</b>　<a href="#item-227">닭안심 300g</a> · <a href="#item-219">가염버터 20g</a> · <a href="#item-91">레몬 ½개</a> · <a href="#item-95">브로콜리 200g</a></p>
+<p><b>별도 준비</b>　후추 0.5g, 마늘 6g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭안심 끝의 흰 힘줄을 잡고 칼등으로 살을 밀어 힘줄을 빼요. 두꺼운 조각은 반으로 갈라 두께를 맞춰요.</li><li>닭안심을 버터에 앞뒤로 굽고 데친 브로콜리와 다진 마늘을 넣어요.</li><li>닭이 속까지 익으면 레몬즙을 더하고 팬에 남은 소스를 끼얹어요.</li></ol></details>
+<details class="dish" data-main="300" data-kind="spices" data-cooking="steam-boil-roast"><summary>닭가슴살 치즈 토마토찜 <small>REWE · 30분 · 별도 준비 · 올리브유, 후추</small></summary>
+<p><b>별도 준비</b>　올리브유 10ml, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-300">닭가슴살 300g</a> · <a href="#item-306">토마토소스 250g</a> · <a href="#item-307">치즈 60g</a> · <a href="#item-304">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 양면에 지지고 채 썬 양파와 소스를 넣어요.</li><li>덮어 속까지 익힌 후 치즈를 올려 녹여요.</li></ol></details>
+<details class="dish" data-main="403" data-kind="more"><summary>감자 뇨키와 토마토 콩피 <small>ALDI Nord · 45분 · 별도 준비 · 밀가루 120g, 올리브유 20ml, 마늘 6g, 소금 2g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-403">감자 450g</a> · <a href="#item-401">로마토마토 300g</a></p>
+<p><b>별도 준비</b>　밀가루 120g, 올리브유 20ml, 마늘 6g, 소금 2g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>푹 삶은 감자를 으깨 밀가루와 소금을 넣고 짧게 반죽해 작은 조각으로 잘라요.</li><li>토마토와 마늘은 기름에 약불로 뭉근히 익혀요.</li><li>끓는 물에 뇨키가 뜨면 1분 더 삶아 건져 소스에 섞어요.</li></ol></details>
+</div>
+</article>
+</section>
+<section class="day" id="day-18"><h2>12월 18일 금요일</h2>
+<p class="note">껍질 있는 생연어는 금·토 행사예요. 약 1kg 포장이며 가격표는 100g 기준이에요.</p>
+<article class="slot"><h3>아침</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="215" data-kind="more"><summary>오이 참치 김주먹밥 <small>Netto · 10분 · 별도 준비 · 밥 2공기, 김</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 김 1장, 참기름 5ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-93">오이 ½개</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-215">참치 1캔</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>참치는 체에 밭쳐 국물을 빼고 덩어리가 너무 잘게 부서지지 않도록 포크로 가볍게 풀어요.</li><li>잘게 썬 오이는 소금에 살짝 절여 물기를 짜고 당근은 다져 볶아요.</li><li>밥에 참치와 채소를 섞어 뭉친 뒤 김을 입혀요.</li></ol></details>
+<details class="dish" data-main="218" data-kind="more"><summary>연어 김가루 주먹밥 <small>Netto · 20분 · 별도 준비 · 밥 2공기, 김</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 김 1장, 참기름 5ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-218">생연어 180g</a> · <a href="#item-93">오이 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>연어를 속까지 구워 껍질과 가시를 제거한 뒤 굵게 부숴요.</li><li>잘게 썬 오이와 밥·김·참기름에 섞어 한입 크기로 뭉쳐요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="221" data-kind="more"><summary>닭곰탕 소면 <small>Netto · 90분 · 별도 준비 · 소면 160g, 대파</small></summary>
+<p><b>별도 준비</b>　소면 160g, 마늘 6g, 대파 ½대, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-221">냉동 국물용 닭 1마리</a> · <a href="#item-97">양파 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>미리 냉장 해동한 닭을 양파·마늘과 푹 삶아요.</li><li>부드럽게 익은 살을 발라 삶은 소면에 얹고 뜨거운 국물을 부어요.</li><li>남는 육수는 나눠 식혀 보관해요.</li></ol></details>
+<details class="dish" data-main="300" data-kind="more" data-cooking="steam-boil-roast"><summary>닭가슴살 부추 달걀찜 <small>REWE · 25분 · 별도 준비 · 달걀 4개, 부추 30g, 소금, 밥 2공기</small></summary>
+<p><b>별도 준비</b>　달걀 4개, 부추 30g, 소금 1g, 밥 2공기</p>
+<p><b>할인 재료</b>　<a href="#item-300">닭가슴살 120g</a> · <a href="#item-304">양파 ¼개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 작게 썰어 완전히 익혀요.</li><li>다진 양파와 부추, 달걀물에 섞어 뚜껑을 덮고 중약불에 부드럽게 쪄요.</li></ol></details>
+<details class="dish" data-main="407" data-kind="more"><summary>혼합 다짐육 감자전 <small>ALDI Nord · 25분 · 별도 준비 · 전분 15g, 식용유 15ml, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-407">혼합 다짐육 150g</a> · <a href="#item-403">감자 350g</a></p>
+<p><b>별도 준비</b>　전분 15g, 식용유 15ml, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>고기를 먼저 바싹 볶아 익혀요.</li><li>감자를 갈아 물기를 짜고 전분과 고기를 섞어요.</li><li>기름 두른 팬에 얇게 펴 중불에서 양면에 갈색 테두리가 생기도록 부쳐요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="98" data-kind="more"><summary>사과 프렌치토스트 <small>Netto · 15분 · 별도 준비 · 식빵 4장, 달걀 2개, 우유</small></summary>
+<p><b>별도 준비</b>　식빵 4장, 달걀 2개, 우유 100ml, 계피 1g</p>
+<p><b>할인 재료</b>　<a href="#item-98">사과 1개</a> · <a href="#item-91">레몬 ¼개</a> · <a href="#item-219">가염버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>우유와 달걀은 흰자가 보이지 않도록 풀어 식빵이 들어가는 넓은 그릇에 담아요.</li><li>얇게 썬 사과에 레몬즙을 뿌리고 버터에 구워요.</li><li>빵을 달걀·우유에 적셔 양면을 익힌 뒤 사과와 계피를 올려요.</li></ol></details>
+<details class="dish" data-main="207" data-kind="more"><summary>브로콜리 햄 미니키시 <small>Netto · 35분 · 별도 준비 · 달걀 2개</small></summary>
+<p><b>별도 준비</b>　달걀 2개, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-217">퍼프페이스트리 ½장</a> · <a href="#item-95">브로콜리 120g</a> · <a href="#item-207">익힌 햄 80g</a> · <a href="#item-216">우유 60ml</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>반죽은 차가울 때 펼치고 오븐은 포장지에 적힌 온도로 예열해요.</li><li>머핀 틀에 반죽을 깔고 데친 브로콜리와 햄을 채워요.</li><li>달걀과 우유를 섞어 붓고 190℃에서 속이 굳고 바닥이 익을 때까지 구워요.</li></ol></details>
+<details class="dish" data-main="89" data-kind="more"><summary>따뜻한 바나나 우유 세몰리나죽 <small>Netto · 15분 · 별도 준비 · 세몰리나 50g</small></summary>
+<p><b>별도 준비</b>　세몰리나 50g, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-216">우유 450ml</a> · <a href="#item-89">바나나 1개</a> · <a href="#item-88">딸기 100g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>바나나는 반으로 나눠 절반은 으깨고 절반은 동그랗게 썰어요. 딸기는 꼭지를 떼고 네 조각으로 잘라요.</li><li>우유를 데워 세몰리나를 가늘게 흩뿌리며 저어요.</li><li>걸쭉해지면 바나나 반을 으깨 섞고 나머지 바나나와 딸기를 얹어요.</li></ol></details>
+<details class="dish" data-main="323" data-kind="more"><summary>양배추 감자 해시 <small>EDEKA · 25분 · 별도 준비 · 감자 2개, 달걀 2개, 소금</small></summary>
+<p><b>별도 준비</b>　감자 2개, 달걀 2개, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-323">양배추 200g</a> · <a href="#item-327">버터 15g</a> · <a href="#item-324">당근 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자를 잘게 썰어 먼저 덮어 익히고 버터와 채소를 넣어 볶아요.</li><li>가운데 달걀을 깨 넣어 덮어서 익혀요.</li></ol></details>
+<details class="dish" data-main="418" data-kind="more"><summary>오렌지 리코타 프렌치토스트 <small>Lidl · 20분 · 별도 준비 · 식빵 4장, 달걀 2개, 우유 80ml, 리코타 100g, 버터 10g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-418">오렌지 1개</a></p>
+<p><b>별도 준비</b>　식빵 4장, 달걀 2개, 우유 80ml, 리코타 100g, 버터 10g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀물에 우유와 오렌지즙 한 숟갈을 섞어요.</li><li>빵을 적셔 버터를 녹인 팬에서 약불로 양면을 익혀요.</li><li>리코타와 남은 오렌지 과육을 얹어요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>점심</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="100" data-kind="more"><summary>감자옹심이 양송이국 <small>Netto · 35분 · 별도 준비 · 감자전분, 육수 700ml</small></summary>
+<p><b>별도 준비</b>　감자전분 30g, 육수 700ml, 국간장 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-100">감자 500g</a> · <a href="#item-94">양송이 150g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자를 곱게 갈아 물기를 짜고 전분을 조금 넣어 작은 경단을 빚어요.</li><li>끓는 버섯 육수에 넣어 속까지 익히고 국간장으로 간해요.</li></ol></details>
+<details class="dish" data-main="202" data-kind="more"><summary>돼지고기 숙주 비빔면 <small>Netto · 20분 · 별도 준비 · 소면 180g, 숙주 150g</small></summary>
+<p><b>별도 준비</b>　소면 180g, 숙주 150g, 고추장 20g, 식초 10ml, 간장 15ml</p>
+<p><b>할인 재료</b>　<a href="#item-202">돼지고기 180g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-96">당근 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>슈니첼용 돼지 뒷다리살은 겉의 물기를 닦고 가장자리의 질긴 막에 칼집을 넣어 오그라들지 않게 해요.</li><li>돼지고기를 가늘게 썰어 익히고 숙주는 살짝 데쳐요.</li><li>차게 헹군 소면에 고기·숙주·채소채를 올리고 초고추장에 비벼요.</li></ol></details>
+<details class="dish" data-main="218" data-kind="more"><summary>연어 부추전과 오이무침 <small>Netto · 25분 · 별도 준비 · 부추 60g, 달걀 1개, 밀가루 4큰술</small></summary>
+<p><b>별도 준비</b>　부추 60g, 달걀 1개, 밀가루 4큰술, 식용유 10ml, 간장 15ml, 식초 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-218">생연어 220g</a> · <a href="#item-93">오이 1개</a> · <a href="#item-97">양파 ¼개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>껍질과 가시를 제거한 연어를 작게 다져 부추·달걀·밀가루와 섞어 납작하게 부쳐 속까지 익혀요.</li><li>오이와 양파는 간장·식초에 무쳐요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="227" data-kind="spices"><summary>매콤한 닭안심 비빔밥<small>Netto · 20분 · 매콤</small></summary>
+<p><b>할인 재료</b>　<a href="#item-227">닭안심 250g</a> · <a href="#item-223">바스마티쌀 150g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-96">당근 ½개</a></p>
+<p><b>별도 준비</b>　고추장 1큰술, 식초 10ml, 참기름 5ml, 참깨 5g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭안심 끝의 흰 힘줄을 잡고 칼등으로 살을 밀어 힘줄을 빼요. 두꺼운 조각은 반으로 갈라 두께를 맞춰요.</li><li>닭안심을 삶아 완전히 익힌 뒤 결대로 찢고 고추장·식초·참기름에 버무려요.</li><li>밥 위에 채 썬 오이와 당근, 닭안심을 담고 깨를 뿌려요.</li></ol></details>
+<details class="dish" data-main="321" data-kind="more"><summary>다짐육 볶음 고추장 파스타 <small>EDEKA · 20분 · 별도 준비 · 고추장, 간장, 참기름</small></summary>
+<p><b>별도 준비</b>　고추장 20g, 간장 15ml, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-321">혼합 다짐육 200g</a> · <a href="#item-326">파스타 180g</a> · <a href="#item-323">양배추 150g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>잘게 썬 양배추와 고기를 볶아 완전히 익혀요.</li><li>고추장을 면수로 풀고 삶은 면에 섞어 참기름을 둘러요.</li></ol></details>
+<details class="dish" data-main="419" data-kind="more"><summary>닭윗다리 간장비빔밥 <small>Lidl · 35분 · 별도 준비 · 밥 2공기, 간장 20ml, 설탕 5g, 마늘 6g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-419">닭윗다리 500g</a> · <a href="#item-413">빨간 파프리카 150g</a> · <a href="#item-412">양상추 ¼개</a></p>
+<p><b>별도 준비</b>　밥 2공기, 간장 20ml, 설탕 5g, 마늘 6g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭을 뼈에서 발라 작게 잘라요.</li><li>껍질부터 구워 속까지 익힌 뒤 파프리카와 간장 양념을 넣어 졸여요.</li><li>밥에 양상추를 깔고 닭을 담아요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="96" data-kind="more"><summary>오렌지 당근 쿠스쿠스 <small>Netto · 15분 · 별도 준비 · 쿠스쿠스 150g, 병아리콩 200g(익힌 것)</small></summary>
+<p><b>별도 준비</b>　쿠스쿠스 150g, 익힌 병아리콩 200g, 올리브유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-85">오렌지 1개</a> · <a href="#item-96">당근 1개</a> · <a href="#item-93">오이 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>병아리콩은 물기를 빼고 당근과 오이는 콩보다 작게 깍둑썰어요. 오렌지는 반으로 잘라 씨를 빼요.</li><li>쿠스쿠스를 포장 안내대로 불려요.</li><li>오렌지 반은 즙을 내고 반은 썰어 잘게 썬 채소·콩과 섞은 뒤 오렌지즙과 올리브유로 간해요.</li></ol></details>
+<details class="dish" data-main="218" data-kind="more"><summary>연어와 완두콩 으깬 감자 <small>Netto · 30분 · 별도 준비 · 냉동 완두콩 100g</small></summary>
+<p><b>별도 준비</b>　냉동 완두콩 100g, 식용유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-218">생연어 300g</a> · <a href="#item-100">감자 350g</a> · <a href="#item-216">우유 60ml</a> · <a href="#item-91">레몬 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>감자와 완두콩을 삶아 우유와 으깨요.</li><li>껍질 쪽부터 팬에서 속까지 구운 연어를 올리고 레몬을 짜요.</li></ol></details>
+<details class="dish" data-main="207" data-kind="spices"><summary>햄 모차렐라 반달 파이 <small>Netto · 30분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-217">퍼프페이스트리 1장</a> · <a href="#item-212">모차렐라 100g</a> · <a href="#item-207">익힌 햄 100g</a> · <a href="#item-92">방울토마토 80g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>반죽은 차가울 때 펼치고 오븐은 포장지에 적힌 온도로 예열해요.</li><li>토마토는 팬에 볶아 물기를 날려요.</li><li>반죽을 둘로 잘라 속재료를 넣고 반달로 접어 가장자리를 눌러 닫은 뒤 포장 안내대로 바삭하게 구워요.</li></ol></details>
+<details class="dish" data-main="301" data-kind="more"><summary>파프리카 소고기 토르티야랩 <small>REWE · 20분 · 별도 준비 · 토르티야 2장, 식용유, 파프리카가루</small></summary>
+<p><b>별도 준비</b>　토르티야 2장, 식용유 10ml, 파프리카가루 3g</p>
+<p><b>할인 재료</b>　<a href="#item-301">소 다짐육 200g</a> · <a href="#item-303">빨간 파프리카 100g</a> · <a href="#item-309">샐러드 채소 60g</a> · <a href="#item-307">치즈 40g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>소고기를 파프리카가루와 볶아 익히고 채 썬 파프리카를 넣어요.</li><li>데운 토르티야에 치즈와 샐러드 채소를 놓고 속을 넣어 말아요.</li></ol></details>
+<details class="dish" data-main="400" data-kind="more"><summary>브로콜리 후무스 랩 <small>ALDI Nord · 15분 · 별도 준비 · 후무스 120g, 토르티야 2장</small></summary>
+<p><b>할인 재료</b>　<a href="#item-400">브로콜리 200g</a> · <a href="#item-402">당근 ½개</a> · <a href="#item-401">로마토마토 100g</a></p>
+<p><b>별도 준비</b>　후무스 120g, 토르티야 2장</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 작은 송이로 나눈 뒤 줄기의 단단한 껍질을 벗겨 얇게 썰어요.</li><li>브로콜리를 데쳐 물기를 빼고 잘게 다져요.</li><li>당근을 가늘게 썰고 토마토의 물기 많은 씨 부분은 덜어내요.</li><li>데운 토르티야에 후무스를 바르고 채소를 넣어 단단히 말아요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>저녁</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="94" data-kind="more"><summary>버섯 두부 된장찌개 <small>Netto · 25분 · 별도 준비 · 두부 200g, 육수 500ml</small></summary>
+<p><b>별도 준비</b>　두부 200g, 된장 2큰술, 육수 500ml</p>
+<p><b>할인 재료</b>　<a href="#item-94">양송이 150g</a> · <a href="#item-100">감자 1개</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>된장 푼 육수에 깍둑썬 감자를 넣고 끓여요.</li><li>감자가 거의 익으면 양파와 버섯, 두부를 넣고 조금 더 끓여요.</li></ol></details>
+<details class="dish" data-main="218" data-kind="more"><summary>연어 무조림 <small>Netto · 35분 · 별도 준비 · 무 250g</small></summary>
+<p><b>별도 준비</b>　무 250g, 간장 15ml, 고춧가루 5g, 마늘 6g</p>
+<p><b>할인 재료</b>　<a href="#item-218">생연어 300g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>무를 얇게 썰어 냄비 바닥에 깔고 양념물에 먼저 익혀요.</li><li>연어와 양파를 올려 국물을 끼얹으며 생선 속까지 조려요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="203" data-kind="more"><summary>닭다리 마늘구이와 파채 <small>Netto · 45분 · 별도 준비 · 대파</small></summary>
+<p><b>별도 준비</b>　대파 ½대, 마늘 6g, 간장 15ml, 식초 10ml, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-203">뼈 있는 닭다리 650g</a> · <a href="#item-100">감자 2개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>뼈가 있는 닭다리는 뼛조각이 남았는지 확인하고 두꺼운 살에 칼집을 넣어 뼈 주변까지 고르게 익혀요.</li><li>닭에 마늘·간장을 발라 감자 조각과 함께 200℃에서 속까지 구워요.</li><li>가늘게 썬 파를 식초·간장에 가볍게 무쳐 곁들여요.</li></ol></details>
+<details class="dish" data-main="226" data-kind="more"><summary>통목살 묵은지찜<small>Netto · 80분 · 매콤</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">목살 450g</a> · <a href="#item-97">양파 1개</a></p>
+<p><b>별도 준비</b>　묵은지 400g, 김칫국물 100ml, 대파 ½대, 마늘 6g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>목살은 표면의 물기를 닦고 두꺼운 지방 부분에 얕게 칼집을 내요. 통으로 익힐 때는 덩어리 모양을 유지해요.</li><li>두툼한 고기를 묵은지로 감싸 채 썬 양파 위에 놓아요.</li><li>김칫국물과 물 400ml를 붓고 뚜껑을 덮어 약불에서 부드럽게 익혀요.</li><li>중간에 물을 보충하고 마지막에 대파와 마늘을 넣어요.</li></ol></details>
+<details class="dish" data-main="302" data-kind="more"><summary>배추 소고기 만두전골 <small>REWE · 25분 · 별도 준비 · 냉동 만두 8개, 육수 700ml, 마늘, 국간장</small></summary>
+<p><b>별도 준비</b>　냉동 만두 8개, 육수 700ml, 마늘 6g, 국간장 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-302">배추 300g</a> · <a href="#item-301">소 다짐육 150g</a> · <a href="#item-304">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다짐육을 볶은 뒤 육수를 붓고 배추와 양파를 넣어요.</li><li>만두를 넣어 포장 시간대로 익히고 마늘과 국간장으로 간해요.</li></ol></details>
+<details class="dish" data-main="406" data-kind="more"><summary>소안심 편채와 겨자소스 <small>ALDI Nord · 25분 · 별도 준비 · 오이 ½개, 연겨자 5g, 식초 15ml, 간장 10ml, 식용유 5ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-406">소안심 250g</a> · <a href="#item-402">당근 ½개</a></p>
+<p><b>별도 준비</b>　오이 ½개, 연겨자 5g, 식초 15ml, 간장 10ml, 식용유 5ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>고기를 얇게 썰어 넓게 펴고 당근과 오이는 채 썰어요.</li><li>달군 팬에 고기를 한 장씩 구워 채소를 넣고 말아요.</li><li>연겨자와 식초, 간장을 풀어 찍어 먹어요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="87" data-kind="more"><summary>소고기 버섯 스트로가노프 <small>Netto · 25분 · 별도 준비 · 사워크림 100g</small></summary>
+<p><b>별도 준비</b>　사워크림 100g, 머스터드 10g, 식용유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 250g</a> · <a href="#item-94">양송이 200g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-224">짧은 파스타 180g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>고기를 가늘게 썰어 센 불에 볶아 덜어요.</li><li>버섯과 양파를 볶다가 면수와 머스터드를 넣고 고기를 돌려 넣어요.</li><li>불을 줄여 사워크림을 섞고 삶은 면에 얹어요.</li></ol></details>
+<details class="dish" data-main="202" data-kind="more"><summary>돼지고기 코르동 블뢰 <small>Netto · 35분 · 별도 준비 · 달걀 1개, 밀가루, 빵가루</small></summary>
+<p><b>별도 준비</b>　달걀 1개, 밀가루 30g, 빵가루 60g, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-202">얇은 돼지고기 2장(300g)</a> · <a href="#item-207">익힌 햄 60g</a> · <a href="#item-86">치즈 2장</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>슈니첼용 돼지 뒷다리살은 겉의 물기를 닦고 가장자리의 질긴 막에 칼집을 넣어 오그라들지 않게 해요.</li><li>고기를 두드려 펴고 햄과 치즈를 넣어 접어요.</li><li>밀가루·달걀·빵가루 순으로 입혀 양면을 지지고 약불에서 속까지 익혀요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="218" data-kind="only"><summary>연어 파피요트 <small>Netto · 30분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-218">생연어 300g</a> · <a href="#item-95">브로콜리 200g</a> · <a href="#item-96">당근 1개</a> · <a href="#item-91">레몬 ½개</a> · <a href="#item-219">버터 15g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>종이호일에 연어와 얇게 썬 채소를 놓고 레몬과 버터를 올려 봉해요.</li><li>200℃ 오븐에서 생선 속과 채소가 익도록 구워 봉지를 열어요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="227" data-kind="spices"><summary>닭안심 토마토 모차렐라 오븐구이<small>Netto · 30분 · 순한맛</small></summary>
+<p><b>할인 재료</b>　<a href="#item-227">닭안심 300g</a> · <a href="#item-92">방울토마토 250g</a> · <a href="#item-212">모차렐라 125g</a></p>
+<p><b>별도 준비</b>　올리브유 10ml, 마늘 6g, 소금 1g, 후추 0.5g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>닭안심 끝의 흰 힘줄을 잡고 칼등으로 살을 밀어 힘줄을 빼요. 두꺼운 조각은 반으로 갈라 두께를 맞춰요.</li><li>마늘과 토마토를 기름에 볶아 으깨요.</li><li>팬에서 겉을 지진 안심 위에 소스와 치즈를 얹어 200℃ 오븐에서 닭 속까지 익혀요.</li></ol></details>
+<details class="dish" data-main="322" data-kind="more" data-cooking="steam-boil-roast"><summary>닭다리 채소 포토푀 <small>EDEKA · 50분 · 별도 준비 · 감자 2개, 월계수잎, 소금, 후추</small></summary>
+<p><b>별도 준비</b>　감자 2개, 월계수잎 1장, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-322">닭다리 600g</a> · <a href="#item-324">당근 2개</a> · <a href="#item-323">양배추 250g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>닭다리와 월계수잎을 물에 끓이며 거품을 걷어요.</li><li>큼직하게 썬 감자와 채소를 넣고 닭이 속까지 익고 국물이 우러날 때까지 끓여요.</li></ol></details>
+<details class="dish" data-main="416" data-kind="more"><summary>토마토 소고기 라자냐풍 파스타 <small>Lidl · 40분 · 별도 준비 · 모차렐라 100g, 마늘 6g, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-416">소 다짐육 250g</a> · <a href="#item-414">토마토 350g</a> · <a href="#item-150">파스타 180g</a></p>
+<p><b>별도 준비</b>　모차렐라 100g, 마늘 6g, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>다짐육과 마늘을 볶다가 토마토를 넣어 으깨고 12분간 졸여요.</li><li>삶은 짧은 면을 소스와 섞어 내열 그릇에 담아요.</li><li>치즈를 올려 200℃에서 노릇해질 때까지 구워요.</li></ol></details>
+</div>
+</article>
+</section>
+<section class="day" id="day-19"><h2>12월 19일 토요일</h2>
+<article class="slot"><h3>아침</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-cooking="steam-boil-roast" data-main="95" data-kind="more"><summary>브로콜리 달걀찜과 밥 <small>Netto · 15분 · 별도 준비 · 달걀 4개</small></summary>
+<p><b>별도 준비</b>　달걀 4개, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-95">브로콜리 120g</a> · <a href="#item-96">당근 ¼개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>채소를 잘게 다져 달걀·물 150ml·소금과 섞어요.</li><li>내열 그릇에 담아 가운데까지 익도록 중약불에 쪄요.</li></ol></details>
+<details class="dish" data-main="100" data-kind="more"><summary>감자채 달걀둥지와 오이 <small>Netto · 20분 · 별도 준비 · 달걀 2개</small></summary>
+<p><b>별도 준비</b>　달걀 2개, 식용유 10ml, 소금 1g, 참깨 5g</p>
+<p><b>할인 재료</b>　<a href="#item-100">감자 350g</a> · <a href="#item-93">오이 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>물기를 짠 감자채를 팬에 둥지처럼 두 덩이로 놓아요.</li><li>가운데 달걀을 하나씩 깨서 덮어 익히고 참깨를 뿌린 오이를 곁들여요.</li></ol></details>
+<details class="dish" data-main="215" data-kind="more"><summary>참치 김치누룽지 <small>Netto · 15분 · 별도 준비 · 누룽지 120g, 김치 100g</small></summary>
+<p><b>별도 준비</b>　누룽지 120g, 김치 100g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-215">참치 1캔</a> · <a href="#item-97">양파 ¼개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>참치는 체에 밭쳐 국물을 빼고 덩어리가 너무 잘게 부서지지 않도록 포크로 가볍게 풀어요.</li><li>잘게 썬 김치와 양파를 참기름에 볶고 물 650ml와 누룽지를 넣어요.</li><li>누룽지가 부드러워지면 참치를 얹어 한 번 더 끓여요.</li></ol></details>
+<details class="dish" data-main="322" data-kind="more" data-cooking="steam-boil-roast"><summary>닭다리살 채소죽 <small>EDEKA · 40분 · 별도 준비 · 밥 1공기, 국간장</small></summary>
+<p><b>별도 준비</b>　밥 1공기, 국간장 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-322">닭다리 400g</a> · <a href="#item-324">당근 ½개</a> · <a href="#item-325">브로콜리 100g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>닭다리를 삶아 살을 잘게 찢어요.</li><li>삶은 물에 밥과 다진 채소를 넣어 푹 끓인 다음 닭살을 더해요.</li></ol></details>
+<details class="dish" data-main="413" data-kind="more"><summary>파프리카 감자채전 <small>Lidl · 20분 · 별도 준비 · 감자 350g, 전분 20g, 식용유 15ml, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-413">빨간 파프리카 150g</a></p>
+<p><b>별도 준비</b>　감자 350g, 전분 20g, 식용유 15ml, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자와 파프리카를 가늘게 채 썰고 물기를 닦아요.</li><li>전분과 소금을 섞어 팬에 얇게 펴요.</li><li>중불에서 바닥이 단단해지면 뒤집어 바삭하게 부쳐요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="94" data-kind="more"><summary>버섯 감자 해시와 달걀 <small>Netto · 25분 · 별도 준비 · 달걀 2개</small></summary>
+<p><b>별도 준비</b>　달걀 2개, 식용유 10ml, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-94">양송이 150g</a> · <a href="#item-100">감자 350g</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>작게 썬 감자를 팬에 물 조금과 함께 덮어 익힌 뒤 버섯과 양파를 넣어 노릇하게 볶아요.</li><li>가운데 자리를 내 달걀을 깨 넣고 덮어 익혀요.</li></ol></details>
+<details class="dish" data-main="98" data-kind="only"><summary>사과 쿼크 포켓파이 <small>Netto · 30분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-217">퍼프페이스트리 1장</a> · <a href="#item-98">사과 1개</a> · <a href="#item-210">쿼크 100g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>반죽은 차가울 때 펼치고 오븐은 포장지에 적힌 온도로 예열해요.</li><li>잘게 썬 사과를 물 한 숟갈과 볶아 식혀요.</li><li>반죽 네모에 쿼크와 사과를 조금씩 얹어 접고 포크로 봉한 뒤 포장대로 구워요.</li></ol></details>
+<details class="dish" data-main="94" data-kind="more"><summary>양송이 햄 에그인어홀 <small>Netto · 15분 · 별도 준비 · 달걀 2개</small></summary>
+<p><b>별도 준비</b>　달걀 2개, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-200">바게트롤 2개</a> · <a href="#item-94">양송이 80g</a> · <a href="#item-207">익힌 햄 40g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>구운 롤의 가운데를 파고 잘게 다져 볶은 버섯과 햄을 담아요.</li><li>달걀을 하나씩 깨 넣어 오븐에서 흰자와 노른자가 익도록 구워요.</li></ol></details>
+<details class="dish" data-main="302" data-kind="more"><summary>배추 햄 치즈 토스트 <small>REWE · 15분 · 별도 준비 · 식빵 4장, 햄 2장, 머스터드</small></summary>
+<p><b>별도 준비</b>　식빵 4장, 햄 2장, 머스터드 10g</p>
+<p><b>할인 재료</b>　<a href="#item-302">배추 120g</a> · <a href="#item-307">치즈 2장</a> · <a href="#item-308">버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채 썬 배추를 버터에 빠르게 볶아요.</li><li>머스터드를 바른 빵에 햄·배추·치즈를 끼우고 앞뒤를 눌러 구워요.</li></ol></details>
+<details class="dish" data-main="401" data-kind="more"><summary>토마토 흰콩 브루스케타 <small>ALDI Nord · 15분 · 별도 준비 · 익힌 흰콩 180g, 바게트롤 2개, 마늘 6g, 올리브유 10ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-401">로마토마토 250g</a></p>
+<p><b>별도 준비</b>　익힌 흰콩 180g, 바게트롤 2개, 마늘 6g, 올리브유 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>빵을 반 갈라 바삭하게 굽고 마늘로 단면을 문질러요.</li><li>흰콩을 기름과 으깨 빵 위에 펴요.</li><li>잘게 썬 토마토의 물기를 빼고 올려요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>점심</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="94" data-kind="more"><summary>당근 양송이 잡채덮밥 <small>Netto · 25분 · 별도 준비 · 당면 80g</small></summary>
+<p><b>별도 준비</b>　당면 80g, 간장 15ml, 설탕 5g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-96">당근 1개</a> · <a href="#item-94">양송이 150g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>불린 당면을 삶는 동안 채소를 가늘게 썰어 볶아요.</li><li>당면과 간장·설탕을 넣고 볶아 참기름을 두른 뒤 밥에 얹어요.</li></ol></details>
+<details class="dish" data-main="203" data-kind="spices"><summary>닭다리살 감자 된장덮밥 <small>Netto · 30분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　된장 20g, 마늘 6g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-203">닭다리살 250g(뼈 제거 후)</a> · <a href="#item-100">감자 2개</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>뼈가 있는 닭다리는 뼛조각이 남았는지 확인하고 두꺼운 살에 칼집을 넣어 뼈 주변까지 고르게 익혀요.</li><li>닭다리살을 작게 썰어 볶고 감자와 당근, 물을 넣어 끓여요.</li><li>된장으로 간해 닭과 감자가 부드러워지면 밥 위에 자작하게 부어요.</li></ol></details>
+<details class="dish" data-main="204" data-kind="more"><summary>고기 완자 깻잎전 <small>Netto · 30분 · 별도 준비 · 깻잎 12장, 달걀 1개, 밀가루</small></summary>
+<p><b>별도 준비</b>　깻잎 12장, 달걀 1개, 밀가루 30g, 식용유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-204">혼합 다짐육 220g</a> · <a href="#item-97">양파 ¼개</a> · <a href="#item-96">당근 ¼개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>다진 채소와 고기를 치대 깻잎 사이에 얇게 펴 넣어요.</li><li>밀가루와 달걀물을 입혀 중약불에 지지며 속까지 익히고 밥과 내요.</li></ol></details>
+<details class="dish" data-main="300" data-kind="more" data-cooking="steam-boil-roast"><summary>닭가슴살 겨자 냉채 <small>REWE · 25분 · 별도 준비 · 오이 ½개, 연겨자, 간장, 설탕, 밥 2공기</small></summary>
+<p><b>별도 준비</b>　오이 ½개, 연겨자 5g, 간장 15ml, 설탕 5g, 밥 2공기</p>
+<p><b>할인 재료</b>　<a href="#item-300">닭가슴살 250g</a> · <a href="#item-303">빨간 파프리카 120g</a> · <a href="#item-305">레몬 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 삶아 찢고 파프리카와 오이를 가늘게 썰어요.</li><li>레몬즙과 연겨자·간장·설탕을 섞어 먹기 직전에 버무려요.</li></ol></details>
+<details class="dish" data-main="405" data-kind="more"><summary>칠면조 완자와 당근무침 <small>ALDI Nord · 25분 · 별도 준비 · 달걀 1개, 전분 15g, 간장 15ml, 식초 10ml, 식용유 10ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-405">칠면조 다짐육 250g</a> · <a href="#item-402">당근 1개</a></p>
+<p><b>별도 준비</b>　달걀 1개, 전분 15g, 간장 15ml, 식초 10ml, 식용유 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 다짐육은 조리 직전에 꺼내 물기를 가볍게 눌러 닦아요. 다른 재료를 먼저 손질해 두세요.</li><li>다짐육에 달걀과 전분, 간장 절반을 넣어 치대요.</li><li>납작한 완자를 빚어 중약불에서 속까지 익혀요.</li><li>채 썬 당근을 남은 간장과 식초에 무쳐 곁들여요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="95" data-kind="only"><summary>브로콜리 치즈수프 <small>Netto · 25분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-95">브로콜리 350g</a> · <a href="#item-100">감자 1개</a> · <a href="#item-86">슬라이스 치즈 3장</a> · <a href="#item-216">우유 200ml</a> · <a href="#item-200">바게트롤 2개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>감자와 브로콜리를 잘게 썰어 물 350ml에 부드럽게 삶고 으깨요.</li><li>우유로 농도를 맞추고 약불에서 치즈를 녹여 빵과 내요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="218" data-kind="only"><summary>연어 오이 크림치즈롤 <small>Netto · 25분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-218">생연어 200g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-209">크림치즈 70g</a> · <a href="#item-200">바게트롤 2개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>연어를 구워 속까지 익힌 뒤 껍질과 가시를 제거하고 굵게 나눠요.</li><li>구운 롤에 크림치즈를 바르고 오이 슬라이스와 연어를 올려요.</li></ol></details>
+<details class="dish" data-main="213" data-kind="only"><summary>독일식 감자경단 햄볶음 <small>Netto · 25분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-213">감자경단 반죽 350g</a> · <a href="#item-207">익힌 햄 120g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-219">버터 15g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>작게 빚은 경단을 포장대로 익혀 반 갈라요.</li><li>버터에 양파와 햄을 볶다가 경단을 넣고 자른 면을 노릇하게 구워요.</li></ol></details>
+<details class="dish" data-main="226" data-kind="spices"><summary>목살 바비큐 샌드위치<small>Netto · 25분 · 새콤달콤</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">목살 250g</a> · <a href="#item-200">바게트롤 2개</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-97">양파 ½개</a></p>
+<p><b>별도 준비</b>　바비큐소스 2큰술, 식초 10ml, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>목살은 표면의 물기를 닦고 두꺼운 지방 부분에 얕게 칼집을 내요. 통으로 익힐 때는 덩어리 모양을 유지해요.</li><li>오이와 양파를 얇게 썰어 소금과 식초에 절여요.</li><li>가늘게 썬 목살을 바삭하게 볶고 소스로 버무려 구운 롤에 물기를 뺀 채소와 함께 채워요.</li></ol></details>
+<details class="dish" data-main="320" data-kind="more"><summary>안심 커틀릿과 레몬 슬로 <small>EDEKA · 30분 · 별도 준비 · 빵가루, 밀가루, 달걀 1개, 식용유, 마요네즈</small></summary>
+<p><b>별도 준비</b>　빵가루 60g, 밀가루 30g, 달걀 1개, 식용유 10ml, 마요네즈 30g</p>
+<p><b>할인 재료</b>　<a href="#item-320">돼지안심 280g</a> · <a href="#item-323">양배추 200g</a> · <a href="#item-330">레몬 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 두드려 밀가루·달걀·빵가루를 입혀 속까지 튀겨요.</li><li>채 썬 양배추를 레몬즙과 마요네즈에 버무려 곁들여요.</li></ol></details>
+<details class="dish" data-main="415" data-kind="more" data-cooking="steam-boil-roast"><summary>닭가슴살 시저 샌드 <small>Lidl · 25분 · 별도 준비 · 바게트롤 2개, 시저드레싱 30ml, 식용유 10ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-415">닭가슴살 220g</a> · <a href="#item-412">양상추 ½개</a> · <a href="#item-414">토마토 120g</a></p>
+<p><b>별도 준비</b>　바게트롤 2개, 시저드레싱 30ml, 식용유 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 필요한 만큼 덜어 두꺼운 부분을 가로로 갈라요. 나머지 팩은 이번 조리분과 분리해요.</li><li>닭을 얇게 펴 중불에서 완전히 구운 뒤 결 반대로 썰어요.</li><li>양상추에 드레싱을 가볍게 버무려요.</li><li>데운 롤에 양상추와 토마토, 닭을 끼워요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>저녁</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="87" data-kind="more"><summary>룰라덴 고기 산적구이 <small>Netto · 25분 · 별도 준비 · 꼬치</small></summary>
+<p><b>별도 준비</b>　간장 15ml, 마늘 6g, 설탕 5g, 식용유 10ml, 꼬치 6개</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 250g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-94">양송이 150g</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>고기를 긴 띠로 잘라 간장·마늘·설탕에 버무려요.</li><li>고기를 접어 양파와 버섯 사이에 끼우고 팬에서 뒤집어가며 고기 속까지 익혀요.</li></ol></details>
+<details class="dish" data-main="205" data-kind="spices"><summary>오리 고추장 주물럭 <small>Netto · 30분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　고추장 20g, 간장 15ml, 마늘 6g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-205">오리가슴살 350g</a> · <a href="#item-97">양파 1개</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>오리가슴살은 물기를 닦고 껍질에만 격자 모양으로 칼집을 내요. 살까지 깊게 자르지 않아요.</li><li>오리는 얇게 저며 고추장·간장·마늘에 버무려요.</li><li>채소와 함께 넓은 팬에서 고기 속까지 볶아 밥과 내요.</li></ol></details>
+<details class="dish" data-main="215" data-kind="more"><summary>참치 감자 고추장찌개 <small>Netto · 25분 · 별도 준비 · 대파</small></summary>
+<p><b>별도 준비</b>　고추장 20g, 마늘 6g, 대파 ½대</p>
+<p><b>할인 재료</b>　<a href="#item-215">참치 1캔</a> · <a href="#item-100">감자 2개</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>참치는 체에 밭쳐 국물을 빼고 덩어리가 너무 잘게 부서지지 않도록 포크로 가볍게 풀어요.</li><li>깍둑썬 감자를 고추장 푼 물에 익혀요.</li><li>감자가 부드러워지면 양파와 참치를 넣고 마늘·대파로 마무리해요.</li></ol></details>
+<details class="dish" data-main="227" data-kind="more"><summary>닭안심 간장강정<small>Netto · 25분 · 달콤짭짤</small></summary>
+<p><b>할인 재료</b>　<a href="#item-227">닭안심 300g</a> · <a href="#item-97">양파 ½개</a></p>
+<p><b>별도 준비</b>　전분 4큰술, 간장 2큰술, 조청 1큰술, 마늘 6g, 식용유 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>닭안심 끝의 흰 힘줄을 잡고 칼등으로 살을 밀어 힘줄을 빼요. 두꺼운 조각은 반으로 갈라 두께를 맞춰요.</li><li>한입 크기로 자른 안심에 전분을 묻혀 기름에 바삭하게 익혀요.</li><li>다른 팬에 다진 양파와 마늘을 볶고 간장·조청·물 두 숟갈을 끓여 안심을 짧게 버무려요.</li></ol></details>
+<details class="dish" data-main="325" data-kind="more"><summary>브로콜리 다짐육 완자탕 <small>EDEKA · 30분 · 별도 준비 · 전분 1큰술, 육수 700ml, 국간장, 밥 2공기</small></summary>
+<p><b>별도 준비</b>　전분 1큰술, 육수 700ml, 국간장 10ml, 밥 2공기</p>
+<p><b>할인 재료</b>　<a href="#item-325">브로콜리 250g</a> · <a href="#item-321">혼합 다짐육 250g</a> · <a href="#item-324">당근 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>고기와 전분을 치대 작게 빚고 끓는 육수에 넣어요.</li><li>당근과 브로콜리를 넣고 완자 속까지 익혀 간해요.</li></ol></details>
+<details class="dish" data-main="416" data-kind="more"><summary>소고기 고추장 두부짜글이 <small>Lidl · 30분 · 별도 준비 · 두부 300g, 고추장 25g, 대파 ½대, 마늘 6g, 밥 2공기</small></summary>
+<p><b>할인 재료</b>　<a href="#item-416">소 다짐육 220g</a> · <a href="#item-413">빨간 파프리카 100g</a></p>
+<p><b>별도 준비</b>　두부 300g, 고추장 25g, 대파 ½대, 마늘 6g, 밥 2공기</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>냄비에 다짐육과 마늘을 볶다가 물 300ml에 고추장을 풀어 부어요.</li><li>깍둑썬 두부와 파프리카를 넣고 중불로 자작하게 졸여요.</li><li>고기가 다 익으면 대파를 얹어 밥과 내요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="92" data-kind="more"><summary>토마토 렌틸 스튜 <small>Netto · 30분 · 별도 준비 · 빨간 렌틸콩 140g, 육수 600ml</small></summary>
+<p><b>별도 준비</b>　빨간 렌틸콩 140g, 육수 600ml, 올리브유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-92">방울토마토 250g</a> · <a href="#item-96">당근 1개</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양파와 당근을 잘게 썰어 볶고 반 가른 토마토를 넣어 으깨요.</li><li>씻은 렌틸콩과 육수를 부어 콩이 부드러워질 때까지 끓여요.</li></ol></details>
+<details class="dish" data-main="201" data-kind="more"><summary>칠면조 피카타 <small>Netto · 25분 · 별도 준비 · 케이퍼 1큰술, 밀가루</small></summary>
+<p><b>별도 준비</b>　케이퍼 1큰술, 밀가루 30g, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-201">칠면조 280g</a> · <a href="#item-91">레몬 1개</a> · <a href="#item-219">버터 25g</a> · <a href="#item-100">감자 350g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>감자를 삶는 동안 칠면조에 밀가루를 가볍게 묻혀 속까지 구워요.</li><li>버터·레몬즙·케이퍼와 물 조금을 같은 팬에서 끓여 고기와 감자에 끼얹어요.</li></ol></details>
+<details class="dish" data-main="204" data-kind="more"><summary>뿌리채소 코티지파이 <small>Netto · 50분 · 별도 준비 · 토마토페이스트</small></summary>
+<p><b>별도 준비</b>　토마토페이스트 30g, 식용유 10ml, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-204">혼합 다짐육 300g</a> · <a href="#item-96">당근 1개</a> · <a href="#item-97">양파 1개</a> · <a href="#item-100">감자 450g</a> · <a href="#item-216">우유 70ml</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>고기·당근·양파를 볶아 페이스트와 물 조금을 넣고 졸여요.</li><li>삶은 감자에 우유를 넣어 으깨 고기 위에 덮고 210℃에서 윗면을 노릇하게 구워요.</li></ol></details>
+<details class="dish" data-main="301" data-kind="more"><summary>토마토 미트로프 <small>REWE · 50분 · 별도 준비 · 달걀 1개, 빵가루 3큰술, 소금, 후추</small></summary>
+<p><b>별도 준비</b>　달걀 1개, 빵가루 3큰술, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-301">소 다짐육 350g</a> · <a href="#item-304">양파 ½개</a> · <a href="#item-306">토마토소스 150g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다진 양파와 고기, 달걀, 빵가루를 치대 낮은 덩어리로 빚어요.</li><li>소스를 펴 바르고 190℃ 오븐에서 중심까지 완전히 익혀요.</li></ol></details>
+<details class="dish" data-main="406" data-kind="spices" data-cooking="steam-boil-roast"><summary>소안심 스테이크와 로마토마토 <small>ALDI Nord · 30분 · 별도 준비 · 올리브유 15ml, 소금 2g, 후추 0.5g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-406">소안심 350g</a> · <a href="#item-401">로마토마토 250g</a> · <a href="#item-403">감자 300g</a></p>
+<p><b>별도 준비</b>　올리브유 15ml, 소금 2g, 후추 0.5g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 얇게 썰어 삶은 뒤 팬에서 노릇하게 구워요.</li><li>안심을 두 덩이로 나눠 간하고 뜨거운 팬에서 양면을 구운 뒤 불을 낮춰 속을 익혀요.</li><li>고기를 쉬게 하는 동안 토마토를 반 갈라 같은 팬에 구워요.</li></ol></details>
+</div>
+</article>
+</section>
+<section class="day" id="day-20"><h2>12월 20일 일요일</h2>
+<p class="note">일요일 메뉴는 토요일까지 구매한 재료를 사용해요.</p>
+<article class="slot"><h3>아침</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="87" data-kind="more"><summary>소고기 채소죽 <small>Netto · 20분 · 별도 준비 · 밥 1½공기</small></summary>
+<p><b>별도 준비</b>　밥 1½공기, 참기름 5ml, 국간장 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 120g</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-94">양송이 80g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>고기와 채소를 잘게 다져 참기름에 볶아요.</li><li>밥과 물 600ml를 넣어 저으며 끓인 뒤 국간장으로 간해요.</li></ol></details>
+<details class="dish" data-main="207" data-kind="more"><summary>양파 햄 달걀덮밥 <small>Netto · 15분 · 별도 준비 · 달걀 3개</small></summary>
+<p><b>별도 준비</b>　달걀 3개, 간장 15ml, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-207">익힌 햄 100g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>양파와 햄을 가늘게 썰어 자작한 간장물에 끓여요.</li><li>달걀물을 둘러 뚜껑을 덮어 익히고 밥 위에 통째로 얹어요.</li></ol></details>
+<details class="dish" data-main="95" data-kind="more"><summary>브로콜리 감자 깨죽 <small>Netto · 20분 · 별도 준비 · 밥 1공기, 간 참깨 2큰술</small></summary>
+<p><b>별도 준비</b>　밥 1공기, 참깨 2큰술, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-95">브로콜리 180g</a> · <a href="#item-100">감자 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>작게 썬 감자와 밥을 물 600ml에 푹 끓여요.</li><li>다진 브로콜리를 넣어 익히고 마지막에 간 참깨를 풀어 고소하게 만들어요.</li></ol></details>
+<details class="dish" data-main="301" data-kind="more"><summary>소고기 고추장 주먹밥 <small>REWE · 15분 · 별도 준비 · 밥 2공기, 고추장, 참기름, 김</small></summary>
+<p><b>별도 준비</b>　밥 2공기, 고추장 20g, 참기름 5ml, 김 1장</p>
+<p><b>할인 재료</b>　<a href="#item-301">소 다짐육 120g</a> · <a href="#item-304">양파 ¼개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>양파와 고기를 다져 물기가 사라질 때까지 볶고 고추장을 섞어요.</li><li>밥과 뭉쳐 김가루를 입혀요.</li></ol></details>
+<details class="dish" data-main="402" data-kind="more"><summary>당근 감자 달걀범벅 <small>ALDI Nord · 20분 · 별도 준비 · 달걀 3개, 참기름 5ml, 소금 1g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-402">당근 100g</a> · <a href="#item-403">감자 300g</a></p>
+<p><b>별도 준비</b>　달걀 3개, 참기름 5ml, 소금 1g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자와 당근은 작게 깍둑썰어 부드럽게 삶아요.</li><li>달걀도 완숙으로 삶아 껍질을 벗겨요.</li><li>따뜻할 때 함께 굵게 으깨 참기름과 소금을 섞어요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="89" data-kind="more"><summary>바나나 포도 뮤즐리 <small>Netto · 5분 · 별도 준비 · 뮤즐리 100g, 우유 300ml</small></summary>
+<p><b>별도 준비</b>　뮤즐리 100g, 우유 300ml</p>
+<p><b>할인 재료</b>　<a href="#item-89">바나나 1개</a> · <a href="#item-90">포도 150g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>바나나를 썰고 포도를 반 갈라요.</li><li>뮤즐리를 두 그릇에 나누고 우유를 부은 뒤 과일을 올려요.</li></ol></details>
+<details class="dish" data-main="88" data-kind="more"><summary>베리 요거트 크레이프롤 <small>Netto · 20분 · 별도 준비 · 밀가루 80g, 달걀 1개</small></summary>
+<p><b>별도 준비</b>　밀가루 80g, 달걀 1개</p>
+<p><b>할인 재료</b>　<a href="#item-220">과일 요거트 150g</a> · <a href="#item-88">딸기 150g</a> · <a href="#item-216">우유 180ml</a> · <a href="#item-219">버터 10g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>우유·밀가루·달걀로 묽은 반죽을 만들어 버터 두른 팬에 얇게 부쳐요.</li><li>식힌 뒤 요거트와 딸기를 얹어 말아요.</li></ol></details>
+<details class="dish" data-main="100" data-kind="spices"><summary>사과 감자 뢰스티와 쿼크 <small>Netto · 25분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　식용유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-100">감자 350g</a> · <a href="#item-98">사과 ½개</a> · <a href="#item-210">쿼크 100g</a> · <a href="#item-91">레몬 ¼개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자와 사과를 굵게 갈아 물기를 짜고 두 장으로 눌러 앞뒤로 구워요.</li><li>쿼크에 레몬즙과 소금을 섞어 얹어요.</li></ol></details>
+<details class="dish" data-main="328" data-kind="more" data-cooking="steam-boil-roast"><summary>오렌지 버터 팬케이크 <small>EDEKA · 20분 · 별도 준비 · 밀가루 120g, 우유 150ml, 달걀 1개, 베이킹파우더 1작은술</small></summary>
+<p><b>별도 준비</b>　밀가루 120g, 우유 150ml, 달걀 1개, 베이킹파우더 1작은술</p>
+<p><b>할인 재료</b>　<a href="#item-328">오렌지 1개</a> · <a href="#item-327">버터 20g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>밀가루와 베이킹파우더를 골고루 섞고 팬은 약불에서 2분 예열해요.</li><li>우유와 달걀을 섞어 반죽을 팬에 한 국자씩 부어요. 표면에 기포가 터질 때 뒤집어 반대쪽도 익혀요.</li><li>오렌지 과육과 즙을 버터에 졸여 얹어요.</li></ol></details>
+<details class="dish" data-main="410" data-kind="more"><summary>키위 오렌지 코티지치즈볼 <small>Lidl · 10분 · 별도 준비 · 코티지치즈 250g, 그래놀라 70g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-410">골드키위 2개</a> · <a href="#item-418">오렌지 1개</a></p>
+<p><b>별도 준비</b>　코티지치즈 250g, 그래놀라 70g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>키위와 오렌지를 먹기 좋게 잘라요.</li><li>코티지치즈를 두 그릇에 나눠 담고 과육과 과즙을 더해요.</li><li>먹기 직전 그래놀라를 뿌려요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>점심</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="100" data-kind="more"><summary>김치 감자전과 두부구이 <small>Netto · 25분 · 별도 준비 · 김치 100g, 두부 200g, 전분 2큰술</small></summary>
+<p><b>별도 준비</b>　김치 100g, 두부 200g, 전분 2큰술, 식용유 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-100">감자 400g</a> · <a href="#item-97">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자와 양파를 가늘게 채 썰어 다진 김치·전분과 섞고 얇게 부쳐요.</li><li>두부는 물기를 닦아 같은 팬에 노릇하게 구워 곁들여요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="218" data-kind="more"><summary>연어 간장 비빔국수 <small>Netto · 25분 · 별도 준비 · 소면 180g</small></summary>
+<p><b>별도 준비</b>　소면 180g, 간장 15ml, 식초 10ml, 참기름 5ml, 참깨 5g</p>
+<p><b>할인 재료</b>　<a href="#item-218">생연어 220g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-96">당근 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>연어를 속까지 구워 껍질과 가시를 제거해요.</li><li>차게 헹군 소면에 채소채와 간장·식초·참기름을 섞은 뒤 연어살을 얹어요.</li></ol></details>
+<details class="dish" data-main="205" data-kind="more"><summary>오리고기 김치볶음밥 <small>Netto · 20분 · 별도 준비 · 김치 150g, 김</small></summary>
+<p><b>별도 준비</b>　김치 150g, 김 1장, 간장 15ml</p>
+<p><b>할인 재료</b>　<a href="#item-205">오리가슴살 200g</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>오리가슴살은 물기를 닦고 껍질에만 격자 모양으로 칼집을 내요. 살까지 깊게 자르지 않아요.</li><li>껍질 붙은 오리를 잘게 썰어 팬에서 기름을 낸 뒤 속까지 익혀요.</li><li>양파와 김치를 볶고 밥과 간장을 섞은 뒤 김을 부숴 올려요.</li></ol></details>
+<details class="dish" data-main="320" data-kind="more" data-cooking="steam-boil-roast"><summary>돼지안심 겨자냉채 <small>EDEKA · 25분 · 별도 준비 · 연겨자, 간장, 설탕, 밥 2공기</small></summary>
+<p><b>별도 준비</b>　연겨자 5g, 간장 15ml, 설탕 5g, 밥 2공기</p>
+<p><b>할인 재료</b>　<a href="#item-320">돼지안심 250g</a> · <a href="#item-323">양배추 150g</a> · <a href="#item-324">당근 ½개</a> · <a href="#item-330">레몬 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 가늘게 썰어 끓는 물에 완전히 익혀 건져요.</li><li>채 썬 채소에 레몬즙과 겨자로 만든 간장 소스를 넣고 고기와 버무려요.</li></ol></details>
+<details class="dish" data-main="417" data-kind="more"><summary>연어 김치볶음밥 <small>Lidl · 20분 · 별도 준비 · 김치 150g, 밥 2공기, 식용유 10ml, 김 1장</small></summary>
+<p><b>할인 재료</b>　<a href="#item-417">해동 연어 200g</a></p>
+<p><b>별도 준비</b>　김치 150g, 밥 2공기, 식용유 10ml, 김 1장</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>해동 연어는 가시를 확인하고 물기를 충분히 닦아요. 두꺼운 등 쪽과 얇은 배 쪽을 나눠 익힘을 맞춰요.</li><li>연어는 팬에 구워 껍질과 가시를 제거해요.</li><li>다진 김치를 볶고 밥을 넣어 고슬고슬하게 풀어요.</li><li>완전히 익힌 연어를 굵게 부숴 섞고 김을 올려요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-cooking="steam-boil-roast" data-main="100" data-kind="more"><summary>따뜻한 감자 달걀 샐러드 <small>Netto · 25분 · 별도 준비 · 달걀 3개</small></summary>
+<p><b>별도 준비</b>　달걀 3개, 머스터드 10g, 올리브유 10ml, 소금 1g</p>
+<p><b>할인 재료</b>　<a href="#item-100">감자 400g</a> · <a href="#item-93">오이 ½개</a> · <a href="#item-91">레몬 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자와 달걀을 각각 삶아 먹기 좋게 잘라요.</li><li>따뜻한 감자에 레몬즙·머스터드·올리브유를 먼저 섞고 달걀과 얇게 썬 오이를 넣어요.</li></ol></details>
+<details class="dish" data-main="215" data-kind="only"><summary>참치 모차렐라 피자롤 <small>Netto · 20분 · 행사 재료만</small></summary>
+<p><b>할인 재료</b>　<a href="#item-215">참치 1캔</a> · <a href="#item-212">모차렐라 125g</a> · <a href="#item-92">방울토마토 150g</a> · <a href="#item-200">바게트롤 2개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>참치는 체에 밭쳐 국물을 빼고 덩어리가 너무 잘게 부서지지 않도록 포크로 가볍게 풀어요.</li><li>토마토를 으깨 팬에서 걸쭉하게 졸여 구운 롤에 발라요.</li><li>참치와 모차렐라를 올리고 치즈가 녹을 때까지 구워요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="201" data-kind="more"><summary>칠면조 생면 수프 <small>Netto · 35분 · 별도 준비 · 육수 800ml</small></summary>
+<p><b>별도 준비</b>　육수 800ml, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-201">칠면조 200g</a> · <a href="#item-96">당근 1개</a> · <a href="#item-97">양파 ½개</a> · <a href="#item-211">냉장 생면 250g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조와 채소를 잘게 썰어 육수에 넣고 부드럽게 익혀요.</li><li>마지막에 생면을 넣고 포장 시간대로 끓여 후추를 뿌려요.</li></ol></details>
+<details class="dish" data-main="227" data-kind="more"><summary>닭안심 애플 슬로 롤<small>Netto · 20분 · 새콤달콤</small></summary>
+<p><b>할인 재료</b>　<a href="#item-227">닭안심 250g</a> · <a href="#item-98">사과 ½개</a> · <a href="#item-96">당근 ½개</a> · <a href="#item-200">바게트롤 2개</a></p>
+<p><b>별도 준비</b>　양배추 100g, 마요네즈 2큰술, 머스터드 1작은술, 식용유 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭안심 끝의 흰 힘줄을 잡고 칼등으로 살을 밀어 힘줄을 빼요. 두꺼운 조각은 반으로 갈라 두께를 맞춰요.</li><li>사과와 채소를 채 썰어 마요네즈와 머스터드에 버무려요.</li><li>닭안심을 팬에 속까지 구워 한입 크기로 썬 뒤 따뜻한 롤에 슬로와 함께 담아요.</li></ol></details>
+<details class="dish" data-main="300" data-kind="more" data-cooking="steam-boil-roast"><summary>치킨 레몬버터 스파게티 <small>REWE · 25분 · 별도 준비 · 스파게티 180g, 마늘, 후추</small></summary>
+<p><b>별도 준비</b>　스파게티 180g, 마늘 6g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-300">닭가슴살 220g</a> · <a href="#item-305">레몬 ½개</a> · <a href="#item-308">버터 25g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>마늘과 닭을 버터에 볶아 완전히 익힌 뒤 삶은 면과 면수를 섞어요.</li><li>불을 끄고 레몬즙을 더해요.</li></ol></details>
+<details class="dish" data-main="405" data-kind="more"><summary>칠면조 버거와 토마토 살사 <small>ALDI Nord · 30분 · 별도 준비 · 버거빵 2개, 양파 ½개, 소금 1g, 올리브유 10ml, 식초 10ml</small></summary>
+<p><b>할인 재료</b>　<a href="#item-405">칠면조 다짐육 280g</a> · <a href="#item-401">로마토마토 180g</a></p>
+<p><b>별도 준비</b>　버거빵 2개, 양파 ½개, 소금 1g, 올리브유 10ml, 식초 10ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 다짐육은 조리 직전에 꺼내 물기를 가볍게 눌러 닦아요. 다른 재료를 먼저 손질해 두세요.</li><li>다짐육을 소금에 치대 넓은 패티 두 장으로 빚어요.</li><li>팬에서 양면을 지지고 약불로 덮어 속까지 익혀요.</li><li>다진 양파와 토마토에 식초를 섞어 구운 빵에 패티와 끼워요.</li></ol></details>
+</div>
+</article>
+<article class="slot"><h3>저녁</h3>
+<div class="cuisine"><h4>한식</h4>
+<details class="dish" data-main="87" data-kind="more"><summary>소고기 버섯전골과 칼국수 <small>Netto · 30분 · 별도 준비 · 칼국수면 200g, 육수 900ml</small></summary>
+<p><b>별도 준비</b>　칼국수면 200g, 육수 900ml, 국간장 10ml, 마늘 6g</p>
+<p><b>할인 재료</b>　<a href="#item-87">소고기 250g</a> · <a href="#item-94">양송이 200g</a> · <a href="#item-97">양파 1개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>룰라덴용 소고기를 펼쳐 긴 결을 확인해요. 볶음이나 국에 쓸 때는 결을 가로질러 썰어 질긴 식감을 줄여요.</li><li>육수에 양파와 버섯을 끓인 뒤 가늘게 썬 소고기를 넣어요.</li><li>고기가 익으면 칼국수를 넣어 포장 시간대로 끓이고 국간장과 마늘로 간해요.</li></ol></details>
+<details class="dish" data-main="206" data-kind="spices"><summary>사과 간장 소고기찜 <small>Netto · 100분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　간장 3큰술, 마늘 6g, 참기름 5ml</p>
+<p><b>할인 재료</b>　<a href="#item-206">굴라시용 소고기 350g</a> · <a href="#item-100">감자 2개</a> · <a href="#item-96">당근 1개</a> · <a href="#item-98">사과 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>고기와 간 사과·간장·마늘·물을 넣어 약불에서 푹 끓여요.</li><li>고기가 부드러워지기 시작하면 큼직한 감자와 당근을 넣어 윤기 있게 조려요.</li></ol></details>
+<details class="dish" data-main="201" data-kind="more"><summary>칠면조 감자 들깨찜 <small>Netto · 30분 · 별도 준비 · 들깻가루 3큰술</small></summary>
+<p><b>별도 준비</b>　들깻가루 3큰술, 국간장 10ml, 마늘 6g</p>
+<p><b>할인 재료</b>　<a href="#item-201">칠면조 250g</a> · <a href="#item-100">감자 2개</a> · <a href="#item-94">양송이 120g</a> · <a href="#item-223">바스마티쌀 150g (지어둔 밥 2공기)</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>감자와 버섯을 자작하게 끓이고 칠면조를 넣어 속까지 익혀요.</li><li>들깻가루에 국물을 조금 섞어 풀고 걸쭉해지면 밥과 내요.</li></ol></details>
+<details class="dish" data-cooking="steam-boil-roast" data-main="226" data-kind="more"><summary>된장 목살 수육과 부추무침<small>Netto · 70분 · 구수함</small></summary>
+<p><b>할인 재료</b>　<a href="#item-226">통목살 450g</a> · <a href="#item-97">양파 1개</a></p>
+<p><b>별도 준비</b>　된장 1큰술, 마늘 6g, 부추 100g, 간장 15ml, 식초 10ml, 참기름 5ml</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>목살은 표면의 물기를 닦고 두꺼운 지방 부분에 얕게 칼집을 내요. 통으로 익힐 때는 덩어리 모양을 유지해요.</li><li>양파·된장·마늘을 넣은 끓는 물에 통목살을 넣고 속까지 부드럽게 삶아요.</li><li>고기를 잠시 쉬게 한 뒤 얇게 썰고 간장·식초·참기름에 무친 부추를 곁들여요.</li></ol></details>
+<details class="dish" data-main="302" data-kind="more" data-cooking="steam-boil-roast"><summary>배추말이 닭가슴살 전골 <small>REWE · 30분 · 별도 준비 · 표고버섯 3개, 육수 600ml, 국간장</small></summary>
+<p><b>별도 준비</b>　표고버섯 3개, 육수 600ml, 국간장 10ml</p>
+<p><b>할인 재료</b>　<a href="#item-302">배추 350g</a> · <a href="#item-300">닭가슴살 250g</a> · <a href="#item-304">양파 ½개</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>데친 배추에 가늘게 자른 닭을 넣고 말아요.</li><li>양파와 버섯 위에 올려 육수를 붓고 닭이 속까지 익도록 끓여요.</li></ol></details>
+<details class="dish" data-main="407" data-kind="more"><summary>다짐육 브로콜리 마파두부 <small>ALDI Nord · 25분 · 별도 준비 · 두부 300g, 두반장 20g, 마늘 6g, 전분 5g, 밥 2공기</small></summary>
+<p><b>할인 재료</b>　<a href="#item-407">혼합 다짐육 150g</a> · <a href="#item-400">브로콜리 180g</a></p>
+<p><b>별도 준비</b>　두부 300g, 두반장 20g, 마늘 6g, 전분 5g, 밥 2공기</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>다짐육과 마늘을 볶아 완전히 익히고 두반장을 넣어 향을 내요.</li><li>물 200ml에 두부와 잘게 자른 브로콜리를 넣어 익혀요.</li><li>전분물을 조금씩 넣고 걸쭉해지면 밥에 곁들여요.</li></ol></details>
+</div>
+<div class="cuisine"><h4>양식</h4>
+<details class="dish" data-main="225" data-kind="spices"><summary>크러스트 생선과 레몬 채소구이 <small>Netto · 30분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　올리브유 10ml, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-95">브로콜리 300g</a> · <a href="#item-91">레몬 ½개</a> · <a href="#item-100">감자 300g</a> · <a href="#item-225">냉동 크러스트 생선 1팩</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>냉동 생선은 포장 시간과 온도에 맞춰 오븐에 구워요.</li><li>감자를 작게 썰어 먼저 삶고 브로콜리와 함께 기름·소금에 버무려 같은 오븐에 넣어요.</li><li>생선 속까지 익으면 채소와 레몬을 곁들여요.</li></ol></details>
+<details class="dish" data-main="202" data-kind="spices"><summary>머스터드 돼지고기와 따뜻한 적양배추 <small>Netto · 30분 · 양념 추가</small></summary>
+<p><b>별도 준비</b>　머스터드 1큰술, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-202">돼지고기 300g</a> · <a href="#item-214">적양배추 250g</a> · <a href="#item-98">사과 1개</a> · <a href="#item-219">버터 15g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>슈니첼용 돼지 뒷다리살은 겉의 물기를 닦고 가장자리의 질긴 막에 칼집을 넣어 오그라들지 않게 해요.</li><li>돼지고기에 머스터드를 얇게 발라 팬에서 완전히 구워요.</li><li>옆 팬에서 사과를 버터에 볶고 적양배추를 넣어 데운 뒤 고기에 곁들여요.</li></ol></details>
+<details class="dish" data-main="218" data-kind="more"><summary>연어 시금치 웰링턴 <small>Netto · 40분 · 별도 준비 · 시금치 120g</small></summary>
+<p><b>별도 준비</b>　시금치 120g, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-218">생연어 300g</a> · <a href="#item-217">퍼프페이스트리 1장</a> · <a href="#item-209">크림치즈 70g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>시금치를 볶아 물기를 꼭 짜고 크림치즈와 섞어요.</li><li>물기를 닦고 껍질·가시를 제거한 연어 위에 얹어 반죽으로 감싸고, 포장 권장 온도에서 바닥과 생선 속까지 익혀요.</li></ol></details>
+<details class="dish" data-main="326" data-kind="more"><summary>미트볼 브로콜리 파스타 <small>EDEKA · 35분 · 별도 준비 · 토마토소스 300g, 식용유, 소금, 후추</small></summary>
+<p><b>별도 준비</b>　토마토소스 300g, 식용유 10ml, 소금 1g, 후추 0.5g</p>
+<p><b>할인 재료</b>　<a href="#item-326">파스타 180g</a> · <a href="#item-321">혼합 다짐육 250g</a> · <a href="#item-325">브로콜리 150g</a></p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>고기를 작게 빚어 굴려 가며 굽고 토마토소스에 넣어 속까지 익혀요.</li><li>데친 브로콜리와 삶은 파스타를 섞어요.</li></ol></details>
+<details class="dish" data-main="419" data-kind="spices"><summary>닭윗다리 토마토 스튜 <small>Lidl · 45분 · 별도 준비 · 마늘 6g, 양파 1개, 소금 2g, 후추 0.5g</small></summary>
+<p><b>할인 재료</b>　<a href="#item-419">닭윗다리 600g</a> · <a href="#item-414">토마토 400g</a> · <a href="#item-413">빨간 파프리카 150g</a></p>
+<p><b>별도 준비</b>　마늘 6g, 양파 1개, 소금 2g, 후추 0.5g</p>
+<h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭을 껍질부터 중불에서 구워 기름을 내요.</li><li>양파와 마늘을 볶고 으깬 토마토와 물 200ml를 넣어요.</li><li>덮어 약불에서 뼈 주변까지 익힌 뒤 파프리카를 넣어 5분 더 끓여요.</li></ol></details>
+</div>
+</article>
+</section>
+</div>
+<section id="offers"><h2>도르트문트 전단 가격</h2><p>선택한 메뉴의 판매 단위와 일반 행사가예요. 기간이 따로 적힌 품목 외에는 12월 14~19일에 적용돼요.</p>
+<h3 id="netto">Netto</h3><p><a href="https://wochenprospekt.netto-online.de/hz51_hasb/?storeid=6039">Netto, Rahmer Str. 8</a> · <a href="https://wochenprospekt.netto-online.de/hz51_hasb/?storeid=3777">Netto, Rahmer Straße 312</a></p><ul>
+<li id="item-226"><span lang="de">Schweine-Nacken ohne Knochen</span> · 1 kg당 €5.49 · 약 2.4 kg 진공포장 · 전단 14쪽</li>
+<li id="item-227" data-start="3" data-end="5" data-notice="닭안심 17~19일 행사"><span lang="de">Hähnchen-Innenfilet</span> · 400 g당 €3.69 · 12월 17~19일 · 전단 50쪽</li>
+<li id="item-85"><span lang="de">Orangen</span> · 2 kg당 €1.99</li>
+<li id="item-86"><span lang="de">Grünländer Scheiben</span> · 156 g당 €1.69</li>
+<li id="item-87"><span lang="de">Rouladen vom Rind</span> · 100 g당 €1.49</li>
+<li id="item-88"><span lang="de">Erdbeeren</span> · 250 g당 €2.99</li>
+<li id="item-89"><span lang="de">Chiquita Bananen</span> · 1 kg당 €1.99</li>
+<li id="item-90"><span lang="de">Trauben hell</span> · 500 g당 €2.22</li>
+<li id="item-91"><span lang="de">Bio Zitronen</span> · 500 g당 €1.11</li>
+<li id="item-92"><span lang="de">Minipflaumentomaten</span> · 500 g당 €1.79</li>
+<li id="item-93"><span lang="de">Bio Gurken</span> · 1 Stück당 €0.88</li>
+<li id="item-94"><span lang="de">Champignons weiß</span> · 400 g당 €1.69</li>
+<li id="item-95"><span lang="de">Brokkoli</span> · 500 g당 €1.29</li>
+<li id="item-96"><span lang="de">Möhren</span> · 2 kg당 €1.19</li>
+<li id="item-97"><span lang="de">Zwiebeln</span> · 5 kg당 €3.99</li>
+<li id="item-98"><span lang="de">Äpfel rot</span> · 2 kg당 €2.49</li>
+<li id="item-99" data-start="1" data-end="1" data-notice="단호박 15일만 행사"><span lang="de">Speisekürbis Hokkaido</span> · 1 kg당 €0.88 · 12월 15일만</li>
+<li id="item-100"><span lang="de">Speisekartoffeln</span> · 10 kg당 €5.99</li>
+<li id="item-200"><span lang="de">Baguettebrötchen 4er</span> · 300 g당 €0.59 · 전단 11쪽</li>
+<li id="item-201"><span lang="de">Puten-Geschnetzeltes</span> · 400 g당 €3.79 · 전단 14쪽</li>
+<li id="item-202"><span lang="de">Schweine-Schnitzel aus der Oberschale</span> · 800 g당 €4.99 · 전단 14쪽</li>
+<li id="item-203"><span lang="de">Hähnchen-Schenkel mit Rückenstück, natur</span> · 1.1 kg당 €3.99 · 전단 14쪽</li>
+<li id="item-204"><span lang="de">Hackfleisch gemischt</span> · 800 g당 €5.29 · 전단 14쪽</li>
+<li id="item-205"><span lang="de">Entenbrustfilet</span> · 100 g당 €1.29 · 약 250 g씩 · 표시가는 100 g 기준 · 전단 14쪽</li>
+<li id="item-206"><span lang="de">Gulasch vom Rind</span> · 750 g당 €10.90 · 전단 14쪽</li>
+<li id="item-207"><span lang="de">Prosciutto Cotto</span> · 200 g당 €1.99 · 전단 15쪽</li>
+<li id="item-208"><span lang="de">GAZI Schafskäse</span> · 150 g당 €1.99 · 전단 17쪽</li>
+<li id="item-209"><span lang="de">Bresso Frischkäsezubereitungen</span> · 150 g당 €1.29 · 앱 €1.19 · 전단 17쪽</li>
+<li id="item-210"><span lang="de">Ehrmann Quark Creme</span> · 500 g당 €1.11 · 전단 17쪽</li>
+<li id="item-211"><span lang="de">Giovanni Rana Pasta Limited Edition</span> · 250 g당 €3.49 · 앱 €2.99 · 전단 16쪽</li>
+<li id="item-212"><span lang="de">Mozzarella</span> · 125 g당 €0.99 · 전단 21쪽</li>
+<li id="item-213"><span lang="de">Kloßteig halb &amp; halb</span> · 750 g당 €1.39 · 전단 22쪽</li>
+<li id="item-214"><span lang="de">Kühne Rotkohl</span> · 650 g당 €1.49 · 앱 €1.29 · 전단 22쪽</li>
+<li id="item-215" data-start="3" data-end="5" data-notice="참치 17~19일 행사"><span lang="de">Thunfischfilets oder -stücke</span> · 150–195 g당 €1.11 · 12월 17~19일 · 전단 51쪽</li>
+<li id="item-216" data-start="3" data-end="5" data-notice="우유 17~19일 행사"><span lang="de">Weihenstephan Frische Milch</span> · 1 l당 €1.11 · 12월 17~19일 · 전단 54쪽</li>
+<li id="item-217" data-start="3" data-end="5" data-notice="페이스트리 17~19일 행사"><span lang="de">Blätterteig</span> · 275 g당 €0.79 · 12월 17~19일 · 전단 54쪽</li>
+<li id="item-218" data-start="4" data-end="5" data-notice="생연어 18~19일 행사"><span lang="de">Norwegisches Lachsfilet mit Haut</span> · 100 g당 €1.49 · 약 1 kg 포장 · 표시가는 100 g 기준 · 12월 18~19일 · 전단 64쪽</li>
+<li id="item-219"><span lang="de">Président Meersalz Butter</span> · 250 g당 €2.79 · 전단 21쪽</li>
+<li id="item-220"><span lang="de">Bauer Fruchtjoghurt</span> · 250 g당 €0.44 · 전단 16쪽</li>
+<li id="item-221"><span lang="de">Suppenhuhn</span> · 1.1 kg당 €3.49 · 전단 17쪽</li>
+<li id="item-222"><span lang="de">Müller Milchreis</span> · 200 g당 €0.49 · 전단 16쪽</li>
+<li id="item-223"><span lang="de">Basmatireis</span> · 500 g당 €1.79 · 전단 23쪽</li>
+<li id="item-224"><span lang="de">Barilla italienische Pasta</span> · 1 kg당 €1.79 · 앱 €1.69 · 전단 23쪽</li>
+<li id="item-225"><span lang="de">iglo Schlemmer Filet</span> · 380 g당 €2.99 · 전단 17쪽</li>
+</ul>
+<h3 id="aldi-nord">ALDI Nord</h3><p><a href="https://www.aldi-nord.de/filialen-und-oeffnungszeiten/dortmund/aspeystrasse-75/3182834.html">Aspeystraße 75</a> · <a href="https://www.aldi-nord.de/prospekte/aldi-vorschau.html">공식 전단</a> · 일부 수집, 지점 적용 미확인</p><ul>
+<li id="item-400"><span lang="de">Brokkoli</span> · 500 g당 €0.99 · 전단 2쪽</li>
+<li id="item-401"><span lang="de">Romatomaten</span> · 500 g당 €0.99 · 전단 2쪽</li>
+<li id="item-402"><span lang="de">Speisemöhren</span> · 2 kg당 €1.11 · 전단 2쪽</li>
+<li id="item-403"><span lang="de">Speisekartoffeln</span> · 5 kg당 €2.99 · 전단 2쪽</li>
+<li id="item-404"><span lang="de">Tafeltrauben hell</span> · 500 g당 €1.99 · 전단 2쪽</li>
+<li id="item-405"><span lang="de">Putenhackfleisch XXL</span> · 750 g당 €4.49 · 전단 6쪽</li>
+<li id="item-406"><span lang="de">Rinderfilet am Stück</span> · 1 kg당 €29.99 · 전단 6쪽</li>
+<li id="item-407"><span lang="de">Gemischtes Hackfleisch XXL (70% Schwein, 30% Rind)</span> · 1 kg당 €4.99 · 전단 6쪽</li>
+<li id="item-408"><span lang="de">iglo Schlemmerfilet</span> · 380 g당 €2.49 · 전단 9쪽</li>
+</ul>
+<h3 id="lidl">Lidl</h3><p><a href="https://www.lidl.de/l/prospekte/aktionsprospekt-14-12-2026-19-12-2026-952766/view/flyer/page/1?_ab=1&amp;lf=HHZ">Lidl, Huckarder Allee 27</a> · 일부 수집, 지점 적용 미확인</p><ul>
+<li id="item-410"><span lang="de">ZESPRI Kiwi Gold</span> · 4개당 €1.99 · 전단 6쪽</li>
+<li id="item-411"><span lang="de">Granatapfel</span> · 1개당 €0.89 · 전단 6쪽</li>
+<li id="item-412"><span lang="de">Eisbergsalat</span> · 1개당 €0.89 · 전단 7쪽</li>
+<li id="item-413"><span lang="de">Rote Spitzpaprika</span> · 500 g당 €1.99 · Lidl Plus €1.79 · 전단 7쪽</li>
+<li id="item-414"><span lang="de">Tomaten Mix</span> · 500 g당 €2.49 · Lidl Plus €1.99 · 전단 7쪽</li>
+<li id="item-415"><span lang="de">METZGERFRISCH Frische Hähnchen Brustfilets</span> · 2 kg당 €16.49 · 전단 9쪽</li>
+<li id="item-416"><span lang="de">METZGERFRISCH Frisches Rinder-Hackfleisch</span> · 1 kg당 €8.99 · 전단 9쪽</li>
+<li id="item-417"><span lang="de">Norwegische Lachsseite mit Haut, aufgetaut</span> · 1 kg당 €13.29 · 전단 9쪽</li>
+<li id="item-418"><span lang="de">Orangen</span> · 2 kg당 €2.22 · 전단 6쪽</li>
+<li id="item-419"><span lang="de">METZGERFRISCH Frische Hähnchen-Oberkeulen</span> · 2 kg당 €6.99 · 전단 9쪽</li>
+<li id="item-150"><span lang="de">BARILLA Pasta</span> · 1 kg당 €1.69 · 앱 €1.35</li>
+<li id="item-154"><span lang="de">BARILLA Pesto</span> · 190 g당 €1.99 · 맛에 따라 한 병 190~200 g</li>
+</ul>
+<h3 id="rewe">REWE</h3><p><a href="https://www.rewe.de/marktseite/dortmund/1762800/rewe-markt-varziner-str-7-17/">REWE H. Amshove · Varziner Str. 7–17, 44369 Dortmund</a> · <a href="https://view.publitas.com/89773/3598608/pdfs/b230a635-9665-4f41-9879-5a19ce5a93e1.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27REWE%2520Markt%2520GmbH%2520-%2520rewe_2026_wk51_1762800.pdf">전단 원문</a> · 일부 수집</p><ul>
+<li id="item-300"><span lang="de">Frisches Hähnchenbrustfilet natur</span> · 100 g당 €0.88 · 전단 7쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-301"><span lang="de">Frisches Rindergehacktes</span> · 100 g당 €1.22 · 전단 6쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-302"><span lang="de">Chinakohl</span> · 1 kg당 €1.29 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-303"><span lang="de">Rote Bio Spitzpaprika</span> · 180 g당 €2.22 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-304"><span lang="de">Gelbe Speisezwiebeln</span> · 1.5 kg당 €1.49 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-305"><span lang="de">Zitronen</span> · 500 g당 €0.88 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-306"><span lang="de">Barilla Pasta Sauce Basilico</span> · 400 g당 €1.59 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-307"><span lang="de">Leerdammer Original</span> · 100 g당 €1.11 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-308"><span lang="de">Meggle Feine Butter</span> · 250 g당 €0.99 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-309"><span lang="de">Wildkräuter Salat</span> · 125 g당 €1.11 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li id="item-310"><span lang="de">Mini Cherry Rispentomaten</span> · 200 g당 €2.59 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+</ul>
+<h3 id="edeka">EDEKA</h3><p><a href="https://www.edeka.de/maerkte/072249/">EDEKA Nüsken Dortmund-Huckarde · Roßbachstraße 21–23, 44369 Dortmund</a> · <a href="https://www.edeka-nuesken.de/angebot/images/HandzettelSeite.pdf">전단 원문</a> · 일부 수집</p><ul>
+<li id="item-320"><span lang="de">Deutsches Schweinefilet</span> · 100 g당 €0.89 · 전단 1쪽 · 냉동 또는 해동</li>
+<li id="item-321"><span lang="de">Gemischtes Hackfleisch</span> · 100 g당 €0.88 · 전단 1쪽</li>
+<li id="item-322"><span lang="de">Frische Hähnchenschenkel mit Rückenstück</span> · 100 g당 €0.33 · 전단 6쪽</li>
+<li id="item-323"><span lang="de">Weißkohl</span> · 1 kg당 €0.77 · 전단 3쪽</li>
+<li id="item-324"><span lang="de">Möhren</span> · 1 kg당 €0.88 · 전단 3쪽</li>
+<li id="item-325"><span lang="de">Broccoli</span> · 500 g당 €1.29 · 전단 3쪽</li>
+<li id="item-326"><span lang="de">Barilla Italienische Pasta</span> · 500 g당 €0.79 · 전단 1쪽 · 앱 €0.69</li>
+<li id="item-327"><span lang="de">Meggle Feine Butter</span> · 250 g당 €0.99 · 전단 1쪽</li>
+<li id="item-328"><span lang="de">Riesenorangen</span> · 2 kg당 €3.33 · 전단 1쪽 · 앱 €2.99</li>
+<li id="item-329"><span lang="de">Avocados Hass</span> · 1개당 €1.99 · 전단 3쪽</li>
+<li id="item-330"><span lang="de">Bio-Zitronen</span> · 500 g당 €1.11 · 전단 3쪽</li>
+</ul>
+</section><footer><a href="/mohemeokji/?view=planner">이전 식단표와 장보기 열기</a></footer></div></main>
+<script>
+  const picker = document.querySelector('#main-ingredient');
+  const weekly = document.querySelector('#weekly');
+  const choices = document.querySelector('#choices');
+  const dishes = [...weekly.querySelectorAll('.dish')];
+
+  const planner = document.querySelector('#meal-board');
+  const statusLine = document.querySelector('#board-status');
+  const weekKey = 'mohemeokji:44369:' + planner.dataset.week;
+  const moments = ['아침', '점심', '저녁'];
+  const dayLabels = [...weekly.querySelectorAll('.day h2')].map(h => h.textContent);
+  const recipes = new Map();
+  const dialog = document.querySelector('#place-dialog');
+  const dayChoice = document.querySelector('#place-day');
+  const timeChoice = document.querySelector('#place-time');
+  const cells = new Map();
+  let selected = null;
+  let dragged = null;
+  let meals = {};
+  let storageWarning = '';
+
+  for (const dish of dishes) {
+    const title = dish.querySelector('summary').firstChild.textContent.trim();
+    recipes.set(title, dish);
+    dish.dataset.recipe = title;
+    const source = document.getElementById('item-' + dish.dataset.main);
+    if (['Lidl', 'ALDI Nord'].includes(offerStore(source))) {
+      dish.querySelector('small').append(' · 지점 적용 미확인');
+    }
+    dish.draggable = true;
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'place-dish';
+    add.textContent = '담기';
+    add.setAttribute('aria-label', title + ' 식단표에 담기');
+    dish.querySelector('summary').prepend(add);
+  }
+
+  const goal = document.querySelector('#meal-goal');
+  const shopFilter = document.querySelector('#shop-filter');
+  const flyerOnly = new Set(['ALDI Nord', 'Lidl']);
+  function offerStore(offer) {
+    return offer.closest('ul').previousElementSibling.previousElementSibling.textContent;
+  }
+  function inStore(id) {
+    return !shopFilter.value || offerStore(document.getElementById('item-' + id)) === shopFilter.value;
+  }
+  function fitsGoal(dish) {
+    if (!inStore(dish.dataset.main)) return false;
+    if (goal.value === 'all') return true;
+    if (goal.value === 'estimated') return Boolean(dish.querySelector('.nutrition'));
+    const ingredients = [...dish.querySelectorAll(':scope > p')].map(p => p.textContent).join(' ');
+    const hasProtein = /목살|닭|소고기|돼지|다짐육|칠면조|연어|생선|참치|오리[가고]|달걀|두부|렌틸|병아리콩/.test(ingredients);
+    const hasVegetable = /양송이|버섯|당근|브로콜리|오이|양파|토마토|배추|양상추|파프리카|샐러드 채소|시금치|애호박|부추|단호박|쌈채소/.test(ingredients);
+    if (!hasProtein || !hasVegetable) return false;
+    return goal.value === 'variety' || dish.dataset.cooking === 'steam-boil-roast';
+  }
+
+  function showPlan(message = '') {
+    let count = 0;
+    let matchingCount = 0;
+    const reminders = new Set();
+    for (const [key, cell] of cells) {
+      const title = meals[key];
+      const filled = recipes.has(title);
+      if (filled) {
+        count++;
+        const recipe = recipes.get(title);
+        if (fitsGoal(recipe)) matchingCount++;
+        const day = Number(key.split('-')[0]);
+        for (const link of recipe.querySelectorAll('a[href^="#item-"]')) {
+          const offer = document.querySelector(link.hash);
+          if (!offer.dataset.start) continue;
+          if (day < Number(offer.dataset.start) || day > Number(offer.dataset.end)) {
+            reminders.add(offer.dataset.notice);
+          }
+        }
+        if (day === 6) reminders.add('일요일 재료는 토요일까지 구매');
+      }
+      cell.textContent = filled ? title : '+';
+      cell.draggable = filled;
+      cell.setAttribute('aria-label', cell.dataset.label + ' ' + (filled ? title + ' 변경' : '메뉴 선택'));
+    }
+    document.querySelector('#buy-notes').textContent = [...reminders].join(' · ');
+    document.querySelector('#fill-week').disabled = count === cells.size;
+    const match = (goal.value !== 'all' || shopFilter.value) && count ? '조건 일치 ' + matchingCount + '/' + count + '끼' : '';
+    statusLine.textContent = [count + '/21끼', match, message, storageWarning].filter(Boolean).join(' · ');
+  }
+
+  function place(source, target) {
+    if (source.from === target) return;
+    if (source.from) {
+      if (meals[target]) meals[source.from] = meals[target];
+      else delete meals[source.from];
+    }
+    undoFill.hidden = true;
+    if (source.title) meals[target] = source.title;
+    else delete meals[target];
+    if (source.title) planner.open = true;
+    savePlan(cells.get(target).dataset.label + (source.title ? '에 담았어요' : ' 비웠어요'));
+  }
+
+  function savePlan(message) {
+    try {
+      localStorage.setItem(weekKey, JSON.stringify(meals));
+      storageWarning = '';
+    } catch {
+      storageWarning = '저장 불가 · 이 화면에서만 유지';
+    }
+    showPlan(message);
+  }
+
+  function updateDestination() {
+    const key = dayChoice.value + '-' + timeChoice.value;
+    const existing = meals[key];
+    const moving = selected.from && selected.title === document.querySelector('#place-name').value;
+    const action = moving ? (selected.from === key ? '확인' : existing ? '서로 바꾸기' : '이동') : existing ? '교체' : '담기';
+    document.querySelector('#place-action').textContent = action;
+    document.querySelector('#place-current').textContent = existing ? '현재 메뉴 · ' + existing : '빈칸';
+  }
+
+  function choose(source, key) {
+    selected = source;
+    const [day, time] = key.split('-');
+    dayChoice.value = day;
+    timeChoice.value = time;
+    const titlePicker = document.querySelector('#place-name');
+    for (const option of titlePicker.options) {
+      if (option.value) option.disabled = !source.from && !fitsGoal(recipes.get(option.value));
+    }
+    titlePicker.value = source.title || '';
+    titlePicker.disabled = false;
+    document.querySelector('#remove-meal').hidden = !source.from;
+    document.querySelector('#place-heading').textContent = source.from ? '메뉴 교체 또는 이동' : '식단표에 담기';
+    updateDestination();
+    showSelectedRecipe();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  const grid = planner.querySelector('.plan-grid');
+  function heading(text) {
+    const label = document.createElement('strong');
+    label.textContent = text;
+    grid.append(label);
+  }
+  heading('');
+  dayLabels.forEach((day, i) => {
+    dayChoice.add(new Option(day, i));
+    heading(day.replace('12월 ', '').replace('일 ', ' ').replace('요일', ''));
+  });
+  moments.forEach((moment, time) => {
+    timeChoice.add(new Option(moment, time));
+    heading(moment);
+    dayLabels.forEach((day, i) => {
+      const key = i + '-' + time;
+      const cell = document.createElement('button');
+      cell.dataset.slot = key;
+      cell.dataset.label = day + ' ' + moment;
+      cell.addEventListener('click', () => choose({title: meals[key], from: meals[key] ? key : null}, key));
+      cells.set(key, cell);
+      grid.append(cell);
+    });
+  });
+  for (const title of [...recipes.keys()].sort((a,b) => a.localeCompare(b, 'ko'))) {
+    document.querySelector('#place-name').add(new Option(title, title));
+  }
+  function showSelectedRecipe() {
+    const preview = document.querySelector('#selected-recipe');
+    const recipe = recipes.get(document.querySelector('#place-name').value);
+    preview.hidden = !recipe;
+    preview.open = Boolean(recipe);
+    const body = preview.querySelector('div');
+    body.replaceChildren();
+    if (!recipe) return;
+    for (const element of recipe.children) {
+      if (element.tagName !== 'SUMMARY') body.append(element.cloneNode(true));
+    }
+    for (const link of body.querySelectorAll('a[href^="#item-"]')) {
+      const offer = document.querySelector(link.hash);
+      const text = document.createElement('span');
+      text.textContent = link.textContent;
+      text.title = offer.textContent;
+      link.replaceWith(text);
+    }
+  }
+  document.querySelector('#place-name').onchange = () => {
+    updateDestination();
+    showSelectedRecipe();
+  };
+  dayChoice.onchange = timeChoice.onchange = updateDestination;
+  dialog.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const title = document.querySelector('#place-name').value;
+    if (!recipes.has(title)) return;
+    const target = dayChoice.value + '-' + timeChoice.value;
+    place({title, from:title === selected.title ? selected.from : null}, target);
+    dialog.close();
+  };
+  document.querySelector('#remove-meal').onclick = () => {
+    place({title:null}, selected.from);
+    dialog.close();
+  };
+  document.querySelector('#cancel-meal').onclick = () => dialog.close();
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.place-dish');
+    if (!button) return;
+    event.preventDefault();
+    const title = button.closest('.dish').dataset.recipe;
+    const dish = recipes.get(title);
+    const day = dayLabels.indexOf(dish.closest('.day').querySelector('h2').textContent);
+    const time = moments.indexOf(dish.closest('.slot').querySelector('h3').textContent);
+    choose({title}, day + '-' + time);
+  });
+
+  document.addEventListener('dragstart', event => {
+    const source = event.target.closest('[data-slot], .dish');
+    if (!source || event.target.closest('a')) return;
+    const from = source.dataset.slot;
+    const title = from ? meals[from] : source.dataset.recipe;
+    if (!recipes.has(title)) return;
+    dragged = {title, from};
+    event.dataTransfer.setData('text/plain', title);
+    event.dataTransfer.effectAllowed = from ? 'move' : 'copy';
+    planner.open = true;
+  });
+  grid.addEventListener('dragover', event => {
+    const cell = event.target.closest('[data-slot]');
+    if (!dragged || !cell) return;
+    event.preventDefault();
+    cell.classList.add('receiving');
+  });
+  grid.addEventListener('dragleave', event => event.target.classList.remove('receiving'));
+  grid.addEventListener('drop', event => {
+    const cell = event.target.closest('[data-slot]');
+    if (!dragged || !cell) return;
+    event.preventDefault();
+    cell.classList.remove('receiving');
+    place(dragged, cell.dataset.slot);
+    dragged = null;
+  });
+  document.addEventListener('dragend', () => {
+    dragged = null;
+    grid.querySelectorAll('.receiving').forEach(cell => cell.classList.remove('receiving'));
+  });
+  try {
+    const saved = JSON.parse(localStorage.getItem(weekKey) || '{}');
+    for (const key of cells.keys()) {
+      if (recipes.has(saved?.[key])) meals[key] = saved[key];
+    }
+  } catch {
+    storageWarning = '저장한 식단을 불러올 수 없어요';
+  }
+  planner.hidden = false;
+  planner.open = true;
+  [...grid.children].forEach((el, index) => {
+    el.style.setProperty('--row', index % 8 + 1);
+    el.style.setProperty('--col', Math.floor(index / 8) + 1);
+  });
+  document.querySelector('#plan-actions').hidden = false;
+  // Quantities refer to the recipe, while the flyer describes sale units.
+  function readIngredient(text) {
+    const clean = text.replace('삶은 달걀', '달걀').replace(' 약 ', ' ')
+      .replace(/ \(지어둔 밥.*\)/, '').replace(/\d+장[ (]+(\d+)g\)?$/, '$1g');
+    if (clean.includes('뼈 제거 후')) return {name: clean.split(' ')[0] + ' (뼈 제거 후)', quantity: {amount:parseInt(clean.split(' ')[1]), unit:'g'}};
+    const parts = clean.match(/^(.+?) (\d*(?:\.\d+)?)([½¼⅓]?)(g|ml|공기|큰술|작은술|개|캔|장|컵|팩|대|마리)$/);
+    if (!parts) return {name: clean, quantity: null};
+    const [, name, whole, fraction, unit] = parts;
+    const amount = Number(whole) + ({'½':0.5,'¼':0.25,'⅓':1/3}[fraction] || 0);
+    if (unit === '큰술' || unit === '작은술') {
+      return {name, quantity: {amount: amount * (unit === '큰술' ? 15 : 5), unit:'ml'}};
+    }
+    return {name, quantity: {amount, unit}};
+  }
+
+  const nutrientReference = {
+    "닭가슴살": [171077, "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw", 120.0, 22.5, 0.0, 45.0],
+    "브로콜리": [170379, "Broccoli, raw", 34.0, 2.82, 2.6, 33.0],
+    "당근": [170393, "Carrots, raw", 41.0, 0.93, 2.8, 69.0],
+    "양파": [170000, "Onions, raw", 40.0, 1.1, 1.7, 4.0],
+    "감자": [170026, "Potatoes, flesh and skin, raw", 77.0, 2.05, 2.1, 6.0],
+    "마늘": [169230, "Garlic, raw", 149.0, 6.36, 2.1, 17.0],
+    "양송이": [169251, "Mushrooms, white, raw", 22.0, 3.09, 1.0, 5.0],
+    "소금": [173468, "Salt, table", 0.0, 0.0, 0.0, 38758.0],
+    "후추": [170931, "Spices, pepper, black", 251.0, 10.39, 25.3, 20.0],
+    "간장": [174277, "Soy sauce made from soy and wheat (shoyu)", 53.0, 8.14, 0.8, 5493.0],
+    "설탕": [169655, "Sugars, granulated", 387.0, 0.0, 0.0, 1.0],
+    "식초": [172237, "Vinegar, distilled", 18.0, 0.0, 0.0, 2.0],
+    "식용유": [172336, "Oil, canola", 884.0, 0.0, 0.0, 0.0],
+    "올리브유": [171413, "Oil, olive, salad or cooking", 884.0, 0.0, 0.0, 2.0],
+    "참기름": [171016, "Oil, sesame, salad or cooking", 884.0, 0.0, 0.0, 0.0],
+    "빨간 파프리카": [170108, "Peppers, sweet, red, raw", 26.0, 0.99, 2.1, 4.0],
+    "오이": [168409, "Cucumber, with peel, raw", 15.0, 0.65, 0.5, 2.0],
+    "배추": [169979, "Cabbage, chinese (pe-tsai), raw", 16.0, 1.2, 1.2, 9.0],
+    "양배추": [169975, "Cabbage, raw", 25.0, 1.28, 2.5, 18.0],
+    "달걀": [171287, "Egg, whole, raw, fresh", 143.0, 12.56, 0.0, 142.0],
+    "바스마티쌀": [169756, "Rice, white, long-grain, regular, raw, unenriched", 365.0, 7.13, 1.3, 5.0],
+    "사과": [171688, "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)", 52.0, 0.26, 2.4, 1.0],
+    "오트밀": [173904, "Cereals, oats, regular and quick, not fortified, dry", 379.0, 13.15, 10.1, 6.0],
+    "계피": [171320, "Spices, cinnamon, ground", 247.0, 3.99, 53.1, 10.0],
+    "우유": [172217, "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D", 61.0, 3.15, 0.0, 43.0],
+    "플레인 요거트": [171284, "Yogurt, plain, whole milk", 61.0, 3.47, 0.0, 46.0],
+    "딸기": [167762, "Strawberries, raw", 32.0, 0.67, 2.0, 1.0],
+    "바나나": [173944, "Bananas, raw", 89.0, 1.09, 2.6, 1.0],
+    "레몬": [167746, "Lemons, raw, without peel", 29.0, 1.1, 2.8, 2.0],
+    "아보카도": [171705, "Avocados, raw, all commercial varieties", 160.0, 2.0, 6.7, 7.0],
+    "통밀빵": [172688, "Bread, whole-wheat, commercially prepared", 252.0, 12.45, 6.0, 455.0],
+    "참깨": [170150, "Seeds, sesame seeds, whole, dried", 573.0, 17.73, 11.8, 11.0],
+    "생강": [169231, "Ginger root, raw", 80.0, 1.82, 2.0, 13.0],
+    "소 다짐육": [174030, "Beef, ground, 90% lean meat / 10% fat, raw", 176.0, 20.0, 0.0, 66.0],
+    "돼지안심": [168312, "Pork, fresh, loin, tenderloin, separable lean and fat, raw", 120.0, 20.65, 0.0, 52.0],
+    "가염버터": [173410, "Butter, salted", 717.0, 0.85, 0.0, 643.0],
+    "방울토마토": [170457, "Tomatoes, red, ripe, raw, year round average", 18.0, 0.88, 1.2, 5.0],
+    "모차렐라": [170845, "Cheese, mozzarella, whole milk", 299.0, 22.17, 0.0, 486.0],
+    "파스타": [168927, "Pasta, dry, unenriched", 371.0, 13.04, 3.2, 6.0],
+    "스파게티": [168927, "Pasta, dry, unenriched", 371.0, 13.04, 3.2, 6.0],
+    "짧은 파스타": [168927, "Pasta, dry, unenriched", 371.0, 13.04, 3.2, 6.0],
+    "펜네": [168927, "Pasta, dry, unenriched", 371.0, 13.04, 3.2, 6.0],
+    "단호박": [170489, "Squash, winter, all varieties, raw", 34.0, 0.95, 1.5, 4.0],
+    "익힌 병아리콩": [173757, "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt", 164.0, 8.86, 7.6, 7.0],
+    "쿠스쿠스": [169699, "Couscous, dry", 376.0, 12.76, 5.0, 10.0],
+    "오렌지": [169097, "Oranges, raw, all commercial varieties", 47.0, 0.94, 2.4, 0.0],
+    "칠면조": [174515, "Turkey, retail parts, breast, meat only, raw", 114.0, 23.34, 0.0, 74.0],
+    "칠면조 가슴살": [174515, "Turkey, retail parts, breast, meat only, raw", 114.0, 23.34, 0.0, 74.0],
+    "생연어": [175167, "Fish, salmon, Atlantic, farmed, raw", 208.0, 20.42, 0.0, 59.0],
+    "냉동 완두콩": [170016, "Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)", 77.0, 5.22, 4.5, 108.0],
+    "오레가노": [171328, "Spices, oregano, dried", 265.0, 9.0, 42.5, 25.0],
+    "식빵": [174924, "Bread, white, commercially prepared (includes soft bread crumbs)", 266.0, 8.85, 2.7, 490.0],
+    "파프리카가루": [171329, "Spices, paprika", 282.0, 14.14, 34.9, 68.0],
+    "해동 연어": [175167, "Fish, salmon, Atlantic, farmed, raw", 208.0, 20.42, 0.0, 59.0],
+    "로마토마토": [170457, "Tomatoes, red, ripe, raw, year round average", 18.0, 0.88, 1.2, 5.0],
+    "토마토": [170457, "Tomatoes, red, ripe, raw, year round average", 18.0, 0.88, 1.2, 5.0]
+  };
+  // USDA SR Legacy, per 100 g: FDC id, food description, kcal, protein, fiber, sodium.
+  const pieceGrams = {달걀:50, 양파:150, 감자:150, 당근:80, 오이:250, 사과:180,
+    바나나:120, 오렌지:130, 아보카도:130, 레몬:60, 식빵:30, 통밀빵:30};
+  const densities = {우유:1.03, 식용유:0.92, 올리브유:0.91, 참기름:0.92, 식초:1, 간장:1.16};
+  function showNutrition(dish) {
+    const values = [0,0,0,0];
+    const sources = [];
+    const ingredients = [...dish.querySelectorAll('a[href^="#item-"]')].map(a => a.textContent);
+    for (const label of dish.querySelectorAll('p b')) {
+      if (label.textContent === '별도 준비') ingredients.push(...label.parentElement.textContent.slice(6).split(', '));
+    }
+    for (const ingredient of ingredients) {
+      const {name, quantity} = readIngredient(ingredient);
+      const food = nutrientReference[name];
+      if (!food || !quantity) return;
+      const factor = {g:1, ml:densities[name], 개:pieceGrams[name], 장:pieceGrams[name]}[quantity.unit];
+      if (!factor) return;
+      const grams = quantity.amount * factor;
+      const link = document.createElement('a');
+      link.textContent = name + ' ' + Number(grams.toFixed(1)) + 'g · ' + food[1];
+      link.href = 'https://fdc.nal.usda.gov/food-details/' + food[0] + '/nutrients';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      sources.push(link);
+      for (let i=0; i<values.length; i++) values[i] += grams * food[i+2] / 200;
+    }
+    const [kcal,protein,fiber,sodium] = values;
+    const panel = document.createElement('div');
+    panel.className = 'nutrition';
+    const stats = document.createElement('strong');
+    stats.textContent = '1인분 추정 · ' + Math.round(kcal) + ' kcal · 단백질 ' + protein.toFixed(1)
+      + 'g · 식이섬유 ' + fiber.toFixed(1) + 'g · 나트륨 ' + Math.round(sodium) + 'mg';
+    const basis = document.createElement('details');
+    const heading = document.createElement('summary');
+    heading.textContent = '환산량과 USDA 기준 식품';
+    const assumptions = document.createElement('small');
+    assumptions.textContent = '2인분 재료를 유사한 USDA 일반 식품에 대응하고 전량을 반씩 먹는다고 가정했어요. 개당 무게, 제품별 지방·염분, 버리는 국물과 기름에 따라 달라져요.';
+    basis.append(heading, assumptions);
+    for (const link of sources) {
+      const line = document.createElement('small');
+      line.append(link);
+      basis.append(line);
+    }
+    panel.append(stats,basis);
+    dish.append(panel);
+  }
+  for (const dish of dishes) showNutrition(dish);
+
+  function weeklyItems() {
+    const items = new Map();
+    function include(text, offer, slot) {
+      const {name, quantity} = readIngredient(text);
+      const store = offer ? offerStore(offer) : '기타 식재료와 양념';
+      const product = offer?.querySelector('[lang=de]').textContent;
+      const variant = name.includes('뼈 제거 후') || offer?.id === 'item-224' ? name : '';
+      const key = JSON.stringify([store, product || name, offer?.id, variant]);
+      if (!items.has(key)) {
+        items.set(key, {key, store, name, offer, amounts:new Map(), unknown:false, slots:[]});
+      }
+      const item = items.get(key);
+      item.slots.push(slot);
+      if (quantity) {
+        const {unit, amount} = quantity;
+        item.amounts.set(unit, (item.amounts.get(unit) || 0) + amount);
+      } else {
+        item.unknown = true;
+      }
+    }
+    for (const [slot, title] of Object.entries(meals)) {
+      const recipe = recipes.get(title);
+      if (!recipe) continue;
+      for (const link of recipe.querySelectorAll('a[href^="#item-"]')) {
+        include(link.textContent, document.querySelector(link.hash), slot);
+      }
+      for (const label of recipe.querySelectorAll('p b')) {
+        if (label.textContent !== '별도 준비') continue;
+        const extras = label.parentElement.textContent.slice(label.textContent.length).trim();
+        for (const text of extras.split(', ')) include(text, null, slot);
+      }
+    }
+    return [...items.values()].sort((a,b) => a.name.localeCompare(b.name, 'ko'));
+  }
+
+  const listKey = weekKey + ':groceries';
+  const checklist = document.querySelector('#shopping-items');
+  const listStatus = document.querySelector('#shopping-status');
+  const printList = document.querySelector('#print-list');
+  let checks = {};
+  try {
+    const stored = JSON.parse(localStorage.getItem(listKey));
+    if (stored && typeof stored === 'object' && !Array.isArray(stored)) checks = stored;
+  } catch {
+    storageWarning = '장보기 기록을 불러올 수 없어요';
+  }
+
+  function drawList() {
+    const items = weeklyItems();
+    const groups = new Map();
+    checklist.replaceChildren();
+    let remaining = 0;
+    for (const item of items) {
+      const quantities = [...item.amounts].map(([unit, amount]) => Number(amount.toFixed(2)) + unit);
+      if (item.unknown) quantities.push('수량 확인');
+      const amount = quantities.join(' + ');
+      const signature = JSON.stringify([amount, item.slots.length]);
+      const state = checks[item.key];
+      const checked = state?.signature === signature && ['home','cart'].includes(state.value) ? state.value : '';
+      if (!checked) remaining++;
+      const group = checked === 'home' ? '집에 있음' : checked === 'cart' ? '담은 품목' : item.store;
+      if (!groups.has(group)) {
+        const section = document.createElement('section');
+        const heading = document.createElement('h3');
+        heading.textContent = group;
+        section.append(heading);
+        const shopHeading = document.getElementById(group.toLowerCase().replaceAll(' ', '-'));
+        if (shopHeading) section.append(shopHeading.nextElementSibling.cloneNode(true));
+        if (checked) section.className = 'handled';
+        groups.set(group, section);
+      }
+      const row = document.createElement('div');
+      row.className = 'grocery-row';
+      const description = document.createElement('div');
+      const heading = document.createElement('strong');
+      heading.textContent = item.name + ' · ' + amount;
+      description.append(heading);
+      if (item.offer) {
+        const offer = document.createElement('small');
+        offer.textContent = item.offer.textContent;
+        description.append(offer);
+      }
+      const uses = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = item.slots.length + '끼에 사용';
+      uses.append(summary);
+      for (const slot of item.slots) {
+        const entry = document.createElement('small');
+        entry.textContent = cells.get(slot).dataset.label + ' · ' + meals[slot];
+        uses.append(entry);
+      }
+      description.append(uses);
+      row.append(description);
+      for (const [value, text] of [['home','집에 있음'], ['cart','카트에 담음']]) {
+        if (checked && checked !== value) continue;
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.checked = checked === value;
+        box.setAttribute('aria-label', item.name + ' ' + text);
+        box.onchange = () => {
+          if (box.checked) checks[item.key] = {value, signature};
+          else delete checks[item.key];
+          try {
+            localStorage.setItem(listKey, JSON.stringify(checks));
+          } catch {
+            document.querySelector('#shopping-warning').textContent = '장보기 체크를 저장할 수 없어 이 화면에서만 유지돼요.';
+          }
+          const next = row.nextElementSibling?.querySelector('input')?.getAttribute('aria-label');
+          drawList();
+          const focus = [...checklist.querySelectorAll('input')].find(input => input.getAttribute('aria-label') === next);
+          (focus || listStatus).focus({preventScroll:true});
+        };
+        label.append(box, text);
+        row.append(label);
+      }
+      groups.get(group).append(row);
+    }
+    for (const [name, group] of groups) {
+      if (!group.className && name !== '기타 식재료와 양념') checklist.append(group);
+    }
+    for (const name of ['기타 식재료와 양념', '집에 있음', '담은 품목']) {
+      if (groups.has(name)) checklist.append(groups.get(name));
+    }
+    listStatus.textContent = items.length
+      ? Object.keys(meals).length + '끼 · 전체 ' + items.length + '품목 중 ' + remaining + '품목 남음'
+      : '식단표에 메뉴를 담으면 일주일 장보기 목록이 만들어져요.';
+    printList.disabled = remaining === 0;
+    document.querySelector('#list-reminders').textContent = document.querySelector('#buy-notes').textContent;
+  }
+
+  const panel = document.querySelector('#shopping-panel');
+  const planView = document.querySelector('#plan-view');
+  function openShopping(open) {
+    panel.hidden = !open;
+    planView.hidden = open;
+    if (open) drawList();
+    const target = open ? listStatus : document.querySelector('#shopping-button');
+    target.focus();
+    target.scrollIntoView?.({block:'start'});
+  }
+  document.querySelector('#shopping-button').onclick = () => openShopping(true);
+  document.querySelector('#back-to-plan').onclick = () => openShopping(false);
+  printList.onclick = () => window.print();
+
+  let beforeFill;
+  const undoFill = document.querySelector('#undo-fill');
+  document.querySelector('#fill-week').onclick = () => {
+    const previous = {...meals};
+    const used = new Set(Object.values(meals));
+    let added = 0;
+    for (const [day, section] of [...weekly.querySelectorAll('.day')].entries()) {
+      const usedToday = new Set(moments.map((_, time) => recipes.get(meals[day + '-' + time])?.dataset.main));
+      for (const [time, slot] of [...section.querySelectorAll('.slot')].entries()) {
+        const key = day + '-' + time;
+        if (meals[key]) continue;
+        const options = [...slot.querySelectorAll('.dish')].filter(dish => !dish.hidden && !used.has(dish.dataset.recipe));
+        const preferred = (day + time) % 2 ? '양식' : '한식';
+        function score(dish) {
+          const cuisine = dish.closest('.cuisine').querySelector('h4').textContent;
+          return (usedToday.has(dish.dataset.main) ? 0 : 4) + (cuisine === preferred ? 2 : 0) + (dish.dataset.kind === 'more' ? 0 : 1);
+        }
+        const best = options.sort((a,b) => score(b) - score(a))[0];
+        if (!best) continue;
+        meals[key] = best.dataset.recipe;
+        usedToday.add(best.dataset.main);
+        used.add(best.dataset.recipe);
+        added++;
+      }
+    }
+    planner.open = true;
+    if (added) {
+      beforeFill = previous;
+      undoFill.hidden = false;
+    }
+    savePlan(added ? added + '끼 추가' : '조건에 맞는 빈칸이 없어요');
+  };
+  undoFill.onclick = () => {
+    meals = beforeFill;
+    undoFill.hidden = true;
+    savePlan('자동 채우기를 되돌렸어요');
+  };
+
+  showPlan();
+
+  function showIngredient() {
+    if (picker.value !== 'week' && !inStore(picker.value)) {
+      const first = dishes.find(fitsGoal);
+      picker.value = first?.dataset.main || 'week';
+    }
+    const id = picker.value;
+    document.querySelector('#store-alert').hidden = !flyerOnly.has(shopFilter.value);
+    const weekMode = id === 'week';
+    if (!weekMode && filter.value !== 'all') {
+      filter.value = 'all';
+      filterWeek();
+    }
+    for (const option of picker.options) {
+      if (option.value === 'week') continue;
+      option.hidden = !inStore(option.value);
+      option.disabled = option.hidden;
+      const total = dishes.filter(dish => dish.dataset.main === option.value && fitsGoal(dish)).length;
+      option.textContent = option.textContent.split(' (')[0] + ' (' + total + ')';
+    }
+    weekly.hidden = !weekMode;
+    document.querySelector('#selection').hidden = weekMode;
+    document.querySelector('#week-button').hidden = weekMode;
+    for (const button of document.querySelectorAll('#quick button')) {
+      button.hidden = !inStore(button.value);
+      button.setAttribute('aria-pressed', String(button.value === id));
+    }
+    choices.replaceChildren();
+    if (weekMode) return;
+
+    const matching = dishes.filter(dish => dish.dataset.main === id && fitsGoal(dish));
+    const title = picker.selectedOptions[0].textContent.split(' (')[0].split(' · ')[0];
+    document.querySelector('#chosen-title').textContent = title + ' · 메뉴 ' + matching.length + '가지';
+    const offer = document.getElementById('item-' + id);
+    const store = offerStore(offer);
+    const notice = flyerOnly.has(store) ? ' · 전단가, 지점 적용 미확인' : '';
+    document.querySelector('#chosen-price').textContent = store + notice + ' · ' + offer.textContent;
+    if (!matching.length) {
+      choices.textContent = '이 주재료에서 조건에 맞는 메뉴가 없어요. 식단 조건이나 주재료를 바꿔 보세요.';
+    }
+    const groups = new Map();
+    for (const dish of matching) {
+      const cuisine = dish.closest('.cuisine').querySelector('h4').textContent;
+      if (!groups.has(cuisine)) {
+        const group = document.createElement('section');
+        const heading = document.createElement('h3');
+        heading.textContent = cuisine;
+        group.append(heading);
+        choices.append(group);
+        groups.set(cuisine, group);
+      }
+      const copy = dish.cloneNode(true);
+      copy.hidden = false;
+      const extras = [...copy.querySelectorAll('p b')].find(label => label.textContent === '별도 준비');
+      const info = copy.querySelector('small');
+      if (extras?.textContent === '별도 준비' && !info.textContent.includes('별도 준비')) {
+        info.append(' · ' + extras.parentElement.textContent);
+      }
+      groups.get(cuisine).append(copy);
+    }
+  }
+
+  for (const button of document.querySelectorAll('#quick button')) {
+    button.addEventListener('click', () => {
+      picker.value = button.value;
+      showIngredient();
+    });
+  }
+  picker.addEventListener('change', showIngredient);
+  document.querySelector('#week-button').addEventListener('click', () => {
+    picker.value = 'week';
+    showIngredient();
+    picker.focus();
+  });
+  const filter = document.querySelector('#ingredient-filter');
+  function filterWeek() {
+    for (const dish of dishes) {
+      dish.hidden = !fitsGoal(dish) || filter.value === 'only' && dish.dataset.kind !== 'only'
+        || filter.value === 'basic' && dish.dataset.kind === 'more';
+    }
+    for (const group of weekly.querySelectorAll('.cuisine, .slot, .day')) {
+      group.hidden = !group.querySelector('.dish:not([hidden])');
+    }
+    for (const link of weekly.querySelectorAll('nav a[href^="#day-"]')) {
+      link.hidden = document.querySelector(link.hash).hidden;
+    }
+    document.querySelector('#match-count').textContent = dishes.filter(dish => !dish.hidden).length + '개 메뉴';
+  }
+  document.querySelector('#weekly-filter').hidden = false;
+  filter.addEventListener('change', filterWeek);
+  shopFilter.onchange = goal.onchange = () => {
+    filterWeek();
+    showIngredient();
+    showPlan();
+  };
+  filterWeek();
+  if (location.hash.startsWith('#day-')) picker.value = 'week';
+  document.querySelector('#chooser').hidden = false;
+  showIngredient();
+</script></body></html>
