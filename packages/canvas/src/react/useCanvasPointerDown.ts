@@ -202,6 +202,12 @@ export function useCanvasPointerDown({
   const onPointerDown = (e: ReactPointerEvent) => {
     let activeTool = toolRef.current;
     const target = e.target instanceof Element ? e.target : e.currentTarget;
+    // An Apple Pencil inside an open text editor belongs to the browser: it
+    // places the caret or writes through Scribble. Treating it as a canvas
+    // gesture dragged the box being edited, so writing was impossible (for
+    // example in a mind-map node, which opens straight into its editor). A
+    // mouse or finger may still drag the box from inside the editor.
+    if (isPenPointer(e) && editingIdRef.current !== null && target.closest('[data-canvas-editor]')) return;
     const hadImplicitCaptureBeforeExplicitCapture = e.currentTarget.hasPointerCapture(e.pointerId)
       || target.hasPointerCapture(e.pointerId);
     if (!penModeRef.current && shouldEnterPenMode(e, hadImplicitCaptureBeforeExplicitCapture || hasDirectTouchInput())) {
