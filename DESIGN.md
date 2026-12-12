@@ -121,3 +121,16 @@ Accepted debt: none for this draft.
 - Attachment button uses gc-button. Progress/error status uses gc-surface, gc-text, gc-border; max width 360px with 16px gutters and 12px padding. PDF pages rasterize locally to embedded PNG, preserving images in JSON export.
 
 Mobile pen palette sits 76px above the bottom edge to avoid the wrapping toolbar. At widths <=480px the header retains the logo and icon actions; text labels remain accessible through titles/ARIA. Canvas buttons reset browser default borders/backgrounds before token utility styles.
+
+## Zebra reading practice
+
+This section defines the intended practice interaction; it is not evidence of a completed browser or screen-reader audit.
+
+- Keep the existing site palette and font stack. Target usable layouts at 375px, 768px, and 1440px with native, large tap targets; keep keyboard focus visible and announce answer feedback through a live region.
+- Let learners choose graphemes explicitly. An unset selection means all graphemes are available; an empty selection means none. Presets such as `IM A L O T` are practice conveniences, not official grade or school progression.
+- Teach letter names separately from sounds in words. Use example words and their alternatives for contextual audio; do not synthesize isolated phoneme cues from IPA.
+- Sentence practice begins with reading, then offers three shuffled picture scenes with meaningful visual differences. Do not mark the correct option before a choice. Give explicit right/wrong feedback, allow an optional whole-sentence audio hint, then offer Next. A star records one solve, while assisted and retried answers remain reviewable; independent first-try success clears review.
+- Use scene data with accessible labels. Represent visible actions and relations with distinct actor/object or position cues; represent color with actual fills rather than labels alone. Avoid scenes that assert invisible states such as emotion, temperature, or loudness.
+- Store learned-grapheme choices and practice progress locally. Do not migrate legacy sentence-read counters as proof of comprehension.
+
+Implementation references: `public/zebra/learning.js` owns grapheme, eligibility, queue, answer-state, and audio-key behavior; `public/zebra/words.js` owns the current authored vocabulary and scene data; `scripts/gen-zebra-audio.mjs` owns audio generation and its content-hash manifest. The app's level numbers describe its own material only and carry no official Zebra or school-curriculum endorsement.
