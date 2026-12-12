@@ -1,131 +1,111 @@
 #!/usr/bin/env node
-/* Generates public/zebra/audio/*.mp3 from words.js.
- *
- * Engines:
- *   --engine=edge-tts (default)  Microsoft Edge neural voice de-DE-KatjaNeural
- *   --engine=piper               Local Piper voice de_DE-thorsten-medium
- *                                 (requires tools/piper).
- *
- * Options:
- *   --voice=<name>               edge-tts voice (default de-DE-KatjaNeural)
- *   --force                      regenerate even if the mp3 already exists
- *   --dry                        print what would be generated
- *
- * Filename rule mirrors speakKey() in zebra.js — keep in sync.
- * Usage: node scripts/gen-zebra-audio.mjs [--engine=edge-tts] [--force]
- */
-import { execFile } from "node:child_process";
-import { statSync } from "node:fs";
-import { mkdirSync, existsSync } from "node:fs";
-import { readFileSync } from "node:fs";
+/* Generate contextual Zebra audio with Edge TTS (default) or local Piper. */
+import { execFile, execFileSync } from "node:child_process";
+import { promisify } from "node:util";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync, unlinkSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
+const execFileAsync = promisify(execFile);
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const args = Object.fromEntries(
-  process.argv.slice(2).filter((a) => a.startsWith("--")).map((a) => {
-    const [k, v] = a.slice(2).split("=");
-    return [k, v ?? true];
-  })
-);
-const ENGINE = args.engine || "edge-tts";
-const VOICE = args.voice || "de-DE-KatjaNeural";
-const FORCE = !!args.force;
-const DRY = !!args.dry;
-
-// Load data (words.js assigns to `window`)
+const args = Object.fromEntries(process.argv.slice(2).filter((arg) => arg.startsWith("--")).map((arg) => {
+  const [key, value] = arg.slice(2).split("=");
+  return [key, value ?? true];
+}));
+const engine = args.engine || "edge-tts";
+const voice = args.voice || "de-DE-KatjaNeural";
+const force = Boolean(args.force);
+const dry = Boolean(args.dry);
+if (!new Set(["edge-tts", "piper"]).has(engine)) throw new Error(`Unknown audio engine: ${engine}`);
 const sandbox = { window: {} };
 vm.createContext(sandbox);
+vm.runInContext(readFileSync(join(root, "public/zebra/learning.js"), "utf8"), sandbox);
 vm.runInContext(readFileSync(join(root, "public/zebra/words.js"), "utf8"), sandbox);
-const D = sandbox.window.ZEBRA_DATA;
+const data = sandbox.window.ZEBRA_DATA;
+const canonicalAudioKey = sandbox.window.ZEBRA_LEARNING?.audioKey;
+if (!data || !canonicalAudioKey) throw new Error("Zebra data or learning audio key is unavailable");
+const jobs = new Map();
+function add(text, prefix, slow = false) {
+  if (!text) return;
+  const key = canonicalAudioKey(text, prefix);
+  if (!jobs.has(key)) jobs.set(key, { key, text, slow });
+}
+for (const word of data.words || []) {
+  add(word.w, "w_");
+  for (const syllable of word.s || []) add(syllable, "s_", true);
+}
+for (const letter of data.letters || []) {
+  if (letter.name && letter.id) {
+    const key = canonicalAudioKey(letter.id, "letter_");
+    if (!jobs.has(key)) jobs.set(key, { key, text: letter.name, slow: false });
+  }
+  add(letter.word, "w_");
+  for (const alternative of letter.alternatives || []) add(alternative.word, "w_");
+}
+for (const sentence of data.sentences || []) add(sentence.t, "sent_");
 
-// Keep this in sync with speakKey() in public/zebra/zebra.js
-function speakKey(s) {
-  return s
-    .toLowerCase()
-    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
+const output = join(root, "public/zebra/audio");
+const manifestPath = join(output, ".manifest.json");
+let manifest = {};
+if (existsSync(manifestPath)) {
+  try { manifest = JSON.parse(readFileSync(manifestPath, "utf8")); } catch { manifest = {}; }
+}
+const jobsList = [...jobs.values()];
+const concurrency = Math.max(1, Math.min(32, Number(args.jobs) || 8));
+const desired = new Map(jobsList.map((job) => [job.key, createHash("sha256").update(JSON.stringify({ text: job.text, voice: engine === "edge-tts" ? voice : "de_DE-thorsten-medium", engine, rate: engine === "edge-tts" ? (job.slow ? "-10%" : "+0%") : (job.slow ? "1.25" : "1.15") })).digest("hex")]));
+let made = 0;
+let skipped = 0;
+let failed = 0;
+if (!dry) mkdirSync(output, { recursive: true });
+
+async function generate(job, destination) {
+  if (engine === "edge-tts") {
+    await execFileAsync("python", ["-m", "edge_tts", "--voice", voice, `--rate=${job.slow ? "-10%" : "+0%"}`, "--text", job.text, "--write-media", destination]);
+    return;
+  }
+  const wav = destination.replace(/\.mp3$/, ".wav");
+  try {
+    execFileSync(join(root, "tools/piper/piper/piper.exe"), ["--model", join(root, "tools/piper/de_DE-thorsten-medium.onnx"), "--length_scale", job.slow ? "1.25" : "1.15", "-f", wav], { input: `${job.text}\n`, stdio: ["pipe", "ignore", "inherit"], cwd: join(root, "tools/piper/piper") });
+    execFileSync("ffmpeg", ["-y", "-i", wav, "-codec:a", "libmp3lame", "-b:a", "48k", "-ac", "1", destination], { stdio: ["ignore", "ignore", "inherit"] });
+  } finally {
+    if (existsSync(wav)) unlinkSync(wav);
+  }
 }
 
-const OUT = join(root, "public/zebra/audio");
-mkdirSync(OUT, { recursive: true });
-
-// rate = piper length_scale (words) / edge-tts percent
-const jobs = [];
-const seen = new Set();
-function add(text, speak, prefix, slow = 0) {
-  const key = prefix + speakKey(text);
-  if (seen.has(key)) return;
-  seen.add(key);
-  jobs.push({ key, speak: speak || text, slow });
+async function run(job) {
+  const target = join(output, `${job.key}.mp3`);
+  const digest = desired.get(job.key);
+  if (existsSync(target) && !force && manifest[job.key] === digest) { skipped++; return; }
+  if (dry) { console.log("would:", job.key, "→", job.text); return; }
+  const temporary = join(output, `.${job.key}.${process.pid}.${Math.random().toString(36).slice(2)}.tmp.mp3`);
+  try {
+    await generate(job, temporary);
+    renameSync(temporary, target);
+    manifest[job.key] = digest;
+    made++;
+  } catch (error) {
+    failed++;
+    console.error("FAILED", job.key, String(error).slice(0, 240));
+  } finally {
+    if (existsSync(temporary)) unlinkSync(temporary);
+  }
 }
 
-for (const w of D.words) {
-  add(w.w, null, "w_");
-  for (const s of w.s) add(s, null, "s_", 1); // syllables slower
+let cursor = 0;
+await Promise.all(Array.from({ length: Math.min(concurrency, jobsList.length) }, async () => {
+  while (cursor < jobsList.length) await run(jobsList[cursor++]);
+}));
+if (!dry && failed === 0) {
+  const active = new Set(jobs.keys());
+  for (const name of readdirSync(output)) {
+    if (/^(?:w_|s_|sent_|letter_).+\.mp3$/.test(name) && !active.has(name.slice(0, -4))) unlinkSync(join(output, name));
+  }
+  manifest = Object.fromEntries(desired);
+  const temporaryManifest = `${manifestPath}.${process.pid}.tmp`;
+  writeFileSync(temporaryManifest, `${JSON.stringify(manifest, null, 2)}\n`);
+  renameSync(temporaryManifest, manifestPath);
 }
-for (const l of D.letters) {
-  add(l.letter, l.sound, "letter_"); // speak the letter name
-  add(l.word, null, "w_");
-}
-for (const s of D.sentences) add(s.t, null, "sent_", 0);
-
-const PIPER = join(root, "tools/piper/piper/piper.exe");
-const MODEL = join(root, "tools/piper/de_DE-thorsten-medium.onnx");
-const FFMPEG = "ffmpeg";
-
-function genPiper(j, wav, mp3) {
-  execFileSync(PIPER, ["--model", MODEL, "--length_scale", j.slow ? "1.25" : "1.15", "-f", wav], {
-    input: j.speak + "\n",
-    stdio: ["pipe", "ignore", "inherit"],
-    cwd: join(root, "tools/piper/piper"),
-  });
-  execFileSync(FFMPEG, ["-y", "-i", wav, "-codec:a", "libmp3lame", "-b:a", "48k", "-ac", "1", mp3], { stdio: ["ignore", "ignore", "inherit"] });
-}
-
-function genEdge(j, _wav, mp3) {
-  return new Promise((resolve, reject) => {
-    execFile("python", ["-m", "edge_tts", "--voice", VOICE, "--rate=" + (j.slow ? "-10%" : "+0%"), "--text", j.speak, "--write-media", mp3],
-      (err) => err ? reject(err) : resolve());
-  });
-}
-
-// Parallel worker pool for edge-tts; piper stays sequential (local, fast).
-const gen = ENGINE === "piper" ? genPiper : genEdge;
-const CONCURRENCY = Number(args.jobs) || 8;
-const STALE = !!args.stale; // regenerate only files older than words.js
-const wordsMtime = statSync(join(root, "public/zebra/words.js")).mtimeMs;
-let made = 0, skipped = 0, failed = 0;
-
-function run(j) {
-  const wav = join(OUT, j.key + ".wav");
-  const mp3 = join(OUT, j.key + ".mp3");
-  const upToDate = existsSync(mp3) && !FORCE && !(STALE && statSync(mp3).mtimeMs < wordsMtime);
-  if (upToDate) { skipped++; return Promise.resolve(); }
-  if (DRY) { console.log("would:", j.key, "→", j.speak); return Promise.resolve(); }
-  return new Promise((resolve) => {
-    try {
-      gen(j, wav, mp3);
-      made++;
-    } catch (e) {
-      failed++;
-      console.error("FAILED", j.key, String(e).slice(0, 160));
-    }
-    resolve();
-  });
-}
-
-if (ENGINE === "piper") {
-  for (const j of jobs) await run(j);
-} else {
-  let cursor = 0;
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, async () => {
-    while (cursor < jobs.length) {
-      const j = jobs[cursor++];
-      await run(j);
-    }
-  }));
-}
-console.log(`done: ${made} made, ${skipped} existed, ${failed} failed, ${jobs.length} total (engine=${ENGINE}, voice=${VOICE})`);
+console.log(`done: ${made} made, ${skipped} unchanged, ${failed} failed, ${jobsList.length} total (engine=${engine}, voice=${voice})`);
+if (failed) process.exitCode = 1;
