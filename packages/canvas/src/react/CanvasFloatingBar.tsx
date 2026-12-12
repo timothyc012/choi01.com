@@ -621,7 +621,7 @@ export function CanvasFloatingBar({
       role="toolbar"
       aria-label="선택 개체 도구"
       className={`absolute z-40 pointer-events-auto flex items-center gap-1 px-1 rounded-xl border shadow-xl backdrop-blur-sm ${isDarkMode ? 'bg-slate-900/95 border-slate-700 text-slate-200' : 'bg-white/95 border-slate-200 text-slate-700'}`}
-      style={{ left: position.left, top: position.top }}
+      style={{ left: `max(${position.left}px, var(--canvas-selection-inset, 8px))`, top: position.top }}
       onPointerDown={event => {
         event.stopPropagation();
         const target = event.target instanceof Element ? event.target : null;

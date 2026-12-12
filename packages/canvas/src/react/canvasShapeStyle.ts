@@ -241,6 +241,25 @@ function roundMid(a: number, b: number): number {
   return Math.round(((a + b) / 2) * 1000) / 1000;
 }
 
+// Hold-to-shape stores dense, straight edges for hit testing. Recover the
+// vertices for painting so freehand smoothing cannot round only the inner
+// joins. This also handles saved shapes and rotated polygons.
+function closedPolygonPath(points: [number, number][]): string | null {
+  const end = points.length - 1;
+  if (end < 7 || points[0][0] !== points[end][0] || points[0][1] !== points[end][1]) return null;
+  const corners = [];
+  for (let i = 0; i < end; i++) {
+    const [ax, ay] = points[i === 0 ? end - 1 : i - 1];
+    const [x, y] = points[i];
+    const [bx, by] = points[i + 1];
+    const cross = (x - ax) * (by - y) - (y - ay) * (bx - x);
+    if (Math.abs(cross) < 1e-6) continue;
+    corners.push(x + ' ' + y);
+    if (corners.length > 6) return null;
+  }
+  return corners.length >= 3 ? 'M ' + corners.join(' L ') + ' Z' : null;
+}
+
 interface StrokeRendering {
   d: string;
   filled: boolean;
@@ -262,6 +281,8 @@ export function strokeRendering(s: CanvasShape, zoom = 1): StrokeRendering {
   if (s.inkStyle === undefined && points.length === 1) {
     return { d: strokePath(points), filled: false, width: width / zoom, opacity };
   }
+  const polygon = closedPolygonPath(points);
+  if (polygon) return { d: polygon, filled: false, width: mode === 'highlighter' ? width * 2.5 : width, opacity };
   const isRaw = s.inkStyle === 'raw';
   const isDot = points.length > 0 && (points.length === 1 || (isRaw && points.every(([x, y]) => x === points[0][0] && y === points[0][1])));
   if (!isDot && hasUsablePressures(s)) {

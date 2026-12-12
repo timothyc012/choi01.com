@@ -23,6 +23,7 @@ interface CanvasObjectLayerProps {
     hoveredShapeId?: string | null;
     /** Connect dots are select-tool chrome; hidden while a gesture is active. */
     dotsEnabled?: boolean;
+    selectingArea?: boolean;
     isDarkMode: boolean;
     renderEditor: (extra: string, style?: React.CSSProperties) => React.ReactNode;
     renderShapeBody: (shape: CanvasShape) => React.ReactNode;
@@ -36,6 +37,6 @@ interface CanvasObjectLayerProps {
     onConnectHandleDown: (event: React.PointerEvent, shape: CanvasShape) => void;
 }
 /** DOM layer for editable shapes and remote cursors; vectors stay in SVG. */
-export declare function CanvasObjectLayer({ visiblePaintOrder, selected, editingId, camera, shapeById, allShapes, peerCursors, hoveredShapeId, dotsEnabled, isDarkMode, renderEditor, renderShapeBody, setEditingId, onBendHandleDown, onOrthogonalSegmentHandleDown, onResizeHandleDown, onRotateHandleDown, onSelectionRotateHandleDown, onConnectHandleDown, onArrowEndpointDown, }: CanvasObjectLayerProps): React.JSX.Element;
+export declare function CanvasObjectLayer({ visiblePaintOrder, selected, editingId, camera, shapeById, allShapes, peerCursors, hoveredShapeId, dotsEnabled, selectingArea, isDarkMode, renderEditor, renderShapeBody, setEditingId, onBendHandleDown, onOrthogonalSegmentHandleDown, onResizeHandleDown, onRotateHandleDown, onSelectionRotateHandleDown, onConnectHandleDown, onArrowEndpointDown, }: CanvasObjectLayerProps): React.JSX.Element;
 export {};
 //# sourceMappingURL=CanvasObjectLayer.d.ts.map

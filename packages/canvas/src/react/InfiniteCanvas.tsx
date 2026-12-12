@@ -1210,6 +1210,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         allShapes={shapesRef.current}
         peerCursors={peerCursors}
         hoveredShapeId={hoveredShapeId}
+        selectingArea={Boolean(marquee || lasso)}
         dotsEnabled={tool === 'select' && interaction.kind === 'none'}
         isDarkMode={isDarkMode}
         renderEditor={renderEditor}
@@ -1230,7 +1231,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
         text inputs (HEX colour, card TYPE, custom font). Keep these inactive
         while drawing instead of exposing nearby native handwriting targets.
       */}
-      {!presenting && inspectorShape && (inspectorOpen || Boolean(editingId)) && tool !== 'draw' && tool !== 'highlighter' && tool !== 'eraser' && (
+      {!presenting && inspectorShape && (inspectorOpen || Boolean(editingId)) && (tool === 'select' || tool === 'lasso') && (
         <CanvasInspector
           shape={inspectorShape}
           selection={inspectorSelection}
@@ -1253,7 +1254,7 @@ export const InfiniteCanvas = forwardRef<InfiniteCanvasHandle, InfiniteCanvasPro
       )}
 
       {!presenting && inspectorShape && !inspectorOpen && !editingId && interaction.kind === 'none'
-        && tool !== 'draw' && tool !== 'highlighter' && tool !== 'eraser' && (
+        && (tool === 'select' || tool === 'lasso') && (
         <CanvasFloatingBar
           selection={inspectorSelection}
           selectionActions={selectionActions}

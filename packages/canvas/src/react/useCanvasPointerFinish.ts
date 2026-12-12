@@ -167,22 +167,41 @@ export function useCanvasPointerFinish({
       }
 
       if (interaction.kind === 'creating') {
-        setShapes(prev => prev.map(s => {
-          if (s.id !== interaction.id) return s;
-          // A click without a drag would leave a zero-size shape behind.
-          const sized = Math.abs(s.w) < 4 && Math.abs(s.h) < 4
-            ? {
-              ...s,
-              w: s.type === 'arrow' ? 200 : s.type === 'frame' ? 480 : 180,
-              h: s.type === 'arrow' ? 0 : s.type === 'frame' ? 320 : 120,
+        setShapes(prev => {
+          const next = prev.map(s => {
+            if (s.id !== interaction.id) return s;
+            // A click without a drag would leave a zero-size shape behind.
+            const sized = Math.abs(s.w) < 4 && Math.abs(s.h) < 4
+              ? {
+                ...s,
+                w: s.type === 'arrow' ? 200 : s.type === 'frame' ? 480 : 180,
+                h: s.type === 'arrow' ? 0 : s.type === 'frame' ? 320 : 120,
+              }
+              : s;
+            // A drag that ran up-left leaves negative extents, which every box
+            // shape would then render inside-out.
+            if (sized.type === 'arrow') return sized;
+            const b = rawBounds(sized);
+            return { ...sized, x: b.minX, y: b.minY, w: b.maxX - b.minX, h: b.maxY - b.minY };
+          });
+          // Only a newly dragged rectangle can become a handwriting backdrop.
+          // Keep loaded documents, click-to-place boxes and note children intact.
+          const index = next.findIndex(s => s.id === interaction.id);
+          const box = next[index];
+          if (box?.type === 'rect' && (Math.abs(prev[index].w) >= 4 || Math.abs(prev[index].h) >= 4)) {
+            const behind = next.findIndex(s => {
+              if (s.type !== 'draw' || s.parentId) return false;
+              const ink = rawBounds(s);
+              return ink.minX >= box.x && ink.maxX <= box.x + box.w
+                && ink.minY >= box.y && ink.maxY <= box.y + box.h;
+            });
+            if (behind >= 0 && behind < index) {
+              next.splice(index, 1);
+              next.splice(behind, 0, box);
             }
-            : s;
-          // A drag that ran up-left leaves negative extents, which every box
-          // shape would then render inside-out.
-          if (sized.type === 'arrow') return sized;
-          const b = rawBounds(sized);
-          return { ...sized, x: b.minX, y: b.minY, w: b.maxX - b.minX, h: b.maxY - b.minY };
-        }));
+          }
+          return next;
+        });
         endHistory();
         selectNow(new Set([interaction.id]));
         onToolChange('select');
