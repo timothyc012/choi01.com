@@ -7,6 +7,17 @@ description: Update Choi01 모해먹지 from a weekly supermarket CSV, verify po
 
 Work in the user's `choi01.com` checkout. Find it via the current workspace or saved projects; do not assume a machine-specific path. The canonical page lives in `public/mohemeokji/index.html`. Discover current status and relevant instructions before editing. Preserve unrelated Canvas/Cloudflare work.
 
+## 도르트문트 주간 식단
+
+매주 기존 예약에서 다음 주 월요일~일요일의 44369 Dortmund 식단을 준비한다. 수집은 [Aside 지침](references/aside-prompt.md)을 읽고 설치된 `aside exec --host local`에 구분선 아래 본문과 목표 날짜를 전달한다. 실행 번호를 남기고 완료 후 실제 파일을 검사한다. 예약을 추가하지 않는다. 저장소의 `docs/skills/mohemeokji-weekly`가 원본이며 설치본과 두 지침의 내용을 대조한다.
+
+1. 공식 전단에서 주재료를 먼저 찾는다. 고기 부위·가공 상태·지점·날짜·가격 단위와 앱 조건을 대조한다. 여러 지점에 공통 가격을 표시하려면 지점별로 같은 근거가 있어야 한다. 지점별 수집 원본을 보존하고 생성기가 같은 우편번호의 두 지점을 거부하면 충돌을 보고한다.
+2. 할인 주재료마다 한식과 양식 등 서로 다른 조리법을 제안한다. 일반 재료와 양념도 사용하고 별도 준비 목록에 넣는다. 2인분 분량, 예상 시간, 조리법과 독일어 전단 상품을 연결한다. 직접 구성한 메뉴는 별도 주간 페이지에 두고 원문·후기 검증을 통과한 레시피만 recipe-full 게시 절차에 넣는다.
+3. `public/mohemeokji/menu-YYYY-MM-DD.html`의 날짜는 월요일이다. 직전 페이지의 구조만 재사용하고 이번 주 전단에서 메뉴와 가격을 다시 검증한다. 전단 확인일, 실제 행사 기간, 식단 기간을 구분한다. 단기 행사는 구매 가능일을 표기하고 일요일은 토요일까지 구매한 재료를 쓴다. 첫 화면과 식단표 저장 키에 쓰는 주차를 함께 바꾼다. 이전 주에 저장한 식단은 해당 주 페이지에서 다시 열 수 있게 한다.
+4. 월~일 아침·점심·저녁 21칸마다 한식과 양식을 각각 최소 1개씩 제공하고, 근거가 충분하면 각각 3개 이상 준비한다. 실제 선택은 한 칸에 한 메뉴다. 주재료를 선택했을 때 해당 메뉴 전체가 나오고 부재료만 일치한 메뉴는 빠지는지 검사한다. 드래그와 모바일 담기, 이동·맞교환·비우기, 새로고침, 다음 주 저장 분리, 판매 기간 밖 구매 안내를 검사한다. 선택지가 부족한 칸은 보고한다.
+5. 영양·다이어트는 [계산 지침](references/calculation-and-disposal.md)과 저장소의 `scripts/data/nutrition-policy.json`에 따라 평가한다. 1인분 열량·단백질·식이섬유·나트륨의 근거와 추정 범위를 확인하고 할인·다양성, 가성비, 영양, 다이어트 각각의 유효 메뉴 수와 누락 사유를 남긴다. 근거가 부족하면 수치 비교를 보류한다. 재료 구성이나 조리법 필터는 별도로 표시하고 체중 감량 효과나 영양 충족을 단정하지 않는다.
+6. 수집 결과, 검증한 지점과 누락 지점, 21칸 검사 결과, 영양 근거, DB 및 브라우저 오류, 공개 중인 주차를 각각 보고한다. DB 연결이 실패해도 직접 작성한 식단의 비공개 미리보기와 검사를 진행한다. 주간 페이지 변경도 게시 전 검토 대상이다. 공개 전 웹 파일 해시와 아래 게시 승인 범위를 확인한다.
+
 ## Inputs and collection
 
 Ask for an input CSV only when no file is available. Read [the Aside prompt](references/aside-prompt.md) when setting up or reviewing collection. Sunday collection targets the **following Monday–Sunday**, using Europe/Berlin for both week boundaries and timestamps. Never infer 09:00 versus 21:00 from “9시”; retain the existing scheduler or ask before changing it. Do not create duplicate automations. A user describing Aside's schedule is not asking this skill to create another scheduler.
