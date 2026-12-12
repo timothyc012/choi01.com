@@ -95,7 +95,10 @@ export function CanvasMinimap({ shapes, camera, isDarkMode, viewSize, onCenter }
         {shapes.map(shape => {
           const b = rectOf(shape);
           const mini = layout.toMinimap(b);
-          const fill = shape.color ? CANVAS_COLORS[shape.color].bg : CANVAS_UI_COLORS.marqueeFill;
+          const palette = shape.color ? CANVAS_COLORS[shape.color] : undefined;
+          const fill = shape.type === 'draw'
+            ? shape.strokeColor ?? palette?.border ?? CANVAS_UI_COLORS.ink
+            : palette?.bg ?? CANVAS_UI_COLORS.marqueeFill;
           return (
             <rect
               key={shape.id}
