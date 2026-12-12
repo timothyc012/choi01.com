@@ -3,6 +3,7 @@ import type { CanvasColorKey, CanvasStrokeWidth } from '../core/index.js';
 import type { CanvasShape, CanvasTool } from './InfiniteCanvas';
 import type { SnapResult } from './canvasGeometry';
 import type { Camera, Interaction, PointerPosition } from './canvasPointerTypes';
+import { type RemoteApplyResult } from './canvasRemoteChanges';
 interface EditorStateOptions {
     boardIdentity: string;
     tool: CanvasTool;
@@ -77,6 +78,8 @@ export interface CanvasEditorState {
     beginHistory: () => void;
     endHistory: () => void;
     cancelHistory: () => void;
+    /** Apply another device's edits without an undo step or `onDirty` (see `InfiniteCanvasHandle.applyRemoteChanges`). */
+    applyRemoteChanges: (changes: unknown) => RemoteApplyResult;
     toPage: (clientX: number, clientY: number) => {
         x: number;
         y: number;

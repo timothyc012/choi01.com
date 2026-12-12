@@ -9,6 +9,7 @@ import { buildCanvasSvg, buildSelectionCanvasSvg, exportCanvasPng } from './canv
 import { autoLayoutCanvas } from './canvasAutoLayout';
 import { loadCanvasSnapshot } from './canvasSnapshot';
 import type { CanvasSelectionActions } from './useCanvasSelectionActions';
+import type { RemoteApplyResult } from './canvasRemoteChanges';
 
 type Camera = CanvasSnapshot['camera'];
 
@@ -63,6 +64,8 @@ interface UseCanvasImperativeHandleOptions {
   startPresentation: (frameId?: string) => void;
   stopPresentation: () => void;
   isPresenting: () => boolean;
+  /** Remote edits, owned by the editor state that holds the history. */
+  applyRemoteChanges: (changes: unknown) => RemoteApplyResult;
 }
 
 export function useCanvasImperativeHandle({
@@ -103,6 +106,7 @@ export function useCanvasImperativeHandle({
   startPresentation,
   stopPresentation,
   isPresenting,
+  applyRemoteChanges,
 }: UseCanvasImperativeHandleOptions): void {
   // --- Imperative API used by the toolbar -----------------------------------
   const addAtCentre = useCallback((shape: Omit<CanvasShape, 'id' | 'x' | 'y'> & { x?: number; y?: number }) => {
@@ -305,6 +309,7 @@ export function useCanvasImperativeHandle({
     exportPng: () => exportCanvasPng(buildSvg),
     exportSvgForSelection: buildSelectionSvg,
     exportPngForSelection: () => exportCanvasPng(buildSelectionSvg),
+    applyRemoteChanges,
     getSnapshot: () => ({ version: 'canvas-v1', shapes: shapesRef.current, camera: cameraRef.current }),
     isInteracting: () => (interactionRef?.current.kind ?? 'none') !== 'none'
       || Boolean(activeDrawRef?.current)
@@ -322,6 +327,6 @@ export function useCanvasImperativeHandle({
     addAtCentre, addMindMapChild, addMindMapSibling, buildSvg, buildSelectionSvg, commit, createId, isDarkMode, maxZoom, minZoom, onDirty,
     onToolChange, selectionActions, selectNow, setCamera, setEditingId, setLocalShapes,
     setSelectedStrokeWidth, setShapes, setAnnouncement, viewportCentre, controlled,
-    startPresentation, stopPresentation, isPresenting,
+    startPresentation, stopPresentation, isPresenting, applyRemoteChanges,
   ]);
 }
