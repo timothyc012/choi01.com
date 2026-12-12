@@ -30,6 +30,12 @@ function fakeD1(firstResult) {
   };
 }
 
+/** A deployed binding that must not be reached by requests refused earlier. */
+const unreachableRoom = {
+  idFromName() { throw new Error('room must not be reached'); },
+  get() { throw new Error('room must not be reached'); },
+};
+
 test('ownsBoard is true only for the matching owner', async () => {
   assert.equal(await ownsBoard(fakeD1({ id: 'board-1' }), 'owner@example.com', 'board-1'), true);
   assert.equal(await ownsBoard(fakeD1(null), 'owner@example.com', 'board-1'), false);
@@ -38,7 +44,7 @@ test('ownsBoard is true only for the matching owner', async () => {
 test('realtime requires a websocket upgrade', async () => {
   const response = await onRequestGet({
     request: new Request('https://choi01.com/api/realtime/board-1'),
-    env: { DB: fakeD1({ id: 'board-1' }) },
+    env: { DB: fakeD1({ id: 'board-1' }), BOARD_ROOM: unreachableRoom },
     params: { id: 'board-1' },
   });
   assert.equal(response.status, 426);
@@ -47,7 +53,7 @@ test('realtime requires a websocket upgrade', async () => {
 test('realtime rejects unauthenticated requests with 401', async () => {
   const response = await onRequestGet({
     request: new Request('https://choi01.com/api/realtime/board-1', { headers: { Upgrade: 'websocket' } }),
-    env: { DB: fakeD1({ id: 'board-1' }) },
+    env: { DB: fakeD1({ id: 'board-1' }), BOARD_ROOM: unreachableRoom },
     params: { id: 'board-1' },
   });
   assert.equal(response.status, 401);
@@ -66,7 +72,7 @@ test('realtime returns 503 when the relay Worker binding is not deployed', async
 test('realtime refuses a handshake from another origin (cross-site WebSocket hijacking)', async () => {
   const response = await onRequestGet({
     request: new Request('https://choi01.com/api/realtime/board-1', { headers: { Upgrade: 'websocket', Origin: 'https://evil.example' } }),
-    env: { DB: fakeD1({ id: 'board-1' }), DEV_USER_EMAIL: 'owner@example.com' },
+    env: { DB: fakeD1({ id: 'board-1' }), DEV_USER_EMAIL: 'owner@example.com', BOARD_ROOM: unreachableRoom },
     params: { id: 'board-1' },
   });
   assert.equal(response.status, 403);
@@ -99,4 +105,11 @@ test('realtime forwards to an owner-scoped room without cookies, with an expiry'
   assert.equal(seen.cookie, null, 'the cookie does not reach the room');
   assert.equal(seen.upgrade, 'websocket');
   assert.ok(seen.expires > Date.now(), 'the room learns when this connection expires');
+});
+test('a plain GET probe reads 503 before deploy and 426 after, without logging in', async () => {
+  const probe = new Request('https://choi01.com/api/realtime/board-1');
+  const before = await onRequestGet({ request: probe, env: { DB: fakeD1(null) }, params: { id: 'board-1' } });
+  assert.equal(before.status, 503);
+  const after = await onRequestGet({ request: probe, env: { DB: fakeD1(null), BOARD_ROOM: unreachableRoom }, params: { id: 'board-1' } });
+  assert.equal(after.status, 426);
 });

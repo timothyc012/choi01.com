@@ -11,6 +11,17 @@ import {
 } from './canvasText';
 import { shapeHtml } from './canvasShapeStyle';
 import type { Camera, Interaction, PointerPosition } from './canvasPointerTypes';
+import {
+  applyCanvasChanges,
+  isEmptyCanvasChanges,
+  rebaseHistory,
+  withDependentRemoves,
+  type CanvasShapeChanges,
+  type RemoteApplyResult,
+} from './canvasRemoteChanges';
+
+/** Most upserts and most removes taken from one remote change set (the choi01.com relay drops larger frames). */
+const MAX_REMOTE_CHANGES = 2000;
 
 interface EditorStateOptions {
   boardIdentity: string;
@@ -81,6 +92,8 @@ export interface CanvasEditorState {
   beginHistory: () => void;
   endHistory: () => void;
   cancelHistory: () => void;
+  /** Apply another device's edits without an undo step or `onDirty` (see `InfiniteCanvasHandle.applyRemoteChanges`). */
+  applyRemoteChanges: (changes: unknown) => RemoteApplyResult;
   toPage: (clientX: number, clientY: number) => { x: number; y: number };
   viewportCentre: () => { x: number; y: number };
   expandToGroups: (ids: Set<string>) => Set<string>;
@@ -376,6 +389,78 @@ export function useCanvasEditorState({
     setShapes(base);
   }, [setShapes]);
 
+  /**
+   * Apply another device's edits. They are not this user's actions, so they
+   * make no undo step and do not call `onDirty` (the host must not echo or
+   * re-save them). Instead the same changes are applied to every undo/redo
+   * entry and to an in-progress gesture's base, so undoing a local edit never
+   * brings back a remote deletion or removes a remote addition.
+   *
+   * The shape whose text is being edited keeps the local editor: its upsert or
+   * removal is skipped and reported. A stroke in flight is unaffected, since
+   * live ink is not in `shapes` until it lands.
+   */
+  const applyRemoteChanges = useCallback((input: unknown): RemoteApplyResult => {
+    const skipped: string[] = [];
+    const rejected: string[] = [];
+    const result = (applied: number) => ({ applied, skipped, rejected });
+    if (!input || typeof input !== 'object') return result(0);
+    const raw = input as { upserts?: unknown; removes?: unknown };
+    const rawUpserts = Array.isArray(raw.upserts) ? raw.upserts.slice(0, MAX_REMOTE_CHANGES) : [];
+    const rawRemoves = Array.isArray(raw.removes) ? raw.removes.slice(0, MAX_REMOTE_CHANGES) : [];
+    const editing = editingIdRef.current;
+    const current = shapesRef.current;
+    const byId = new Map(current.map(shape => [shape.id, shape] as const));
+    const upserts = new Map<string, CanvasShape>();
+    for (const candidate of rawUpserts) {
+      const shape = sanitizeShapeForCanvas(candidate as CanvasShape);
+      if (!shape) {
+        const id = candidate && typeof candidate === 'object' ? (candidate as { id?: unknown }).id : undefined;
+        if (typeof id === 'string') rejected.push(id);
+        continue;
+      }
+      if (shape.id === editing) { skipped.push(shape.id); continue; }
+      // An upsert equal to what is already here (an echo) changes nothing and
+      // must not cost a render plus a history rebase.
+      const existing = byId.get(shape.id);
+      if (existing && JSON.stringify(existing) === JSON.stringify(shape)) continue;
+      upserts.set(shape.id, shape);
+    }
+    const requested = new Set<string>();
+    for (const id of rawRemoves) {
+      if (typeof id !== 'string') continue;
+      if (id === editing) { skipped.push(id); continue; }
+      requested.add(id);
+    }
+    const removes = withDependentRemoves(current, [...requested]).filter(id => id !== editing);
+    const removing = new Set(removes);
+    for (const id of removing) upserts.delete(id);
+    const changes: CanvasShapeChanges = { upserts: [...upserts.values()], removes };
+    if (isEmptyCanvasChanges(changes)) return result(0);
+    const applied = upserts.size + removes.filter(id => byId.has(id)).length;
+    if (applied === 0) return result(0);
+
+    // Readers before the next render see the change at once; the functional
+    // update then lands on top of any local update still queued, so a stroke
+    // committed in the same frame is never overwritten. History is rebased in
+    // the same update, after any queued commit has pushed its entry.
+    shapesRef.current = applyCanvasChanges(current, changes);
+    setShapes(prev => {
+      const next = applyCanvasChanges(prev, changes);
+      past.current = rebaseHistory(past.current, changes, next, 'undo');
+      future.current = rebaseHistory(future.current, changes, next, 'redo');
+      if (historyBase.current) historyBase.current = applyCanvasChanges(historyBase.current, changes);
+      return next;
+    });
+
+    if (removing.size > 0) {
+      const selection = selectedRef.current;
+      const kept = new Set([...selection].filter(id => !removing.has(id)));
+      if (kept.size !== selection.size) selectNow(kept);
+    }
+    return result(applied);
+  }, [selectNow, setShapes]);
+
   const toPage = useCallback((clientX: number, clientY: number) => {
     const rect = containerRef.current?.getBoundingClientRect();
     const cam = cameraRef.current;
@@ -404,7 +489,7 @@ export function useCanvasEditorState({
     eraserPos, setEraserPos, isPenMode, setIsPenMode, penModeRef,
     activeColor, setActiveColor, activeColorRef, drawColor, setDrawColor, drawColorRef, drawCustomColor, setDrawCustomColor, drawCustomColorRef,
     drawStrokeWidth, setDrawStrokeWidth, installedFontFamilies,
-    pointers, past, future, selectNow, commit, deleteSelection, beginHistory, endHistory, cancelHistory,
+    pointers, past, future, selectNow, commit, deleteSelection, beginHistory, endHistory, cancelHistory, applyRemoteChanges,
     toPage, viewportCentre, expandToGroups, toolRef, shapesRef,
     liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch,
   };

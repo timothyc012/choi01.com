@@ -2,6 +2,7 @@ import type { Dispatch, ForwardedRef, RefObject, SetStateAction } from 'react';
 import type { CanvasColorKey, CanvasStrokeWidth, CanvasTool } from '../core/index.js';
 import type { CanvasShape, CanvasSnapshot, InfiniteCanvasHandle } from './InfiniteCanvas';
 import type { CanvasSelectionActions } from './useCanvasSelectionActions';
+import type { RemoteApplyResult } from './canvasRemoteChanges';
 type Camera = CanvasSnapshot['camera'];
 type ShapeUpdater = CanvasShape[] | ((prev: CanvasShape[]) => CanvasShape[]);
 /** Additional export methods exposed once the host provides its selection ref. */
@@ -56,7 +57,9 @@ interface UseCanvasImperativeHandleOptions {
     startPresentation: (frameId?: string) => void;
     stopPresentation: () => void;
     isPresenting: () => boolean;
+    /** Remote edits, owned by the editor state that holds the history. */
+    applyRemoteChanges: (changes: unknown) => RemoteApplyResult;
 }
-export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, createId, addMindMapChild, addMindMapSibling, interactionRef, activeDrawRef, pendingDrawsRef, startPresentation, stopPresentation, isPresenting, }: UseCanvasImperativeHandleOptions): void;
+export declare function useCanvasImperativeHandle({ ref, containerRef, shapesRef, selectedRef, cameraRef, toolRef, activeColorRef, drawColorRef, setDrawColor, setActiveColor, past, future, controlled, isDarkMode, minZoom, maxZoom, onToolChange, setSelectedStrokeWidth, onDirty, commit, selectNow, selectionActions, viewportCentre, setShapes, setLocalShapes, setCamera, setEditingId, setAnnouncement, createId, addMindMapChild, addMindMapSibling, interactionRef, activeDrawRef, pendingDrawsRef, startPresentation, stopPresentation, isPresenting, applyRemoteChanges, }: UseCanvasImperativeHandleOptions): void;
 export {};
 //# sourceMappingURL=useCanvasImperativeHandle.d.ts.map

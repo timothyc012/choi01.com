@@ -18,6 +18,7 @@ import { MermaidDiagram } from './diagram/MermaidDiagram';
 import { AuthControls } from './canvas/AuthControls';
 import { createCloudflareBoardClient } from './canvas/cloudflareBoardClient';
 import { useBoardPersistence, type BoardPersistence } from './canvas/useBoardPersistence';
+import { useBoardRealtime } from './canvas/useBoardRealtime';
 import { createIndexedDbDraftStore } from './canvas/boardDraft';
 import { DocumentSidePane } from './DocumentSidePane';
 import { CanvasTimer } from './CanvasTimer';
@@ -255,16 +256,36 @@ export const GuestCanvasPage: React.FC = () => {
   const boardClient = useMemo(() => (auth.configured ? createCloudflareBoardClient() : null), [auth.configured]);
   const confirmReplace = useCallback((message: string) => window.confirm(message), []);
   const draftStore = useMemo(() => (auth.configured ? createIndexedDbDraftStore() : null), [auth.configured]);
-  const persistence = useBoardPersistence({ client: boardClient, userId: auth.user?.id ?? null, canvasRef, confirmReplace, draftStore });
+  // After each save the other open devices learn the new revision (see boardRealtime.ts).
+  const announceSavedRef = useRef<(revision: number) => void>(() => {});
+  const onBoardSaved = useCallback((revision: number) => announceSavedRef.current(revision), []);
+  const resyncRef = useRef<() => void>(() => {});
+  const onBoardReconciled = useCallback(() => { resyncRef.current(); refreshFrames(); }, [refreshFrames]);
+  const persistence = useBoardPersistence({ client: boardClient, userId: auth.user?.id ?? null, canvasRef, confirmReplace, draftStore, onSaved: onBoardSaved, onReconciled: onBoardReconciled });
   const isPersisted = persistence.status !== 'off';
   const { markDirty: markBoardDirty } = persistence;
+  const realtime = useBoardRealtime({
+    boardId: persistence.boardId,
+    canvasRef,
+    onRevision: revision => { void persistence.reconcileWithServer(revision); },
+    // Remote edits skip onDirty, so refresh what is derived from the shapes here.
+    onRemoteApplied: () => refreshFrames(),
+  });
+  announceSavedRef.current = realtime.announceSaved;
+  resyncRef.current = realtime.resync;
+  const { notifyLocalChange } = realtime;
+  const reloadFromServer = useCallback(async () => {
+    await persistence.resolveConflict('reload');
+    realtime.resync();
+  }, [persistence, realtime]);
 
   const markDirty = useCallback(() => {
     setHasUnsavedChanges(true);
     markBoardDirty();
+    notifyLocalChange();
     // Frame count/names change through edits (draw, rename, delete, undo).
     refreshFrames();
-  }, [markBoardDirty, refreshFrames]);
+  }, [markBoardDirty, notifyLocalChange, refreshFrames]);
 
   // Pick up the initial frame list once the canvas handle mounts.
   useEffect(() => { refreshFrames(); }, [refreshFrames]);
@@ -484,6 +505,8 @@ export const GuestCanvasPage: React.FC = () => {
             onRecognizeHandwriting={recognizeInk}
             onSaveSelectionImage={saveSelectionImage}
             onPresentationChange={handlePresentationChange}
+            peerCursors={realtime.peerCursors}
+            onLocalCursor={realtime.onLocalCursor}
           />
         </div>
 
@@ -503,6 +526,11 @@ export const GuestCanvasPage: React.FC = () => {
           )}
           {saveStatus?.text ? (
             <span className={`gc-save-status is-${saveStatus.tone}`} role="status">{saveStatus.text}</span>
+          ) : null}
+          {realtime.status === 'live' && realtime.peers > 0 ? (
+            <span className="gc-realtime-status" role="status" title="다른 기기에서 고친 내용이 바로 보입니다">
+              실시간 · {realtime.peers + 1}대 연결
+            </span>
           ) : null}
         </div>
 
@@ -722,8 +750,8 @@ export const GuestCanvasPage: React.FC = () => {
               둘 다 남기려면 지금 화면을 파일로 받은 뒤 다른 기기 내용을 불러오세요.
             </p>
             <div className="gc-notice-actions">
-              <button type="button" className="gc-button gc-button-primary" onClick={() => void persistence.resolveConflict('reload')}>다른 기기 내용 불러오기</button>
-              <button type="button" className="gc-button" onClick={() => { handleSaveToFile(); void persistence.resolveConflict('reload'); }}>내 것은 파일로 받고 불러오기</button>
+              <button type="button" className="gc-button gc-button-primary" onClick={() => void reloadFromServer()}>다른 기기 내용 불러오기</button>
+              <button type="button" className="gc-button" onClick={() => { handleSaveToFile(); void reloadFromServer(); }}>내 것은 파일로 받고 불러오기</button>
               <button type="button" className="gc-button" onClick={() => void persistence.resolveConflict('overwrite')}>내 것으로 덮어쓰기</button>
             </div>
           </div>

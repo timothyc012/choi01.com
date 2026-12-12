@@ -15,6 +15,9 @@ export type { CanvasColorKey, CanvasFontKey, CanvasShapeType, CanvasTextAlign, O
 export { diagramTemplate, getInspectorGroups, isDiagramShape } from './canvasDiagram';
 export type { DiagramTemplateKind, InspectorGroup } from './canvasDiagram';
 export { CANVAS_TEMPLATES, MAX_NOTES_FROM_LINES, TABLE_LIMITS, notesFromLines, tableShapes } from './canvasTemplates';
+export { applyCanvasChanges, diffCanvasShapes, isEmptyCanvasChanges } from './canvasRemoteChanges';
+export type { CanvasShapeChanges, RemoteApplyResult } from './canvasRemoteChanges';
+import type { RemoteApplyResult } from './canvasRemoteChanges';
 export type { CanvasTemplate } from './canvasTemplates';
 export type CanvasTool = CoreCanvasTool | 'highlighter';
 type EditableCanvasShape<Shape> = Shape extends DocumentCanvasShape ? Omit<Shape, 'id' | 'points' | 'pressures' | 'tags' | 'comments' | 'fromId' | 'toId' | 'bend' | 'routing' | 'orthogonalVariant' | 'orthogonalWaypoints' | 'arrowStart' | 'arrowEnd'> & {
@@ -90,6 +93,23 @@ export interface InfiniteCanvasHandle {
     insertShapes: (shapes: readonly unknown[], options?: {
         announcement?: string;
     }) => readonly string[];
+    /**
+     * Apply edits relayed from another device (`{ upserts, removes }`, as made
+     * by `diffCanvasShapes`). Upserts are validated; the camera, tool and
+     * selection stay, minus removed shapes. No undo step and no `onDirty`, so the
+     * host neither echoes nor re-saves them, and undo/redo history is rebased so
+     * local undo never reverts them (history entries that become identical are
+     * dropped). Removing a shape also removes its bound connectors and children.
+     * The shape whose text is being edited keeps the local editor: its change is
+     * reported in `skipped`; invalid upserts are reported in `rejected`. In
+     * controlled mode the change reaches the parent through `onShapesChange`.
+     *
+     * Limits: concurrent edits of one shape are last-writer-wins per device and
+     * can differ between devices until the next load; paint-order changes are
+     * not part of a change set; a drag in progress may overwrite a remote edit
+     * of the shape being dragged.
+     */
+    applyRemoteChanges: (changes: unknown) => RemoteApplyResult;
     updateShapeText: (id: string, text: string) => void;
     setSelectedStrokeWidth: (strokeWidth: CanvasStrokeWidth) => void;
     setActiveColor: (color: CanvasColorKey) => void;
