@@ -31,6 +31,20 @@ stores nothing durable.
   should treat a repeated `leave` as harmless).
 - The default `fetch` returns 404: the Worker is reached only through the
   Pages binding.
+
+## Client
+
+`src/canvas/boardRealtime.ts` (wrapped by `useBoardRealtime`) connects once a
+signed-in board is on the canvas. It first sends one plain GET: the Function
+answers 503 while the binding is missing (checked before anything else) and
+426 once it exists, because a browser cannot read the status of a failed
+WebSocket handshake. Only on 426 does it open the socket, and it retries a
+dropped connection after 1, 2, 5, 10 and 30 s before giving up quietly. It
+sends local edits as diffs (150 ms debounce, frames under 240 KB and 2000
+items), cursor positions (at most every 50 ms), and after each save the
+saved revision, so the other devices adopt it instead of hitting the save
+conflict. The comment at the top of that file has the details.
+
 ## Free plan
 
 The key-value Durable Object backend is not available on the Workers Free plan,
@@ -48,6 +62,6 @@ deployed can make the Pages deploy fail, so the binding in the root
 2. `npm run deploy:realtime` (runs `wrangler deploy --config workers/realtime/wrangler.toml`)
 3. Uncomment the `[[durable_objects.bindings]]` block in the root `wrangler.toml` and push.
 
-Until then, `functions/api/realtime/[id].ts` answers 503
-`{ error: 'realtime not available' }`, clients stay offline quietly, and the
-rest of the site keeps working.
+Until then, `functions/api/realtime/[id].ts` answers every request with 503
+`{ error: 'realtime not available' }`, clients stay offline after one probe,
+and the rest of the site keeps working.

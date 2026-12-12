@@ -8,6 +8,10 @@ type Env = IdentityEnv & { DB: D1Database; BOARD_ROOM?: DurableObjectNamespace }
 export const REALTIME_SESSION_MS = 12 * 60 * 60 * 1000;
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {
+  // Checked first, so a plain GET tells the client whether realtime exists:
+  // 503 means not deployed, 426 means present and asking for an upgrade. A
+  // browser cannot read the status of a failed WebSocket handshake.
+  if (!env.BOARD_ROOM) return error(503, 'realtime not available');
   if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') {
     return new Response('expected a websocket upgrade', { status: 426 });
   }
@@ -25,8 +29,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
   if (!id) return error(400, 'missing board id');
 
   if (!(await ownsBoard(env.DB, identity.email, id))) return error(404, 'board not found');
-
-  if (!env.BOARD_ROOM) return error(503, 'realtime not available');
 
   // The room is keyed by owner and board, so it never depends on board ids
   // being unique across owners. The room gets only what it needs: no cookies

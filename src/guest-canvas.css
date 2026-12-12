@@ -193,6 +193,28 @@ body {
 
 .gc-save-status.is-ok { color: var(--gc-accent-strong); border-color: color-mix(in srgb, var(--gc-accent) 35%, var(--gc-border)); }
 .gc-save-status.is-busy { color: var(--gc-muted); }
+
+/* Shown while another of the owner's devices has the same board open. */
+.gc-realtime-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gc-accent) 35%, var(--gc-border));
+  background: var(--gc-surface);
+  color: var(--gc-accent-strong);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gc-realtime-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gc-accent);
+}
 .gc-save-status.is-warn {
   color: var(--gc-amber);
   border-color: color-mix(in srgb, var(--gc-amber) 35%, var(--gc-border));

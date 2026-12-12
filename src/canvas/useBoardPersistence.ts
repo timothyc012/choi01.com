@@ -29,6 +29,14 @@ export interface BoardPersistence {
   flush: () => Promise<void>;
   /** 'reload' takes the other device's version; 'overwrite' saves ours on top of it. */
   resolveConflict: (choice: 'reload' | 'overwrite') => Promise<void>;
+  /** The board on the canvas, once it has been loaded; null when signed out or still loading. */
+  readonly boardId: string | null;
+  /**
+   * Another device saved `revision` and this device already holds everything
+   * that save contained (see boardRealtime.ts). Saves continue from it, so
+   * they do not report a conflict. Never moves backwards.
+   */
+  adoptRevision: (revision: number) => void;
 }
 
 interface Options {
@@ -39,6 +47,8 @@ interface Options {
   readonly confirmReplace: (message: string) => boolean;
   /** Local safety copy of unsaved edits; null where IndexedDB is unavailable. */
   readonly draftStore?: BoardDraftStore | null;
+  /** Called after each successful save with the board's new revision. */
+  readonly onSaved?: (revision: number) => void;
 }
 
 const SAVE_DELAY_MS = 1500;
@@ -56,8 +66,15 @@ const DRAFT_DELAY_MS = 600;
  * nothing is overwritten and the caller is asked to choose. Unsaved edits
  * also leave a local draft (see boardDraft.ts) that a later visit can restore.
  */
-export function useBoardPersistence({ client, userId, canvasRef, confirmReplace, draftStore = null }: Options): BoardPersistence {
+export function useBoardPersistence({ client, userId, canvasRef, confirmReplace, draftStore = null, onSaved }: Options): BoardPersistence {
   const [status, setStatus] = useState<BoardSaveStatus>('off');
+  const [boardId, setBoardId] = useState<string | null>(null);
+  const onSavedRef = useRef(onSaved);
+  onSavedRef.current = onSaved;
+  // Read through a ref: a caller passing a new function each render must not
+  // re-run the login effect (and reload the board) on every render.
+  const confirmReplaceRef = useRef(confirmReplace);
+  confirmReplaceRef.current = confirmReplace;
   const [savedAt, setSavedAt] = useState<Date | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const boardRef = useRef<BoardRef | null>(null);
@@ -122,6 +139,7 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace,
         const next = await saveBoard(client, board, handle.getSnapshot());
         // Edits made while the request was in flight stay pending.
         if (boardRef.current?.id === board.id) boardRef.current = next;
+        onSavedRef.current?.(next.revision);
         setSavedAt(new Date());
         setErrorMessage(null);
         setStatus(dirtyRef.current ? 'dirty' : 'saved');
@@ -167,6 +185,7 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace,
     boardRef.current = null;
     dirtyRef.current = false;
     clearTimer();
+    setBoardId(null);
     if (!client || !userId) {
       setStatus('off');
       setSavedAt(null);
@@ -186,10 +205,11 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace,
         if (cancelled) return;
         const restore = draftRestoreKind(draft, board);
         if (draft && restore !== 'none') {
-          if (handle && confirmReplace(draftRestoreMessage(restore, draft.savedAt))) {
+          if (handle && confirmReplaceRef.current(draftRestoreMessage(restore, draft.savedAt))) {
             handle.loadSnapshot(draft.snapshot);
             dirtyRef.current = true;
             setStatus('dirty');
+            setBoardId(board.id);
             await save(true);
             return;
           }
@@ -197,12 +217,13 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace,
         }
         const guestHasContent = (handle?.getSnapshot().shapes.length ?? 0) > 0;
         const storedHasContent = board.snapshot.shapes.length > 0;
-        if (guestHasContent && (!storedHasContent || !confirmReplace(
+        if (guestHasContent && (!storedHasContent || !confirmReplaceRef.current(
           '저장된 보드가 있습니다. 지금 화면의 내용을 버리고 저장된 보드를 불러올까요?\n"취소"를 누르면 지금 화면의 내용이 보드로 저장됩니다.',
         ))) {
           // Keep what is on screen and make it the first save.
           dirtyRef.current = true;
           setStatus('dirty');
+          setBoardId(board.id);
           await save();
           return;
         }
@@ -210,6 +231,7 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace,
         setSavedAt(new Date());
         setErrorMessage(null);
         setStatus('saved');
+        setBoardId(board.id);
       } catch (err) {
         if (cancelled) return;
         setErrorMessage(err instanceof Error ? err.message : String(err));
@@ -217,7 +239,7 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace,
       }
     })();
     return () => { cancelled = true; };
-  }, [client, userId, canvasRef, confirmReplace, save]);
+  }, [client, userId, canvasRef, save]);
 
   const resolveConflict = useCallback(async (choice: 'reload' | 'overwrite') => {
     if (!client || !userId || !boardRef.current) return;
@@ -255,5 +277,11 @@ export function useBoardPersistence({ client, userId, canvasRef, confirmReplace,
     };
   }, [flush]);
 
-  return { status, savedAt, errorMessage, markDirty, flush, resolveConflict };
+  const adoptRevision = useCallback((revision: number) => {
+    const board = boardRef.current;
+    if (!board || !Number.isInteger(revision) || revision <= board.revision) return;
+    boardRef.current = { ...board, revision };
+  }, []);
+
+  return { status, savedAt, errorMessage, markDirty, flush, resolveConflict, boardId, adoptRevision };
 }

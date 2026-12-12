@@ -126,3 +126,37 @@ describe('board persistence with drafts', () => {
     await view.unmount();
   });
 });
+
+describe('board persistence with live sync', () => {
+  it('exposes the board id once loaded, reports saves, and continues from an adopted revision', async () => {
+    const client = fakeClient({ id: 'b1', owner_id: 'u1', revision: 3, snapshot: snapshot([note('server')]), created_at: '' });
+    let loaded = null;
+    const canvas = {
+      getSnapshot: () => loaded ?? snapshot([]),
+      loadSnapshot: value => { loaded = value; },
+      isInteracting: () => false,
+    };
+    const saved = [];
+    const container = document.createElement('div');
+    const root = createRoot(container);
+    let persistence;
+    const canvasRef = { current: canvas };
+    function Host() {
+      // An inline confirmReplace, as a careless caller would pass: it must not reload the board each render.
+      persistence = useBoardPersistence({ client, userId: 'u1', canvasRef, confirmReplace: () => true, draftStore: null, onSaved: revision => saved.push(revision) });
+      return null;
+    }
+    await act(async () => { root.render(React.createElement(Host)); });
+    await wait(20);
+    assert.equal(persistence.boardId, 'b1');
+
+    // Another device saved revision 9 and this device already holds its content.
+    persistence.adoptRevision(9);
+    persistence.adoptRevision(2);
+    await act(async () => { persistence.markDirty(); });
+    await act(async () => { await persistence.flush(); });
+    assert.equal(client.updates.at(-1).expectedRevision, 9, 'the save continues from the adopted revision, never backwards');
+    assert.deepEqual(saved, [4]);
+    await act(async () => root.unmount());
+  });
+});
