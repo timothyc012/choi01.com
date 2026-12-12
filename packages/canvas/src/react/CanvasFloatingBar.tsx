@@ -168,7 +168,8 @@ export function CanvasFloatingBar({
     maxX: (selectionRect.maxX - camera.x) * camera.z,
     maxY: (selectionRect.maxY - camera.y) * camera.z,
   };
-  const position = floatingBarPosition(screenRect, canvasSize, barSize);
+  const hasRotationHandle = !allLocked && (multi || single?.type !== 'arrow');
+  const position = floatingBarPosition(screenRect, canvasSize, barSize, { hasRotationHandle });
 
   const [showPalette, setShowPalette] = useState(false);
   const [showAlign, setShowAlign] = useState(false);
@@ -358,6 +359,19 @@ export function CanvasFloatingBar({
           style={{ top: position.placement === 'above' ? '100%' : undefined, bottom: position.placement === 'below' ? '100%' : undefined }}
         >
           <div className="canvas-color-presets" aria-label="기본 색상" style={{ width: 180 }}>
+            {allDraw && (
+              <button
+                type="button"
+                aria-label="흰색"
+                aria-pressed={selection.every(shape => shape.strokeColor === '#ffffff')}
+                className="canvas-color-preset"
+                style={{ background: '#ffffff', borderColor: '#94a3b8' }}
+                onClick={() => {
+                  patchSelected({ strokeColor: '#ffffff' });
+                  setShowPalette(false);
+                }}
+              />
+            )}
             {CANVAS_COLOR_KEYS.map(key => {
               const isCurrent = currentPreset === key;
               return (
@@ -370,7 +384,7 @@ export function CanvasFloatingBar({
                   onClick={() => applyPresetColor(key)}
                   className="canvas-color-preset"
                   style={{
-                    background: CANVAS_COLORS[key].bg,
+                    background: allDraw ? CANVAS_COLORS[key].border : CANVAS_COLORS[key].bg,
                     borderColor: CANVAS_COLORS[key].border,
                     ...(isCurrent ? selectedSwatchRing(CANVAS_COLORS[key].border, isDarkMode) : {}),
                   }}
@@ -607,7 +621,7 @@ export function CanvasFloatingBar({
       role="toolbar"
       aria-label="선택 개체 도구"
       className={`absolute z-40 pointer-events-auto flex items-center gap-1 px-1 rounded-xl border shadow-xl backdrop-blur-sm ${isDarkMode ? 'bg-slate-900/95 border-slate-700 text-slate-200' : 'bg-white/95 border-slate-200 text-slate-700'}`}
-      style={{ left: position.left, top: position.top }}
+      style={{ left: `max(${position.left}px, var(--canvas-selection-inset, 8px))`, top: position.top }}
       onPointerDown={event => {
         event.stopPropagation();
         const target = event.target instanceof Element ? event.target : null;

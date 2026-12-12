@@ -404,6 +404,30 @@ body {
 
 /* ---------- Split view: a document beside the canvas ---------- */
 
+/* Leave room for the tool rail, including in split view. */
+.gc-canvas-area {
+  --canvas-selection-inset: 78px;
+}
+
+@media (max-height: 640px) {
+  .gc-canvas-area { --canvas-selection-inset: 118px; }
+}
+
+.gc-canvas-area [data-canvas-floating-bar],
+.gc-canvas-area [data-canvas-inspector] {
+  max-width: calc(100% - var(--canvas-selection-inset) - 8px);
+}
+
+.gc-canvas-area [data-canvas-floating-bar] {
+  width: max-content;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .gc-canvas-area [data-canvas-floating-bar] { gap: 0; }
+}
+
 /* The canvas fills what the document leaves; with no document it is the whole stage. */
 .gc-canvas-area {
   position: absolute;
@@ -1039,6 +1063,12 @@ body {
 }
 
 /* ---------- Small screens ---------- */
+
+/* Keep the save badge clear of the action buttons on landscape tablets. */
+@media (min-width: 901px) and (max-width: 1320px) {
+  .gc-brand-label { display: none; }
+  .gc-chrome-right .gc-button:not(.gc-button-primary) span:not(.gc-frames-count) { display: none; }
+}
 
 /* Icon-only chrome once both pills can no longer share the top row. */
 @media (max-width: 900px) {

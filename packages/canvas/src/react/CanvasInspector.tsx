@@ -171,7 +171,7 @@ export function CanvasInspector({
   const groupNames: Record<InspectorGroup, string> = { color: '색상', text: '텍스트', arrow: '선', arrange: '정렬', diagram: 'Diagram' };
 
   return (
-    <div ref={inspectorRef} data-canvas-inspector={isDraw ? 'draw' : 'text'} className={`absolute z-40 pointer-events-auto flex flex-col gap-1.5 p-2 rounded-xl border shadow-xl backdrop-blur-sm max-w-[calc(100vw-2rem)] ${isDarkMode ? 'bg-slate-900/95 border-slate-700 text-slate-200' : 'bg-white/95 border-slate-200 text-slate-700'}`} style={{ left: position.left, top: position.top }} onPointerDown={event => { event.stopPropagation(); const target = event.target instanceof Element ? event.target : null; if (!target?.closest('input, select, textarea')) event.preventDefault(); }} onClick={event => event.stopPropagation()}>
+    <div ref={inspectorRef} data-canvas-inspector={isDraw ? 'draw' : 'text'} className={`absolute z-40 pointer-events-auto flex flex-col gap-1.5 p-2 rounded-xl border shadow-xl backdrop-blur-sm max-w-[calc(100vw-2rem)] ${isDarkMode ? 'bg-slate-900/95 border-slate-700 text-slate-200' : 'bg-white/95 border-slate-200 text-slate-700'}`} style={{ left: `max(${position.left}px, var(--canvas-selection-inset, 8px))`, top: position.top }} onPointerDown={event => { event.stopPropagation(); const target = event.target instanceof Element ? event.target : null; if (!target?.closest('input, select, textarea')) event.preventDefault(); }} onClick={event => event.stopPropagation()}>
       {multi
         ? <div className="flex items-center gap-1 px-1 text-[11px] font-semibold opacity-70"><span className="flex-1">{selection.length}개 선택됨</span>{onClose && (
           <button type="button" title="설정 닫기" aria-label="설정 닫기" onClick={onClose} className={`w-10 h-10 rounded-lg flex items-center justify-center ${btn}`}>×</button>
@@ -196,9 +196,9 @@ export function CanvasInspector({
             <button type="button" role="tab" aria-selected={colorTarget === 'text'} onClick={() => setColorTarget('text')} className={colorTarget === 'text' ? 'is-active' : ''}>글씨</button>
           </div>}
           <div className="canvas-color-presets" aria-label="기본 색상">
-            {CANVAS_COLOR_KEYS.map(key => <button key={key} type="button" title={CANVAS_COLORS[key].label} aria-label={`색 ${CANVAS_COLORS[key].label}`} onClick={() => applyPresetColor(key)} className="canvas-color-preset" style={{ background: CANVAS_COLORS[key].bg, borderColor: CANVAS_COLORS[key].border, outline: s.color === key && !s.fillColor && !s.strokeColor ? `2px solid ${CANVAS_UI_COLORS.blue}` : undefined, outlineOffset: 1 }} />)}
+            {CANVAS_COLOR_KEYS.map(key => <button key={key} type="button" title={CANVAS_COLORS[key].label} aria-label={`색 ${CANVAS_COLORS[key].label}`} onClick={() => applyPresetColor(key)} className="canvas-color-preset" style={{ background: CANVAS_COLORS[key][colorTarget === 'stroke' ? 'border' : colorTarget === 'text' ? 'text' : 'bg'], borderColor: CANVAS_COLORS[key].border, outline: s.color === key && !s.fillColor && !s.strokeColor ? `2px solid ${CANVAS_UI_COLORS.blue}` : undefined, outlineOffset: 1 }} />)}
           </div>
-          <CanvasColorWheel value={colorValue} onChange={applyCustomColor} />
+          <CanvasColorWheel value={colorValue} onChange={applyCustomColor} onPickWhite={() => setShowPalette(false)} />
           <label className="canvas-color-hex">
             <span>#</span>
             <input

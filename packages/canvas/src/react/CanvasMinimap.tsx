@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { minimapLayout } from '../core/index.ts';
 import { CANVAS_COLORS } from '../core/index.ts';
+import { effectiveStroke, shapeStrokeRendering } from './canvasShapeStyle';
 import { bounds } from './canvasGeometry';
 import type { CanvasShape } from './InfiniteCanvas';
 import type { Camera } from './canvasPointerTypes';
@@ -42,6 +43,8 @@ export function CanvasMinimap({ shapes, camera, isDarkMode, viewSize, onCenter }
     height: viewSize.height / camera.z,
   };
   const layout = minimapLayout(content, visible, MINIMAP_SIZE);
+
+  const inkTransform = `translate(${layout.origin.x} ${layout.origin.y}) scale(${layout.scale}) translate(${-layout.world.x} ${-layout.world.y})`;
 
   const worldPoint = (event: React.PointerEvent) => {
     const element = elementRef.current;
@@ -95,7 +98,19 @@ export function CanvasMinimap({ shapes, camera, isDarkMode, viewSize, onCenter }
         {shapes.map(shape => {
           const b = rectOf(shape);
           const mini = layout.toMinimap(b);
-          const fill = shape.color ? CANVAS_COLORS[shape.color].bg : CANVAS_UI_COLORS.marqueeFill;
+          const palette = shape.color ? CANVAS_COLORS[shape.color] : undefined;
+          if (shape.type === 'draw') {
+            const ink = shapeStrokeRendering(shape);
+            const color = effectiveStroke(shape);
+            return (
+              <path key={shape.id} data-canvas-minimap-shape={shape.id}
+                transform={inkTransform} d={ink.d} opacity={ink.opacity}
+                fill={ink.filled ? color : 'none'} stroke={color}
+                strokeWidth={ink.filled ? 0.6 : Math.max(0.8, ink.width * layout.scale)}
+                vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+            );
+          }
+          const fill = palette?.bg ?? CANVAS_UI_COLORS.marqueeFill;
           return (
             <rect
               key={shape.id}

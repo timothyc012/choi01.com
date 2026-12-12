@@ -64,11 +64,10 @@ export function CanvasVectorLayer({
           if (s.type === 'draw' && s.points) {
             const drawMode = s.drawMode ?? 'pen';
             const documentStrokeWidth = s.strokeWidth ?? 3;
-            // Selected ink keeps its own colour so a colour change is visible
-            // at once; a soft blue halo underneath marks the selection.
+            // The selection box marks translucent ink without tinting it blue.
             const color = strokeColorOf(s);
             const rendering = shapeStrokeRendering(s, camera.z);
-            const halo = selected.has(s.id) && (
+            const halo = drawMode !== 'highlighter' && selected.has(s.id) && (
               <path
                 key={`${s.id}-halo`}
                 data-canvas-selection-halo={s.id}

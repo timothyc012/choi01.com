@@ -126,26 +126,37 @@ export function rotateShapes(
 
 export function reorderShapes(shapes: CanvasShape[], ids: ReadonlySet<string>, direction: LayerDirection): CanvasShape[] {
   const selected = withNoteChildren(shapes, ids);
-  const next = [...shapes];
   switch (direction) {
     case 'front': return [...shapes.filter(s => !selected.has(s.id)), ...shapes.filter(s => selected.has(s.id))];
     case 'back': return [...shapes.filter(s => selected.has(s.id)), ...shapes.filter(s => !selected.has(s.id))];
     case 'forward':
-      for (let i = next.length - 2; i >= 0; i--) {
-        const item = next[i]; const neighbor = next[i + 1];
-        if (item && neighbor && selected.has(item.id) && !selected.has(neighbor.id)) {
-          next[i] = neighbor; next[i + 1] = item;
+    case 'backward': {
+      // A box crosses a run of handwriting in one step. Keep the actual
+      // stroke objects independent, including when reordering ink itself.
+      const movingBox = shapes.some(s => selected.has(s.id) && s.type !== 'draw');
+      const layers: CanvasShape[][] = [];
+      for (const shape of shapes) {
+        const previous = layers[layers.length - 1];
+        const first = previous?.[0];
+        if (movingBox && first && !selected.has(first.id) && !selected.has(shape.id)
+          && shape.type === 'draw' && (shape.parentId === first.id ||
+            (first.type === 'draw' && !first.parentId && !shape.parentId))) {
+          previous.push(shape);
+        } else {
+          layers.push([shape]);
         }
       }
-      return next;
-    case 'backward':
-      for (let i = 1; i < next.length; i++) {
-        const item = next[i]; const neighbor = next[i - 1];
-        if (item && neighbor && selected.has(item.id) && !selected.has(neighbor.id)) {
-          next[i] = neighbor; next[i - 1] = item;
+      const step = direction === 'forward' ? 1 : -1;
+      for (let i = step === 1 ? layers.length - 2 : 1; i >= 0 && i < layers.length; i -= step) {
+        const current = layers[i];
+        const neighbor = layers[i + step];
+        if (neighbor && selected.has(current[0].id) && !selected.has(neighbor[0].id)) {
+          layers[i] = neighbor;
+          layers[i + step] = current;
         }
       }
-      return next;
+      return layers.flat();
+    }
     default: { const unreachable: never = direction; throw new Error(String(unreachable)); }
   }
 }

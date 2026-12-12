@@ -1,5 +1,6 @@
 import React from 'react';
 import { bezierAt, arrowGeometry, bounds, effectiveFill, effectiveText, rawBounds, shapeHtml, shapePlainText } from './canvasGeometry';
+import { ROTATION_HANDLE_OFFSET } from './canvasFloatingBarPosition';
 import { pathMidpoint } from './canvasRouting';
 import { CONNECTABLE } from './canvasPointerTypes';
 import { CANVAS_COLORS } from '../core/index.ts';
@@ -31,6 +32,7 @@ interface CanvasObjectLayerProps {
   hoveredShapeId?: string | null;
   /** Connect dots are select-tool chrome; hidden while a gesture is active. */
   dotsEnabled?: boolean;
+  selectingArea?: boolean;
   isDarkMode: boolean;
   renderEditor: (extra: string, style?: React.CSSProperties) => React.ReactNode;
   renderShapeBody: (shape: CanvasShape) => React.ReactNode;
@@ -47,10 +49,18 @@ interface CanvasObjectLayerProps {
 /** DOM layer for editable shapes and remote cursors; vectors stay in SVG. */
 export function CanvasObjectLayer({
   visiblePaintOrder, selected, editingId, camera, shapeById, allShapes, peerCursors,
-  hoveredShapeId, dotsEnabled,
+  hoveredShapeId, dotsEnabled, selectingArea,
   isDarkMode, renderEditor, renderShapeBody, setEditingId, onBendHandleDown, onOrthogonalSegmentHandleDown,
   onResizeHandleDown, onRotateHandleDown, onSelectionRotateHandleDown, onConnectHandleDown, onArrowEndpointDown,
 }: CanvasObjectLayerProps) {
+  // Keep the 16px dot centred 24px above the edge at every zoom.
+  // A transparent rim expands the touch target without covering the selection.
+  const rotationStyle: React.CSSProperties = {
+    width: 36 / camera.z, height: 36 / camera.z,
+    left: '50%', marginLeft: -18 / camera.z, top: -(ROTATION_HANDLE_OFFSET + 10) / camera.z,
+    background: 'radial-gradient(circle closest-side, #2563eb 44%, white 46% 55%, #64748b 57%, transparent 62%)',
+    cursor: 'grab', touchAction: 'none',
+  };
   return (
     <>
         {visiblePaintOrder.map((s, index) => {
@@ -124,21 +134,21 @@ export function CanvasObjectLayer({
       {/* Single selection: per-shape outline with resize/rotate/connect
           handles. Multi selection: one shared bounding box instead of
           per-shape outlines. */}
-      {selected.size === 1 && visiblePaintOrder.filter(s => s.type !== 'draw' && s.type !== 'arrow' && !s.locked && selected.has(s.id)).map(s => {
+      {!selectingArea && selected.size === 1 && visiblePaintOrder.filter(s => s.type !== 'draw' && s.type !== 'arrow' && !s.locked && selected.has(s.id)).map(s => {
         const box = rawBounds(s);
         return <div key={`selection-${s.id}`} data-canvas-selection-id={s.id} className="absolute top-0 left-0 origin-top-left pointer-events-none" style={{ zIndex: visiblePaintOrder.length + 3, transform: `scale(${camera.z}) translate(${-camera.x}px, ${-camera.y}px)` }}>
           <div className="absolute" style={{ left: box.minX, top: box.minY, width: box.maxX - box.minX, height: box.maxY - box.minY, transform: s.rotation ? `rotate(${s.rotation}rad)` : undefined, transformOrigin: 'center' }}>
                 <div data-canvas-selection-box="true" className="absolute -inset-0.5 pointer-events-none" style={{ outline: `${2 / camera.z}px solid ${CANVAS_UI_COLORS.blue}` }} />
                 <>
                   {(['nw', 'ne', 'sw', 'se'] as const).map(handle => <div key={handle} data-canvas-resize-handle={handle} onPointerDown={event => onResizeHandleDown(event, s, handle)} className="absolute pointer-events-auto z-20 bg-white border-2 border-blue-600 rounded-sm" style={{ width: 10 / camera.z, height: 10 / camera.z, cursor: `${handle}-resize`, left: handle.includes('w') ? -5 / camera.z : undefined, right: handle.includes('e') ? -5 / camera.z : undefined, top: handle.includes('n') ? -5 / camera.z : undefined, bottom: handle.includes('s') ? -5 / camera.z : undefined }} />)}
-                  <div onPointerDown={event => onRotateHandleDown(event, s)} data-canvas-rotate-handle="shape" title="드래그해서 회전 (Shift로 15도 단위)" className="absolute pointer-events-auto z-20 bg-blue-600 rounded-full" style={{ width: 16 / camera.z, height: 16 / camera.z, left: '50%', marginLeft: -8 / camera.z, top: -32 / camera.z, cursor: 'grab', touchAction: 'none' }} />
+                  <div onPointerDown={event => onRotateHandleDown(event, s)} data-canvas-rotate-handle="shape" title="드래그해서 회전 (Shift로 15도 단위)" className="absolute pointer-events-auto z-20 bg-blue-600 rounded-full" style={rotationStyle} />
                 </>
           </div>
         </div>;
       })}
       {/* Several shapes, or a single ink stroke, share one box whose handle
           turns everything inside it -- handwriting included. */}
-      {(selected.size > 1 || allShapes.some(shape => shape.type === 'draw' && selected.has(shape.id))) && (() => {
+      {!selectingArea && (selected.size > 1 || allShapes.some(shape => shape.type === 'draw' && selected.has(shape.id))) && (() => {
         const picked = allShapes.filter(shape => selected.has(shape.id));
         if (picked.length === 0) return null;
         const rotatable = picked.some(shape => !shape.locked);
@@ -154,7 +164,7 @@ export function CanvasObjectLayer({
         return (
           <div data-canvas-selection-group="true" className="absolute top-0 left-0 origin-top-left pointer-events-none" style={{ zIndex: visiblePaintOrder.length + 3, transform: `scale(${camera.z}) translate(${-camera.x}px, ${-camera.y}px)` }}>
             <div className="absolute" style={{ left: union.minX, top: union.minY, width: union.maxX - union.minX, height: union.maxY - union.minY, outline: `${2 / camera.z}px solid ${CANVAS_UI_COLORS.blue}` }}>
-              {rotatable && <div data-canvas-rotate-handle="selection" onPointerDown={onSelectionRotateHandleDown} title="드래그해서 회전 (Shift로 15도 단위)" className="absolute pointer-events-auto bg-blue-600 rounded-full" style={{ width: 16 / camera.z, height: 16 / camera.z, left: '50%', marginLeft: -8 / camera.z, top: -32 / camera.z, cursor: 'grab', touchAction: 'none' }} />}
+              {rotatable && <div data-canvas-rotate-handle="selection" onPointerDown={onSelectionRotateHandleDown} title="드래그해서 회전 (Shift로 15도 단위)" className="absolute pointer-events-auto bg-blue-600 rounded-full" style={rotationStyle} />}
             </div>
           </div>
         );

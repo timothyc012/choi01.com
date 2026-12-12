@@ -1,8 +1,8 @@
-import { jsxs as H, Fragment as Bt, jsx as M } from "react/jsx-runtime";
-import tt, { useRef as gt, useState as xt, useLayoutEffect as ge, useEffect as Wt, useMemo as Xe, useCallback as Ot, useImperativeHandle as Ys, forwardRef as Ps } from "react";
-import { Minus as _i, Plus as Ai, ChevronDown as Es, AlignLeft as Wi, AlignCenter as Hi, AlignRight as Ki, List as Ls, ListOrdered as Ts, Bold as Ds, Italic as Fs, Underline as Os, Group as Bi, Ungroup as _s, Clipboard as As, Copy as qr, Lock as ji, Trash2 as Ri, ChevronsUp as Ws, ArrowUp as Ui, ArrowDown as Gi, ChevronsDown as Hs, ClipboardPaste as Ks, RotateCcw as Bs, RotateCw as Vi, Undo2 as js, GripVertical as Rs, PenTool as qi, Highlighter as Zi, Eraser as Us, Lasso as Gs, Settings2 as Vs, Spline as qs, AlignCenterVertical as Ji, AlignStartVertical as Zs, AlignEndVertical as Js, AlignStartHorizontal as Qs, AlignCenterHorizontal as tc, AlignEndHorizontal as ec, AlignHorizontalSpaceAround as nc, AlignVerticalSpaceAround as rc, X as Qi, Link as oc, Tag as ic, ThumbsUp as ac, MessageSquare as sc, LockOpen as Ao, MoreHorizontal as Wo, Workflow as cc, Rows as lc, ScanText as uc, ImageDown as dc, ClipboardCopy as hc, MousePointer2 as fc, ChevronLeft as pc, ChevronRight as mc } from "lucide-react";
-import { k as ta, l as mr, r as uo, a as Lt, v as xc, d as Ce, s as gc, b as xr, f as oe, t as Ho, j as vc, n as yc, e as We, p as bc, C as wc, S as kc, m as Mc, q as Sc } from "./navigation-CH8x9xx7.js";
-const $c = '.invoicex-canvas{position:relative;width:100%;height:100%;min-height:240px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none;--canvas-slate-50: #f8fafc;--canvas-slate-100: #f1f5f9;--canvas-slate-200: #e2e8f0;--canvas-slate-300: #cbd5e1;--canvas-slate-400: #94a3b8;--canvas-slate-500: #64748b;--canvas-slate-600: #475569;--canvas-slate-700: #334155;--canvas-slate-800: #1e293b;--canvas-slate-900: #0f172a;--canvas-slate-950: #020617;--canvas-blue-50: #eff6ff;--canvas-blue-500: #3b82f6;--canvas-blue-600: #2563eb;--canvas-white: #fff;--canvas-slate-900-95: rgba(15,23,42,.95);--canvas-slate-900-90: rgba(15,23,42,.9);--canvas-slate-950-60: rgba(2,6,23,.6);--canvas-slate-950-70: rgba(2,6,23,.7);--canvas-white-95: rgba(255,255,255,.95);--canvas-white-90: rgba(255,255,255,.9);--canvas-white-10: rgba(255,255,255,.1);--canvas-blue-600-60: rgba(37,99,235,.6);--canvas-rose-500: #f43f5e;--canvas-rose-500-10: rgba(244,63,94,.1);--canvas-grid-dark: rgba(148,163,184,.16);--canvas-grid-light: rgba(100,116,139,.18);--canvas-shadow-sm: 0 1px 2px rgba(15,23,42,.12);--canvas-shadow-md: 0 4px 6px -1px rgba(15,23,42,.15);--canvas-shadow-lg: 0 10px 15px -3px rgba(15,23,42,.2);--canvas-shadow-xl: 0 20px 25px -5px rgba(15,23,42,.2), 0 8px 10px -6px rgba(15,23,42,.1)}.invoicex-canvas,.invoicex-canvas *,.invoicex-canvas *:before,.invoicex-canvas *:after{box-sizing:border-box}.invoicex-canvas *{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}.invoicex-canvas input,.invoicex-canvas textarea,.invoicex-canvas [contenteditable=true],.invoicex-canvas [contenteditable=true] *{-webkit-user-select:text;user-select:text}.invoicex-canvas a{-webkit-touch-callout:initial}.invoicex-canvas .absolute{position:absolute}.invoicex-canvas .relative{position:relative}.invoicex-canvas .inset-0{top:0;right:0;bottom:0;left:0}.invoicex-canvas .top-0{top:0}.invoicex-canvas .top-4{top:1rem}.invoicex-canvas .left-0{left:0}.invoicex-canvas .left-1\\/2{left:50%}.invoicex-canvas .right-0{right:0}.invoicex-canvas .right-4{right:1rem}.invoicex-canvas .bottom-0{bottom:0}.invoicex-canvas .bottom-4{bottom:1rem}.invoicex-canvas .right-safe-4{right:max(1rem,env(safe-area-inset-right))}.invoicex-canvas .bottom-safe-4{bottom:max(1rem,env(safe-area-inset-bottom))}.invoicex-canvas .w-full{width:100%}.invoicex-canvas .h-full{height:100%}.invoicex-canvas .w-px{width:1px}.invoicex-canvas .h-px{height:1px}.invoicex-canvas .w-5{width:1.25rem}.invoicex-canvas .h-5{height:1.25rem}.invoicex-canvas .w-6{width:1.5rem}.invoicex-canvas .w-3{width:.75rem}.invoicex-canvas .h-3{height:.75rem}.invoicex-canvas .min-w-8{min-width:2rem}.invoicex-canvas .min-w-9{min-width:2.25rem}.invoicex-canvas .w-56{width:14rem}.invoicex-canvas .w-64{width:16rem}.invoicex-canvas .min-w-6{min-width:1.5rem}.invoicex-canvas .max-h-48{max-height:12rem}.invoicex-canvas .w-7{width:1.75rem}.invoicex-canvas .min-h-11{min-height:2.75rem}.invoicex-canvas .w-24{width:6rem}.invoicex-canvas .flex{display:flex}.invoicex-canvas .inline-flex{display:inline-flex}.invoicex-canvas .flex-1{flex:1 1 0%}.invoicex-canvas .flex-col{flex-direction:column}.invoicex-canvas .flex-wrap{flex-wrap:wrap}.invoicex-canvas .items-center{align-items:center}.invoicex-canvas .items-end{align-items:flex-end}.invoicex-canvas .justify-center{justify-content:center}.invoicex-canvas .justify-between{justify-content:space-between}.invoicex-canvas .gap-0\\.5{gap:.125rem}.invoicex-canvas .gap-1{gap:.25rem}.invoicex-canvas .gap-1\\.5{gap:.375rem}.invoicex-canvas .gap-2{gap:.5rem}.invoicex-canvas .block{display:block}.invoicex-canvas .hidden{display:none}.invoicex-canvas .p-1{padding:.25rem}.invoicex-canvas .p-0\\.5{padding:.125rem}.invoicex-canvas .p-2{padding:.5rem}.invoicex-canvas .p-2\\.5{padding:.625rem}.invoicex-canvas .p-3{padding:.75rem}.invoicex-canvas .p-4{padding:1rem}.invoicex-canvas .px-1{padding-left:.25rem;padding-right:.25rem}.invoicex-canvas .px-1\\.5{padding-left:.375rem;padding-right:.375rem}.invoicex-canvas .px-2{padding-left:.5rem;padding-right:.5rem}.invoicex-canvas .px-2\\.5{padding-left:.625rem;padding-right:.625rem}.invoicex-canvas .px-3{padding-left:.75rem;padding-right:.75rem}.invoicex-canvas .px-3\\.5{padding-left:.875rem;padding-right:.875rem}.invoicex-canvas .py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}.invoicex-canvas .py-1{padding-top:.25rem;padding-bottom:.25rem}.invoicex-canvas .py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.invoicex-canvas .py-2{padding-top:.5rem;padding-bottom:.5rem}.invoicex-canvas .pt-1\\.5{padding-top:.375rem}.invoicex-canvas .pt-2{padding-top:.5rem}.invoicex-canvas .pl-2{padding-left:.5rem}.invoicex-canvas .pr-2{padding-right:.5rem}.invoicex-canvas .pr-7{padding-right:1.75rem}.invoicex-canvas .mt-0\\.5{margin-top:.125rem}.invoicex-canvas .mt-1{margin-top:.25rem}.invoicex-canvas .mt-2{margin-top:.5rem}.invoicex-canvas .mb-2{margin-bottom:.5rem}.invoicex-canvas .mr-1{margin-right:.25rem}.invoicex-canvas .right-1\\.5{right:.375rem}.invoicex-canvas .top-10{top:2.5rem}.invoicex-canvas .overflow-hidden{overflow:hidden}.invoicex-canvas .overflow-y-auto{overflow-y:auto}.invoicex-canvas .overflow-visible{overflow:visible}.invoicex-canvas .overflow-x-auto{overflow-x:auto}.invoicex-canvas .whitespace-nowrap{white-space:nowrap}.invoicex-canvas .whitespace-pre-wrap{white-space:pre-wrap}.invoicex-canvas .break-words{overflow-wrap:break-word}.invoicex-canvas .touch-none{touch-action:none}.invoicex-canvas .select-none{user-select:none;-webkit-user-select:none}.invoicex-canvas .pointer-events-none{pointer-events:none}.invoicex-canvas .cursor-pointer{cursor:pointer}.invoicex-canvas .origin-top-left{transform-origin:top left}.invoicex-canvas .-translate-x-1\\/2{transform:translate(-50%)}.invoicex-canvas .object-contain{object-fit:contain}.invoicex-canvas .outline-none{outline:none}.invoicex-canvas .opacity-0{opacity:0}.invoicex-canvas .opacity-40{opacity:.4}.invoicex-canvas .opacity-70{opacity:.7}.invoicex-canvas .opacity-60{opacity:.6}.invoicex-canvas .font-medium{font-weight:500}.invoicex-canvas .font-semibold{font-weight:600}.invoicex-canvas .font-bold{font-weight:700}.invoicex-canvas .uppercase{text-transform:uppercase}.invoicex-canvas .tracking-widest{letter-spacing:.1em}.invoicex-canvas .tracking-wide{letter-spacing:.025em}.invoicex-canvas .text-center{text-align:center}.invoicex-canvas .tabular-nums{font-variant-numeric:tabular-nums}.invoicex-canvas .underline{text-decoration:underline}.invoicex-canvas .italic{font-style:italic}.invoicex-canvas .text-white{color:var(--canvas-white)}.invoicex-canvas .text-slate-100{color:var(--canvas-slate-100)}.invoicex-canvas .text-slate-200{color:var(--canvas-slate-200)}.invoicex-canvas .text-slate-300{color:var(--canvas-slate-300)}.invoicex-canvas .text-slate-400{color:var(--canvas-slate-400)}.invoicex-canvas .text-slate-500{color:var(--canvas-slate-500)}.invoicex-canvas .text-slate-700{color:var(--canvas-slate-700)}.invoicex-canvas .text-slate-800{color:var(--canvas-slate-800)}.invoicex-canvas .text-slate-900{color:var(--canvas-slate-900)}.invoicex-canvas .text-xs{font-size:.75rem;line-height:1rem}.invoicex-canvas .text-sm{font-size:.875rem;line-height:1.25rem}.invoicex-canvas .text-base{font-size:1rem;line-height:1.5rem}.invoicex-canvas .text-\\[10px\\]{font-size:10px;line-height:1.1}.invoicex-canvas .text-\\[11px\\]{font-size:11px;line-height:1.25rem}.invoicex-canvas .bg-white{background-color:var(--canvas-white)}.invoicex-canvas .bg-transparent{background-color:transparent}.invoicex-canvas .bg-blue-600{background-color:var(--canvas-blue-600)}.invoicex-canvas .bg-blue-500{background-color:var(--canvas-blue-500)}.invoicex-canvas .bg-blue-50{background-color:var(--canvas-blue-50)}.invoicex-canvas .bg-slate-50{background-color:var(--canvas-slate-50)}.invoicex-canvas .bg-slate-900\\/95{background-color:var(--canvas-slate-900-95)}.invoicex-canvas .bg-slate-900\\/90{background-color:var(--canvas-slate-900-90)}.invoicex-canvas .bg-slate-950\\/60{background-color:var(--canvas-slate-950-60)}.invoicex-canvas .bg-slate-950\\/70{background-color:var(--canvas-slate-950-70)}.invoicex-canvas .bg-white\\/95{background-color:var(--canvas-white-95)}.invoicex-canvas .bg-white\\/90{background-color:var(--canvas-white-90)}.invoicex-canvas .bg-slate-200{background-color:var(--canvas-slate-200)}.invoicex-canvas .bg-slate-700{background-color:var(--canvas-slate-700)}.invoicex-canvas .bg-slate-800{background-color:var(--canvas-slate-800)}.invoicex-canvas .bg-slate-900{background-color:var(--canvas-slate-900)}.invoicex-canvas .bg-slate-950{background-color:var(--canvas-slate-950)}.invoicex-canvas .border{border-width:1px;border-style:solid}.invoicex-canvas .border-2{border-width:2px;border-style:solid}.invoicex-canvas .border-t{border-top-width:1px;border-top-style:solid}.invoicex-canvas .border-l{border-left-width:1px;border-left-style:solid}.invoicex-canvas .border-r{border-right-width:1px;border-right-style:solid}.invoicex-canvas .border-white\\/10{border-color:var(--canvas-white-10)}.invoicex-canvas .border-slate-200{border-color:var(--canvas-slate-200)}.invoicex-canvas .border-white{border-color:#fff}.invoicex-canvas .border-slate-100{border-color:var(--canvas-slate-100)}.invoicex-canvas .border-slate-300{border-color:var(--canvas-slate-300)}.invoicex-canvas .border-slate-600{border-color:var(--canvas-slate-600)}.invoicex-canvas .border-slate-700{border-color:var(--canvas-slate-700)}.invoicex-canvas .border-blue-600{border-color:var(--canvas-blue-600)}.invoicex-canvas .border-blue-600\\/60{border-color:var(--canvas-blue-600-60)}.invoicex-canvas .rounded{border-radius:.25rem}.invoicex-canvas .rounded-sm{border-radius:.125rem}.invoicex-canvas .rounded-md{border-radius:.375rem}.invoicex-canvas .rounded-lg{border-radius:.5rem}.invoicex-canvas .rounded-xl{border-radius:.75rem}.invoicex-canvas .rounded-2xl{border-radius:1rem}.invoicex-canvas .rounded-full{border-radius:9999px}.invoicex-canvas .shadow-sm{box-shadow:var(--canvas-shadow-sm)}.invoicex-canvas .shadow-md{box-shadow:var(--canvas-shadow-md)}.invoicex-canvas .shadow-lg{box-shadow:var(--canvas-shadow-lg)}.invoicex-canvas .shadow-xl{box-shadow:var(--canvas-shadow-xl)}.invoicex-canvas .z-20{z-index:20}.invoicex-canvas .z-30{z-index:30}.invoicex-canvas .z-40{z-index:40}.invoicex-canvas .z-50{z-index:50}.invoicex-canvas .top-3{top:.75rem}.invoicex-canvas .right-3{right:.75rem}.invoicex-canvas .bottom-3{bottom:.75rem}.invoicex-canvas .cursor-crosshair{cursor:crosshair}.invoicex-canvas .h-7{height:1.75rem}.invoicex-canvas .h-6{height:1.5rem}.invoicex-canvas .text-decoration-underline{text-decoration:underline}.invoicex-canvas .hover\\:bg-blue-500:hover{background-color:var(--canvas-blue-500)}.invoicex-canvas .hover\\:bg-blue-50:hover{background-color:var(--canvas-blue-50)}.invoicex-canvas .hover\\:opacity-100:hover{opacity:1}.invoicex-canvas .hover\\:bg-slate-800:hover:not(:disabled){background-color:var(--canvas-slate-800)}.invoicex-canvas .hover\\:bg-slate-100:hover:not(:disabled){background-color:var(--canvas-slate-100)}.invoicex-canvas .hover\\:bg-slate-50:hover{background-color:var(--canvas-slate-50)}.invoicex-canvas .text-rose-500{color:var(--canvas-rose-500)}.invoicex-canvas .hover\\:bg-rose-500\\/10:hover:not(:disabled){background-color:var(--canvas-rose-500-10)}.invoicex-canvas .disabled\\:opacity-30:disabled{opacity:.3}.invoicex-canvas .disabled\\:cursor-default:disabled{cursor:default}.invoicex-canvas .focus\\:outline-none:focus{outline:none}.invoicex-canvas .focus-visible\\:outline:focus-visible{outline-style:solid}.invoicex-canvas .focus-visible\\:outline-2:focus-visible{outline-width:2px}.invoicex-canvas .focus-visible\\:outline-offset-2:focus-visible{outline-offset:2px}.invoicex-canvas .focus-visible\\:outline-offset-1:focus-visible{outline-offset:1px}.invoicex-canvas .focus-visible\\:outline-blue-500:focus-visible{outline-color:var(--canvas-blue-500)}.invoicex-canvas .focus-visible\\:outline-blue-600:focus-visible{outline-color:var(--canvas-blue-600)}.invoicex-canvas .-inset-0\\.5{top:-.125rem;right:-.125rem;bottom:-.125rem;left:-.125rem}.invoicex-canvas .w-3\\.5{width:.875rem}.invoicex-canvas .h-3\\.5{height:.875rem}.invoicex-canvas .w-4{width:1rem}.invoicex-canvas .h-4{height:1rem}.invoicex-canvas .w-8{width:2rem}.invoicex-canvas .w-10{width:2.5rem}.invoicex-canvas .min-w-10{min-width:2.5rem}.invoicex-canvas .shrink-0{flex-shrink:0}.invoicex-canvas .h-8{height:2rem}.invoicex-canvas .h-10{height:2.5rem}.invoicex-canvas .w-44{width:11rem}.invoicex-canvas .min-w-20{min-width:5rem}.invoicex-canvas .max-w-\\[calc\\(100vw-2rem\\)\\]{max-width:calc(100vw - 2rem)}.invoicex-canvas .leading-none{line-height:1}.invoicex-canvas .appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.invoicex-canvas .pointer-events-auto{pointer-events:auto}.invoicex-canvas .backdrop-blur-sm{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.invoicex-canvas .backdrop-blur-md{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.invoicex-canvas .transition-all{transition-property:all;transition-duration:.15s}.invoicex-canvas .transition-transform{transition-property:transform;transition-duration:.15s}.invoicex-canvas .transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-duration:.15s}.invoicex-canvas .canvas-color-targets{display:flex;gap:3px;padding:3px;border-radius:8px;background:var(--canvas-slate-100)}.invoicex-canvas .canvas-color-targets button{min-width:48px;height:26px;padding:0 7px;border:0;border-radius:6px;background:transparent;color:var(--canvas-slate-600);font:600 11px/1 inherit;cursor:pointer}.invoicex-canvas .canvas-color-targets button:hover{background:var(--canvas-white);color:var(--canvas-slate-900)}.invoicex-canvas .canvas-color-targets button.is-active{background:var(--canvas-blue-600);color:var(--canvas-white)}.invoicex-canvas .canvas-color-presets{display:flex;flex-wrap:wrap;gap:6px;max-width:286px;padding:2px 1px}.invoicex-canvas .canvas-color-preset{width:20px;height:20px;border:1px solid;border-radius:999px;cursor:pointer}.invoicex-canvas .canvas-color-wheel-trigger{display:inline-flex;width:21px;height:21px;padding:3px;border-radius:999px;background:conic-gradient(from -30deg,#ff3b30,#fc0,#34c759,#00c7be,#007aff,#af52de,#ff2d55,#ff3b30);box-shadow:0 0 0 1px #0f172a24}.invoicex-canvas .canvas-color-wheel-trigger-dot{display:block;width:100%;height:100%;border:1.5px solid var(--canvas-white);border-radius:999px;box-shadow:inset 0 0 0 1px #0f172a29}.invoicex-canvas .canvas-color-preset:focus-visible,.invoicex-canvas .canvas-color-targets button:focus-visible,.invoicex-canvas .canvas-color-hex-input:focus-visible,.invoicex-canvas .canvas-color-wheel-hue:focus-visible,.invoicex-canvas .canvas-color-wheel-sv:focus-visible{outline:2px solid var(--canvas-blue-600);outline-offset:2px}.invoicex-canvas .canvas-color-wheel{display:grid;grid-template-columns:132px 132px;gap:8px;align-items:center}.invoicex-canvas .canvas-color-wheel-hue,.invoicex-canvas .canvas-color-wheel-sv{position:relative;width:132px;height:132px;border-radius:999px;touch-action:none;cursor:crosshair}.invoicex-canvas .canvas-color-wheel-hue{background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.invoicex-canvas .canvas-color-wheel-core{position:absolute;top:23px;right:23px;bottom:23px;left:23px;border:2px solid var(--canvas-white);border-radius:999px;box-shadow:inset 0 0 0 1px #0f172a38,0 1px 3px #0f172a2e}.invoicex-canvas .canvas-color-wheel-hue-marker,.invoicex-canvas .canvas-color-wheel-sv-marker{position:absolute;width:14px;height:14px;border:2px solid var(--canvas-white);border-radius:999px;box-shadow:0 0 0 1px #0f172ab8,0 1px 3px #0f172a47;transform:translate(-50%,-50%);pointer-events:none}.invoicex-canvas .canvas-color-wheel-sv{border-radius:8px;background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent)}.invoicex-canvas .canvas-color-wheel-sv-marker{left:0;top:0}.invoicex-canvas .canvas-color-wheel-value{grid-column:1 / -1;display:flex;align-items:center;gap:7px;min-height:26px;color:var(--canvas-slate-500);font:700 11px/1 ui-monospace,monospace}.invoicex-canvas .canvas-color-wheel-preview{width:22px;height:22px;border:1px solid var(--canvas-slate-300);border-radius:6px}.invoicex-canvas .canvas-color-hex{grid-column:1 / -1;display:flex;align-items:center;gap:5px;height:30px;padding:0 8px;border:1px solid var(--canvas-slate-200);border-radius:7px;background:var(--canvas-white);color:var(--canvas-slate-500);font:700 11px/1 ui-monospace,monospace}.invoicex-canvas .canvas-color-hex-input{min-width:0;flex:1;height:26px;border:0;outline:0;background:transparent;color:var(--canvas-slate-800);font:inherit;letter-spacing:.08em}.invoicex-canvas .canvas-color-hex-input:focus-visible{outline-offset:-1px}.invoicex-canvas .bg-slate-100{background-color:var(--canvas-slate-100)}.invoicex-canvas .canvas-selection-action-buttons{min-width:0}.invoicex-canvas .canvas-selection-action-buttons>button{flex:0 0 auto}.invoicex-canvas .canvas-rich-text ul,.invoicex-canvas .canvas-rich-text ol{margin:0;padding-left:0;list-style:none}.invoicex-canvas [data-canvas-text-view] ul,.invoicex-canvas [data-canvas-text-view] ol,.invoicex-canvas [data-canvas-text-view] li{pointer-events:none}.invoicex-canvas [data-canvas-text-view] li a{pointer-events:auto}.invoicex-canvas .canvas-rich-text ul>li:before{content:"• "}.invoicex-canvas .canvas-rich-text ul[data-list-style=dash]>li:before{content:"– "}.invoicex-canvas .canvas-rich-text ol{counter-reset:canvas-list-item}.invoicex-canvas .canvas-rich-text ol>li{counter-increment:canvas-list-item}.invoicex-canvas .canvas-rich-text ol>li:before{content:counter(canvas-list-item) ". "}@media(max-width:400px){.invoicex-canvas .canvas-selection-actions{flex-direction:column;align-items:stretch;gap:.25rem}.invoicex-canvas .canvas-selection-label{padding-left:.25rem}.invoicex-canvas .canvas-selection-action-buttons{flex-wrap:nowrap;gap:.125rem;overflow-x:auto;scrollbar-width:none}.invoicex-canvas .canvas-selection-action-buttons::-webkit-scrollbar{display:none}}@media(max-width:360px){.invoicex-canvas .canvas-selection-action-buttons>button{width:1.75rem;height:1.75rem;flex-basis:1.75rem}}@media(prefers-reduced-motion:reduce){.invoicex-canvas,.invoicex-canvas *,.invoicex-canvas *:before,.invoicex-canvas *:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}:where(.invoicex-canvas) button{border:0 solid;background-color:transparent;font-family:inherit;cursor:pointer}:where(.invoicex-canvas) .bg-current{background-color:currentColor}', st = Object.freeze({
+import { jsxs as W, Fragment as Bt, jsx as M } from "react/jsx-runtime";
+import Q, { useRef as yt, useState as vt, useLayoutEffect as ge, useEffect as Wt, useMemo as ze, useCallback as Ot, useImperativeHandle as Ns, forwardRef as Ys } from "react";
+import { Minus as Hi, Plus as Ki, ChevronDown as Ps, AlignLeft as Bi, AlignCenter as ji, AlignRight as Ri, List as Es, ListOrdered as Ts, Bold as Ls, Italic as Ds, Underline as Fs, Group as Ui, Ungroup as Os, Clipboard as _s, Copy as qr, Lock as Gi, Trash2 as Vi, ChevronsUp as As, ArrowUp as qi, ArrowDown as Zi, ChevronsDown as Ws, ClipboardPaste as Hs, RotateCcw as Ks, RotateCw as Ji, Undo2 as Bs, GripVertical as js, PenTool as Qi, Highlighter as Rs, Eraser as Us, Lasso as Gs, Settings2 as Vs, Spline as qs, X as uo, AlignCenterVertical as ta, AlignStartVertical as Zs, AlignEndVertical as Js, AlignStartHorizontal as Qs, AlignCenterHorizontal as tc, AlignEndHorizontal as ec, AlignHorizontalSpaceAround as nc, AlignVerticalSpaceAround as rc, Link as oc, Tag as ic, ThumbsUp as ac, MessageSquare as sc, LockOpen as Bo, MoreHorizontal as jo, Workflow as cc, Rows as lc, ScanText as uc, ImageDown as dc, ClipboardCopy as fc, MousePointer2 as hc, ChevronLeft as pc, ChevronRight as mc } from "lucide-react";
+import { k as ea, l as xr, r as fo, a as Et, v as xc, d as Ie, s as gc, b as gr, f as oe, t as Ro, j as vc, n as yc, e as We, p as bc, C as wc, S as kc, m as Mc, q as Sc } from "./navigation-CH8x9xx7.js";
+const $c = '.invoicex-canvas{position:relative;width:100%;height:100%;min-height:240px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none;--canvas-slate-50: #f8fafc;--canvas-slate-100: #f1f5f9;--canvas-slate-200: #e2e8f0;--canvas-slate-300: #cbd5e1;--canvas-slate-400: #94a3b8;--canvas-slate-500: #64748b;--canvas-slate-600: #475569;--canvas-slate-700: #334155;--canvas-slate-800: #1e293b;--canvas-slate-900: #0f172a;--canvas-slate-950: #020617;--canvas-blue-50: #eff6ff;--canvas-blue-500: #3b82f6;--canvas-blue-600: #2563eb;--canvas-white: #fff;--canvas-slate-900-95: rgba(15,23,42,.95);--canvas-slate-900-90: rgba(15,23,42,.9);--canvas-slate-950-60: rgba(2,6,23,.6);--canvas-slate-950-70: rgba(2,6,23,.7);--canvas-white-95: rgba(255,255,255,.95);--canvas-white-90: rgba(255,255,255,.9);--canvas-white-10: rgba(255,255,255,.1);--canvas-blue-600-60: rgba(37,99,235,.6);--canvas-rose-500: #f43f5e;--canvas-rose-500-10: rgba(244,63,94,.1);--canvas-grid-dark: rgba(148,163,184,.16);--canvas-grid-light: rgba(100,116,139,.18);--canvas-shadow-sm: 0 1px 2px rgba(15,23,42,.12);--canvas-shadow-md: 0 4px 6px -1px rgba(15,23,42,.15);--canvas-shadow-lg: 0 10px 15px -3px rgba(15,23,42,.2);--canvas-shadow-xl: 0 20px 25px -5px rgba(15,23,42,.2), 0 8px 10px -6px rgba(15,23,42,.1)}.invoicex-canvas,.invoicex-canvas *,.invoicex-canvas *:before,.invoicex-canvas *:after{box-sizing:border-box}.invoicex-canvas *{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}.invoicex-canvas input,.invoicex-canvas textarea,.invoicex-canvas [contenteditable=true],.invoicex-canvas [contenteditable=true] *{-webkit-user-select:text;user-select:text}.invoicex-canvas a{-webkit-touch-callout:initial}.invoicex-canvas .absolute{position:absolute}.invoicex-canvas .relative{position:relative}.invoicex-canvas .inset-0{top:0;right:0;bottom:0;left:0}.invoicex-canvas .top-0{top:0}.invoicex-canvas .top-4{top:1rem}.invoicex-canvas .left-0{left:0}.invoicex-canvas .left-1\\/2{left:50%}.invoicex-canvas .right-0{right:0}.invoicex-canvas .right-4{right:1rem}.invoicex-canvas .bottom-0{bottom:0}.invoicex-canvas .bottom-4{bottom:1rem}.invoicex-canvas .right-safe-4{right:max(1rem,env(safe-area-inset-right))}.invoicex-canvas .bottom-safe-4{bottom:max(1rem,env(safe-area-inset-bottom))}.invoicex-canvas .w-full{width:100%}.invoicex-canvas .h-full{height:100%}.invoicex-canvas .w-px{width:1px}.invoicex-canvas .h-px{height:1px}.invoicex-canvas .w-5{width:1.25rem}.invoicex-canvas .h-5{height:1.25rem}.invoicex-canvas .w-6{width:1.5rem}.invoicex-canvas .w-3{width:.75rem}.invoicex-canvas .h-3{height:.75rem}.invoicex-canvas .min-w-8{min-width:2rem}.invoicex-canvas .min-w-9{min-width:2.25rem}.invoicex-canvas .w-56{width:14rem}.invoicex-canvas .w-64{width:16rem}.invoicex-canvas .min-w-6{min-width:1.5rem}.invoicex-canvas .max-h-48{max-height:12rem}.invoicex-canvas .w-7{width:1.75rem}.invoicex-canvas .min-h-11{min-height:2.75rem}.invoicex-canvas .w-24{width:6rem}.invoicex-canvas .flex{display:flex}.invoicex-canvas .inline-flex{display:inline-flex}.invoicex-canvas .flex-1{flex:1 1 0%}.invoicex-canvas .flex-col{flex-direction:column}.invoicex-canvas .flex-wrap{flex-wrap:wrap}.invoicex-canvas .items-center{align-items:center}.invoicex-canvas .items-end{align-items:flex-end}.invoicex-canvas .justify-center{justify-content:center}.invoicex-canvas .justify-between{justify-content:space-between}.invoicex-canvas .gap-0\\.5{gap:.125rem}.invoicex-canvas .gap-1{gap:.25rem}.invoicex-canvas .gap-1\\.5{gap:.375rem}.invoicex-canvas .gap-2{gap:.5rem}.invoicex-canvas .block{display:block}.invoicex-canvas .hidden{display:none}.invoicex-canvas .p-1{padding:.25rem}.invoicex-canvas .p-0\\.5{padding:.125rem}.invoicex-canvas .p-2{padding:.5rem}.invoicex-canvas .p-2\\.5{padding:.625rem}.invoicex-canvas .p-3{padding:.75rem}.invoicex-canvas .p-4{padding:1rem}.invoicex-canvas .px-1{padding-left:.25rem;padding-right:.25rem}.invoicex-canvas .px-1\\.5{padding-left:.375rem;padding-right:.375rem}.invoicex-canvas .px-2{padding-left:.5rem;padding-right:.5rem}.invoicex-canvas .px-2\\.5{padding-left:.625rem;padding-right:.625rem}.invoicex-canvas .px-3{padding-left:.75rem;padding-right:.75rem}.invoicex-canvas .px-3\\.5{padding-left:.875rem;padding-right:.875rem}.invoicex-canvas .py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}.invoicex-canvas .py-1{padding-top:.25rem;padding-bottom:.25rem}.invoicex-canvas .py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.invoicex-canvas .py-2{padding-top:.5rem;padding-bottom:.5rem}.invoicex-canvas .pt-1\\.5{padding-top:.375rem}.invoicex-canvas .pt-2{padding-top:.5rem}.invoicex-canvas .pl-2{padding-left:.5rem}.invoicex-canvas .pr-2{padding-right:.5rem}.invoicex-canvas .pr-7{padding-right:1.75rem}.invoicex-canvas .mt-0\\.5{margin-top:.125rem}.invoicex-canvas .mt-1{margin-top:.25rem}.invoicex-canvas .mt-2{margin-top:.5rem}.invoicex-canvas .mb-2{margin-bottom:.5rem}.invoicex-canvas .mr-1{margin-right:.25rem}.invoicex-canvas .right-1\\.5{right:.375rem}.invoicex-canvas .top-10{top:2.5rem}.invoicex-canvas .overflow-hidden{overflow:hidden}.invoicex-canvas .overflow-y-auto{overflow-y:auto}.invoicex-canvas .overflow-visible{overflow:visible}.invoicex-canvas .overflow-x-auto{overflow-x:auto}.invoicex-canvas .whitespace-nowrap{white-space:nowrap}.invoicex-canvas .whitespace-pre-wrap{white-space:pre-wrap}.invoicex-canvas .break-words{overflow-wrap:break-word}.invoicex-canvas .touch-none{touch-action:none}.invoicex-canvas .select-none{user-select:none;-webkit-user-select:none}.invoicex-canvas .pointer-events-none{pointer-events:none}.invoicex-canvas .cursor-pointer{cursor:pointer}.invoicex-canvas .origin-top-left{transform-origin:top left}.invoicex-canvas .-translate-x-1\\/2{transform:translate(-50%)}.invoicex-canvas .object-contain{object-fit:contain}.invoicex-canvas .outline-none{outline:none}.invoicex-canvas .opacity-0{opacity:0}.invoicex-canvas .opacity-40{opacity:.4}.invoicex-canvas .opacity-70{opacity:.7}.invoicex-canvas .opacity-60{opacity:.6}.invoicex-canvas .font-medium{font-weight:500}.invoicex-canvas .font-semibold{font-weight:600}.invoicex-canvas .font-bold{font-weight:700}.invoicex-canvas .uppercase{text-transform:uppercase}.invoicex-canvas .tracking-widest{letter-spacing:.1em}.invoicex-canvas .tracking-wide{letter-spacing:.025em}.invoicex-canvas .text-center{text-align:center}.invoicex-canvas .tabular-nums{font-variant-numeric:tabular-nums}.invoicex-canvas .underline{text-decoration:underline}.invoicex-canvas .italic{font-style:italic}.invoicex-canvas .text-white{color:var(--canvas-white)}.invoicex-canvas .text-slate-100{color:var(--canvas-slate-100)}.invoicex-canvas .text-slate-200{color:var(--canvas-slate-200)}.invoicex-canvas .text-slate-300{color:var(--canvas-slate-300)}.invoicex-canvas .text-slate-400{color:var(--canvas-slate-400)}.invoicex-canvas .text-slate-500{color:var(--canvas-slate-500)}.invoicex-canvas .text-slate-700{color:var(--canvas-slate-700)}.invoicex-canvas .text-slate-800{color:var(--canvas-slate-800)}.invoicex-canvas .text-slate-900{color:var(--canvas-slate-900)}.invoicex-canvas .text-xs{font-size:.75rem;line-height:1rem}.invoicex-canvas .text-sm{font-size:.875rem;line-height:1.25rem}.invoicex-canvas .text-base{font-size:1rem;line-height:1.5rem}.invoicex-canvas .text-\\[10px\\]{font-size:10px;line-height:1.1}.invoicex-canvas .text-\\[11px\\]{font-size:11px;line-height:1.25rem}.invoicex-canvas .bg-white{background-color:var(--canvas-white)}.invoicex-canvas .bg-transparent{background-color:transparent}.invoicex-canvas .bg-blue-600{background-color:var(--canvas-blue-600)}.invoicex-canvas .bg-blue-500{background-color:var(--canvas-blue-500)}.invoicex-canvas .bg-blue-50{background-color:var(--canvas-blue-50)}.invoicex-canvas .bg-slate-50{background-color:var(--canvas-slate-50)}.invoicex-canvas .bg-slate-900\\/95{background-color:var(--canvas-slate-900-95)}.invoicex-canvas .bg-slate-900\\/90{background-color:var(--canvas-slate-900-90)}.invoicex-canvas .bg-slate-950\\/60{background-color:var(--canvas-slate-950-60)}.invoicex-canvas .bg-slate-950\\/70{background-color:var(--canvas-slate-950-70)}.invoicex-canvas .bg-white\\/95{background-color:var(--canvas-white-95)}.invoicex-canvas .bg-white\\/90{background-color:var(--canvas-white-90)}.invoicex-canvas .bg-slate-200{background-color:var(--canvas-slate-200)}.invoicex-canvas .bg-slate-700{background-color:var(--canvas-slate-700)}.invoicex-canvas .bg-slate-800{background-color:var(--canvas-slate-800)}.invoicex-canvas .bg-slate-900{background-color:var(--canvas-slate-900)}.invoicex-canvas .bg-slate-950{background-color:var(--canvas-slate-950)}.invoicex-canvas .border{border-width:1px;border-style:solid}.invoicex-canvas .border-2{border-width:2px;border-style:solid}.invoicex-canvas .border-t{border-top-width:1px;border-top-style:solid}.invoicex-canvas .border-l{border-left-width:1px;border-left-style:solid}.invoicex-canvas .border-r{border-right-width:1px;border-right-style:solid}.invoicex-canvas .border-white\\/10{border-color:var(--canvas-white-10)}.invoicex-canvas .border-slate-200{border-color:var(--canvas-slate-200)}.invoicex-canvas .border-white{border-color:#fff}.invoicex-canvas .border-slate-100{border-color:var(--canvas-slate-100)}.invoicex-canvas .border-slate-300{border-color:var(--canvas-slate-300)}.invoicex-canvas .border-slate-600{border-color:var(--canvas-slate-600)}.invoicex-canvas .border-slate-700{border-color:var(--canvas-slate-700)}.invoicex-canvas .border-blue-600{border-color:var(--canvas-blue-600)}.invoicex-canvas .border-blue-600\\/60{border-color:var(--canvas-blue-600-60)}.invoicex-canvas .rounded{border-radius:.25rem}.invoicex-canvas .rounded-sm{border-radius:.125rem}.invoicex-canvas .rounded-md{border-radius:.375rem}.invoicex-canvas .rounded-lg{border-radius:.5rem}.invoicex-canvas .rounded-xl{border-radius:.75rem}.invoicex-canvas .rounded-2xl{border-radius:1rem}.invoicex-canvas .rounded-full{border-radius:9999px}.invoicex-canvas .shadow-sm{box-shadow:var(--canvas-shadow-sm)}.invoicex-canvas .shadow-md{box-shadow:var(--canvas-shadow-md)}.invoicex-canvas .shadow-lg{box-shadow:var(--canvas-shadow-lg)}.invoicex-canvas .shadow-xl{box-shadow:var(--canvas-shadow-xl)}.invoicex-canvas .z-20{z-index:20}.invoicex-canvas .z-30{z-index:30}.invoicex-canvas .z-40{z-index:40}.invoicex-canvas .z-50{z-index:50}.invoicex-canvas .top-3{top:.75rem}.invoicex-canvas .right-3{right:.75rem}.invoicex-canvas .bottom-3{bottom:.75rem}.invoicex-canvas .cursor-crosshair{cursor:crosshair}.invoicex-canvas .h-7{height:1.75rem}.invoicex-canvas .h-6{height:1.5rem}.invoicex-canvas .text-decoration-underline{text-decoration:underline}.invoicex-canvas .hover\\:bg-blue-500:hover{background-color:var(--canvas-blue-500)}.invoicex-canvas .hover\\:bg-blue-50:hover{background-color:var(--canvas-blue-50)}.invoicex-canvas .hover\\:opacity-100:hover{opacity:1}.invoicex-canvas .hover\\:bg-slate-800:hover:not(:disabled){background-color:var(--canvas-slate-800)}.invoicex-canvas .hover\\:bg-slate-100:hover:not(:disabled){background-color:var(--canvas-slate-100)}.invoicex-canvas .hover\\:bg-slate-50:hover{background-color:var(--canvas-slate-50)}.invoicex-canvas .text-rose-500{color:var(--canvas-rose-500)}.invoicex-canvas .hover\\:bg-rose-500\\/10:hover:not(:disabled){background-color:var(--canvas-rose-500-10)}.invoicex-canvas .disabled\\:opacity-30:disabled{opacity:.3}.invoicex-canvas .disabled\\:cursor-default:disabled{cursor:default}.invoicex-canvas .focus\\:outline-none:focus{outline:none}.invoicex-canvas .focus-visible\\:outline:focus-visible{outline-style:solid}.invoicex-canvas .focus-visible\\:outline-2:focus-visible{outline-width:2px}.invoicex-canvas .focus-visible\\:outline-offset-2:focus-visible{outline-offset:2px}.invoicex-canvas .focus-visible\\:outline-offset-1:focus-visible{outline-offset:1px}.invoicex-canvas .focus-visible\\:outline-blue-500:focus-visible{outline-color:var(--canvas-blue-500)}.invoicex-canvas .focus-visible\\:outline-blue-600:focus-visible{outline-color:var(--canvas-blue-600)}.invoicex-canvas .-inset-0\\.5{top:-.125rem;right:-.125rem;bottom:-.125rem;left:-.125rem}.invoicex-canvas .w-3\\.5{width:.875rem}.invoicex-canvas .h-3\\.5{height:.875rem}.invoicex-canvas .w-4{width:1rem}.invoicex-canvas .h-4{height:1rem}.invoicex-canvas .w-8{width:2rem}.invoicex-canvas .w-10{width:2.5rem}.invoicex-canvas .min-w-10{min-width:2.5rem}.invoicex-canvas .shrink-0{flex-shrink:0}.invoicex-canvas .h-8{height:2rem}.invoicex-canvas .h-10{height:2.5rem}.invoicex-canvas .w-44{width:11rem}.invoicex-canvas .min-w-20{min-width:5rem}.invoicex-canvas .max-w-\\[calc\\(100vw-2rem\\)\\]{max-width:calc(100vw - 2rem)}.invoicex-canvas .leading-none{line-height:1}.invoicex-canvas .appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.invoicex-canvas .pointer-events-auto{pointer-events:auto}.invoicex-canvas .backdrop-blur-sm{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.invoicex-canvas .backdrop-blur-md{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.invoicex-canvas .transition-all{transition-property:all;transition-duration:.15s}.invoicex-canvas .transition-transform{transition-property:transform;transition-duration:.15s}.invoicex-canvas .transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-duration:.15s}.invoicex-canvas .canvas-color-targets{display:flex;gap:3px;padding:3px;border-radius:8px;background:var(--canvas-slate-100)}.invoicex-canvas .canvas-color-targets button{min-width:48px;height:26px;padding:0 7px;border:0;border-radius:6px;background:transparent;color:var(--canvas-slate-600);font:600 11px/1 inherit;cursor:pointer}.invoicex-canvas .canvas-color-targets button:hover{background:var(--canvas-white);color:var(--canvas-slate-900)}.invoicex-canvas .canvas-color-targets button.is-active{background:var(--canvas-blue-600);color:var(--canvas-white)}.invoicex-canvas .canvas-color-presets{display:flex;flex-wrap:wrap;gap:6px;max-width:286px;padding:2px 1px}.invoicex-canvas .canvas-color-preset{width:20px;height:20px;border:1px solid;border-radius:999px;cursor:pointer}.invoicex-canvas .canvas-color-wheel-trigger{display:inline-flex;width:21px;height:21px;padding:3px;border-radius:999px;background:conic-gradient(from -30deg,#ff3b30,#fc0,#34c759,#00c7be,#007aff,#af52de,#ff2d55,#ff3b30);box-shadow:0 0 0 1px #0f172a24}.invoicex-canvas .canvas-color-wheel-trigger-dot{display:block;width:100%;height:100%;border:1.5px solid var(--canvas-white);border-radius:999px;box-shadow:inset 0 0 0 1px #0f172a29}.invoicex-canvas .canvas-color-preset:focus-visible,.invoicex-canvas .canvas-color-targets button:focus-visible,.invoicex-canvas .canvas-color-hex-input:focus-visible,.invoicex-canvas .canvas-color-wheel-hue:focus-visible,.invoicex-canvas .canvas-color-wheel-sv:focus-visible{outline:2px solid var(--canvas-blue-600);outline-offset:2px}.invoicex-canvas .canvas-color-wheel{display:grid;grid-template-columns:132px 132px;gap:8px;align-items:center}.invoicex-canvas .canvas-color-wheel-hue,.invoicex-canvas .canvas-color-wheel-sv{position:relative;width:132px;height:132px;border-radius:999px;touch-action:none;cursor:crosshair}.invoicex-canvas .canvas-color-wheel-hue{background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.invoicex-canvas .canvas-color-wheel-core{position:absolute;top:23px;right:23px;bottom:23px;left:23px;border:2px solid var(--canvas-white);border-radius:999px;box-shadow:inset 0 0 0 1px #0f172a38,0 1px 3px #0f172a2e}.invoicex-canvas .canvas-color-wheel-hue-marker,.invoicex-canvas .canvas-color-wheel-sv-marker{position:absolute;width:14px;height:14px;border:2px solid var(--canvas-white);border-radius:999px;box-shadow:0 0 0 1px #0f172ab8,0 1px 3px #0f172a47;transform:translate(-50%,-50%);pointer-events:none}.invoicex-canvas .canvas-color-wheel-sv{border-radius:8px;background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent)}.invoicex-canvas .canvas-color-wheel-sv-marker{left:0;top:0}.invoicex-canvas .canvas-color-wheel-value{grid-column:1 / -1;display:flex;align-items:center;gap:7px;min-height:26px;color:var(--canvas-slate-500);font:700 11px/1 ui-monospace,monospace}.invoicex-canvas .canvas-color-wheel-preview{width:22px;height:22px;border:1px solid var(--canvas-slate-300);border-radius:6px}.invoicex-canvas .canvas-color-hex{grid-column:1 / -1;display:flex;align-items:center;gap:5px;height:30px;padding:0 8px;border:1px solid var(--canvas-slate-200);border-radius:7px;background:var(--canvas-white);color:var(--canvas-slate-500);font:700 11px/1 ui-monospace,monospace}.invoicex-canvas .canvas-color-hex-input{min-width:0;flex:1;height:26px;border:0;outline:0;background:transparent;color:var(--canvas-slate-800);font:inherit;letter-spacing:.08em}.invoicex-canvas .canvas-color-hex-input:focus-visible{outline-offset:-1px}.invoicex-canvas .bg-slate-100{background-color:var(--canvas-slate-100)}.invoicex-canvas .canvas-selection-action-buttons{min-width:0}.invoicex-canvas .canvas-selection-action-buttons>button{flex:0 0 auto}.invoicex-canvas .canvas-rich-text ul,.invoicex-canvas .canvas-rich-text ol{margin:0;padding-left:0;list-style:none}.invoicex-canvas [data-canvas-text-view] ul,.invoicex-canvas [data-canvas-text-view] ol,.invoicex-canvas [data-canvas-text-view] li{pointer-events:none}.invoicex-canvas [data-canvas-text-view] li a{pointer-events:auto}.invoicex-canvas .canvas-rich-text ul>li:before{content:"• "}.invoicex-canvas .canvas-rich-text ul[data-list-style=dash]>li:before{content:"– "}.invoicex-canvas .canvas-rich-text ol{counter-reset:canvas-list-item}.invoicex-canvas .canvas-rich-text ol>li{counter-increment:canvas-list-item}.invoicex-canvas .canvas-rich-text ol>li:before{content:counter(canvas-list-item) ". "}@media(max-width:400px){.invoicex-canvas .canvas-selection-actions{flex-direction:column;align-items:stretch;gap:.25rem}.invoicex-canvas .canvas-selection-label{padding-left:.25rem}.invoicex-canvas .canvas-selection-action-buttons{flex-wrap:nowrap;gap:.125rem;overflow-x:auto;scrollbar-width:none}.invoicex-canvas .canvas-selection-action-buttons::-webkit-scrollbar{display:none}}@media(max-width:360px){.invoicex-canvas .canvas-selection-action-buttons>button{width:1.75rem;height:1.75rem;flex-basis:1.75rem}}@media(prefers-reduced-motion:reduce){.invoicex-canvas,.invoicex-canvas *,.invoicex-canvas *:before,.invoicex-canvas *:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}:where(.invoicex-canvas) button{border:0 solid;background-color:transparent;font-family:inherit;cursor:pointer}:where(.invoicex-canvas) .bg-current{background-color:currentColor}', ct = Object.freeze({
   canvasLight: "#f8fafc",
   canvasDark: "#020617",
   ink: "#0f172a",
@@ -25,26 +25,26 @@ const $c = '.invoicex-canvas{position:relative;width:100%;height:100%;min-height
   marqueeFill: "rgba(37,99,235,0.08)",
   gridDark: "rgba(148,163,184,0.16)",
   gridLight: "rgba(100,116,139,0.18)"
-}), ea = 12;
+}), na = 12;
 function Zr(t) {
   return t.map((e, n) => `${n === 0 ? "M" : "L"} ${e.x} ${e.y}`).join(" ");
 }
-function Gn(t, e, n) {
+function Vn(t, e, n) {
   return !(Math.min(t.x, n.x) > e.x || e.x > Math.max(t.x, n.x) || Math.min(t.y, n.y) > e.y || e.y > Math.max(t.y, n.y));
 }
-function Vn(t, e, n) {
+function qn(t, e, n) {
   return (e.y - t.y) * (n.x - e.x) - (e.x - t.x) * (n.y - e.y);
 }
-function qn(t, e, n, r) {
-  const i = Vn(t, e, n), a = Vn(t, e, r), s = Vn(n, r, t), p = Vn(n, r, e);
-  return Math.abs(i) < 1e-6 && Gn(t, n, e) || Math.abs(a) < 1e-6 && Gn(t, r, e) || Math.abs(s) < 1e-6 && Gn(n, t, r) || Math.abs(p) < 1e-6 && Gn(n, e, r) ? !0 : i > 0 != a > 0 && s > 0 != p > 0;
+function Zn(t, e, n, r) {
+  const i = qn(t, e, n), a = qn(t, e, r), s = qn(n, r, t), d = qn(n, r, e);
+  return Math.abs(i) < 1e-6 && Vn(t, n, e) || Math.abs(a) < 1e-6 && Vn(t, r, e) || Math.abs(s) < 1e-6 && Vn(n, t, r) || Math.abs(d) < 1e-6 && Vn(n, e, r) ? !0 : i > 0 != a > 0 && s > 0 != d > 0;
 }
 function Cc(t, e, n) {
   const r = Math.min(t.x, e.x), o = Math.max(t.x, e.x), i = Math.min(t.y, e.y), a = Math.max(t.y, e.y);
   if (o < n.minX || r > n.maxX || a < n.minY || i > n.maxY) return !1;
   if (t.x >= n.minX && t.x <= n.maxX && t.y >= n.minY && t.y <= n.maxY || e.x >= n.minX && e.x <= n.maxX && e.y >= n.minY && e.y <= n.maxY) return !0;
-  const s = { x: n.minX, y: n.minY }, p = { x: n.maxX, y: n.minY }, m = { x: n.maxX, y: n.maxY }, c = { x: n.minX, y: n.maxY };
-  return qn(t, e, s, p) || qn(t, e, p, m) || qn(t, e, m, c) || qn(t, e, c, s);
+  const s = { x: n.minX, y: n.minY }, d = { x: n.maxX, y: n.minY }, m = { x: n.maxX, y: n.maxY }, c = { x: n.minX, y: n.maxY };
+  return Zn(t, e, s, d) || Zn(t, e, d, m) || Zn(t, e, m, c) || Zn(t, e, c, s);
 }
 function Ic(t, e) {
   for (let n = 1; n < t.length; n++)
@@ -75,18 +75,18 @@ function ho(t) {
   const o = t[t.length - 1];
   return { x: o.x, y: o.y };
 }
-function On(t, e) {
+function An(t, e) {
   return Math.atan2(e.y - t.y, e.x - t.x);
 }
-function Ko(t, e, n, r) {
-  const o = /* @__PURE__ */ new Set([t, e]), i = Math.min(t, e), a = Math.max(t, e), s = ea * 1.2;
-  for (const p of n) {
-    const m = (r === "x" ? p.minX : p.minY) - s, c = (r === "x" ? p.maxX : p.maxY) + s, y = (u) => u >= i - s * 4 && u <= a + s * 4;
+function Uo(t, e, n, r) {
+  const o = /* @__PURE__ */ new Set([t, e]), i = Math.min(t, e), a = Math.max(t, e), s = na * 1.2;
+  for (const d of n) {
+    const m = (r === "x" ? d.minX : d.minY) - s, c = (r === "x" ? d.maxX : d.maxY) + s, y = (u) => u >= i - s * 4 && u <= a + s * 4;
     y(m) && o.add(m), y(c) && o.add(c);
   }
-  return [...o].sort((p, m) => Math.abs(p - t) - Math.abs(m - t));
+  return [...o].sort((d, m) => Math.abs(d - t) - Math.abs(m - t));
 }
-function na(t) {
+function ra(t) {
   const e = [];
   for (const n of t) {
     const r = e[e.length - 1];
@@ -94,7 +94,7 @@ function na(t) {
   }
   return e;
 }
-function ra(t) {
+function oa(t) {
   const e = [];
   for (const n of t) {
     const r = e[e.length - 1];
@@ -122,35 +122,35 @@ function Xc(t, e, n) {
     }
     r.push({ x: o.x, y: i.y }, o);
   }
-  return ra(r);
+  return oa(r);
 }
 function zc(t, e, n) {
   const r = t[e], o = t[e + 1];
   if (!r || !o || !Number.isFinite(n) || r.x !== o.x && r.y !== o.y) return [...t];
   const i = r.x === o.x ? [r, { x: n, y: r.y }, { x: n, y: o.y }, o] : [r, { x: r.x, y: n }, { x: o.x, y: n }, o];
-  return ra([
+  return oa([
     ...t.slice(0, e),
     ...i,
     ...t.slice(e + 2)
   ]);
 }
-function Tr(t, e) {
+function Lr(t, e) {
   const n = [], r = [];
   for (const i of t) {
-    const a = na(i);
+    const a = ra(i);
     a.length < 2 || (Ic(a, e) ? r.push(a) : n.push(a));
   }
   const o = n.length > 0 ? n : r;
   return o.length === 0 ? [] : o.reduce((i, a) => Jr(a) < Jr(i) ? a : i);
 }
-function Bo(t) {
+function Go(t) {
   for (let e = 1; e < t.length; e++) {
     if (t[e - 1].x !== t[e].x) return "x";
     if (t[e - 1].y !== t[e].y) return "y";
   }
 }
-function xn(t, e, n, r) {
-  const o = Math.min(t, e), i = Math.max(t, e), a = Math.max(48, Math.abs(e - t) * 0.35, ea * 4);
+function vn(t, e, n, r) {
+  const o = Math.min(t, e), i = Math.max(t, e), a = Math.max(48, Math.abs(e - t) * 0.35, na * 4);
   if (r === "x") {
     if (n === "e") return i + a;
     if (n === "w") return o - a;
@@ -164,74 +164,74 @@ function Nc(t, e, n, r, o) {
   const i = (t.x + e.x) / 2, a = (t.y + e.y) / 2;
   if (n === "u") {
     if (r) {
-      const p = xn(t.x, e.x, t.side, "x");
-      return [t, { x: p, y: t.y }, { x: p, y: e.y }, e];
+      const d = vn(t.x, e.x, t.side, "x");
+      return [t, { x: d, y: t.y }, { x: d, y: e.y }, e];
     }
-    const s = xn(t.y, e.y, t.side, "y");
+    const s = vn(t.y, e.y, t.side, "y");
     return [t, { x: t.x, y: s }, { x: e.x, y: s }, e];
   }
   if (n === "zigzag") {
     if (r) {
-      const m = xn(t.x, e.x, t.side, "x"), c = xn(t.y, e.y, t.side, "y");
+      const m = vn(t.x, e.x, t.side, "x"), c = vn(t.y, e.y, t.side, "y");
       return o ? [t, { x: m, y: t.y }, { x: m, y: c }, { x: i, y: c }, { x: i, y: e.y }, e] : [t, { x: m, y: t.y }, { x: m, y: c }, { x: e.x, y: c }, e];
     }
-    const s = xn(t.y, e.y, t.side, "y"), p = xn(t.x, e.x, t.side, "x");
-    return o ? [t, { x: t.x, y: s }, { x: p, y: s }, { x: p, y: e.y }, e] : [t, { x: t.x, y: s }, { x: p, y: s }, { x: p, y: a }, { x: e.x, y: a }, e];
+    const s = vn(t.y, e.y, t.side, "y"), d = vn(t.x, e.x, t.side, "x");
+    return o ? [t, { x: t.x, y: s }, { x: d, y: s }, { x: d, y: e.y }, e] : [t, { x: t.x, y: s }, { x: d, y: s }, { x: d, y: a }, { x: e.x, y: a }, e];
   }
   return [];
 }
-function oa(t, e, n = [], r = "elbow", o = []) {
+function ia(t, e, n = [], r = "elbow", o = []) {
   if (o.length > 0) return Xc(t, e, o);
-  const i = t.side ?? (Math.abs(e.x - t.x) >= Math.abs(e.y - t.y) ? "e" : "s"), a = e.side ?? (i === "e" || i === "w" ? "w" : "n"), s = i === "e" || i === "w", p = a === "e" || a === "w", m = Ko(t.x, e.x, n, "x"), c = Ko(t.y, e.y, n, "y"), y = [];
-  if (s && p) {
-    const b = (t.x + e.x) / 2;
-    t.y !== e.y && y.push([t, { x: b, y: t.y }, { x: b, y: e.y }, e]);
-    for (const f of m) y.push([t, { x: f, y: t.y }, { x: f, y: e.y }, e]);
-    for (const f of c) y.push([t, { x: t.x, y: f }, { x: e.x, y: f }, e]);
-  } else if (!s && !p) {
-    const b = (t.y + e.y) / 2;
-    t.x !== e.x && y.push([t, { x: t.x, y: b }, { x: e.x, y: b }, e]);
-    for (const f of c) y.push([t, { x: t.x, y: f }, { x: e.x, y: f }, e]);
-    for (const f of m) y.push([t, { x: f, y: t.y }, { x: f, y: e.y }, e]);
+  const i = t.side ?? (Math.abs(e.x - t.x) >= Math.abs(e.y - t.y) ? "e" : "s"), a = e.side ?? (i === "e" || i === "w" ? "w" : "n"), s = i === "e" || i === "w", d = a === "e" || a === "w", m = Uo(t.x, e.x, n, "x"), c = Uo(t.y, e.y, n, "y"), y = [];
+  if (s && d) {
+    const w = (t.x + e.x) / 2;
+    t.y !== e.y && y.push([t, { x: w, y: t.y }, { x: w, y: e.y }, e]);
+    for (const h of m) y.push([t, { x: h, y: t.y }, { x: h, y: e.y }, e]);
+    for (const h of c) y.push([t, { x: t.x, y: h }, { x: e.x, y: h }, e]);
+  } else if (!s && !d) {
+    const w = (t.y + e.y) / 2;
+    t.x !== e.x && y.push([t, { x: t.x, y: w }, { x: e.x, y: w }, e]);
+    for (const h of c) y.push([t, { x: t.x, y: h }, { x: e.x, y: h }, e]);
+    for (const h of m) y.push([t, { x: h, y: t.y }, { x: h, y: e.y }, e]);
   } else if (s) {
     y.push([t, { x: e.x, y: t.y }, e]);
-    for (const b of c)
-      y.push([t, { x: t.x, y: b }, { x: e.x, y: b }, e]), y.push([t, { x: t.x, y: b }, e]);
-    for (const b of m) y.push([t, { x: b, y: t.y }, { x: b, y: e.y }, e]);
+    for (const w of c)
+      y.push([t, { x: t.x, y: w }, { x: e.x, y: w }, e]), y.push([t, { x: t.x, y: w }, e]);
+    for (const w of m) y.push([t, { x: w, y: t.y }, { x: w, y: e.y }, e]);
   } else {
     y.push([t, { x: t.x, y: e.y }, e]);
-    for (const b of c)
-      y.push([t, { x: t.x, y: b }, e]), y.push([t, { x: t.x, y: b }, { x: e.x, y: b }, e]);
-    for (const b of m) y.push([t, { x: b, y: t.y }, { x: b, y: e.y }, e]);
+    for (const w of c)
+      y.push([t, { x: t.x, y: w }, e]), y.push([t, { x: t.x, y: w }, { x: e.x, y: w }, e]);
+    for (const w of m) y.push([t, { x: w, y: t.y }, { x: w, y: e.y }, e]);
   }
-  const u = Tr(y, n);
+  const u = Lr(y, n);
   if (r === "elbow") return u;
   if (r === "reverse") {
-    const b = Bo(u), f = Tr(y.filter((h) => Bo(h) !== b), n);
-    return f.length > 1 ? f : u;
+    const w = Go(u), h = Lr(y.filter((g) => Go(g) !== w), n);
+    return h.length > 1 ? h : u;
   }
-  const v = Nc(t, e, r, s, p), x = Tr([v], n);
+  const v = Nc(t, e, r, s, d), x = Lr([v], n);
   return x.length > 1 ? x : u;
 }
-function ia(t) {
-  return t.length < 2 ? 0 : On(t[t.length - 2], t[t.length - 1]);
+function aa(t) {
+  return t.length < 2 ? 0 : An(t[t.length - 2], t[t.length - 1]);
 }
-const { PI: Yc } = Math, _n = Yc + 1e-4, jo = 0.5, Ro = [1, 1];
-function Uo(t, e, n, r = (o) => o) {
+const { PI: Yc } = Math, Wn = Yc + 1e-4, Vo = 0.5, qo = [1, 1];
+function Zo(t, e, n, r = (o) => o) {
   return t * r(0.5 - e * (0.5 - n));
 }
 const { min: Dr } = Math;
-function aa(t, e, n) {
+function sa(t, e, n) {
   let r = Dr(1, e / n);
   return Dr(1, t + (Dr(1, 1 - r) - t) * (r * 0.275));
 }
 function Pc(t) {
   return [-t[0], -t[1]];
 }
-function ze(t, e) {
+function Ne(t, e) {
   return [t[0] + e[0], t[1] + e[1]];
 }
-function Go(t, e, n) {
+function Jo(t, e, n) {
   return t[0] = e[0] + n[0], t[1] = e[1] + n[1], t;
 }
 function He(t, e) {
@@ -249,176 +249,176 @@ function Fr(t, e, n) {
 function Ec(t, e) {
   return [t[0] / e, t[1] / e];
 }
-function sa(t) {
+function ca(t) {
   return [t[1], -t[0]];
 }
 function Or(t, e) {
   let n = e[0];
   return t[0] = e[1], t[1] = -n, t;
 }
-function Vo(t, e) {
+function Qo(t, e) {
   return t[0] * e[0] + t[1] * e[1];
 }
-function Lc(t, e) {
+function Tc(t, e) {
   return t[0] === e[0] && t[1] === e[1];
 }
-function Tc(t) {
+function Lc(t) {
   return Math.hypot(t[0], t[1]);
 }
-function qo(t, e) {
+function ti(t, e) {
   let n = t[0] - e[0], r = t[1] - e[1];
   return n * n + r * r;
 }
-function ca(t) {
-  return Ec(t, Tc(t));
+function la(t) {
+  return Ec(t, Lc(t));
 }
 function Dc(t, e) {
   return Math.hypot(t[1] - e[1], t[0] - e[0]);
 }
-function fo(t, e, n) {
-  let r = Math.sin(n), o = Math.cos(n), i = t[0] - e[0], a = t[1] - e[1], s = i * o - a * r, p = i * r + a * o;
-  return [s + e[0], p + e[1]];
+function po(t, e, n) {
+  let r = Math.sin(n), o = Math.cos(n), i = t[0] - e[0], a = t[1] - e[1], s = i * o - a * r, d = i * r + a * o;
+  return [s + e[0], d + e[1]];
 }
-function Zo(t, e, n, r) {
-  let o = Math.sin(r), i = Math.cos(r), a = e[0] - n[0], s = e[1] - n[1], p = a * i - s * o, m = a * o + s * i;
-  return t[0] = p + n[0], t[1] = m + n[1], t;
+function ei(t, e, n, r) {
+  let o = Math.sin(r), i = Math.cos(r), a = e[0] - n[0], s = e[1] - n[1], d = a * i - s * o, m = a * o + s * i;
+  return t[0] = d + n[0], t[1] = m + n[1], t;
 }
-function Jo(t, e, n) {
-  return ze(t, _e(He(e, t), n));
+function ni(t, e, n) {
+  return Ne(t, _e(He(e, t), n));
 }
 function Fc(t, e, n, r) {
   let o = n[0] - e[0], i = n[1] - e[1];
   return t[0] = e[0] + o * r, t[1] = e[1] + i * r, t;
 }
-function la(t, e, n) {
-  return ze(t, _e(e, n));
+function ua(t, e, n) {
+  return Ne(t, _e(e, n));
 }
-const Ut = [0, 0], De = [0, 0], Fe = [0, 0];
+const Vt = [0, 0], De = [0, 0], Fe = [0, 0];
 function Oc(t, e) {
-  let n = la(t, ca(sa(He(t, ze(t, [1, 1])))), -e), r = [], o = 1 / 13;
-  for (let i = o; i <= 1; i += o) r.push(fo(n, t, _n * 2 * i));
+  let n = ua(t, la(ca(He(t, Ne(t, [1, 1])))), -e), r = [], o = 1 / 13;
+  for (let i = o; i <= 1; i += o) r.push(po(n, t, Wn * 2 * i));
   return r;
 }
 function _c(t, e, n) {
   let r = [], o = 1 / n;
-  for (let i = o; i <= 1; i += o) r.push(fo(e, t, _n * i));
+  for (let i = o; i <= 1; i += o) r.push(po(e, t, Wn * i));
   return r;
 }
 function Ac(t, e, n) {
   let r = He(e, n), o = _e(r, 0.5), i = _e(r, 0.51);
-  return [He(t, o), He(t, i), ze(t, i), ze(t, o)];
+  return [He(t, o), He(t, i), Ne(t, i), Ne(t, o)];
 }
 function Wc(t, e, n, r) {
-  let o = [], i = la(t, e, n), a = 1 / r;
-  for (let s = a; s < 1; s += a) o.push(fo(i, t, _n * 3 * s));
+  let o = [], i = ua(t, e, n), a = 1 / r;
+  for (let s = a; s < 1; s += a) o.push(po(i, t, Wn * 3 * s));
   return o;
 }
 function Hc(t, e, n) {
-  return [ze(t, _e(e, n)), ze(t, _e(e, n * 0.99)), He(t, _e(e, n * 0.99)), He(t, _e(e, n))];
+  return [Ne(t, _e(e, n)), Ne(t, _e(e, n * 0.99)), He(t, _e(e, n * 0.99)), He(t, _e(e, n))];
 }
-function Qo(t, e, n) {
+function ri(t, e, n) {
   return t === !1 || t === void 0 ? 0 : t === !0 ? Math.max(e, n) : t;
 }
 function Kc(t, e, n) {
   return t.slice(0, 10).reduce((r, o) => {
     let i = o.pressure;
-    return e && (i = aa(r, o.distance, n)), (r + i) / 2;
+    return e && (i = sa(r, o.distance, n)), (r + i) / 2;
   }, t[0].pressure);
 }
 function Bc(t, e = {}) {
-  let { size: n = 16, smoothing: r = 0.5, thinning: o = 0.5, simulatePressure: i = !0, easing: a = (z) => z, start: s = {}, end: p = {}, last: m = !1 } = e, { cap: c = !0, easing: y = (z) => z * (2 - z) } = s, { cap: u = !0, easing: v = (z) => --z * z * z + 1 } = p;
+  let { size: n = 16, smoothing: r = 0.5, thinning: o = 0.5, simulatePressure: i = !0, easing: a = (z) => z, start: s = {}, end: d = {}, last: m = !1 } = e, { cap: c = !0, easing: y = (z) => z * (2 - z) } = s, { cap: u = !0, easing: v = (z) => --z * z * z + 1 } = d;
   if (t.length === 0 || n <= 0) return [];
-  let x = t[t.length - 1].runningLength, b = Qo(s.taper, n, x), f = Qo(p.taper, n, x), h = (n * r) ** 2, l = [], g = [], d = Kc(t, i, n), S = Uo(n, o, t[t.length - 1].pressure, a), k, C = t[0].vector, $ = t[0].point, w = $, X = $, N = w, I = !1;
+  let x = t[t.length - 1].runningLength, w = ri(s.taper, n, x), h = ri(d.taper, n, x), g = (n * r) ** 2, l = [], p = [], b = Kc(t, i, n), C = Zo(n, o, t[t.length - 1].pressure, a), f, I = t[0].vector, N = t[0].point, k = N, S = N, X = k, $ = !1;
   for (let z = 0; z < t.length; z++) {
-    let { pressure: et } = t[z], { point: wt, vector: Mt, distance: vt, runningLength: at } = t[z], ht = z === t.length - 1;
-    if (!ht && x - at < 3) continue;
-    o ? (i && (et = aa(d, vt, n)), S = Uo(n, o, et, a)) : S = n / 2, k === void 0 && (k = S);
-    let kt = at < b ? y(at / b) : 1, $t = x - at < f ? v((x - at) / f) : 1;
-    S = Math.max(0.01, S * Math.min(kt, $t));
-    let K = (ht ? t[z] : t[z + 1]).vector, U = ht ? 1 : Vo(Mt, K), j = Vo(Mt, C) < 0 && !I, V = U !== null && U < 0;
-    if (j || V) {
-      Or(Ut, C), Fr(Ut, Ut, S);
-      for (let B = 0; B <= 1; B += 0.07692307692307693) Qr(De, wt, Ut), Zo(De, De, wt, _n * B), X = [De[0], De[1]], l.push(X), Go(Fe, wt, Ut), Zo(Fe, Fe, wt, _n * -B), N = [Fe[0], Fe[1]], g.push(N);
-      $ = X, w = N, V && (I = !0);
+    let { pressure: rt } = t[z], { point: bt, vector: Ct, distance: wt, runningLength: lt } = t[z], dt = z === t.length - 1;
+    if (!dt && x - lt < 3) continue;
+    o ? (i && (rt = sa(b, wt, n)), C = Zo(n, o, rt, a)) : C = n / 2, f === void 0 && (f = C);
+    let Mt = lt < w ? y(lt / w) : 1, St = x - lt < h ? v((x - lt) / h) : 1;
+    C = Math.max(0.01, C * Math.min(Mt, St));
+    let H = (dt ? t[z] : t[z + 1]).vector, B = dt ? 1 : Qo(Ct, H), j = Qo(Ct, I) < 0 && !$, G = B !== null && B < 0;
+    if (j || G) {
+      Or(Vt, I), Fr(Vt, Vt, C);
+      for (let K = 0; K <= 1; K += 0.07692307692307693) Qr(De, bt, Vt), ei(De, De, bt, Wn * K), S = [De[0], De[1]], l.push(S), Jo(Fe, bt, Vt), ei(Fe, Fe, bt, Wn * -K), X = [Fe[0], Fe[1]], p.push(X);
+      N = S, k = X, G && ($ = !0);
       continue;
     }
-    if (I = !1, ht) {
-      Or(Ut, Mt), Fr(Ut, Ut, S), l.push(He(wt, Ut)), g.push(ze(wt, Ut));
+    if ($ = !1, dt) {
+      Or(Vt, Ct), Fr(Vt, Vt, C), l.push(He(bt, Vt)), p.push(Ne(bt, Vt));
       continue;
     }
-    Fc(Ut, K, Mt, U), Or(Ut, Ut), Fr(Ut, Ut, S), Qr(De, wt, Ut), X = [De[0], De[1]], (z <= 1 || qo($, X) > h) && (l.push(X), $ = X), Go(Fe, wt, Ut), N = [Fe[0], Fe[1]], (z <= 1 || qo(w, N) > h) && (g.push(N), w = N), d = et, C = Mt;
+    Fc(Vt, H, Ct, B), Or(Vt, Vt), Fr(Vt, Vt, C), Qr(De, bt, Vt), S = [De[0], De[1]], (z <= 1 || ti(N, S) > g) && (l.push(S), N = S), Jo(Fe, bt, Vt), X = [Fe[0], Fe[1]], (z <= 1 || ti(k, X) > g) && (p.push(X), k = X), b = rt, I = Ct;
   }
-  let D = [t[0].point[0], t[0].point[1]], O = t.length > 1 ? [t[t.length - 1].point[0], t[t.length - 1].point[1]] : ze(t[0].point, [1, 1]), F = [], _ = [];
+  let T = [t[0].point[0], t[0].point[1]], L = t.length > 1 ? [t[t.length - 1].point[0], t[t.length - 1].point[1]] : Ne(t[0].point, [1, 1]), F = [], O = [];
   if (t.length === 1) {
-    if (!(b || f) || m) return Oc(D, k || S);
+    if (!(w || h) || m) return Oc(T, f || C);
   } else {
-    b || f && t.length === 1 || (c ? F.push(..._c(D, g[0], 13)) : F.push(...Ac(D, l[0], g[0])));
-    let z = sa(Pc(t[t.length - 1].vector));
-    f || b && t.length === 1 ? _.push(O) : u ? _.push(...Wc(O, z, S, 29)) : _.push(...Hc(O, z, S));
+    w || h && t.length === 1 || (c ? F.push(..._c(T, p[0], 13)) : F.push(...Ac(T, l[0], p[0])));
+    let z = ca(Pc(t[t.length - 1].vector));
+    h || w && t.length === 1 ? O.push(L) : u ? O.push(...Wc(L, z, C, 29)) : O.push(...Hc(L, z, C));
   }
-  return l.concat(_, g.reverse(), F);
+  return l.concat(O, p.reverse(), F);
 }
-const ti = [0, 0];
-function ei(t) {
+const oi = [0, 0];
+function ii(t) {
   return t != null && t >= 0;
 }
 function jc(t, e = {}) {
   var u;
   let { streamline: n = 0.5, size: r = 16, last: o = !1 } = e;
   if (t.length === 0) return [];
-  let i = 0.15 + (1 - n) * 0.85, a = Array.isArray(t[0]) ? t : t.map(({ x: v, y: x, pressure: b = jo }) => [v, x, b]);
+  let i = 0.15 + (1 - n) * 0.85, a = Array.isArray(t[0]) ? t : t.map(({ x: v, y: x, pressure: w = Vo }) => [v, x, w]);
   if (a.length === 2) {
     let v = a[1];
     a = a.slice(0, -1);
-    for (let x = 1; x < 5; x++) a.push(Jo(a[0], v, x / 4));
+    for (let x = 1; x < 5; x++) a.push(ni(a[0], v, x / 4));
   }
-  a.length === 1 && (a = [...a, [...ze(a[0], Ro), ...a[0].slice(2)]]);
-  let s = [{ point: [a[0][0], a[0][1]], pressure: ei(a[0][2]) ? a[0][2] : 0.25, vector: [...Ro], distance: 0, runningLength: 0 }], p = !1, m = 0, c = s[0], y = a.length - 1;
+  a.length === 1 && (a = [...a, [...Ne(a[0], qo), ...a[0].slice(2)]]);
+  let s = [{ point: [a[0][0], a[0][1]], pressure: ii(a[0][2]) ? a[0][2] : 0.25, vector: [...qo], distance: 0, runningLength: 0 }], d = !1, m = 0, c = s[0], y = a.length - 1;
   for (let v = 1; v < a.length; v++) {
-    let x = o && v === y ? [a[v][0], a[v][1]] : Jo(c.point, a[v], i);
-    if (Lc(c.point, x)) continue;
-    let b = Dc(x, c.point);
-    if (m += b, v < y && !p) {
+    let x = o && v === y ? [a[v][0], a[v][1]] : ni(c.point, a[v], i);
+    if (Tc(c.point, x)) continue;
+    let w = Dc(x, c.point);
+    if (m += w, v < y && !d) {
       if (m < r) continue;
-      p = !0;
+      d = !0;
     }
-    Qr(ti, c.point, x), c = { point: x, pressure: ei(a[v][2]) ? a[v][2] : jo, vector: ca(ti), distance: b, runningLength: m }, s.push(c);
+    Qr(oi, c.point, x), c = { point: x, pressure: ii(a[v][2]) ? a[v][2] : Vo, vector: la(oi), distance: w, runningLength: m }, s.push(c);
   }
   return s[0].vector = ((u = s[1]) == null ? void 0 : u.vector) || [0, 0], s;
 }
 function Rc(t, e = {}) {
   return Bc(jc(t, e), e);
 }
-var ua = Rc;
-function wn(t) {
+var da = Rc;
+function Sn(t) {
   if (t.fillColor)
     try {
-      return uo(t.fillColor);
+      return fo(t.fillColor);
     } catch {
-      return t.color ? Lt[t.color].bg : Lt.blue.bg;
+      return t.color ? Et[t.color].bg : Et.blue.bg;
     }
-  return t.color ? Lt[t.color].bg : Lt.blue.bg;
+  return t.color ? Et[t.color].bg : Et.blue.bg;
 }
-function Wn(t) {
+function Cn(t) {
   if (t.strokeColor)
     try {
-      return uo(t.strokeColor);
+      return fo(t.strokeColor);
     } catch {
-      return t.color ? Lt[t.color].border : "#2563eb";
+      return t.color ? Et[t.color].border : "#2563eb";
     }
-  return t.color ? Lt[t.color].border : "#2563eb";
+  return t.color ? Et[t.color].border : "#2563eb";
 }
-function da(t) {
-  return Wn(t);
+function fa(t) {
+  return Cn(t);
 }
 function Ae(t) {
   if (t.textColor)
     try {
-      return uo(t.textColor);
+      return fo(t.textColor);
     } catch {
-      return t.color ? Lt[t.color].text : "#0f172a";
+      return t.color ? Et[t.color].text : "#0f172a";
     }
-  return t.color ? Lt[t.color].text : "#0f172a";
+  return t.color ? Et[t.color].text : "#0f172a";
 }
 function ha(t, e, n) {
   switch (t) {
@@ -432,8 +432,8 @@ function ha(t, e, n) {
     }
     case "star": {
       const r = e / 2, o = n / 2, i = Math.min(e, n) / 2, a = i * 0.4, s = [];
-      for (let p = 0; p < 10; p++) {
-        const m = Math.PI / 5 * p - Math.PI / 2, c = p % 2 === 0 ? i : a;
+      for (let d = 0; d < 10; d++) {
+        const m = Math.PI / 5 * d - Math.PI / 2, c = d % 2 === 0 ? i : a;
         s.push(`${r + c * Math.cos(m)},${o + c * Math.sin(m)}`);
       }
       return s.join(" ");
@@ -456,42 +456,42 @@ function Uc(t) {
 function Gc(t, e) {
   return e === "highlighter" ? { size: t * 2.5, thinning: 0, smoothing: 0.5, streamline: 0.5, last: !0 } : { size: t, thinning: 0.5, smoothing: 0.62, streamline: 0.62, last: !0 };
 }
-function or(t, e) {
+function ir(t, e) {
   return e === "highlighter" ? t * 1.25 : t / 2;
 }
-function fa(t, e, n) {
-  return t.length < 2 ? [] : ua(t, Gc(e, n));
+function pa(t, e, n) {
+  return t.length < 2 ? [] : da(t, Gc(e, n));
 }
 function to(t, e, n) {
   if (t.length === 0) return "";
   if (t.length === 1) {
-    const [p, m] = t[0], c = or(e, n);
-    return `M ${p - c} ${m} A ${c} ${c} 0 1 0 ${p + c} ${m} A ${c} ${c} 0 1 0 ${p - c} ${m} Z`;
+    const [d, m] = t[0], c = ir(e, n);
+    return `M ${d - c} ${m} A ${c} ${c} 0 1 0 ${d + c} ${m} A ${c} ${c} 0 1 0 ${d - c} ${m} Z`;
   }
-  const r = fa(t, e, n);
+  const r = pa(t, e, n);
   if (r.length === 0) return "";
   if (r.length < 4)
     return r.reduce(
-      (p, [m, c], y) => p + (y === 0 ? `M ${m} ${c}` : ` L ${m} ${c}`),
+      (d, [m, c], y) => d + (y === 0 ? `M ${m} ${c}` : ` L ${m} ${c}`),
       ""
     ) + " Z";
   const o = r[0], i = r[1], a = r[2];
   let s = `M ${o[0]} ${o[1]} Q ${i[0]} ${i[1]} ${(i[0] + a[0]) / 2} ${(i[1] + a[1]) / 2} T `;
-  for (let p = 2; p < r.length - 1; p += 1) {
-    const m = r[p], c = r[p + 1];
+  for (let d = 2; d < r.length - 1; d += 1) {
+    const m = r[d], c = r[d + 1];
     s += `${(m[0] + c[0]) / 2} ${(m[1] + c[1]) / 2} `;
   }
   return `${s}Z`;
 }
-function pa(t) {
+function ma(t) {
   if (t.length === 0) return "";
   const [e] = t;
   if (t.length <= 2)
     return t.map(([o, i], a) => `${a === 0 ? "M" : "L"} ${o} ${i}`).join(" ");
   let n = `M ${e[0]} ${e[1]}`;
   for (let o = 1; o < t.length - 1; o += 1) {
-    const [i, a] = t[o], [s, p] = t[o + 1];
-    n += ` Q ${i} ${a} ${ni(i, s)} ${ni(a, p)}`;
+    const [i, a] = t[o], [s, d] = t[o + 1];
+    n += ` Q ${i} ${a} ${ai(i, s)} ${ai(a, d)}`;
   }
   const r = t[t.length - 1];
   return `${n} L ${r[0]} ${r[1]}`;
@@ -499,16 +499,16 @@ function pa(t) {
 function Vc(t) {
   return { size: t, thinning: 0.6, smoothing: 0.35, streamline: 0.18, simulatePressure: !1, last: !0 };
 }
-function ma(t) {
+function xa(t) {
   return t.type === "draw" && t.inkStyle === "raw" && (t.drawMode ?? "pen") === "pen" && Array.isArray(t.pressures) && Array.isArray(t.points) && t.pressures.length === t.points.length && t.points.length >= 2;
 }
-function xa(t, e, n) {
-  return ua(t.map(([r, o], i) => [r, o, e[i]]), Vc(n));
+function ga(t, e, n) {
+  return da(t.map(([r, o], i) => [r, o, e[i]]), Vc(n));
 }
 function qc(t) {
   if (t.length === 0) return "";
   if (t.length < 4)
-    return t.reduce((i, [a, s], p) => i + (p === 0 ? `M ${a} ${s}` : ` L ${a} ${s}`), "") + " Z";
+    return t.reduce((i, [a, s], d) => i + (d === 0 ? `M ${a} ${s}` : ` L ${a} ${s}`), "") + " Z";
   const [e, n, r] = t;
   let o = `M ${e[0]} ${e[1]} Q ${n[0]} ${n[1]} ${(n[0] + r[0]) / 2} ${(n[1] + r[1]) / 2} T `;
   for (let i = 2; i < t.length - 1; i += 1) {
@@ -518,34 +518,47 @@ function qc(t) {
   return `${o}Z`;
 }
 function Zc(t, e, n) {
-  return qc(xa(t, e, n));
+  return qc(ga(t, e, n));
 }
-function ni(t, e) {
+function ai(t, e) {
   return Math.round((t + e) / 2 * 1e3) / 1e3;
 }
-const ri = /* @__PURE__ */ new WeakMap();
+function Jc(t) {
+  const e = t.length - 1;
+  if (e < 7 || t[0][0] !== t[e][0] || t[0][1] !== t[e][1]) return null;
+  const n = [];
+  for (let r = 0; r < e; r++) {
+    const [o, i] = t[r === 0 ? e - 1 : r - 1], [a, s] = t[r], [d, m] = t[r + 1], c = (a - o) * (m - s) - (s - i) * (d - a);
+    if (!(Math.abs(c) < 1e-6) && (n.push(a + " " + s), n.length > 6))
+      return null;
+  }
+  return n.length >= 3 ? "M " + n.join(" L ") + " Z" : null;
+}
+const si = /* @__PURE__ */ new WeakMap();
 function eo(t, e = 1) {
   if (t.type !== "draw") return { d: "", filled: !1, width: 0, opacity: 1 };
   const n = t.points ?? [], r = t.strokeWidth ?? 3, o = t.drawMode ?? "pen", i = o === "highlighter" ? 0.35 : 1;
   if (t.inkStyle === void 0 && n.length === 1)
     return { d: Uc(n), filled: !1, width: r / e, opacity: i };
-  const a = t.inkStyle === "raw", s = n.length > 0 && (n.length === 1 || a && n.every(([m, c]) => m === n[0][0] && c === n[0][1]));
-  return !s && ma(t) ? { d: Zc(n, t.pressures, r), filled: !0, width: r, opacity: i } : {
-    d: s ? to([n[0]], r, o) : a ? pa(n) : to(n, r, o),
-    filled: s || !a,
+  const a = Jc(n);
+  if (a) return { d: a, filled: !1, width: o === "highlighter" ? r * 2.5 : r, opacity: i };
+  const s = t.inkStyle === "raw", d = n.length > 0 && (n.length === 1 || s && n.every(([c, y]) => c === n[0][0] && y === n[0][1]));
+  return !d && xa(t) ? { d: Zc(n, t.pressures, r), filled: !0, width: r, opacity: i } : {
+    d: d ? to([n[0]], r, o) : s ? ma(n) : to(n, r, o),
+    filled: d || !s,
     width: o === "highlighter" ? r * 2.5 : r,
     opacity: i
   };
 }
-function ga(t, e = 1) {
+function mo(t, e = 1) {
   var o;
   if (t.type !== "draw" || t.inkStyle === void 0 && ((o = t.points) == null ? void 0 : o.length) === 1) return eo(t, e);
-  const n = ri.get(t);
+  const n = si.get(t);
   if (n) return n;
   const r = eo(t);
-  return ri.set(t, r), r;
+  return si.set(t, r), r;
 }
-function $e(t) {
+function Ce(t) {
   return t.replace(/[&<>\"]/g, (e) => e === "&" ? "&amp;" : e === "<" ? "&lt;" : e === ">" ? "&gt;" : "&quot;");
 }
 function va(t) {
@@ -564,18 +577,18 @@ function va(t) {
         n.push([]);
         return;
       }
-      const p = { bold: i.bold || s.tagName === "B" || s.tagName === "STRONG", italic: i.italic || s.tagName === "I" || s.tagName === "EM", underline: i.underline || s.tagName === "U" }, m = s.tagName === "DIV" || s.tagName === "P" || s.tagName === "LI";
-      m && n[n.length - 1].length > 0 && n.push([]), r(s, p), m && n.push([]);
+      const d = { bold: i.bold || s.tagName === "B" || s.tagName === "STRONG", italic: i.italic || s.tagName === "I" || s.tagName === "EM", underline: i.underline || s.tagName === "U" }, m = s.tagName === "DIV" || s.tagName === "P" || s.tagName === "LI";
+      m && n[n.length - 1].length > 0 && n.push([]), r(s, d), m && n.push([]);
     });
   };
   return r(e.content, { bold: !1, italic: !1, underline: !1 }), n.filter((o) => o.length > 0);
 }
-const oi = /* @__PURE__ */ new WeakMap();
-function gr(t) {
-  const e = oi.get(t);
+const ci = /* @__PURE__ */ new WeakMap();
+function vr(t) {
+  const e = ci.get(t);
   if (e !== void 0) return e;
-  const n = t.html ? mr(t.html) : t.text ? $e(t.text).replace(/\n/g, "<br>") : "";
-  return oi.set(t, n), n;
+  const n = t.html ? xr(t.html) : t.text ? Ce(t.text).replace(/\n/g, "<br>") : "";
+  return ci.set(t, n), n;
 }
 function no(t) {
   if (t)
@@ -587,17 +600,17 @@ function no(t) {
 }
 function sn(t) {
   try {
-    return ta(t);
+    return ea(t);
   } catch {
     return null;
   }
 }
-function Mn(t) {
+function In(t) {
   return t.html ? va(t.html).map((e) => e.map((n) => n.text).join("")).join(`
 `) : t.text ?? "";
 }
-const Zn = 12;
-function te(t) {
+const Jn = 12;
+function Qt(t) {
   return {
     minX: Math.min(t.x, t.x + t.w),
     minY: Math.min(t.y, t.y + t.h),
@@ -605,25 +618,25 @@ function te(t) {
     maxY: Math.max(t.y, t.y + t.h)
   };
 }
-function he(t) {
+function fe(t) {
   return { x: t.x + t.w / 2, y: t.y + t.h / 2 };
 }
-function Jc(t, e) {
+function Qc(t, e) {
   if (e.length < 3) return !1;
   let n = !1;
   for (let r = 0, o = e.length - 1; r < e.length; o = r++) {
     const i = e[r], a = e[o];
     if (!i || !a) continue;
-    if (Ie(t.x, t.y, i.x, i.y, a.x, a.y) <= 1e-9)
+    if (Xe(t.x, t.y, i.x, i.y, a.x, a.y) <= 1e-9)
       return !0;
     i.y > t.y != a.y > t.y && t.x < (a.x - i.x) * (t.y - i.y) / (a.y - i.y) + i.x && (n = !n);
   }
   return n;
 }
-function Et(t) {
-  const e = t.rotation ?? 0, n = te(t);
+function Tt(t) {
+  const e = t.rotation ?? 0, n = Qt(t);
   if (!e) return n;
-  const r = he(t), o = Math.cos(e), i = Math.sin(e), a = [
+  const r = fe(t), o = Math.cos(e), i = Math.sin(e), a = [
     [n.minX, n.minY],
     [n.maxX, n.minY],
     [n.maxX, n.maxY],
@@ -631,35 +644,35 @@ function Et(t) {
   ].map(([m, c]) => {
     const y = m - r.x, u = c - r.y;
     return [r.x + y * o - u * i, r.y + y * i + u * o];
-  }), s = a.map((m) => m[0]), p = a.map((m) => m[1]);
-  return { minX: Math.min(...s), minY: Math.min(...p), maxX: Math.max(...s), maxY: Math.max(...p) };
+  }), s = a.map((m) => m[0]), d = a.map((m) => m[1]);
+  return { minX: Math.min(...s), minY: Math.min(...d), maxX: Math.max(...s), maxY: Math.max(...d) };
 }
-function lr(t, e, n) {
+function ur(t, e, n) {
   const r = t.rotation ?? 0;
   if (!r) return { x: e, y: n };
-  const o = he(t), i = Math.cos(-r), a = Math.sin(-r), s = e - o.x, p = n - o.y;
-  return { x: o.x + s * i - p * a, y: o.y + s * a + p * i };
+  const o = fe(t), i = Math.cos(-r), a = Math.sin(-r), s = e - o.x, d = n - o.y;
+  return { x: o.x + s * i - d * a, y: o.y + s * a + d * i };
 }
-function Ie(t, e, n, r, o, i) {
-  const a = o - n, s = i - r, p = a * a + s * s, m = p === 0 ? 0 : Math.max(0, Math.min(1, ((t - n) * a + (e - r) * s) / p));
+function Xe(t, e, n, r, o, i) {
+  const a = o - n, s = i - r, d = a * a + s * s, m = d === 0 ? 0 : Math.max(0, Math.min(1, ((t - n) * a + (e - r) * s) / d));
   return Math.hypot(t - (n + m * a), e - (r + m * s));
 }
-function bn(t, e, n, r, o, i) {
+function kn(t, e, n, r, o, i) {
   const a = 8 / r;
   if (t.type === "arrow") {
     const m = (t.strokeWidth ?? 2.5) / r / 2 + a, c = ve(t, o ?? /* @__PURE__ */ new Map(), i);
     if (c.routing === "orthogonal" && c.pathPoints && c.pathPoints.length > 1) {
       for (let u = 1; u < c.pathPoints.length; u++) {
         const v = c.pathPoints[u - 1], x = c.pathPoints[u];
-        if (Ie(e, n, v.x, v.y, x.x, x.y) <= m) return !0;
+        if (Xe(e, n, v.x, v.y, x.x, x.y) <= m) return !0;
       }
       return !1;
     }
-    if (c.bend === 0) return Ie(e, n, c.start.x, c.start.y, c.end.x, c.end.y) <= m;
+    if (c.bend === 0) return Xe(e, n, c.start.x, c.start.y, c.end.x, c.end.y) <= m;
     let y = c.start;
     for (let u = 1; u <= 16; u++) {
-      const v = kn(u / 16, c.start, c.control, c.end);
-      if (Ie(e, n, y.x, y.y, v.x, v.y) <= m) return !0;
+      const v = $n(u / 16, c.start, c.control, c.end);
+      if (Xe(e, n, y.x, y.y, v.x, v.y) <= m) return !0;
       y = v;
     }
     return !1;
@@ -671,51 +684,51 @@ function bn(t, e, n, r, o, i) {
       return Math.hypot(e - u, n - v) <= y;
     }
     for (let u = 1; u < t.points.length; u++) {
-      const [v, x] = t.points[u - 1], [b, f] = t.points[u];
-      if (Ie(e, n, v, x, b, f) <= y) return !0;
+      const [v, x] = t.points[u - 1], [w, h] = t.points[u];
+      if (Xe(e, n, v, x, w, h) <= y) return !0;
     }
     return !1;
   }
-  const s = lr(t, e, n), p = te(t);
+  const s = ur(t, e, n), d = Qt(t);
   if (t.type === "frame") {
-    const m = s.x >= p.minX - a && s.x <= p.maxX + a && s.y >= p.minY - a && s.y <= p.maxY + a && (s.x <= p.minX + a || s.x >= p.maxX - a || s.y <= p.minY + a || s.y >= p.maxY - a), c = s.x >= p.minX - a && s.x <= p.maxX + a && s.y >= p.minY - 28 / r && s.y <= p.minY;
+    const m = s.x >= d.minX - a && s.x <= d.maxX + a && s.y >= d.minY - a && s.y <= d.maxY + a && (s.x <= d.minX + a || s.x >= d.maxX - a || s.y <= d.minY + a || s.y >= d.maxY - a), c = s.x >= d.minX - a && s.x <= d.maxX + a && s.y >= d.minY - 28 / r && s.y <= d.minY;
     return m || c;
   }
-  return s.x >= p.minX - a && s.x <= p.maxX + a && s.y >= p.minY - a && s.y <= p.maxY + a;
+  return s.x >= d.minX - a && s.x <= d.maxX + a && s.y >= d.minY - a && s.y <= d.maxY + a;
 }
 function an(t, e, n) {
-  const r = te(t), o = (r.minX + r.maxX) / 2, i = (r.minY + r.maxY) / 2, a = e - o, s = n - i;
+  const r = Qt(t), o = (r.minX + r.maxX) / 2, i = (r.minY + r.maxY) / 2, a = e - o, s = n - i;
   if (a === 0 && s === 0) return { x: o, y: i, side: "e" };
-  const p = (r.maxX - r.minX) / 2, m = (r.maxY - r.minY) / 2, c = p === 0 ? 1 / 0 : Math.abs(p / a), y = m === 0 ? 1 / 0 : Math.abs(m / s);
+  const d = (r.maxX - r.minX) / 2, m = (r.maxY - r.minY) / 2, c = d === 0 ? 1 / 0 : Math.abs(d / a), y = m === 0 ? 1 / 0 : Math.abs(m / s);
   return c <= y ? { x: o + a * c, y: i + s * c, side: a >= 0 ? "e" : "w" } : { x: o + a * y, y: i + s * y, side: s >= 0 ? "s" : "n" };
 }
-function ii(t, e) {
-  const n = te(t), r = (n.minX + n.maxX) / 2, o = (n.minY + n.maxY) / 2;
+function li(t, e) {
+  const n = Qt(t), r = (n.minX + n.maxX) / 2, o = (n.minY + n.maxY) / 2;
   return e === "w" ? { x: n.minX, y: o, side: e } : e === "n" ? { x: r, y: n.minY, side: e } : e === "s" ? { x: r, y: n.maxY, side: e } : { x: n.maxX, y: o, side: "e" };
 }
 function ya(t, e, n, r) {
   const o = /* @__PURE__ */ new Set([e.id, n, r]);
   return t.filter((i) => !o.has(i.id)).map((i) => {
-    const a = Et(i);
-    return { minX: a.minX - Zn, minY: a.minY - Zn, maxX: a.maxX + Zn, maxY: a.maxY + Zn };
+    const a = Tt(i);
+    return { minX: a.minX - Jn, minY: a.minY - Jn, maxX: a.maxX + Jn, maxY: a.maxY + Jn };
   }).filter((i) => i.maxX > i.minX && i.maxY > i.minY);
 }
 function ve(t, e, n = []) {
   const r = t.fromId ? e.get(t.fromId) : void 0, o = t.toId ? e.get(t.toId) : void 0;
   let i = { x: t.x, y: t.y }, a = { x: t.x + t.w, y: t.y + t.h };
   if (r && o) {
-    const x = he(r), b = he(o);
-    i = an(r, b.x, b.y), a = an(o, x.x, x.y);
+    const x = fe(r), w = fe(o);
+    i = an(r, w.x, w.y), a = an(o, x.x, x.y);
   } else r ? i = an(r, a.x, a.y) : o && (a = an(o, i.x, i.y));
-  const s = (i.x + a.x) / 2, p = (i.y + a.y) / 2, m = t.bend ?? 0;
-  let c = { x: s, y: p };
+  const s = (i.x + a.x) / 2, d = (i.y + a.y) / 2, m = t.bend ?? 0;
+  let c = { x: s, y: d };
   if (m !== 0) {
-    const x = a.x - i.x, b = a.y - i.y, f = Math.hypot(x, b) || 1;
-    c = { x: s + -b / f * m, y: p + x / f * m };
+    const x = a.x - i.x, w = a.y - i.y, h = Math.hypot(x, w) || 1;
+    c = { x: s + -w / h * m, y: d + x / h * m };
   }
   const y = !!(r || o), u = t.routing ?? (y ? "orthogonal" : m !== 0 ? "curved" : "straight");
   if (u !== "orthogonal") return { start: i, end: a, control: c, bend: m, routing: u };
-  r && (i = ii(r, i.side)), o && (a = ii(o, a.side));
+  r && (i = li(r, i.side)), o && (a = li(o, a.side));
   const v = ya(n, t, r == null ? void 0 : r.id, o == null ? void 0 : o.id);
   return {
     start: i,
@@ -723,116 +736,116 @@ function ve(t, e, n = []) {
     control: c,
     bend: m,
     routing: u,
-    pathPoints: na(oa(i, a, v, t.orthogonalVariant, t.orthogonalWaypoints))
+    pathPoints: ra(ia(i, a, v, t.orthogonalVariant, t.orthogonalWaypoints))
   };
 }
-function kn(t, e, n, r) {
+function $n(t, e, n, r) {
   const o = 1 - t;
   return { x: o * o * e.x + 2 * o * t * n.x + t * t * r.x, y: o * o * e.y + 2 * o * t * n.y + t * t * r.y };
 }
-function vr(t, e) {
+function yr(t, e) {
   if (!t || !e) return null;
   const n = Math.max(t.start, e.start), r = Math.min(t.end, e.end);
   return n <= r ? { start: n, end: r } : null;
 }
-function ur(t, e, n, r) {
+function dr(t, e, n, r) {
   if (Math.abs(e) < 1e-12) return t >= n && t <= r ? { start: 0, end: 1 } : null;
   const o = (n - t) / e, i = (r - t) / e;
-  return vr(
+  return yr(
     { start: Math.min(o, i), end: Math.max(o, i) },
     { start: 0, end: 1 }
   );
 }
 function _r(t, e, n, r) {
-  const o = e[0] - t[0], i = e[1] - t[1], a = t[0] - n.x, s = t[1] - n.y, p = o * o + i * i;
-  if (p < 1e-12)
+  const o = e[0] - t[0], i = e[1] - t[1], a = t[0] - n.x, s = t[1] - n.y, d = o * o + i * i;
+  if (d < 1e-12)
     return a * a + s * s <= r * r ? { start: 0, end: 1 } : null;
-  const m = 2 * (a * o + s * i), c = a * a + s * s - r * r, y = m * m - 4 * p * c;
+  const m = 2 * (a * o + s * i), c = a * a + s * s - r * r, y = m * m - 4 * d * c;
   if (y < 0) return null;
   const u = Math.sqrt(y);
-  return vr(
-    { start: (-m - u) / (2 * p), end: (-m + u) / (2 * p) },
+  return yr(
+    { start: (-m - u) / (2 * d), end: (-m + u) / (2 * d) },
     { start: 0, end: 1 }
   );
 }
-function Qc(t, e, n, r, o) {
+function tl(t, e, n, r, o) {
   const i = r.x - n.x, a = r.y - n.y, s = Math.hypot(i, a);
   if (s < 1e-12) return _r(t, e, n, o);
-  const p = i / s, m = a / s, c = e[0] - t[0], y = e[1] - t[1], u = t[0] - n.x, v = t[1] - n.y, x = u * p + v * m, b = c * p + y * m, f = u * -m + v * p, h = c * -m + y * p, g = [
-    vr(
-      ur(x, b, 0, s),
-      ur(f, h, -o, o)
+  const d = i / s, m = a / s, c = e[0] - t[0], y = e[1] - t[1], u = t[0] - n.x, v = t[1] - n.y, x = u * d + v * m, w = c * d + y * m, h = u * -m + v * d, g = c * -m + y * d, p = [
+    yr(
+      dr(x, w, 0, s),
+      dr(h, g, -o, o)
     ),
     _r(t, e, n, o),
     _r(t, e, r, o)
-  ].filter((d) => d !== null);
-  return g.length === 0 ? null : {
-    start: Math.min(...g.map((d) => d.start)),
-    end: Math.max(...g.map((d) => d.end))
+  ].filter((b) => b !== null);
+  return p.length === 0 ? null : {
+    start: Math.min(...p.map((b) => b.start)),
+    end: Math.max(...p.map((b) => b.end))
   };
 }
-function ai(t, e, n) {
+function ui(t, e, n) {
   return [t[0] + (e[0] - t[0]) * n, t[1] + (e[1] - t[1]) * n];
 }
-function tl(t, e) {
+function el(t, e) {
   const n = t[t.length - 1];
   (!n || Math.hypot(e[0] - n[0], e[1] - n[1]) > 1e-9) && t.push([e[0], e[1]]);
 }
-function el(t, e, n, r) {
+function nl(t, e, n, r) {
   let o = n[0][0], i = n[0][1], a = o, s = i;
   for (const [m, c] of n)
     o = Math.min(o, m), i = Math.min(i, c), a = Math.max(a, m), s = Math.max(s, c);
-  const p = { ...t, id: e, points: n, x: o, y: i, w: a - o, h: s - i };
-  return r && r.length === n.length ? p.pressures = r : delete p.pressures, p;
+  const d = { ...t, id: e, points: n, x: o, y: i, w: a - o, h: s - i };
+  return r && r.length === n.length ? d.pressures = r : delete d.pressures, d;
 }
-function nl(t, e) {
+function rl(t, e) {
   const n = t.slice(0, 480);
   let r = 1, o = `${n}-e${r}`;
   for (; e.has(o); ) o = `${n}-e${++r}`;
   return e.add(o), o;
 }
-function En(t, e, n) {
+function Dn(t, e, n) {
   return (e.x - t.x) * (n.y - t.y) - (e.y - t.y) * (n.x - t.x);
 }
-function Jn(t, e, n) {
-  return Math.abs(En(e, n, t)) <= 1e-9 && t.x >= Math.min(e.x, n.x) - 1e-9 && t.x <= Math.max(e.x, n.x) + 1e-9 && t.y >= Math.min(e.y, n.y) - 1e-9 && t.y <= Math.max(e.y, n.y) + 1e-9;
+function Qn(t, e, n) {
+  return Math.abs(Dn(e, n, t)) <= 1e-9 && t.x >= Math.min(e.x, n.x) - 1e-9 && t.x <= Math.max(e.x, n.x) + 1e-9 && t.y >= Math.min(e.y, n.y) - 1e-9 && t.y <= Math.max(e.y, n.y) + 1e-9;
 }
-function rl(t, e, n, r) {
-  const o = En(t, e, n), i = En(t, e, r), a = En(n, r, t), s = En(n, r, e);
-  return (o > 0 && i < 0 || o < 0 && i > 0) && (a > 0 && s < 0 || a < 0 && s > 0) ? !0 : Math.abs(o) <= 1e-9 && Jn(n, t, e) || Math.abs(i) <= 1e-9 && Jn(r, t, e) || Math.abs(a) <= 1e-9 && Jn(t, n, r) || Math.abs(s) <= 1e-9 && Jn(e, n, r);
+function ol(t, e, n, r) {
+  const o = Dn(t, e, n), i = Dn(t, e, r), a = Dn(n, r, t), s = Dn(n, r, e);
+  return (o > 0 && i < 0 || o < 0 && i > 0) && (a > 0 && s < 0 || a < 0 && s > 0) ? !0 : Math.abs(o) <= 1e-9 && Qn(n, t, e) || Math.abs(i) <= 1e-9 && Qn(r, t, e) || Math.abs(a) <= 1e-9 && Qn(t, n, r) || Math.abs(s) <= 1e-9 && Qn(e, n, r);
 }
-function si(t, e, n, r) {
-  return rl(t, e, n, r) ? 0 : Math.min(
-    Ie(t.x, t.y, n.x, n.y, r.x, r.y),
-    Ie(e.x, e.y, n.x, n.y, r.x, r.y),
-    Ie(n.x, n.y, t.x, t.y, e.x, e.y),
-    Ie(r.x, r.y, t.x, t.y, e.x, e.y)
+function di(t, e, n, r) {
+  return ol(t, e, n, r) ? 0 : Math.min(
+    Xe(t.x, t.y, n.x, n.y, r.x, r.y),
+    Xe(e.x, e.y, n.x, n.y, r.x, r.y),
+    Xe(n.x, n.y, t.x, t.y, e.x, e.y),
+    Xe(r.x, r.y, t.x, t.y, e.x, e.y)
   );
 }
 function ro(t, e, n, r) {
-  const o = ur(t.x, e.x - t.x, n.minX - r, n.maxX + r), i = ur(t.y, e.y - t.y, n.minY - r, n.maxY + r);
-  return vr(o, i) !== null;
+  const o = dr(t.x, e.x - t.x, n.minX - r, n.maxX + r), i = dr(t.y, e.y - t.y, n.minY - r, n.maxY + r);
+  return yr(o, i) !== null;
 }
-function ol(t, e, n, r, o, i, a) {
+function il(t, e, n, r, o, i, a) {
   const s = 8 / o;
   if (t.type === "arrow") {
-    const x = r + (t.strokeWidth ?? 2.5) / o / 2 + s, b = ve(t, i, a), f = [];
-    if (b.routing === "orthogonal" && b.pathPoints && b.pathPoints.length > 1)
-      for (let h = 1; h < b.pathPoints.length; h++)
-        f.push([b.pathPoints[h - 1], b.pathPoints[h]]);
-    else if (b.bend === 0)
-      f.push([b.start, b.end]);
+    const x = r + (t.strokeWidth ?? 2.5) / o / 2 + s, w = ve(t, i, a), h = [];
+    if (w.routing === "orthogonal" && w.pathPoints && w.pathPoints.length > 1)
+      for (let g = 1; g < w.pathPoints.length; g++)
+        h.push([w.pathPoints[g - 1], w.pathPoints[g]]);
+    else if (w.bend === 0)
+      h.push([w.start, w.end]);
     else {
-      let h = b.start;
+      let g = w.start;
       for (let l = 1; l <= 16; l++) {
-        const g = kn(l / 16, b.start, b.control, b.end);
-        f.push([h, g]), h = g;
+        const p = $n(l / 16, w.start, w.control, w.end);
+        h.push([g, p]), g = p;
       }
     }
-    return f.some(([h, l]) => si(e, n, h, l) <= x);
+    return h.some(([g, l]) => di(e, n, g, l) <= x);
   }
-  const p = lr(t, e.x, e.y), m = lr(t, n.x, n.y), c = te(t);
-  if (t.type !== "frame") return ro(p, m, c, r + s);
+  const d = ur(t, e.x, e.y), m = ur(t, n.x, n.y), c = Qt(t);
+  if (t.type !== "frame") return ro(d, m, c, r + s);
   const y = r + s, u = [
     { x: c.minX, y: c.minY },
     { x: c.maxX, y: c.minY },
@@ -840,24 +853,24 @@ function ol(t, e, n, r, o, i, a) {
     { x: c.minX, y: c.maxY }
   ];
   for (let x = 0; x < u.length; x++)
-    if (si(p, m, u[x], u[(x + 1) % u.length]) <= y) return !0;
+    if (di(d, m, u[x], u[(x + 1) % u.length]) <= y) return !0;
   const v = { minX: c.minX, minY: c.minY - 28 / o, maxX: c.maxX, maxY: c.minY };
-  return ro(p, m, v, r);
+  return ro(d, m, v, r);
 }
-function po(t, e, n, r, o, i = {}) {
-  const a = [], s = Math.max(o, 0.1), p = r / s, m = new Set(t.map((y) => y.id)), c = new Map(t.map((y) => [y.id, y]));
+function xo(t, e, n, r, o, i = {}) {
+  const a = [], s = Math.max(o, 0.1), d = r / s, m = new Set(t.map((y) => y.id)), c = new Map(t.map((y) => [y.id, y]));
   for (const y of t) {
     if (y.locked) {
       a.push(y);
       continue;
     }
     if (y.type !== "draw" || !y.points) {
-      if (!i.inkOnly && ol(y, e, n, p, s, c, t)) continue;
+      if (!i.inkOnly && il(y, e, n, d, s, c, t)) continue;
       a.push(y);
       continue;
     }
-    const v = (y.drawMode ?? "pen") === "highlighter" ? (y.strokeWidth ?? 3) * 2.5 : y.strokeWidth ?? 3, x = p + v / 2, b = te(y);
-    if (!ro(e, n, b, x)) {
+    const v = (y.drawMode ?? "pen") === "highlighter" ? (y.strokeWidth ?? 3) * 2.5 : y.strokeWidth ?? 3, x = d + v / 2, w = Qt(y);
+    if (!ro(e, n, w, x)) {
       a.push(y);
       continue;
     }
@@ -866,71 +879,71 @@ function po(t, e, n, r, o, i = {}) {
       continue;
     }
     if (y.points.length === 1) {
-      const [C, $] = y.points[0];
-      Ie(C, $, e.x, e.y, n.x, n.y) > x && a.push(y);
+      const [I, N] = y.points[0];
+      Xe(I, N, e.x, e.y, n.x, n.y) > x && a.push(y);
       continue;
     }
-    const f = y.pressures && y.pressures.length === y.points.length ? y.pressures : null, h = [];
-    let l = { points: [], pressures: [] }, g = !1;
-    const d = (C, $) => {
-      const w = l.points.length;
-      tl(l.points, C), l.points.length > w && l.pressures.push($);
-    }, S = (C, $) => f ? f[C - 1] + (f[C] - f[C - 1]) * $ : 0, k = () => {
-      l.points.length > 1 && h.push(l), l = { points: [], pressures: [] };
+    const h = y.pressures && y.pressures.length === y.points.length ? y.pressures : null, g = [];
+    let l = { points: [], pressures: [] }, p = !1;
+    const b = (I, N) => {
+      const k = l.points.length;
+      el(l.points, I), l.points.length > k && l.pressures.push(N);
+    }, C = (I, N) => h ? h[I - 1] + (h[I] - h[I - 1]) * N : 0, f = () => {
+      l.points.length > 1 && g.push(l), l = { points: [], pressures: [] };
     };
-    for (let C = 1; C < y.points.length; C++) {
-      const $ = y.points[C - 1], w = y.points[C], X = Qc($, w, e, n, x);
-      if (!X) {
-        l.points.length === 0 && d($, S(C, 0)), d(w, S(C, 1));
+    for (let I = 1; I < y.points.length; I++) {
+      const N = y.points[I - 1], k = y.points[I], S = tl(N, k, e, n, x);
+      if (!S) {
+        l.points.length === 0 && b(N, C(I, 0)), b(k, C(I, 1));
         continue;
       }
-      if (g = !0, i.wholeStroke) break;
-      X.start > 1e-9 && (l.points.length === 0 && d($, S(C, 0)), d(ai($, w, X.start), S(C, X.start))), k(), X.end < 1 - 1e-9 && (d(ai($, w, X.end), S(C, X.end)), d(w, S(C, 1)));
+      if (p = !0, i.wholeStroke) break;
+      S.start > 1e-9 && (l.points.length === 0 && b(N, C(I, 0)), b(ui(N, k, S.start), C(I, S.start))), f(), S.end < 1 - 1e-9 && (b(ui(N, k, S.end), C(I, S.end)), b(k, C(I, 1)));
     }
-    if (!g) {
+    if (!p) {
       a.push(y);
       continue;
     }
-    i.wholeStroke || (k(), h.forEach((C, $) => {
-      const w = $ === 0 ? y.id : nl(y.id, m);
-      a.push(el(y, w, C.points, f ? C.pressures : void 0));
+    i.wholeStroke || (f(), g.forEach((I, N) => {
+      const k = N === 0 ? y.id : rl(y.id, m);
+      a.push(nl(y, k, I.points, h ? I.pressures : void 0));
     }));
   }
   return a;
 }
-function il(t, e, n, r, o, i = {}) {
-  return po(t, { x: e, y: n }, { x: e, y: n }, r, o, i);
+function al(t, e, n, r, o, i = {}) {
+  return xo(t, { x: e, y: n }, { x: e, y: n }, r, o, i);
 }
-function al(t, e, n) {
+function sl(t, e, n) {
   const r = 6 / n;
   let o = null, i = null;
-  const a = [], s = [t.minX, (t.minX + t.maxX) / 2, t.maxX], p = [t.minY, (t.minY + t.maxY) / 2, t.maxY];
+  const a = [], s = [t.minX, (t.minX + t.maxX) / 2, t.maxX], d = [t.minY, (t.minY + t.maxY) / 2, t.maxY];
   for (const m of e) {
-    const c = Et(m), y = [c.minX, (c.minX + c.maxX) / 2, c.maxX], u = [c.minY, (c.minY + c.maxY) / 2, c.maxY];
+    const c = Tt(m), y = [c.minX, (c.minX + c.maxX) / 2, c.maxX], u = [c.minY, (c.minY + c.maxY) / 2, c.maxY];
     for (const v of s) for (const x of y) {
-      const b = x - v;
-      Math.abs(b) <= r && (!o || Math.abs(b) < Math.abs(o.delta)) && (o = { delta: b, at: x });
+      const w = x - v;
+      Math.abs(w) <= r && (!o || Math.abs(w) < Math.abs(o.delta)) && (o = { delta: w, at: x });
     }
-    for (const v of p) for (const x of u) {
-      const b = x - v;
-      Math.abs(b) <= r && (!i || Math.abs(b) < Math.abs(i.delta)) && (i = { delta: b, at: x });
+    for (const v of d) for (const x of u) {
+      const w = x - v;
+      Math.abs(w) <= r && (!i || Math.abs(w) < Math.abs(i.delta)) && (i = { delta: w, at: x });
     }
   }
   return o && a.push({ x1: o.at, y1: t.minY - 1e3, x2: o.at, y2: t.maxY + 1e3 }), i && a.push({ x1: t.minX - 1e3, y1: i.at, x2: t.maxX + 1e3, y2: i.at }), { dx: (o == null ? void 0 : o.delta) ?? 0, dy: (i == null ? void 0 : i.delta) ?? 0, guides: a };
 }
-const sl = 14, cl = (t) => t.type === "draw" || t.type === "arrow";
-function ll(t) {
+const cl = 14, ll = (t) => t.type === "draw" || t.type === "arrow";
+function ul(t) {
   const e = [];
   let n = null;
   return t.forEach((r, o) => {
-    if (!cl(r)) {
+    if (!ll(r)) {
       n = null;
       return;
     }
     n || (n = { zIndex: o + 1, shapes: [] }, e.push(n)), n.shapes.push(r);
   }), e;
 }
-function ul({
+function dl({
   visiblePaintOrder: t,
   selected: e,
   shapeById: n,
@@ -938,21 +951,21 @@ function ul({
   camera: o,
   interaction: i,
   eraserPos: a,
-  eraserRadius: s = sl,
-  guides: p,
+  eraserRadius: s = cl,
+  guides: d,
   marquee: m,
   lasso: c,
   strokeColorOf: y
 }) {
   const u = `scale(${o.z}) translate(${-o.x}, ${-o.y})`, v = (x) => {
     if (x.type === "draw" && x.points) {
-      const O = x.drawMode ?? "pen", F = x.strokeWidth ?? 3, _ = y(x), z = ga(x, o.z), et = e.has(x.id) && /* @__PURE__ */ M(
+      const L = x.drawMode ?? "pen", F = x.strokeWidth ?? 3, O = y(x), z = mo(x, o.z), rt = L !== "highlighter" && e.has(x.id) && /* @__PURE__ */ M(
         "path",
         {
           "data-canvas-selection-halo": x.id,
           d: z.d,
           fill: "none",
-          stroke: st.blue,
+          stroke: ct.blue,
           strokeOpacity: 0.35,
           strokeWidth: (z.filled ? 0 : z.width) + 6 / o.z,
           strokeLinecap: "round",
@@ -960,22 +973,22 @@ function ul({
         },
         `${x.id}-halo`
       );
-      return /* @__PURE__ */ H(tt.Fragment, { children: [
-        et,
+      return /* @__PURE__ */ W(Q.Fragment, { children: [
+        rt,
         /* @__PURE__ */ M(
           "path",
           {
             "data-canvas-vector-shape-id": x.id,
             "data-canvas-vector-shape-type": "draw",
-            "data-canvas-draw-mode": O,
+            "data-canvas-draw-mode": L,
             "data-canvas-stroke-width": F,
             "data-canvas-ink-style": x.inkStyle ?? "smoothed",
             d: z.d,
-            fill: z.filled ? _ : "none",
-            stroke: z.filled ? "none" : _,
+            fill: z.filled ? O : "none",
+            stroke: z.filled ? "none" : O,
             strokeWidth: z.width,
-            strokeOpacity: O === "highlighter" ? 0.35 : void 0,
-            fillOpacity: O === "highlighter" ? 0.35 : void 0,
+            strokeOpacity: L === "highlighter" ? 0.35 : void 0,
+            fillOpacity: L === "highlighter" ? 0.35 : void 0,
             strokeLinecap: "round",
             strokeLinejoin: "round"
           }
@@ -983,52 +996,52 @@ function ul({
       ] }, x.id);
     }
     if (x.type !== "arrow") return null;
-    const b = e.has(x.id) ? st.blue : y(x), f = ve(x, n, r), h = x.strokeWidth ?? 2.5, l = h / o.z, g = Math.max(10, 8 + h * 2), d = Math.max(4, 2 + h), S = g / o.z, k = d / o.z, C = f.routing === "orthogonal" && f.pathPoints ? f.pathPoints : null, $ = C && C.length > 1;
-    let w, X;
-    if ($)
-      w = Zr(C), X = ia(C);
-    else if (f.routing === "curved") {
-      w = `M ${f.start.x} ${f.start.y} Q ${f.control.x} ${f.control.y} ${f.end.x} ${f.end.y}`;
-      const O = kn(0.94, f.start, f.control, f.end);
-      X = Math.atan2(f.end.y - O.y, f.end.x - O.x);
+    const w = e.has(x.id) ? ct.blue : y(x), h = ve(x, n, r), g = x.strokeWidth ?? 2.5, l = g / o.z, p = Math.max(10, 8 + g * 2), b = Math.max(4, 2 + g), C = p / o.z, f = b / o.z, I = h.routing === "orthogonal" && h.pathPoints ? h.pathPoints : null, N = I && I.length > 1;
+    let k, S;
+    if (N)
+      k = Zr(I), S = aa(I);
+    else if (h.routing === "curved") {
+      k = `M ${h.start.x} ${h.start.y} Q ${h.control.x} ${h.control.y} ${h.end.x} ${h.end.y}`;
+      const L = $n(0.94, h.start, h.control, h.end);
+      S = Math.atan2(h.end.y - L.y, h.end.x - L.x);
     } else
-      w = `M ${f.start.x} ${f.start.y} L ${f.end.x} ${f.end.y}`, X = Math.atan2(f.end.y - f.start.y, f.end.x - f.start.x);
-    const N = $ && C.length >= 2 ? On(C[0], C[1]) : f.routing === "orthogonal" && f.start.side ? f.start.side === "e" ? 0 : f.start.side === "w" ? Math.PI : f.start.side === "s" ? Math.PI / 2 : -Math.PI / 2 : On(f.start, f.end), I = x.strokeStyle === "dashed" ? `${8 / o.z} ${5 / o.z}` : x.strokeStyle === "dotted" ? `${1.5 / o.z} ${4 / o.z}` : void 0, D = (O, F, _, z) => O === "dot" ? /* @__PURE__ */ M("circle", { "data-canvas-arrow-dot-radius": d, cx: F, cy: _, r: k, fill: b }) : O === "none" ? null : /* @__PURE__ */ M(
+      k = `M ${h.start.x} ${h.start.y} L ${h.end.x} ${h.end.y}`, S = Math.atan2(h.end.y - h.start.y, h.end.x - h.start.x);
+    const X = N && I.length >= 2 ? An(I[0], I[1]) : h.routing === "orthogonal" && h.start.side ? h.start.side === "e" ? 0 : h.start.side === "w" ? Math.PI : h.start.side === "s" ? Math.PI / 2 : -Math.PI / 2 : An(h.start, h.end), $ = x.strokeStyle === "dashed" ? `${8 / o.z} ${5 / o.z}` : x.strokeStyle === "dotted" ? `${1.5 / o.z} ${4 / o.z}` : void 0, T = (L, F, O, z) => L === "dot" ? /* @__PURE__ */ M("circle", { "data-canvas-arrow-dot-radius": b, cx: F, cy: O, r: f, fill: w }) : L === "none" ? null : /* @__PURE__ */ M(
       "polygon",
       {
-        "data-canvas-arrowhead-size": g,
-        points: `${F},${_} ${F - S * Math.cos(z - 0.4)},${_ - S * Math.sin(z - 0.4)} ${F - S * Math.cos(z + 0.4)},${_ - S * Math.sin(z + 0.4)}`,
-        fill: b
+        "data-canvas-arrowhead-size": p,
+        points: `${F},${O} ${F - C * Math.cos(z - 0.4)},${O - C * Math.sin(z - 0.4)} ${F - C * Math.cos(z + 0.4)},${O - C * Math.sin(z + 0.4)}`,
+        fill: w
       }
     );
-    return /* @__PURE__ */ H("g", { "data-canvas-vector-shape-id": x.id, "data-canvas-vector-shape-type": "arrow", "data-canvas-routing": f.routing, "data-canvas-stroke-width": h, children: [
-      /* @__PURE__ */ M("path", { d: w, fill: "none", stroke: b, strokeWidth: l, strokeLinecap: "round", strokeLinejoin: "round", strokeDasharray: I }),
-      D(x.arrowEnd ?? "arrow", f.end.x, f.end.y, X),
-      D(x.arrowStart ?? "none", f.start.x, f.start.y, N + Math.PI)
+    return /* @__PURE__ */ W("g", { "data-canvas-vector-shape-id": x.id, "data-canvas-vector-shape-type": "arrow", "data-canvas-routing": h.routing, "data-canvas-stroke-width": g, children: [
+      /* @__PURE__ */ M("path", { d: k, fill: "none", stroke: w, strokeWidth: l, strokeLinecap: "round", strokeLinejoin: "round", strokeDasharray: $ }),
+      T(x.arrowEnd ?? "arrow", h.end.x, h.end.y, S),
+      T(x.arrowStart ?? "none", h.start.x, h.start.y, X + Math.PI)
     ] }, x.id);
   };
-  return /* @__PURE__ */ H(Bt, { children: [
-    ll(t).map((x) => /* @__PURE__ */ M("svg", { "data-canvas-vector-run": "true", className: "absolute inset-0 w-full h-full pointer-events-none overflow-visible", style: { zIndex: x.zIndex }, children: /* @__PURE__ */ M("g", { transform: u, children: x.shapes.map(v) }) }, `run-${x.shapes[0].id}`)),
-    /* @__PURE__ */ M("svg", { "data-canvas-vector-overlay": "true", className: "absolute inset-0 w-full h-full pointer-events-none overflow-visible", style: { zIndex: t.length + 2 }, children: /* @__PURE__ */ H("g", { transform: u, children: [
+  return /* @__PURE__ */ W(Bt, { children: [
+    ul(t).map((x) => /* @__PURE__ */ M("svg", { "data-canvas-vector-run": "true", className: "absolute inset-0 w-full h-full pointer-events-none overflow-visible", style: { zIndex: x.zIndex }, children: /* @__PURE__ */ M("g", { transform: u, children: x.shapes.map(v) }) }, `run-${x.shapes[0].id}`)),
+    /* @__PURE__ */ M("svg", { "data-canvas-vector-overlay": "true", className: "absolute inset-0 w-full h-full pointer-events-none overflow-visible", style: { zIndex: t.length + 2 }, children: /* @__PURE__ */ W("g", { transform: u, children: [
       i.kind === "connect" && i.fromId !== void 0 && i.toX !== void 0 && i.toY !== void 0 && (() => {
         const x = n.get(i.fromId);
         if (!x) return null;
-        const b = an(x, i.toX, i.toY), f = i.hoverId ? n.get(i.hoverId) : null, h = f ? an(f, b.x, b.y) : { x: i.toX, y: i.toY }, l = f ? oa(b, h, ya(r, { id: "__preview" }, x.id, f.id)) : [b, h];
-        return /* @__PURE__ */ H("g", { children: [
-          /* @__PURE__ */ M("path", { d: Zr(l), stroke: st.blue, strokeWidth: 2 / o.z, strokeDasharray: `${5 / o.z} ${4 / o.z}` }),
-          f ? /* @__PURE__ */ M("rect", { x: Et(f).minX - 3 / o.z, y: Et(f).minY - 3 / o.z, width: Et(f).maxX - Et(f).minX + 6 / o.z, height: Et(f).maxY - Et(f).minY + 6 / o.z, fill: "none", stroke: st.blue, strokeWidth: 2 / o.z, rx: 6 / o.z }) : /* @__PURE__ */ M("circle", { cx: h.x, cy: h.y, r: 5 / o.z, fill: st.blue })
+        const w = an(x, i.toX, i.toY), h = i.hoverId ? n.get(i.hoverId) : null, g = h ? an(h, w.x, w.y) : { x: i.toX, y: i.toY }, l = h ? ia(w, g, ya(r, { id: "__preview" }, x.id, h.id)) : [w, g];
+        return /* @__PURE__ */ W("g", { children: [
+          /* @__PURE__ */ M("path", { d: Zr(l), stroke: ct.blue, strokeWidth: 2 / o.z, strokeDasharray: `${5 / o.z} ${4 / o.z}` }),
+          h ? /* @__PURE__ */ M("rect", { x: Tt(h).minX - 3 / o.z, y: Tt(h).minY - 3 / o.z, width: Tt(h).maxX - Tt(h).minX + 6 / o.z, height: Tt(h).maxY - Tt(h).minY + 6 / o.z, fill: "none", stroke: ct.blue, strokeWidth: 2 / o.z, rx: 6 / o.z }) : /* @__PURE__ */ M("circle", { cx: g.x, cy: g.y, r: 5 / o.z, fill: ct.blue })
         ] });
       })(),
-      a && /* @__PURE__ */ M("circle", { cx: a.x, cy: a.y, r: s / o.z, fill: st.roseSoft, stroke: st.rose, strokeWidth: 1 / o.z }),
-      p.map((x, b) => /* @__PURE__ */ M("line", { x1: x.x1, y1: x.y1, x2: x.x2, y2: x.y2, stroke: st.pink, strokeWidth: 1 / o.z, strokeDasharray: `${4 / o.z} ${4 / o.z}` }, `guide-${b}`)),
-      m && /* @__PURE__ */ M("rect", { x: Math.min(m.startX, m.curX), y: Math.min(m.startY, m.curY), width: Math.abs(m.curX - m.startX), height: Math.abs(m.curY - m.startY), fill: st.marqueeFill, stroke: st.blue, strokeWidth: 1 / o.z }),
+      a && /* @__PURE__ */ M("circle", { cx: a.x, cy: a.y, r: s / o.z, fill: ct.roseSoft, stroke: ct.rose, strokeWidth: 1 / o.z }),
+      d.map((x, w) => /* @__PURE__ */ M("line", { x1: x.x1, y1: x.y1, x2: x.x2, y2: x.y2, stroke: ct.pink, strokeWidth: 1 / o.z, strokeDasharray: `${4 / o.z} ${4 / o.z}` }, `guide-${w}`)),
+      m && /* @__PURE__ */ M("rect", { x: Math.min(m.startX, m.curX), y: Math.min(m.startY, m.curY), width: Math.abs(m.curX - m.startX), height: Math.abs(m.curY - m.startY), fill: ct.marqueeFill, stroke: ct.blue, strokeWidth: 1 / o.z }),
       c && c.points.length > 1 && /* @__PURE__ */ M(
         "polygon",
         {
           "data-canvas-lasso": "true",
           points: c.points.map((x) => `${x.x},${x.y}`).join(" "),
-          fill: st.marqueeFill,
-          stroke: st.blue,
+          fill: ct.marqueeFill,
+          stroke: ct.blue,
           strokeWidth: 1.5 / o.z,
           strokeDasharray: `${5 / o.z} ${4 / o.z}`,
           strokeLinejoin: "round"
@@ -1037,7 +1050,16 @@ function ul({
     ] }) })
   ] });
 }
-const dl = 0.1, hl = 4, ba = 14, mo = { small: 7, medium: ba, large: 28 }, gn = { size: "medium", inkOnly: !0, wholeStroke: !1 }, fl = 4, dr = ["note", "card", "rect", "ellipse", "text", "image", "triangle", "diamond", "hexagon", "star", "frame"], pl = ["sans", "serif", "mono", "gothic", "korean", "chosunmyjo", "hdhyundai", "custom"], ml = /* @__PURE__ */ new Set([
+const ba = 32, fi = 12, Qe = 8;
+function fl(t, e, n, { hasRotationHandle: r = !1 } = {}) {
+  const o = (t.minX + t.maxX) / 2, i = r ? ba : 0, a = t.minY - i - fi - n.height, s = a >= Qe ? "above" : "below", d = s === "above" ? a : t.maxY + fi, m = Math.max(Qe, e.width - n.width - Qe), c = Math.max(Qe, e.height - n.height - Qe);
+  return {
+    placement: s,
+    left: Math.min(Math.max(Qe, o - n.width / 2), m),
+    top: Math.min(Math.max(Qe, d), c)
+  };
+}
+const hl = 0.1, pl = 4, wa = 14, go = { small: 7, medium: wa, large: 28 }, yn = { size: "medium", inkOnly: !0, wholeStroke: !1 }, ml = 4, fr = ["note", "card", "rect", "ellipse", "text", "image", "triangle", "diamond", "hexagon", "star", "frame"], xl = ["sans", "serif", "mono", "gothic", "korean", "chosunmyjo", "hdhyundai", "custom"], gl = /* @__PURE__ */ new Set([
   "serif",
   "sans-serif",
   "monospace",
@@ -1050,7 +1072,7 @@ const dl = 0.1, hl = 4, ba = 14, mo = { small: 7, medium: ba, large: 28 }, gn = 
   "emoji",
   "math",
   "fangsong"
-]), xl = [
+]), vl = [
   "Arial",
   "Arial Black",
   "Calibri",
@@ -1086,43 +1108,43 @@ const dl = 0.1, hl = 4, ba = 14, mo = { small: 7, medium: ba, large: 28 }, gn = 
   "Verdana",
   "Yu Gothic"
 ];
-function yr(t) {
+function br(t) {
   return t.replace(/[\u0000-\u001f\u007f]/g, "").replace(/[{}\\]/g, "").trim().slice(0, 120);
 }
-function wa(t) {
-  return ml.has(t.trim().toLowerCase());
-}
 function ka(t) {
-  const e = yr(t);
-  return e ? wa(e) ? e : `"${e.replace(/"/g, '\\"')}"` : "";
-}
-function gl(t) {
-  return yr(t).split(",").map((e) => e.trim()).filter(Boolean).map(ka).filter(Boolean).join(", ");
+  return gl.has(t.trim().toLowerCase());
 }
 function Ma(t) {
-  return yr(t).split(",").map((e) => e.trim().replace(/^["']|["']$/g, "")).filter(Boolean).join(", ").slice(0, 120);
+  const e = br(t);
+  return e ? ka(e) ? e : `"${e.replace(/"/g, '\\"')}"` : "";
 }
-function Pn(t) {
-  return t.split(",").map((e) => yr(e).replace(/^["']|["']$/g, "")).filter(Boolean).filter((e) => !wa(e));
+function yl(t) {
+  return br(t).split(",").map((e) => e.trim()).filter(Boolean).map(Ma).filter(Boolean).join(", ");
 }
-const ir = Array.from(/* @__PURE__ */ new Set([
-  ...xl,
-  ...Pn(Ce.sans.stack),
-  ...Pn(Ce.serif.stack),
-  ...Pn(Ce.mono.stack),
-  ...Pn(Ce.gothic.stack),
-  ...Pn(Ce.korean.stack)
+function Sa(t) {
+  return br(t).split(",").map((e) => e.trim().replace(/^["']|["']$/g, "")).filter(Boolean).join(", ").slice(0, 120);
+}
+function Ln(t) {
+  return t.split(",").map((e) => br(e).replace(/^["']|["']$/g, "")).filter(Boolean).filter((e) => !ka(e));
+}
+const ar = Array.from(/* @__PURE__ */ new Set([
+  ...vl,
+  ...Ln(Ie.sans.stack),
+  ...Ln(Ie.serif.stack),
+  ...Ln(Ie.mono.stack),
+  ...Ln(Ie.gothic.stack),
+  ...Ln(Ie.korean.stack)
 ]));
-function vl() {
+function bl() {
   if (typeof document > "u" || !("fonts" in document) || typeof document.fonts.check != "function")
-    return ir;
-  const t = ir.filter((e) => {
-    const n = ka(e);
+    return ar;
+  const t = ar.filter((e) => {
+    const n = Ma(e);
     return n ? document.fonts.check(`12px ${n}`) : !1;
   });
-  return t.length > 0 ? t : ir;
+  return t.length > 0 ? t : ar;
 }
-const yl = {
+const wl = {
   note: 14,
   card: 16,
   text: 20,
@@ -1130,50 +1152,50 @@ const yl = {
   ellipse: 14,
   frame: 13,
   arrow: 12
-}, bl = 24, wl = 28, Sa = 720;
-function se(t) {
-  return t.fontSize ?? yl[t.type] ?? 14;
+}, kl = 24, Ml = 28, $a = 720;
+function ae(t) {
+  return t.fontSize ?? wl[t.type] ?? 14;
 }
 function Jt(t) {
   var e;
-  if (!t.fontFamily) return Ce.sans.stack;
+  if (!t.fontFamily) return Ie.sans.stack;
   if (t.fontFamily === "custom") {
     let n = "";
     try {
-      n = Ma(gc(t.customFontFamily ?? ""));
+      n = Sa(gc(t.customFontFamily ?? ""));
     } catch {
     }
-    return gl(n) || Ce.sans.stack;
+    return yl(n) || Ie.sans.stack;
   }
-  return ((e = Ce[t.fontFamily]) == null ? void 0 : e.stack) ?? Ce.sans.stack;
+  return ((e = Ie[t.fontFamily]) == null ? void 0 : e.stack) ?? Ie.sans.stack;
 }
-function ae(t) {
+function ie(t) {
   return t.textAlign ? t.textAlign : ["note", "rect", "ellipse", "triangle", "diamond", "hexagon", "star"].includes(t.type) ? "center" : "left";
 }
-function kl(t) {
+function Sl(t) {
   return t === "serif" || t === "mono" || t === "sans" || t === "custom" || t === "gothic" || t === "korean" || t === "chosunmyjo" || t === "hdhyundai" ? t : "sans";
 }
-function Ml(t) {
+function $l(t) {
   var e, n, r;
   if ((e = t.html) != null && e.includes('<ul data-list-style="dash">')) return "dash";
   if ((n = t.html) != null && n.includes("<ul>")) return "bullet";
   if ((r = t.html) != null && r.includes("<ol>")) return "number";
 }
-function Sl(t, e) {
+function Cl(t, e) {
   return {
-    w: Math.min(Sa, Math.max(bl, Math.ceil(t))),
-    h: Math.max(wl, Math.ceil(e))
+    w: Math.min($a, Math.max(kl, Math.ceil(t))),
+    h: Math.max(Ml, Math.ceil(e))
   };
 }
-function $l(t, e) {
+function Il(t, e) {
   const n = t.cloneNode(!0);
-  n.removeAttribute("id"), n.removeAttribute("role"), n.removeAttribute("aria-label"), n.removeAttribute("aria-multiline"), n.removeAttribute("contenteditable"), n.removeAttribute("data-seeded"), n.innerHTML = mr(t.innerHTML), (n.textContent || "").length === 0 && (n.innerHTML = "&nbsp;"), Object.assign(n.style, {
+  n.removeAttribute("id"), n.removeAttribute("role"), n.removeAttribute("aria-label"), n.removeAttribute("aria-multiline"), n.removeAttribute("contenteditable"), n.removeAttribute("data-seeded"), n.innerHTML = xr(t.innerHTML), (n.textContent || "").length === 0 && (n.innerHTML = "&nbsp;"), Object.assign(n.style, {
     position: "absolute",
     left: "-10000px",
     top: "-10000px",
     width: "max-content",
     minWidth: "0",
-    maxWidth: `${Sa}px`,
+    maxWidth: `${$a}px`,
     height: "auto",
     minHeight: "0",
     maxHeight: "none",
@@ -1188,14 +1210,14 @@ function $l(t, e) {
     overflow: "visible",
     overflowWrap: "break-word",
     wordBreak: "normal",
-    fontSize: `${se(e)}px`,
+    fontSize: `${ae(e)}px`,
     fontFamily: Jt(e)
   }), document.body.appendChild(n);
   const r = n.getBoundingClientRect();
-  return n.remove(), Sl(r.width, r.height);
+  return n.remove(), Cl(r.width, r.height);
 }
-const $a = 11;
-function Cl(t, e, n, r, o) {
+const Ca = 11;
+function Xl(t, e, n, r, o) {
   const i = Math.max(1, r);
   if (e.width <= 0 || e.height <= 0 || t.trim() === "") return n;
   const a = (m) => {
@@ -1204,15 +1226,15 @@ function Cl(t, e, n, r, o) {
   };
   if (a(n)) return n;
   if (!a(i)) return i;
-  let s = i, p = n;
-  for (; p - s > 0.5; ) {
-    const m = (s + p) / 2;
-    a(m) ? s = m : p = m;
+  let s = i, d = n;
+  for (; d - s > 0.5; ) {
+    const m = (s + d) / 2;
+    a(m) ? s = m : d = m;
   }
   return Math.floor(s * 10) / 10;
 }
-const Il = 200, Qn = /* @__PURE__ */ new Map();
-function Xl(t, e, n, r) {
+const zl = 200, tr = /* @__PURE__ */ new Map();
+function Nl(t, e, n, r) {
   if (typeof document > "u") return { width: 0, height: 0 };
   const o = document.createElement("div");
   o.className = "canvas-rich-text", Object.assign(o.style, {
@@ -1234,7 +1256,7 @@ function Xl(t, e, n, r) {
     lineHeight: "1.35"
   });
   try {
-    o.innerHTML = t ? mr(t) : "&nbsp;";
+    o.innerHTML = t ? xr(t) : "&nbsp;";
   } catch {
     o.innerHTML = "&nbsp;";
   }
@@ -1242,26 +1264,26 @@ function Xl(t, e, n, r) {
   const i = o.getBoundingClientRect();
   return o.remove(), { width: i.width, height: i.height };
 }
-function Ca(t) {
-  const e = se(t);
+function Ia(t) {
+  const e = ae(t);
   if (t.type !== "note") return e;
-  const n = Math.max(0, t.w - 24), r = Math.max(0, t.h - 24), o = `${t.fontFamily ?? "sans"}|${t.customFontFamily ?? ""}|${t.textAlign ?? ""}|${t.html ?? ""}|${t.text ?? ""}|${t.w}x${t.h}|${e}`, i = Qn.get(o);
+  const n = Math.max(0, t.w - 24), r = Math.max(0, t.h - 24), o = `${t.fontFamily ?? "sans"}|${t.customFontFamily ?? ""}|${t.textAlign ?? ""}|${t.html ?? ""}|${t.text ?? ""}|${t.w}x${t.h}|${e}`, i = tr.get(o);
   if (i !== void 0) return i;
-  const a = Jt(t), s = t.html ? t.html : $e(t.text ?? "").replace(/\n/g, "<br>"), p = Cl(
+  const a = Jt(t), s = t.html ? t.html : Ce(t.text ?? "").replace(/\n/g, "<br>"), d = Xl(
     s,
     { width: n, height: r },
     e,
-    $a,
-    (m, c, y) => Xl(m, a, c, y)
+    Ca,
+    (m, c, y) => Nl(m, a, c, y)
   );
-  return Qn.size >= Il && Qn.clear(), Qn.set(o, p), p;
+  return tr.size >= zl && tr.clear(), tr.set(o, d), d;
 }
-const zl = /* @__PURE__ */ new Set(["note", "card", "text", "rect", "ellipse", "triangle", "diamond", "hexagon", "star", "frame", "arrow"]);
-function Nl(t) {
+const Yl = /* @__PURE__ */ new Set(["note", "card", "text", "rect", "ellipse", "triangle", "diamond", "hexagon", "star", "frame", "arrow"]);
+function Pl(t) {
   var e, n;
   return t.type === "draw" || t.type === "arrow" ? !1 : !!t.link || (t.votes ?? 0) > 0 || (((e = t.comments) == null ? void 0 : e.length) ?? 0) > 0 || (((n = t.tags) == null ? void 0 : n.length) ?? 0) > 0;
 }
-function Yl({
+function El({
   visiblePaintOrder: t,
   selected: e,
   editingId: n,
@@ -1270,273 +1292,284 @@ function Yl({
   allShapes: i,
   peerCursors: a,
   hoveredShapeId: s,
-  dotsEnabled: p,
-  isDarkMode: m,
-  renderEditor: c,
-  renderShapeBody: y,
-  setEditingId: u,
-  onBendHandleDown: v,
-  onOrthogonalSegmentHandleDown: x,
-  onResizeHandleDown: b,
-  onRotateHandleDown: f,
-  onSelectionRotateHandleDown: h,
-  onConnectHandleDown: l,
-  onArrowEndpointDown: g
+  dotsEnabled: d,
+  selectingArea: m,
+  isDarkMode: c,
+  renderEditor: y,
+  renderShapeBody: u,
+  setEditingId: v,
+  onBendHandleDown: x,
+  onOrthogonalSegmentHandleDown: w,
+  onResizeHandleDown: h,
+  onRotateHandleDown: g,
+  onSelectionRotateHandleDown: l,
+  onConnectHandleDown: p,
+  onArrowEndpointDown: b
 }) {
-  return /* @__PURE__ */ H(Bt, { children: [
-    t.map((d, S) => {
-      const k = { zIndex: S + 1, transform: `scale(${r.z}) translate(${-r.x}px, ${-r.y}px)` };
-      if (d.type === "draw") return null;
-      if (d.type === "arrow") {
-        const w = ve(d, o, i), X = w.routing === "orthogonal" && w.pathPoints ? ho(w.pathPoints) : w.routing === "curved" ? kn(0.5, w.start, w.control, w.end) : { x: (w.start.x + w.end.x) / 2, y: (w.start.y + w.end.y) / 2 }, N = n === d.id, I = gr(d), D = e.has(d.id), O = Mn(d).trim(), F = I || (D ? "관계 입력" : "");
-        return !F && !N ? null : /* @__PURE__ */ M("div", { "data-canvas-paint-id": d.id, className: "absolute top-0 left-0 origin-top-left", style: k, children: /* @__PURE__ */ M("div", { "data-canvas-arrow-label-hit-area": !0, className: "absolute flex items-center justify-center", style: { left: X.x - 90, top: X.y - 18, width: 180, height: 36 }, onDoubleClick: (_) => {
-          _.stopPropagation(), u(d.id);
-        }, children: (F || N) && /* @__PURE__ */ M(
+  const C = {
+    width: 36 / r.z,
+    height: 36 / r.z,
+    left: "50%",
+    marginLeft: -18 / r.z,
+    top: -42 / r.z,
+    background: "radial-gradient(circle closest-side, #2563eb 44%, white 46% 55%, #64748b 57%, transparent 62%)",
+    cursor: "grab",
+    touchAction: "none"
+  };
+  return /* @__PURE__ */ W(Bt, { children: [
+    t.map((f, I) => {
+      const N = { zIndex: I + 1, transform: `scale(${r.z}) translate(${-r.x}px, ${-r.y}px)` };
+      if (f.type === "draw") return null;
+      if (f.type === "arrow") {
+        const X = ve(f, o, i), $ = X.routing === "orthogonal" && X.pathPoints ? ho(X.pathPoints) : X.routing === "curved" ? $n(0.5, X.start, X.control, X.end) : { x: (X.start.x + X.end.x) / 2, y: (X.start.y + X.end.y) / 2 }, T = n === f.id, L = vr(f), F = e.has(f.id), O = In(f).trim(), z = L || (F ? "관계 입력" : "");
+        return !z && !T ? null : /* @__PURE__ */ M("div", { "data-canvas-paint-id": f.id, className: "absolute top-0 left-0 origin-top-left", style: N, children: /* @__PURE__ */ M("div", { "data-canvas-arrow-label-hit-area": !0, className: "absolute flex items-center justify-center", style: { left: $.x - 90, top: $.y - 18, width: 180, height: 36 }, onDoubleClick: (rt) => {
+          rt.stopPropagation(), v(f.id);
+        }, children: (z || T) && /* @__PURE__ */ M(
           "div",
           {
             "data-canvas-arrow-label": "true",
             "aria-label": O ? `관계 설명: ${O}` : "관계 설명 입력",
-            title: N ? void 0 : O ? "더블클릭하여 관계 설명 편집" : "더블클릭하여 관계 입력",
-            className: `px-3 py-1 rounded-full border-2 shadow-sm ${m ? "bg-slate-900 border-slate-600 text-slate-100" : "bg-white border-slate-300 text-slate-800"}`,
+            title: T ? void 0 : O ? "더블클릭하여 관계 설명 편집" : "더블클릭하여 관계 입력",
+            className: `px-3 py-1 rounded-full border-2 shadow-sm ${c ? "bg-slate-900 border-slate-600 text-slate-100" : "bg-white border-slate-300 text-slate-800"}`,
             style: {
-              fontSize: se(d),
-              fontFamily: Jt(d),
+              fontSize: ae(f),
+              fontFamily: Jt(f),
               maxWidth: "100%",
-              minWidth: N ? 120 / r.z : void 0,
-              minHeight: N ? 28 / r.z : void 0,
-              color: d.textColor
+              minWidth: T ? 120 / r.z : void 0,
+              minHeight: T ? 28 / r.z : void 0,
+              color: f.textColor
             },
-            children: N ? c("text-center whitespace-nowrap") : /* @__PURE__ */ M("span", { dangerouslySetInnerHTML: { __html: F } }, "canvas-view")
+            children: T ? y("text-center whitespace-nowrap") : /* @__PURE__ */ M("span", { dangerouslySetInnerHTML: { __html: z } }, "canvas-view")
           }
-        ) }) }, d.id);
+        ) }) }, f.id);
       }
-      const C = e.has(d.id), $ = te(d);
-      return /* @__PURE__ */ M("div", { "data-canvas-paint-id": d.id, className: "absolute top-0 left-0 origin-top-left", style: k, children: /* @__PURE__ */ M(
+      const k = e.has(f.id), S = Qt(f);
+      return /* @__PURE__ */ M("div", { "data-canvas-paint-id": f.id, className: "absolute top-0 left-0 origin-top-left", style: N, children: /* @__PURE__ */ M(
         "div",
         {
-          "data-canvas-locked": d.locked ? "true" : void 0,
-          "data-canvas-shape-id": d.id,
-          "data-canvas-shape-type": d.type,
-          "data-canvas-selected": C ? "true" : void 0,
-          "data-canvas-text-align": ae(d),
-          "data-canvas-text-color": d.textColor,
-          "data-canvas-font-size": se(d),
-          "data-canvas-font-family": d.fontFamily === "custom" ? d.customFontFamily ?? "custom" : d.fontFamily ?? "sans",
-          "data-canvas-manual-size": d.manualSize ? "true" : void 0,
-          "data-canvas-group-id": d.groupId,
-          "data-canvas-list-kind": Ml(d),
-          onDoubleClick: (w) => {
-            w.stopPropagation(), !d.locked && zl.has(d.type) && u(d.id);
+          "data-canvas-locked": f.locked ? "true" : void 0,
+          "data-canvas-shape-id": f.id,
+          "data-canvas-shape-type": f.type,
+          "data-canvas-selected": k ? "true" : void 0,
+          "data-canvas-text-align": ie(f),
+          "data-canvas-text-color": f.textColor,
+          "data-canvas-font-size": ae(f),
+          "data-canvas-font-family": f.fontFamily === "custom" ? f.customFontFamily ?? "custom" : f.fontFamily ?? "sans",
+          "data-canvas-manual-size": f.manualSize ? "true" : void 0,
+          "data-canvas-group-id": f.groupId,
+          "data-canvas-list-kind": $l(f),
+          onDoubleClick: (X) => {
+            X.stopPropagation(), !f.locked && Yl.has(f.type) && v(f.id);
           },
-          "data-canvas-x": d.x,
-          "data-canvas-y": d.y,
-          "data-canvas-width": d.w,
-          "data-canvas-height": d.h,
+          "data-canvas-x": f.x,
+          "data-canvas-y": f.y,
+          "data-canvas-width": f.w,
+          "data-canvas-height": f.h,
           className: "absolute",
-          style: { left: $.minX, top: $.minY, width: $.maxX - $.minX, height: $.maxY - $.minY, transform: d.rotation ? `rotate(${d.rotation}rad)` : void 0, transformOrigin: "center" },
-          children: y(d)
+          style: { left: S.minX, top: S.minY, width: S.maxX - S.minX, height: S.maxY - S.minY, transform: f.rotation ? `rotate(${f.rotation}rad)` : void 0, transformOrigin: "center" },
+          children: u(f)
         }
-      ) }, d.id);
+      ) }, f.id);
     }),
-    e.size === 1 && t.filter((d) => d.type !== "draw" && d.type !== "arrow" && !d.locked && e.has(d.id)).map((d) => {
-      const S = te(d);
-      return /* @__PURE__ */ M("div", { "data-canvas-selection-id": d.id, className: "absolute top-0 left-0 origin-top-left pointer-events-none", style: { zIndex: t.length + 3, transform: `scale(${r.z}) translate(${-r.x}px, ${-r.y}px)` }, children: /* @__PURE__ */ H("div", { className: "absolute", style: { left: S.minX, top: S.minY, width: S.maxX - S.minX, height: S.maxY - S.minY, transform: d.rotation ? `rotate(${d.rotation}rad)` : void 0, transformOrigin: "center" }, children: [
-        /* @__PURE__ */ M("div", { "data-canvas-selection-box": "true", className: "absolute -inset-0.5 pointer-events-none", style: { outline: `${2 / r.z}px solid ${st.blue}` } }),
-        /* @__PURE__ */ H(Bt, { children: [
-          ["nw", "ne", "sw", "se"].map((k) => /* @__PURE__ */ M("div", { "data-canvas-resize-handle": k, onPointerDown: (C) => b(C, d, k), className: "absolute pointer-events-auto z-20 bg-white border-2 border-blue-600 rounded-sm", style: { width: 10 / r.z, height: 10 / r.z, cursor: `${k}-resize`, left: k.includes("w") ? -5 / r.z : void 0, right: k.includes("e") ? -5 / r.z : void 0, top: k.includes("n") ? -5 / r.z : void 0, bottom: k.includes("s") ? -5 / r.z : void 0 } }, k)),
-          /* @__PURE__ */ M("div", { onPointerDown: (k) => f(k, d), "data-canvas-rotate-handle": "shape", title: "드래그해서 회전 (Shift로 15도 단위)", className: "absolute pointer-events-auto z-20 bg-blue-600 rounded-full", style: { width: 16 / r.z, height: 16 / r.z, left: "50%", marginLeft: -8 / r.z, top: -32 / r.z, cursor: "grab", touchAction: "none" } })
+    !m && e.size === 1 && t.filter((f) => f.type !== "draw" && f.type !== "arrow" && !f.locked && e.has(f.id)).map((f) => {
+      const I = Qt(f);
+      return /* @__PURE__ */ M("div", { "data-canvas-selection-id": f.id, className: "absolute top-0 left-0 origin-top-left pointer-events-none", style: { zIndex: t.length + 3, transform: `scale(${r.z}) translate(${-r.x}px, ${-r.y}px)` }, children: /* @__PURE__ */ W("div", { className: "absolute", style: { left: I.minX, top: I.minY, width: I.maxX - I.minX, height: I.maxY - I.minY, transform: f.rotation ? `rotate(${f.rotation}rad)` : void 0, transformOrigin: "center" }, children: [
+        /* @__PURE__ */ M("div", { "data-canvas-selection-box": "true", className: "absolute -inset-0.5 pointer-events-none", style: { outline: `${2 / r.z}px solid ${ct.blue}` } }),
+        /* @__PURE__ */ W(Bt, { children: [
+          ["nw", "ne", "sw", "se"].map((N) => /* @__PURE__ */ M("div", { "data-canvas-resize-handle": N, onPointerDown: (k) => h(k, f, N), className: "absolute pointer-events-auto z-20 bg-white border-2 border-blue-600 rounded-sm", style: { width: 10 / r.z, height: 10 / r.z, cursor: `${N}-resize`, left: N.includes("w") ? -5 / r.z : void 0, right: N.includes("e") ? -5 / r.z : void 0, top: N.includes("n") ? -5 / r.z : void 0, bottom: N.includes("s") ? -5 / r.z : void 0 } }, N)),
+          /* @__PURE__ */ M("div", { onPointerDown: (N) => g(N, f), "data-canvas-rotate-handle": "shape", title: "드래그해서 회전 (Shift로 15도 단위)", className: "absolute pointer-events-auto z-20 bg-blue-600 rounded-full", style: C })
         ] })
-      ] }) }, `selection-${d.id}`);
+      ] }) }, `selection-${f.id}`);
     }),
-    (e.size > 1 || i.some((d) => d.type === "draw" && e.has(d.id))) && (() => {
-      const d = i.filter((C) => e.has(C.id));
-      if (d.length === 0) return null;
-      const S = d.some((C) => !C.locked), k = d.reduce((C, $) => {
-        const w = Et($);
+    !m && (e.size > 1 || i.some((f) => f.type === "draw" && e.has(f.id))) && (() => {
+      const f = i.filter((k) => e.has(k.id));
+      if (f.length === 0) return null;
+      const I = f.some((k) => !k.locked), N = f.reduce((k, S) => {
+        const X = Tt(S);
         return {
-          minX: Math.min(C.minX, w.minX),
-          minY: Math.min(C.minY, w.minY),
-          maxX: Math.max(C.maxX, w.maxX),
-          maxY: Math.max(C.maxY, w.maxY)
+          minX: Math.min(k.minX, X.minX),
+          minY: Math.min(k.minY, X.minY),
+          maxX: Math.max(k.maxX, X.maxX),
+          maxY: Math.max(k.maxY, X.maxY)
         };
-      }, Et(d[0]));
-      return /* @__PURE__ */ M("div", { "data-canvas-selection-group": "true", className: "absolute top-0 left-0 origin-top-left pointer-events-none", style: { zIndex: t.length + 3, transform: `scale(${r.z}) translate(${-r.x}px, ${-r.y}px)` }, children: /* @__PURE__ */ M("div", { className: "absolute", style: { left: k.minX, top: k.minY, width: k.maxX - k.minX, height: k.maxY - k.minY, outline: `${2 / r.z}px solid ${st.blue}` }, children: S && /* @__PURE__ */ M("div", { "data-canvas-rotate-handle": "selection", onPointerDown: h, title: "드래그해서 회전 (Shift로 15도 단위)", className: "absolute pointer-events-auto bg-blue-600 rounded-full", style: { width: 16 / r.z, height: 16 / r.z, left: "50%", marginLeft: -8 / r.z, top: -32 / r.z, cursor: "grab", touchAction: "none" } }) }) });
+      }, Tt(f[0]));
+      return /* @__PURE__ */ M("div", { "data-canvas-selection-group": "true", className: "absolute top-0 left-0 origin-top-left pointer-events-none", style: { zIndex: t.length + 3, transform: `scale(${r.z}) translate(${-r.x}px, ${-r.y}px)` }, children: /* @__PURE__ */ M("div", { className: "absolute", style: { left: N.minX, top: N.minY, width: N.maxX - N.minX, height: N.maxY - N.minY, outline: `${2 / r.z}px solid ${ct.blue}` }, children: I && /* @__PURE__ */ M("div", { "data-canvas-rotate-handle": "selection", onPointerDown: l, title: "드래그해서 회전 (Shift로 15도 단위)", className: "absolute pointer-events-auto bg-blue-600 rounded-full", style: C }) }) });
     })(),
-    p !== !1 && t.filter((d) => dr.includes(d.type) && (e.has(d.id) || d.id === s || d.locked)).map((d) => {
-      const S = te(d), k = S.maxX - S.minX, C = S.maxY - S.minY, $ = Math.min(40 / r.z, Math.max(16 / r.z, Math.min(k, C) * 0.6)), w = 10 / r.z;
-      return /* @__PURE__ */ M("div", { className: "absolute top-0 left-0 origin-top-left pointer-events-none", style: { zIndex: t.length + 3, transform: `scale(${r.z}) translate(${-r.x}px, ${-r.y}px)` }, children: /* @__PURE__ */ M("div", { className: "absolute", style: { left: S.minX, top: S.minY, width: k, height: C, transform: d.rotation ? `rotate(${d.rotation}rad)` : void 0, transformOrigin: "center" }, children: ["n", "s", "w", "e"].map((X) => {
-        const N = X === "n" ? { left: "50%", top: -$ / 2, marginLeft: -$ / 2 } : X === "s" ? { left: "50%", bottom: -$ / 2, marginLeft: -$ / 2 } : X === "w" ? { top: "50%", left: -$ / 2, marginTop: -$ / 2 } : { top: "50%", right: -$ / 2, marginTop: -$ / 2 };
+    d !== !1 && t.filter((f) => fr.includes(f.type) && (e.has(f.id) || f.id === s || f.locked)).map((f) => {
+      const I = Qt(f), N = I.maxX - I.minX, k = I.maxY - I.minY, S = Math.min(40 / r.z, Math.max(16 / r.z, Math.min(N, k) * 0.6)), X = 10 / r.z;
+      return /* @__PURE__ */ M("div", { className: "absolute top-0 left-0 origin-top-left pointer-events-none", style: { zIndex: t.length + 3, transform: `scale(${r.z}) translate(${-r.x}px, ${-r.y}px)` }, children: /* @__PURE__ */ M("div", { className: "absolute", style: { left: I.minX, top: I.minY, width: N, height: k, transform: f.rotation ? `rotate(${f.rotation}rad)` : void 0, transformOrigin: "center" }, children: ["n", "s", "w", "e"].map(($) => {
+        const T = $ === "n" ? { left: "50%", top: -S / 2, marginLeft: -S / 2 } : $ === "s" ? { left: "50%", bottom: -S / 2, marginLeft: -S / 2 } : $ === "w" ? { top: "50%", left: -S / 2, marginTop: -S / 2 } : { top: "50%", right: -S / 2, marginTop: -S / 2 };
         return /* @__PURE__ */ M(
           "div",
           {
-            "data-canvas-connect-dot": X,
-            onPointerDown: (I) => l(I, d),
+            "data-canvas-connect-dot": $,
+            onPointerDown: (L) => p(L, f),
             title: "드래그해서 연결 (관계 생성)",
             className: "absolute pointer-events-auto z-20 flex items-center justify-center",
-            style: { ...N, width: $, height: $, cursor: "crosshair" },
-            children: /* @__PURE__ */ M("div", { className: "rounded-full bg-blue-600 border-2 border-white shadow-sm", style: { width: w, height: w } })
+            style: { ...T, width: S, height: S, cursor: "crosshair" },
+            children: /* @__PURE__ */ M("div", { className: "rounded-full bg-blue-600 border-2 border-white shadow-sm", style: { width: X, height: X } })
           },
-          `dot-${X}`
+          `dot-${$}`
         );
-      }) }) }, `connect-${d.id}`);
+      }) }) }, `connect-${f.id}`);
     }),
-    e.size === 1 && i.filter((d) => d.type === "arrow" && !d.locked && e.has(d.id)).map((d) => {
-      const S = ve(d, o, i), k = (C, $) => ({
-        left: (C.x - r.x) * r.z - $ / 2,
-        top: (C.y - r.y) * r.z - $ / 2
+    e.size === 1 && i.filter((f) => f.type === "arrow" && !f.locked && e.has(f.id)).map((f) => {
+      const I = ve(f, o, i), N = (k, S) => ({
+        left: (k.x - r.x) * r.z - S / 2,
+        top: (k.y - r.y) * r.z - S / 2
       });
-      return /* @__PURE__ */ H(tt.Fragment, { children: [
-        S.routing === "orthogonal" && S.pathPoints && S.pathPoints.length > 2 ? S.pathPoints.slice(0, -1).map((C, $) => {
-          var N;
-          const w = (N = S.pathPoints) == null ? void 0 : N[$ + 1];
-          if (!w) return null;
-          const X = { x: (C.x + w.x) / 2, y: (C.y + w.y) / 2 };
-          return /* @__PURE__ */ M("div", { "data-canvas-arrow-segment-handle": $, onPointerDown: (I) => x(I, d, $), title: "드래그해서 직각선 구간 이동", className: "absolute z-50 pointer-events-auto rounded-sm bg-white border-2 border-blue-600", style: { zIndex: t.length + 3, width: 12, height: 12, ...k(X, 12), cursor: C.x === w.x ? "ew-resize" : "ns-resize" } }, `segment-${$}`);
-        }) : S.routing === "curved" && /* @__PURE__ */ M("div", { "data-canvas-arrow-bend-handle": !0, onPointerDown: (C) => v(C, d), title: "드래그해서 곡선 휘기", className: "absolute z-50 pointer-events-auto rounded-full bg-white border-2 border-blue-600", style: { zIndex: t.length + 3, width: 10, height: 10, left: (S.start.x + S.end.x) / 2 * r.z - r.x * r.z - 5, top: (S.start.y + S.end.y) / 2 * r.z - r.y * r.z - 10, cursor: "grab" } }),
-        ["start", "end"].map((C) => {
-          const $ = C === "start" ? S.start : S.end;
-          return /* @__PURE__ */ M("div", { "data-canvas-arrow-endpoint": C, onPointerDown: (w) => g(w, d, C), title: "드래그해서 끝점 이동 (노드 위에 놓으면 연결)", className: "absolute z-50 pointer-events-auto bg-white border-2 border-blue-600 rounded-full", style: { zIndex: t.length + 3, width: 12, height: 12, ...k($, 12), cursor: "grab" } }, C);
+      return /* @__PURE__ */ W(Q.Fragment, { children: [
+        I.routing === "orthogonal" && I.pathPoints && I.pathPoints.length > 2 ? I.pathPoints.slice(0, -1).map((k, S) => {
+          var T;
+          const X = (T = I.pathPoints) == null ? void 0 : T[S + 1];
+          if (!X) return null;
+          const $ = { x: (k.x + X.x) / 2, y: (k.y + X.y) / 2 };
+          return /* @__PURE__ */ M("div", { "data-canvas-arrow-segment-handle": S, onPointerDown: (L) => w(L, f, S), title: "드래그해서 직각선 구간 이동", className: "absolute z-50 pointer-events-auto rounded-sm bg-white border-2 border-blue-600", style: { zIndex: t.length + 3, width: 12, height: 12, ...N($, 12), cursor: k.x === X.x ? "ew-resize" : "ns-resize" } }, `segment-${S}`);
+        }) : I.routing === "curved" && /* @__PURE__ */ M("div", { "data-canvas-arrow-bend-handle": !0, onPointerDown: (k) => x(k, f), title: "드래그해서 곡선 휘기", className: "absolute z-50 pointer-events-auto rounded-full bg-white border-2 border-blue-600", style: { zIndex: t.length + 3, width: 10, height: 10, left: (I.start.x + I.end.x) / 2 * r.z - r.x * r.z - 5, top: (I.start.y + I.end.y) / 2 * r.z - r.y * r.z - 10, cursor: "grab" } }),
+        ["start", "end"].map((k) => {
+          const S = k === "start" ? I.start : I.end;
+          return /* @__PURE__ */ M("div", { "data-canvas-arrow-endpoint": k, onPointerDown: (X) => b(X, f, k), title: "드래그해서 끝점 이동 (노드 위에 놓으면 연결)", className: "absolute z-50 pointer-events-auto bg-white border-2 border-blue-600 rounded-full", style: { zIndex: t.length + 3, width: 12, height: 12, ...N(S, 12), cursor: "grab" } }, k);
         })
-      ] }, `arrow-handles-${d.id}`);
+      ] }, `arrow-handles-${f.id}`);
     }),
-    i.filter((d) => d.locked).map((d) => {
-      const S = te(d);
-      return /* @__PURE__ */ M("div", { "data-canvas-lock-badge": d.id, title: "잠김", "aria-label": "잠긴 개체", className: "absolute pointer-events-none z-40", style: { zIndex: t.length + 4, left: (S.maxX - r.x) * r.z - 18, top: (S.minY - r.y) * r.z + 2 }, children: /* @__PURE__ */ H("svg", { width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: m ? "#cbd5e1" : "#475569", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
-        /* @__PURE__ */ M("rect", { x: "5", y: "11", width: "14", height: "9", rx: "2", fill: m ? "#1e293b" : "#fff" }),
+    i.filter((f) => f.locked).map((f) => {
+      const I = Qt(f);
+      return /* @__PURE__ */ M("div", { "data-canvas-lock-badge": f.id, title: "잠김", "aria-label": "잠긴 개체", className: "absolute pointer-events-none z-40", style: { zIndex: t.length + 4, left: (I.maxX - r.x) * r.z - 18, top: (I.minY - r.y) * r.z + 2 }, children: /* @__PURE__ */ W("svg", { width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: c ? "#cbd5e1" : "#475569", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
+        /* @__PURE__ */ M("rect", { x: "5", y: "11", width: "14", height: "9", rx: "2", fill: c ? "#1e293b" : "#fff" }),
         /* @__PURE__ */ M("path", { d: "M8 11V7a4 4 0 0 1 8 0v4" })
-      ] }) }, `lock-badge-${d.id}`);
+      ] }) }, `lock-badge-${f.id}`);
     }),
-    t.filter(Nl).map((d) => {
+    t.filter(Pl).map((f) => {
       var O;
-      const S = te(d), k = d.votes ?? 0, C = ((O = d.comments) == null ? void 0 : O.length) ?? 0, $ = d.tags ?? [], w = $.slice(0, 3), X = $.length - w.length, N = m ? st.slate600 : st.white, I = m ? st.white : st.slate600, D = {
+      const I = Qt(f), N = f.votes ?? 0, k = ((O = f.comments) == null ? void 0 : O.length) ?? 0, S = f.tags ?? [], X = S.slice(0, 3), $ = S.length - X.length, T = c ? ct.slate600 : ct.white, L = c ? ct.white : ct.slate600, F = {
         height: 22,
         display: "flex",
         alignItems: "center",
-        background: N,
-        color: I,
+        background: T,
+        color: L,
         fontSize: 12,
         fontWeight: 600,
         lineHeight: 1,
         boxShadow: "0 1px 3px rgba(15,23,42,0.3)"
       };
-      return /* @__PURE__ */ H(
+      return /* @__PURE__ */ W(
         "div",
         {
-          "data-canvas-shape-badges": d.id,
+          "data-canvas-shape-badges": f.id,
           className: "absolute z-40 flex items-center gap-1 pointer-events-none",
           style: {
             zIndex: t.length + 4,
-            left: (S.maxX - r.x) * r.z - 6,
-            top: (S.minY - r.y) * r.z + 6,
+            left: (I.maxX - r.x) * r.z - 6,
+            top: (I.minY - r.y) * r.z + 6,
             transform: "translateX(-100%)"
           },
           children: [
-            d.link && /* @__PURE__ */ M(
+            f.link && /* @__PURE__ */ M(
               "a",
               {
-                href: d.link,
+                href: f.link,
                 target: "_blank",
                 rel: "noopener noreferrer",
                 "data-canvas-link-badge": "true",
                 "aria-label": "링크 열기",
                 title: "링크 열기",
-                onPointerDown: (F) => F.stopPropagation(),
-                onClick: (F) => F.stopPropagation(),
+                onPointerDown: (z) => z.stopPropagation(),
+                onClick: (z) => z.stopPropagation(),
                 className: "pointer-events-auto flex items-center justify-center rounded-full shrink-0",
-                style: { ...D, width: 22, justifyContent: "center", borderRadius: 999 },
-                children: /* @__PURE__ */ H("svg", { width: "12", height: "12", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
+                style: { ...F, width: 22, justifyContent: "center", borderRadius: 999 },
+                children: /* @__PURE__ */ W("svg", { width: "12", height: "12", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
                   /* @__PURE__ */ M("path", { d: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" }),
                   /* @__PURE__ */ M("path", { d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" })
                 ] })
               }
             ),
-            k > 0 && /* @__PURE__ */ H("span", { "data-canvas-votes-badge": "true", className: "flex items-center gap-0.5 rounded-full shrink-0", style: { ...D, padding: "0 7px" }, children: [
-              /* @__PURE__ */ H("svg", { width: "11", height: "11", viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", children: [
+            N > 0 && /* @__PURE__ */ W("span", { "data-canvas-votes-badge": "true", className: "flex items-center gap-0.5 rounded-full shrink-0", style: { ...F, padding: "0 7px" }, children: [
+              /* @__PURE__ */ W("svg", { width: "11", height: "11", viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", children: [
                 /* @__PURE__ */ M("path", { d: "M7 10v12" }),
                 /* @__PURE__ */ M("path", { d: "M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" })
               ] }),
+              N
+            ] }),
+            k > 0 && /* @__PURE__ */ W("span", { "data-canvas-comments-badge": "true", className: "flex items-center gap-0.5 rounded-full shrink-0", style: { ...F, padding: "0 7px" }, children: [
+              /* @__PURE__ */ M("svg", { width: "11", height: "11", viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", children: /* @__PURE__ */ M("path", { d: "M7.9 20A9 9 0 1 0 4 16.1L2 22Z" }) }),
               k
             ] }),
-            C > 0 && /* @__PURE__ */ H("span", { "data-canvas-comments-badge": "true", className: "flex items-center gap-0.5 rounded-full shrink-0", style: { ...D, padding: "0 7px" }, children: [
-              /* @__PURE__ */ M("svg", { width: "11", height: "11", viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", children: /* @__PURE__ */ M("path", { d: "M7.9 20A9 9 0 1 0 4 16.1L2 22Z" }) }),
-              C
-            ] }),
-            w.map((F) => /* @__PURE__ */ M("span", { "data-canvas-tag-chip": "true", className: "rounded-full px-1.5 shrink-0", style: D, children: F }, F)),
-            X > 0 && /* @__PURE__ */ H("span", { "data-canvas-tag-more": "true", className: "rounded-full px-1.5 shrink-0", style: D, children: [
+            X.map((z) => /* @__PURE__ */ M("span", { "data-canvas-tag-chip": "true", className: "rounded-full px-1.5 shrink-0", style: F, children: z }, z)),
+            $ > 0 && /* @__PURE__ */ W("span", { "data-canvas-tag-more": "true", className: "rounded-full px-1.5 shrink-0", style: F, children: [
               "+",
-              X
+              $
             ] })
           ]
         },
-        `meta-${d.id}`
+        `meta-${f.id}`
       );
     }),
-    a == null ? void 0 : a.map((d) => /* @__PURE__ */ H("div", { className: "absolute pointer-events-none z-40", style: { zIndex: t.length + 4, left: (d.x - r.x) * r.z, top: (d.y - r.y) * r.z, transform: "translate(-2px, -2px)" }, children: [
-      /* @__PURE__ */ M("svg", { width: "20", height: "24", viewBox: "0 0 20 24", children: /* @__PURE__ */ M("path", { d: "M 1 1 L 1 18 L 6 13 L 9 20 L 12 19 L 9 12 L 15 12 Z", fill: d.color, stroke: st.white, strokeWidth: "1.5", strokeLinejoin: "round" }) }),
-      /* @__PURE__ */ M("div", { className: "mt-1 px-1.5 py-0.5 rounded text-[11px] font-medium text-white whitespace-nowrap", style: { background: d.color }, children: d.name })
-    ] }, d.id))
+    a == null ? void 0 : a.map((f) => /* @__PURE__ */ W("div", { className: "absolute pointer-events-none z-40", style: { zIndex: t.length + 4, left: (f.x - r.x) * r.z, top: (f.y - r.y) * r.z, transform: "translate(-2px, -2px)" }, children: [
+      /* @__PURE__ */ M("svg", { width: "20", height: "24", viewBox: "0 0 20 24", children: /* @__PURE__ */ M("path", { d: "M 1 1 L 1 18 L 6 13 L 9 20 L 12 19 L 9 12 L 15 12 Z", fill: f.color, stroke: ct.white, strokeWidth: "1.5", strokeLinejoin: "round" }) }),
+      /* @__PURE__ */ M("div", { className: "mt-1 px-1.5 py-0.5 rounded text-[11px] font-medium text-white whitespace-nowrap", style: { background: f.color }, children: f.name })
+    ] }, f.id))
   ] });
 }
-function Pl(t, e, n, r, o) {
-  var C;
-  const i = gt(null), [a, s] = xt({ width: 380, height: 260 });
+function Tl(t, e, n, r, o) {
+  var k;
+  const i = yt(null), [a, s] = vt({ width: 380, height: 260 });
   ge(() => {
-    const $ = i.current;
-    if (!$) return;
-    const w = () => {
-      const N = Math.max(1, Math.ceil($.getBoundingClientRect().width)), I = Math.max(1, Math.ceil($.getBoundingClientRect().height));
-      s((D) => D.width === N && D.height === I ? D : { width: N, height: I });
+    const S = i.current;
+    if (!S) return;
+    const X = () => {
+      const T = Math.max(1, Math.ceil(S.getBoundingClientRect().width)), L = Math.max(1, Math.ceil(S.getBoundingClientRect().height));
+      s((F) => F.width === T && F.height === L ? F : { width: T, height: L });
     };
-    if (w(), typeof ResizeObserver > "u") return;
-    const X = new ResizeObserver(w);
-    return X.observe($), () => X.disconnect();
+    if (X(), typeof ResizeObserver > "u") return;
+    const $ = new ResizeObserver(X);
+    return $.observe(S), () => $.disconnect();
   }, [t, n, e]);
-  const p = a.width, m = a.height, c = e.reduce(($, w) => {
-    const X = Et(w);
+  const d = a.width, m = a.height, c = e.reduce((S, X) => {
+    const $ = Tt(X);
     return {
-      minX: Math.min($.minX, X.minX),
-      minY: Math.min($.minY, X.minY),
-      maxX: Math.max($.maxX, X.maxX),
-      maxY: Math.max($.maxY, X.maxY)
+      minX: Math.min(S.minX, $.minX),
+      minY: Math.min(S.minY, $.minY),
+      maxX: Math.max(S.maxX, $.maxX),
+      maxY: Math.max(S.maxY, $.maxY)
     };
-  }, Et(t)), y = (c.minX - r.x) * r.z, u = (c.minY - r.y) * r.z, v = (c.maxX - r.x) * r.z, x = (c.maxY - r.y) * r.z, b = Math.max(8, o.width - p - 8), f = Math.max(8, o.height - m - 8), h = ($, w) => ({ left: Math.min(Math.max(8, $), b), top: Math.min(Math.max(8, w), f) }), l = [
-    h((y + v) / 2 - p / 2, u - m - 12),
-    h((y + v) / 2 - p / 2, x + 12),
-    h((o.width - p) / 2, 12),
-    h(y - p - 12, u + (x - u - m) / 2),
-    h(v + 12, u + (x - u - m) / 2)
-  ], g = n.map(($) => {
-    const w = Et($);
-    return { left: (w.minX - r.x) * r.z, top: (w.minY - r.y) * r.z, right: (w.maxX - r.x) * r.z, bottom: (w.maxY - r.y) * r.z };
+  }, Tt(t)), y = (c.minX - r.x) * r.z, u = (c.minY - r.y) * r.z, v = (c.maxX - r.x) * r.z, x = (c.maxY - r.y) * r.z, w = (e.length > 1 || t.type !== "arrow") && e.some((S) => !S.locked), h = w ? u - ba : u, g = Math.max(8, o.width - d - 8), l = Math.max(8, o.height - m - 8), p = (S, X) => ({ left: Math.min(Math.max(8, S), g), top: Math.min(Math.max(8, X), l) }), b = [
+    p((y + v) / 2 - d / 2, h - m - 12),
+    p((y + v) / 2 - d / 2, x + 12),
+    p((o.width - d) / 2, 12),
+    p(y - d - 12, u + (x - u - m) / 2),
+    p(v + 12, u + (x - u - m) / 2)
+  ], C = n.map((S) => {
+    const X = Tt(S);
+    return { left: (X.minX - r.x) * r.z, top: (X.minY - r.y) * r.z, right: (X.maxX - r.x) * r.z, bottom: (X.maxY - r.y) * r.z };
   });
-  if (t.type === "arrow") {
-    const $ = ve(t, new Map(n.map((I) => [I.id, I])), n), w = $.routing === "orthogonal" && $.pathPoints ? ho($.pathPoints) : { x: ($.start.x + $.end.x) / 2, y: ($.start.y + $.end.y) / 2 }, X = 180 * r.z, N = 36 * r.z;
-    g.push({
-      left: (w.x - r.x) * r.z - X / 2,
-      top: (w.y - r.y) * r.z - N / 2,
-      right: (w.x - r.x) * r.z + X / 2,
-      bottom: (w.y - r.y) * r.z + N / 2
+  if (w && C.push({ left: y, top: h, right: v, bottom: u }), t.type === "arrow") {
+    const S = ve(t, new Map(n.map((L) => [L.id, L])), n), X = S.routing === "orthogonal" && S.pathPoints ? ho(S.pathPoints) : { x: (S.start.x + S.end.x) / 2, y: (S.start.y + S.end.y) / 2 }, $ = 180 * r.z, T = 36 * r.z;
+    C.push({
+      left: (X.x - r.x) * r.z - $ / 2,
+      top: (X.y - r.y) * r.z - T / 2,
+      right: (X.x - r.x) * r.z + $ / 2,
+      bottom: (X.y - r.y) * r.z + T / 2
     });
   }
-  const d = l[0], S = ($, w) => {
-    const X = Math.max(0, Math.min($.left + p, w.right) - Math.max($.left, w.left)), N = Math.max(0, Math.min($.top + m, w.bottom) - Math.max($.top, w.top));
-    return X * N;
-  }, k = ((C = l.map(($) => ({
-    candidate: $,
-    overlap: g.reduce((w, X) => w + S($, X), 0),
-    distance: Math.hypot($.left - d.left, $.top - d.top)
-  })).sort(($, w) => $.overlap - w.overlap || $.distance - w.distance)[0]) == null ? void 0 : C.candidate) ?? d;
-  return { inspectorRef: i, position: k };
+  const f = b[0], I = (S, X) => {
+    const $ = Math.max(0, Math.min(S.left + d, X.right) - Math.max(S.left, X.left)), T = Math.max(0, Math.min(S.top + m, X.bottom) - Math.max(S.top, X.top));
+    return $ * T;
+  }, N = ((k = b.map((S) => ({
+    candidate: S,
+    overlap: C.reduce((X, $) => X + I(S, $), 0),
+    distance: Math.hypot(S.left - f.left, S.top - f.top)
+  })).sort((S, X) => S.overlap - X.overlap || S.distance - X.distance)[0]) == null ? void 0 : k.candidate) ?? f;
+  return { inspectorRef: i, position: N };
 }
-function xo(t) {
+function vo(t) {
   var e;
   return t.type === "card" && ((e = t.category) == null ? void 0 : e.toLowerCase()) === "diagram";
 }
-function El(t) {
+function Ll(t) {
   const e = t.type === "image" ? [] : ["color"];
-  return t.type === "arrow" ? e.push("arrow") : t.type !== "image" && t.type !== "draw" && e.push("text"), e.push("arrange"), xo(t) && e.push("diagram"), e;
+  return t.type === "arrow" ? e.push("arrow") : t.type !== "image" && t.type !== "draw" && e.push("text"), e.push("arrange"), vo(t) && e.push("diagram"), e;
 }
-function Ld(t) {
+function Dd(t) {
   switch (t) {
     case "sequence":
       return `sequenceDiagram
@@ -1563,26 +1596,26 @@ function Ld(t) {
   Review -->|Edit| Compose`;
   }
 }
-const Ll = "#3b82f6";
+const Dl = "#3b82f6";
 function rn(t, e, n) {
   return Math.min(n, Math.max(e, t));
 }
-function ar(t) {
+function sr(t) {
   return Math.round(rn(t, 0, 255)).toString(16).padStart(2, "0");
 }
-function Tl(t) {
+function Fl(t) {
   const e = t.trim().endsWith("%"), n = Number.parseFloat(t);
   return Number.isFinite(n) ? e ? n * 2.55 : n : 0;
 }
-function Tn(t) {
+function Mn(t) {
   var i, a;
   const e = t.trim().toLowerCase(), n = (i = e.match(/^#([0-9a-f]{3,8})$/i)) == null ? void 0 : i[1];
   if (n)
     return n.length === 3 || n.length === 4 ? `#${n.slice(0, 3).split("").map((s) => `${s}${s}`).join("")}` : `#${n.slice(0, 6)}`;
   const r = (a = e.match(/^rgba?\(([^)]+)\)$/)) == null ? void 0 : a[1];
   if (r) {
-    const s = r.split(/[,/\s]+/).filter(Boolean).slice(0, 3).map(Tl);
-    if (s.length === 3) return `#${s.map(ar).join("")}`;
+    const s = r.split(/[,/\s]+/).filter(Boolean).slice(0, 3).map(Fl);
+    if (s.length === 3) return `#${s.map(sr).join("")}`;
   }
   return {
     black: "#000000",
@@ -1591,155 +1624,168 @@ function Tn(t) {
     red: "#ff0000",
     white: "#ffffff",
     yellow: "#ffff00"
-  }[e] ?? Ll;
+  }[e] ?? Dl;
 }
-function ci(t) {
-  const e = Tn(t).slice(1), n = Number.parseInt(e.slice(0, 2), 16) / 255, r = Number.parseInt(e.slice(2, 4), 16) / 255, o = Number.parseInt(e.slice(4, 6), 16) / 255, i = Math.max(n, r, o), a = Math.min(n, r, o), s = i - a;
-  let p = 0;
-  return s !== 0 && (i === n ? p = 60 * ((r - o) / s % 6) : i === r ? p = 60 * ((o - n) / s + 2) : p = 60 * ((n - r) / s + 4)), p < 0 && (p += 360), { hue: p, saturation: i === 0 ? 0 : s / i, value: i };
+function hi(t) {
+  const e = Mn(t).slice(1), n = Number.parseInt(e.slice(0, 2), 16) / 255, r = Number.parseInt(e.slice(2, 4), 16) / 255, o = Number.parseInt(e.slice(4, 6), 16) / 255, i = Math.max(n, r, o), a = Math.min(n, r, o), s = i - a;
+  let d = 0;
+  return s !== 0 && (i === n ? d = 60 * ((r - o) / s % 6) : i === r ? d = 60 * ((o - n) / s + 2) : d = 60 * ((n - r) / s + 4)), d < 0 && (d += 360), { hue: d, saturation: i === 0 ? 0 : s / i, value: i };
 }
-function li({ hue: t, saturation: e, value: n }) {
+function pi({ hue: t, saturation: e, value: n }) {
   const r = (t % 360 + 360) % 360, o = n * e, i = o * (1 - Math.abs(r / 60 % 2 - 1)), a = n - o;
-  let s = 0, p = 0, m = 0;
-  return r < 60 ? [s, p, m] = [o, i, 0] : r < 120 ? [s, p, m] = [i, o, 0] : r < 180 ? [s, p, m] = [0, o, i] : r < 240 ? [s, p, m] = [0, i, o] : r < 300 ? [s, p, m] = [i, 0, o] : [s, p, m] = [o, 0, i], `#${ar((s + a) * 255)}${ar((p + a) * 255)}${ar((m + a) * 255)}`;
+  let s = 0, d = 0, m = 0;
+  return r < 60 ? [s, d, m] = [o, i, 0] : r < 120 ? [s, d, m] = [i, o, 0] : r < 180 ? [s, d, m] = [0, o, i] : r < 240 ? [s, d, m] = [0, i, o] : r < 300 ? [s, d, m] = [i, 0, o] : [s, d, m] = [o, 0, i], `#${sr((s + a) * 255)}${sr((d + a) * 255)}${sr((m + a) * 255)}`;
 }
-function Dl(t, e) {
+function Ol(t, e) {
   return Math.abs(t.hue - e.hue) < 0.01 && Math.abs(t.saturation - e.saturation) < 1e-3 && Math.abs(t.value - e.value) < 1e-3;
 }
-function Ia({ value: t, onChange: e }) {
-  const [n, r] = xt(() => ci(t)), o = gt(null), i = gt(null), a = gt(null);
+function Xa({ value: t, onChange: e, onPickWhite: n }) {
+  const [r, o] = vt(() => hi(t)), i = yt(null), a = yt(null), s = yt(null);
   Wt(() => {
-    const l = ci(t);
-    r((g) => Dl(g, l) ? g : l);
+    const p = hi(t);
+    o((b) => Ol(b, p) ? b : p);
   }, [t]);
-  const s = (l) => {
-    r(l), e(li(l));
-  }, p = (l) => {
+  const d = (p) => {
+    o(p), e(pi(p));
+  }, m = (p) => {
+    var N;
+    const b = (N = i.current) == null ? void 0 : N.getBoundingClientRect();
+    if (!b) return;
+    const C = p.clientX - (b.left + b.width / 2), f = p.clientY - (b.top + b.height / 2), I = Math.atan2(f, C) * 180 / Math.PI + 90;
+    d({ ...r, hue: (I + 360) % 360 });
+  }, c = (p) => {
     var C;
-    const g = (C = o.current) == null ? void 0 : C.getBoundingClientRect();
-    if (!g) return;
-    const d = l.clientX - (g.left + g.width / 2), S = l.clientY - (g.top + g.height / 2), k = Math.atan2(S, d) * 180 / Math.PI + 90;
-    s({ ...n, hue: (k + 360) % 360 });
-  }, m = (l) => {
-    var d;
-    const g = (d = i.current) == null ? void 0 : d.getBoundingClientRect();
-    g && s({
-      ...n,
-      saturation: rn((l.clientX - g.left) / g.width, 0, 1),
-      value: rn(1 - (l.clientY - g.top) / g.height, 0, 1)
+    const b = (C = a.current) == null ? void 0 : C.getBoundingClientRect();
+    b && d({
+      ...r,
+      saturation: rn((p.clientX - b.left) / b.width, 0, 1),
+      value: rn(1 - (p.clientY - b.top) / b.height, 0, 1)
     });
-  }, c = (l, g) => {
-    var d, S;
-    g.button !== 0 && g.pointerType !== "touch" || (g.preventDefault(), g.stopPropagation(), a.current = l, (S = (d = g.currentTarget).setPointerCapture) == null || S.call(d, g.pointerId), l === "hue" ? p(g) : m(g));
-  }, y = (l) => {
-    a.current && (l.preventDefault(), a.current === "hue" ? p(l) : m(l));
-  }, u = (l) => {
-    var g, d;
-    a.current = null;
+  }, y = (p, b) => {
+    var C, f;
+    b.button !== 0 && b.pointerType !== "touch" || (b.preventDefault(), b.stopPropagation(), s.current = p, (f = (C = b.currentTarget).setPointerCapture) == null || f.call(C, b.pointerId), p === "hue" ? m(b) : c(b));
+  }, u = (p) => {
+    s.current && (p.preventDefault(), s.current === "hue" ? m(p) : c(p));
+  }, v = (p) => {
+    var b, C;
+    s.current = null;
     try {
-      (d = (g = l.currentTarget).releasePointerCapture) == null || d.call(g, l.pointerId);
+      (C = (b = p.currentTarget).releasePointerCapture) == null || C.call(b, p.pointerId);
     } catch {
       return;
     }
-  }, v = (n.hue - 90) * Math.PI / 180, x = 53, b = {
-    left: 66 + Math.cos(v) * x,
-    top: 66 + Math.sin(v) * x
-  }, f = li({ hue: n.hue, saturation: 1, value: 1 }), h = (l) => s({ ...n, hue: (n.hue + l + 360) % 360 });
-  return /* @__PURE__ */ H("div", { className: "canvas-color-wheel", "data-canvas-color-wheel": !0, children: [
-    /* @__PURE__ */ H(
+  }, x = (r.hue - 90) * Math.PI / 180, w = 53, h = {
+    left: 66 + Math.cos(x) * w,
+    top: 66 + Math.sin(x) * w
+  }, g = pi({ hue: r.hue, saturation: 1, value: 1 }), l = (p) => d({ ...r, hue: (r.hue + p + 360) % 360 });
+  return /* @__PURE__ */ W("div", { className: "canvas-color-wheel", "data-canvas-color-wheel": !0, children: [
+    /* @__PURE__ */ W(
       "div",
       {
-        ref: o,
+        ref: i,
         className: "canvas-color-wheel-hue",
         role: "slider",
         "aria-label": "색상 색상환",
         "aria-valuemin": 0,
         "aria-valuemax": 360,
-        "aria-valuenow": Math.round(n.hue),
+        "aria-valuenow": Math.round(r.hue),
         tabIndex: 0,
-        onPointerDown: (l) => c("hue", l),
-        onPointerMove: y,
-        onPointerUp: u,
-        onKeyDown: (l) => {
-          (l.key === "ArrowLeft" || l.key === "ArrowDown") && (l.preventDefault(), h(-1)), (l.key === "ArrowRight" || l.key === "ArrowUp") && (l.preventDefault(), h(1));
+        onPointerDown: (p) => y("hue", p),
+        onPointerMove: u,
+        onPointerUp: v,
+        onKeyDown: (p) => {
+          (p.key === "ArrowLeft" || p.key === "ArrowDown") && (p.preventDefault(), l(-1)), (p.key === "ArrowRight" || p.key === "ArrowUp") && (p.preventDefault(), l(1));
         },
         children: [
           /* @__PURE__ */ M("div", { className: "canvas-color-wheel-core", style: { background: t } }),
-          /* @__PURE__ */ M("span", { className: "canvas-color-wheel-hue-marker", style: { left: b.left, top: b.top } })
+          /* @__PURE__ */ M("span", { className: "canvas-color-wheel-hue-marker", style: { left: h.left, top: h.top } })
         ]
       }
     ),
     /* @__PURE__ */ M(
       "div",
       {
-        ref: i,
+        ref: a,
         className: "canvas-color-wheel-sv",
         role: "slider",
         "aria-label": "채도와 밝기",
         "aria-valuemin": 0,
         "aria-valuemax": 100,
-        "aria-valuenow": Math.round(n.saturation * n.value * 100),
+        "aria-valuenow": Math.round(r.saturation * r.value * 100),
         tabIndex: 0,
-        style: { backgroundColor: f },
-        onPointerDown: (l) => c("sv", l),
-        onPointerMove: y,
-        onPointerUp: u,
-        onKeyDown: (l) => {
-          const g = l.shiftKey ? 0.1 : 0.02;
-          l.key === "ArrowLeft" && (l.preventDefault(), s({ ...n, saturation: rn(n.saturation - g, 0, 1) })), l.key === "ArrowRight" && (l.preventDefault(), s({ ...n, saturation: rn(n.saturation + g, 0, 1) })), l.key === "ArrowDown" && (l.preventDefault(), s({ ...n, value: rn(n.value - g, 0, 1) })), l.key === "ArrowUp" && (l.preventDefault(), s({ ...n, value: rn(n.value + g, 0, 1) }));
+        style: { backgroundColor: g },
+        onPointerDown: (p) => y("sv", p),
+        onPointerMove: u,
+        onPointerUp: v,
+        onKeyDown: (p) => {
+          const b = p.shiftKey ? 0.1 : 0.02;
+          p.key === "ArrowLeft" && (p.preventDefault(), d({ ...r, saturation: rn(r.saturation - b, 0, 1) })), p.key === "ArrowRight" && (p.preventDefault(), d({ ...r, saturation: rn(r.saturation + b, 0, 1) })), p.key === "ArrowDown" && (p.preventDefault(), d({ ...r, value: rn(r.value - b, 0, 1) })), p.key === "ArrowUp" && (p.preventDefault(), d({ ...r, value: rn(r.value + b, 0, 1) }));
         },
-        children: /* @__PURE__ */ M("span", { className: "canvas-color-wheel-sv-marker", style: { left: `${n.saturation * 100}%`, top: `${(1 - n.value) * 100}%` } })
+        children: /* @__PURE__ */ M("span", { className: "canvas-color-wheel-sv-marker", style: { left: `${r.saturation * 100}%`, top: `${(1 - r.value) * 100}%` } })
       }
     ),
-    /* @__PURE__ */ H("div", { className: "canvas-color-wheel-value", "aria-live": "polite", children: [
+    /* @__PURE__ */ W("div", { className: "canvas-color-wheel-value", "aria-live": "polite", children: [
       /* @__PURE__ */ M("span", { className: "canvas-color-wheel-preview", style: { background: t }, "aria-hidden": "true" }),
-      /* @__PURE__ */ M("span", { children: Tn(t).toUpperCase() })
+      /* @__PURE__ */ M("span", { children: Mn(t).toUpperCase() }),
+      /* @__PURE__ */ M(
+        "button",
+        {
+          type: "button",
+          className: "canvas-color-preset",
+          "aria-pressed": Mn(t) === "#ffffff",
+          onClick: () => {
+            d({ ...r, saturation: 0, value: 1 }), n == null || n();
+          },
+          style: { marginInlineStart: "auto", background: "#ffffff", color: "#0f172a", width: "auto", height: 36, paddingInline: 14, fontSize: 13 },
+          children: "흰색"
+        }
+      )
     ] })
   ] });
 }
-function Fl({ s: t, isDarkMode: e, editing: n, installedFontFamilies: r, patchSelected: o, applyFormat: i, applyList: a, applyCustomFontFamily: s }) {
-  const p = se(t), m = e ? "text-slate-200 hover:bg-slate-800" : "text-slate-700 hover:bg-slate-100";
-  return /* @__PURE__ */ H(Bt, { children: [
+function _l({ s: t, isDarkMode: e, editing: n, installedFontFamilies: r, patchSelected: o, applyFormat: i, applyList: a, applyCustomFontFamily: s }) {
+  const d = ae(t), m = e ? "text-slate-200 hover:bg-slate-800" : "text-slate-700 hover:bg-slate-100";
+  return /* @__PURE__ */ W(Bt, { children: [
     "      ",
-    /* @__PURE__ */ H("div", { className: "flex flex-wrap items-center gap-2 pointer-events-none", children: [
+    /* @__PURE__ */ W("div", { className: "flex flex-wrap items-center gap-2 pointer-events-none", children: [
       /* @__PURE__ */ M("span", { className: "pointer-events-none px-1 text-[10px] font-semibold tracking-wide opacity-60", children: "텍스트" }),
-      /* @__PURE__ */ H("label", { title: "글씨 색", className: "pointer-events-auto w-8 h-8 rounded-lg border relative overflow-hidden cursor-pointer flex items-center justify-center text-[11px] font-bold shadow-sm", style: { background: Ae(t), color: st.white, mixBlendMode: "normal" }, children: [
+      /* @__PURE__ */ W("label", { title: "글씨 색", className: "pointer-events-auto w-8 h-8 rounded-lg border relative overflow-hidden cursor-pointer flex items-center justify-center text-[11px] font-bold shadow-sm", style: { background: Ae(t), color: ct.white, mixBlendMode: "normal" }, children: [
         /* @__PURE__ */ M("span", { "aria-hidden": "true", children: "A" }),
         /* @__PURE__ */ M("input", { "data-canvas-control": "text-color", type: "color", "aria-label": "글씨 색", value: t.textColor ?? Ae(t), onChange: (c) => o({ textColor: c.target.value }), className: "absolute inset-0 opacity-0 cursor-pointer" })
       ] }),
-      /* @__PURE__ */ H("div", { className: `pointer-events-none flex items-center gap-0.5 px-1 rounded-lg border ${e ? "border-slate-700 bg-slate-950/60" : "border-slate-200 bg-slate-50"}`, children: [
+      /* @__PURE__ */ W("div", { className: `pointer-events-none flex items-center gap-0.5 px-1 rounded-lg border ${e ? "border-slate-700 bg-slate-950/60" : "border-slate-200 bg-slate-50"}`, children: [
         /* @__PURE__ */ M("span", { className: "px-1 text-[10px] font-medium opacity-60", children: "크기" }),
-        /* @__PURE__ */ M("button", { type: "button", title: "글씨 작게", "aria-label": "글씨 작게", onClick: () => o({ fontSize: Math.max(8, p - 2) }), className: `pointer-events-auto w-7 h-7 rounded-md flex items-center justify-center ${m}`, children: /* @__PURE__ */ M(_i, { className: "w-3.5 h-3.5" }) }),
-        /* @__PURE__ */ M("span", { className: "pointer-events-none w-8 text-center text-xs font-semibold tabular-nums", children: p }),
-        /* @__PURE__ */ M("button", { type: "button", title: "글씨 크게", "aria-label": "글씨 크게", onClick: () => o({ fontSize: Math.min(96, p + 2) }), className: `pointer-events-auto w-7 h-7 rounded-md flex items-center justify-center ${m}`, children: /* @__PURE__ */ M(Ai, { className: "w-3.5 h-3.5" }) })
+        /* @__PURE__ */ M("button", { type: "button", title: "글씨 작게", "aria-label": "글씨 작게", onClick: () => o({ fontSize: Math.max(8, d - 2) }), className: `pointer-events-auto w-7 h-7 rounded-md flex items-center justify-center ${m}`, children: /* @__PURE__ */ M(Hi, { className: "w-3.5 h-3.5" }) }),
+        /* @__PURE__ */ M("span", { className: "pointer-events-none w-8 text-center text-xs font-semibold tabular-nums", children: d }),
+        /* @__PURE__ */ M("button", { type: "button", title: "글씨 크게", "aria-label": "글씨 크게", onClick: () => o({ fontSize: Math.min(96, d + 2) }), className: `pointer-events-auto w-7 h-7 rounded-md flex items-center justify-center ${m}`, children: /* @__PURE__ */ M(Ki, { className: "w-3.5 h-3.5" }) })
       ] }),
-      /* @__PURE__ */ H("label", { className: `pointer-events-auto relative flex items-center h-8 rounded-lg border ${e ? "bg-slate-950 border-slate-700" : "bg-white border-slate-200"}`, children: [
+      /* @__PURE__ */ W("label", { className: `pointer-events-auto relative flex items-center h-8 rounded-lg border ${e ? "bg-slate-950 border-slate-700" : "bg-white border-slate-200"}`, children: [
         /* @__PURE__ */ M("select", { title: "글꼴", "aria-label": "글꼴", value: t.fontFamily ?? "sans", onChange: (c) => {
-          const y = kl(c.target.value);
+          const y = Sl(c.target.value);
           o(y === "custom" ? { fontFamily: "custom", customFontFamily: t.customFontFamily } : { fontFamily: y, customFontFamily: void 0 });
-        }, className: `h-full min-w-20 appearance-none bg-transparent rounded-lg text-xs font-medium pl-2 pr-7 outline-none ${e ? "text-slate-200" : "text-slate-700"}`, children: pl.map((c) => /* @__PURE__ */ M("option", { value: c, className: e ? "bg-slate-900 text-slate-200" : "bg-white text-slate-800", children: Ce[c].label }, c)) }),
-        /* @__PURE__ */ M(Es, { className: "pointer-events-none absolute right-1.5 w-3.5 h-3.5 opacity-60" })
+        }, className: `h-full min-w-20 appearance-none bg-transparent rounded-lg text-xs font-medium pl-2 pr-7 outline-none ${e ? "text-slate-200" : "text-slate-700"}`, children: xl.map((c) => /* @__PURE__ */ M("option", { value: c, className: e ? "bg-slate-900 text-slate-200" : "bg-white text-slate-800", children: Ie[c].label }, c)) }),
+        /* @__PURE__ */ M(Ps, { className: "pointer-events-none absolute right-1.5 w-3.5 h-3.5 opacity-60" })
       ] }),
-      t.fontFamily === "custom" && /* @__PURE__ */ H(Bt, { children: [
+      t.fontFamily === "custom" && /* @__PURE__ */ W(Bt, { children: [
         /* @__PURE__ */ M("input", { type: "text", list: `canvas-font-families-${t.id}`, title: "폰트 직접입력", "aria-label": "폰트 직접입력", defaultValue: t.customFontFamily ?? "", onBlur: (c) => s(c.target.value), onChange: (c) => c.currentTarget.value && s(c.currentTarget.value), onKeyDown: (c) => {
           c.key === "Enter" && (c.preventDefault(), s(c.currentTarget.value));
         }, onDoubleClick: (c) => c.stopPropagation(), onPointerDown: (c) => c.stopPropagation(), placeholder: "Noto Sans KR", className: `pointer-events-auto h-8 w-44 rounded-lg border px-2 text-xs ${e ? "bg-slate-950 border-slate-700" : "bg-white border-slate-200"}` }),
         /* @__PURE__ */ M("datalist", { id: `canvas-font-families-${t.id}`, children: r.map((c) => /* @__PURE__ */ M("option", { value: c }, c)) })
       ] })
     ] }),
-    /* @__PURE__ */ H("div", { className: `flex flex-wrap items-center gap-2 pt-1.5 border-t pointer-events-none ${e ? "border-slate-700" : "border-slate-100"}`, children: [
+    /* @__PURE__ */ W("div", { className: `flex flex-wrap items-center gap-2 pt-1.5 border-t pointer-events-none ${e ? "border-slate-700" : "border-slate-100"}`, children: [
       /* @__PURE__ */ M("span", { className: "pointer-events-none px-1 text-[10px] font-semibold tracking-wide opacity-60", children: "문단" }),
-      /* @__PURE__ */ M("div", { className: `pointer-events-none flex items-center gap-0.5 p-0.5 rounded-lg ${e ? "bg-slate-950/70" : "bg-slate-50"}`, children: [["left", Wi, "왼쪽 정렬"], ["center", Hi, "가운데 정렬"], ["right", Ki, "오른쪽 정렬"]].map(([c, y, u]) => /* @__PURE__ */ M("button", { type: "button", "aria-label": u, title: u, onClick: () => o({ textAlign: c }), className: `pointer-events-auto w-8 h-8 rounded-md flex items-center justify-center ${ae(t) === c ? "bg-blue-600 text-white shadow-sm" : m}`, children: /* @__PURE__ */ M(y, { className: "w-4 h-4" }) }, c)) }),
-      n && /* @__PURE__ */ H(Bt, { children: [
+      /* @__PURE__ */ M("div", { className: `pointer-events-none flex items-center gap-0.5 p-0.5 rounded-lg ${e ? "bg-slate-950/70" : "bg-slate-50"}`, children: [["left", Bi, "왼쪽 정렬"], ["center", ji, "가운데 정렬"], ["right", Ri, "오른쪽 정렬"]].map(([c, y, u]) => /* @__PURE__ */ M("button", { type: "button", "aria-label": u, title: u, onClick: () => o({ textAlign: c }), className: `pointer-events-auto w-8 h-8 rounded-md flex items-center justify-center ${ie(t) === c ? "bg-blue-600 text-white shadow-sm" : m}`, children: /* @__PURE__ */ M(y, { className: "w-4 h-4" }) }, c)) }),
+      n && /* @__PURE__ */ W(Bt, { children: [
         /* @__PURE__ */ M("span", { className: "pointer-events-none px-1 text-[10px] font-semibold tracking-wide opacity-60", children: "목록" }),
-        /* @__PURE__ */ M("div", { className: `pointer-events-none flex items-center gap-0.5 p-0.5 rounded-lg ${e ? "bg-slate-950/70" : "bg-slate-50"}`, children: [["bullet", Ls, "글머리표 목록"], ["dash", null, "대시 목록"], ["number", Ts, "번호 목록"]].map(([c, y, u]) => /* @__PURE__ */ M("button", { type: "button", onClick: () => a(c), "aria-label": u, title: u, className: `pointer-events-auto w-8 h-8 rounded-md flex items-center justify-center ${m}`, children: y ? /* @__PURE__ */ M(y, { className: "w-4 h-4" }) : /* @__PURE__ */ M("span", { className: "text-base leading-none", children: "–" }) }, c)) }),
-        /* @__PURE__ */ M("div", { className: `pointer-events-none flex items-center gap-0.5 p-0.5 rounded-lg ${e ? "bg-slate-950/70" : "bg-slate-50"}`, children: [{ cmd: "bold", Icon: Ds, label: "굵게" }, { cmd: "italic", Icon: Fs, label: "기울임" }, { cmd: "underline", Icon: Os, label: "밑줄" }].map(({ cmd: c, Icon: y, label: u }) => /* @__PURE__ */ M("button", { type: "button", onClick: () => i(c), "aria-label": u, title: u, className: `pointer-events-auto w-8 h-8 rounded-md flex items-center justify-center ${m}`, children: /* @__PURE__ */ M(y, { className: "w-4 h-4" }) }, c)) })
+        /* @__PURE__ */ M("div", { className: `pointer-events-none flex items-center gap-0.5 p-0.5 rounded-lg ${e ? "bg-slate-950/70" : "bg-slate-50"}`, children: [["bullet", Es, "글머리표 목록"], ["dash", null, "대시 목록"], ["number", Ts, "번호 목록"]].map(([c, y, u]) => /* @__PURE__ */ M("button", { type: "button", onClick: () => a(c), "aria-label": u, title: u, className: `pointer-events-auto w-8 h-8 rounded-md flex items-center justify-center ${m}`, children: y ? /* @__PURE__ */ M(y, { className: "w-4 h-4" }) : /* @__PURE__ */ M("span", { className: "text-base leading-none", children: "–" }) }, c)) }),
+        /* @__PURE__ */ M("div", { className: `pointer-events-none flex items-center gap-0.5 p-0.5 rounded-lg ${e ? "bg-slate-950/70" : "bg-slate-50"}`, children: [{ cmd: "bold", Icon: Ls, label: "굵게" }, { cmd: "italic", Icon: Ds, label: "기울임" }, { cmd: "underline", Icon: Fs, label: "밑줄" }].map(({ cmd: c, Icon: y, label: u }) => /* @__PURE__ */ M("button", { type: "button", onClick: () => i(c), "aria-label": u, title: u, className: `pointer-events-auto w-8 h-8 rounded-md flex items-center justify-center ${m}`, children: /* @__PURE__ */ M(y, { className: "w-4 h-4" }) }, c)) })
       ] })
     ] })
   ] });
 }
-const Ol = [2, 4, 6, 8], ui = Math.PI / 12;
-function _l(t) {
+const Al = [2, 4, 6, 8], mi = Math.PI / 12;
+function Wl(t) {
   switch (t.type) {
     case "arrow":
     case "frame":
@@ -1757,10 +1803,10 @@ function _l(t) {
     case "image":
       return !1;
     default:
-      return Xa(t);
+      return za(t);
   }
 }
-function di(t) {
+function xi(t) {
   switch (t.type) {
     case "arrow":
     case "frame":
@@ -1778,19 +1824,19 @@ function di(t) {
     case "image":
       return;
     default:
-      return Xa(t);
+      return za(t);
   }
 }
-function Xa(t) {
+function za(t) {
   throw new Error(`Unhandled canvas shape: ${String(t)}.`);
 }
 function Ar(t) {
   return t.type === "note" || t.type === "card" || t.type === "rect" || t.type === "ellipse" || t.type === "triangle" || t.type === "diamond" || t.type === "hexagon" || t.type === "star";
 }
-function hi(t) {
+function gi(t) {
   return t.type === "draw" || t.type === "arrow" || t.type === "frame" || t.type === "rect" || t.type === "ellipse" || t.type === "triangle" || t.type === "diamond" || t.type === "hexagon" || t.type === "star";
 }
-function Al({
+function Hl({
   shape: t,
   selection: e,
   selectionActions: n,
@@ -1799,68 +1845,68 @@ function Al({
   canvasSize: i,
   isDarkMode: a,
   editing: s,
-  showPalette: p,
+  showPalette: d,
   installedFontFamilies: m,
   setShowPalette: c,
   setActiveColor: y,
   patchSelected: u,
   applyFormat: v,
   applyList: x,
-  applyCustomFontFamily: b,
-  onClose: f
+  applyCustomFontFamily: w,
+  onClose: h
 }) {
-  var B;
-  const h = a ? "text-slate-200 hover:bg-slate-800" : "text-slate-700 hover:bg-slate-100", l = e.length > 1, g = e.some((A) => !!A.groupId), d = t.type === "draw", S = d || hi(t) && !Ar(t) ? "stroke" : Ar(t) ? "fill" : "text", [k, C] = xt(S), [$, w] = xt("");
-  ge(() => C(S), [S, t.id]);
-  const X = k === "text" ? Ae(t) : k === "stroke" ? t.strokeColor ?? (t.color ? Lt[t.color].border : st.ink) : wn(t);
-  ge(() => w(Tn(X).toUpperCase()), [X]);
-  const N = Tn(X), I = (A) => {
-    u(d || k === "stroke" ? { strokeColor: A } : k === "text" ? { textColor: A } : { fillColor: A });
-  }, D = (A) => {
-    y(A), u(d || k === "stroke" ? { color: A, strokeColor: void 0 } : k === "text" ? { textColor: Lt[A].text } : { color: A, fillColor: void 0 }), c(!1);
-  }, { inspectorRef: O, position: F } = Pl(t, e, r, o, i), _ = e.every(_l), et = new Set(e.map(di)).size === 1 ? di(t) : void 0, wt = El(t), Mt = t.type === "image" ? "arrange" : t.type === "arrow" ? "arrow" : wt[0] ?? "color", [vt, at] = xt(Mt);
+  var K;
+  const g = a ? "text-slate-200 hover:bg-slate-800" : "text-slate-700 hover:bg-slate-100", l = e.length > 1, p = e.some((_) => !!_.groupId), b = t.type === "draw", C = b || gi(t) && !Ar(t) ? "stroke" : Ar(t) ? "fill" : "text", [f, I] = vt(C), [N, k] = vt("");
+  ge(() => I(C), [C, t.id]);
+  const S = f === "text" ? Ae(t) : f === "stroke" ? t.strokeColor ?? (t.color ? Et[t.color].border : ct.ink) : Sn(t);
+  ge(() => k(Mn(S).toUpperCase()), [S]);
+  const X = Mn(S), $ = (_) => {
+    u(b || f === "stroke" ? { strokeColor: _ } : f === "text" ? { textColor: _ } : { fillColor: _ });
+  }, T = (_) => {
+    y(_), u(b || f === "stroke" ? { color: _, strokeColor: void 0 } : f === "text" ? { textColor: Et[_].text } : { color: _, fillColor: void 0 }), c(!1);
+  }, { inspectorRef: L, position: F } = Tl(t, e, r, o, i), O = e.every(Wl), rt = new Set(e.map(xi)).size === 1 ? xi(t) : void 0, bt = Ll(t), Ct = t.type === "image" ? "arrange" : t.type === "arrow" ? "arrow" : bt[0] ?? "color", [wt, lt] = vt(Ct);
   ge(() => {
-    wt.includes(vt) || at(Mt);
-  }, [Mt, wt, vt]);
-  const ht = t.type === "arrow" && !!((B = t.orthogonalWaypoints) != null && B.length), kt = t.type === "arrow" ? t.arrowStart ?? "none" : "none", $t = t.type === "arrow" ? t.arrowEnd ?? "arrow" : "arrow", K = (A, Q, Ft, Y, R = Y) => /* @__PURE__ */ M("button", { type: "button", title: Y, "aria-label": R, onClick: Ft, className: `h-7 min-w-9 px-2 rounded text-[11px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 ${Q ? "bg-blue-600 text-white" : h}`, children: A }), U = (A, Q = "") => /* @__PURE__ */ M("span", { className: `px-1 text-[10px] font-semibold tracking-wide opacity-60 ${Q}`, children: A }), j = (A, Q, Ft, Y, R = !1) => /* @__PURE__ */ M(
+    bt.includes(wt) || lt(Ct);
+  }, [Ct, bt, wt]);
+  const dt = t.type === "arrow" && !!((K = t.orthogonalWaypoints) != null && K.length), Mt = t.type === "arrow" ? t.arrowStart ?? "none" : "none", St = t.type === "arrow" ? t.arrowEnd ?? "arrow" : "arrow", H = (_, ot, Nt, Y, q = Y) => /* @__PURE__ */ M("button", { type: "button", title: Y, "aria-label": q, onClick: Nt, className: `h-7 min-w-9 px-2 rounded text-[11px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 ${ot ? "bg-blue-600 text-white" : g}`, children: _ }), B = (_, ot = "") => /* @__PURE__ */ M("span", { className: `px-1 text-[10px] font-semibold tracking-wide opacity-60 ${ot}`, children: _ }), j = (_, ot, Nt, Y, q = !1) => /* @__PURE__ */ M(
     "button",
     {
       type: "button",
-      title: Q,
-      "aria-label": Q,
+      title: ot,
+      "aria-label": ot,
       disabled: !Y,
-      onClick: Ft,
-      className: `w-8 h-8 rounded-lg flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-default ${R ? "text-rose-500 hover:bg-rose-500/10" : h}`,
-      children: /* @__PURE__ */ M(A, { className: "w-4 h-4" })
+      onClick: Nt,
+      className: `w-8 h-8 rounded-lg flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-default ${q ? "text-rose-500 hover:bg-rose-500/10" : g}`,
+      children: /* @__PURE__ */ M(_, { className: "w-4 h-4" })
     }
-  ), V = { color: "색상", text: "텍스트", arrow: "선", arrange: "정렬", diagram: "Diagram" };
-  return /* @__PURE__ */ H("div", { ref: O, "data-canvas-inspector": d ? "draw" : "text", className: `absolute z-40 pointer-events-auto flex flex-col gap-1.5 p-2 rounded-xl border shadow-xl backdrop-blur-sm max-w-[calc(100vw-2rem)] ${a ? "bg-slate-900/95 border-slate-700 text-slate-200" : "bg-white/95 border-slate-200 text-slate-700"}`, style: { left: F.left, top: F.top }, onPointerDown: (A) => {
-    A.stopPropagation();
-    const Q = A.target instanceof Element ? A.target : null;
-    Q != null && Q.closest("input, select, textarea") || A.preventDefault();
-  }, onClick: (A) => A.stopPropagation(), children: [
-    l ? /* @__PURE__ */ H("div", { className: "flex items-center gap-1 px-1 text-[11px] font-semibold opacity-70", children: [
-      /* @__PURE__ */ H("span", { className: "flex-1", children: [
+  ), G = { color: "색상", text: "텍스트", arrow: "선", arrange: "정렬", diagram: "Diagram" };
+  return /* @__PURE__ */ W("div", { ref: L, "data-canvas-inspector": b ? "draw" : "text", className: `absolute z-40 pointer-events-auto flex flex-col gap-1.5 p-2 rounded-xl border shadow-xl backdrop-blur-sm max-w-[calc(100vw-2rem)] ${a ? "bg-slate-900/95 border-slate-700 text-slate-200" : "bg-white/95 border-slate-200 text-slate-700"}`, style: { left: `max(${F.left}px, var(--canvas-selection-inset, 8px))`, top: F.top }, onPointerDown: (_) => {
+    _.stopPropagation();
+    const ot = _.target instanceof Element ? _.target : null;
+    ot != null && ot.closest("input, select, textarea") || _.preventDefault();
+  }, onClick: (_) => _.stopPropagation(), children: [
+    l ? /* @__PURE__ */ W("div", { className: "flex items-center gap-1 px-1 text-[11px] font-semibold opacity-70", children: [
+      /* @__PURE__ */ W("span", { className: "flex-1", children: [
         e.length,
         "개 선택됨"
       ] }),
-      f && /* @__PURE__ */ M("button", { type: "button", title: "설정 닫기", "aria-label": "설정 닫기", onClick: f, className: `w-10 h-10 rounded-lg flex items-center justify-center ${h}`, children: "×" })
-    ] }) : /* @__PURE__ */ H("div", { className: "flex items-center gap-1", children: [
-      /* @__PURE__ */ M("div", { className: "flex flex-wrap items-center gap-1 pointer-events-auto flex-1", role: "tablist", "aria-label": "선택 개체 도구 그룹", children: wt.map((A) => /* @__PURE__ */ M("button", { type: "button", role: "tab", "aria-selected": vt === A, onClick: () => at(A), className: `h-7 px-2.5 rounded-lg text-[11px] font-semibold transition-colors ${vt === A ? "bg-blue-600 text-white" : h}`, children: V[A] }, A)) }),
-      f && /* @__PURE__ */ M("button", { type: "button", title: "설정 닫기", "aria-label": "설정 닫기", onClick: f, className: `w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${h}`, children: "×" })
+      h && /* @__PURE__ */ M("button", { type: "button", title: "설정 닫기", "aria-label": "설정 닫기", onClick: h, className: `w-10 h-10 rounded-lg flex items-center justify-center ${g}`, children: "×" })
+    ] }) : /* @__PURE__ */ W("div", { className: "flex items-center gap-1", children: [
+      /* @__PURE__ */ M("div", { className: "flex flex-wrap items-center gap-1 pointer-events-auto flex-1", role: "tablist", "aria-label": "선택 개체 도구 그룹", children: bt.map((_) => /* @__PURE__ */ M("button", { type: "button", role: "tab", "aria-selected": wt === _, onClick: () => lt(_), className: `h-7 px-2.5 rounded-lg text-[11px] font-semibold transition-colors ${wt === _ ? "bg-blue-600 text-white" : g}`, children: G[_] }, _)) }),
+      h && /* @__PURE__ */ M("button", { type: "button", title: "설정 닫기", "aria-label": "설정 닫기", onClick: h, className: `w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${g}`, children: "×" })
     ] }),
-    /* @__PURE__ */ H("div", { className: "relative flex items-center gap-1.5 pointer-events-none", style: { display: l || vt === "color" ? void 0 : "none" }, children: [
-      /* @__PURE__ */ M("span", { className: "pointer-events-none px-1 text-[10px] font-semibold tracking-wide opacity-60", children: d ? "그리기" : "색상" }),
-      /* @__PURE__ */ M("button", { type: "button", title: d ? "그리기 무지개 컬러휠" : "무지개 컬러휠", "aria-label": d ? "그리기 무지개 컬러휠" : "무지개 컬러휠", onClick: () => c((A) => !A), className: `pointer-events-auto w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${a ? "border-slate-700 hover:bg-slate-800" : "border-slate-200 hover:bg-slate-50"}`, children: /* @__PURE__ */ M("span", { className: "canvas-color-wheel-trigger", "aria-hidden": "true", children: /* @__PURE__ */ M("span", { className: "canvas-color-wheel-trigger-dot", style: { background: N } }) }) }),
-      p && /* @__PURE__ */ H("div", { "data-canvas-color-popover": !0, className: `pointer-events-auto absolute left-0 top-10 z-50 flex flex-col gap-2 p-2.5 rounded-xl border shadow-xl ${a ? "bg-slate-900 border-slate-700" : "bg-white border-slate-200"}`, children: [
-        !d && /* @__PURE__ */ H("div", { className: "canvas-color-targets", role: "tablist", "aria-label": "세부 색상 대상", children: [
-          Ar(t) && /* @__PURE__ */ M("button", { type: "button", role: "tab", "aria-selected": k === "fill", onClick: () => C("fill"), className: k === "fill" ? "is-active" : "", children: "배경" }),
-          hi(t) && /* @__PURE__ */ M("button", { type: "button", role: "tab", "aria-selected": k === "stroke", onClick: () => C("stroke"), className: k === "stroke" ? "is-active" : "", children: "선" }),
-          /* @__PURE__ */ M("button", { type: "button", role: "tab", "aria-selected": k === "text", onClick: () => C("text"), className: k === "text" ? "is-active" : "", children: "글씨" })
+    /* @__PURE__ */ W("div", { className: "relative flex items-center gap-1.5 pointer-events-none", style: { display: l || wt === "color" ? void 0 : "none" }, children: [
+      /* @__PURE__ */ M("span", { className: "pointer-events-none px-1 text-[10px] font-semibold tracking-wide opacity-60", children: b ? "그리기" : "색상" }),
+      /* @__PURE__ */ M("button", { type: "button", title: b ? "그리기 무지개 컬러휠" : "무지개 컬러휠", "aria-label": b ? "그리기 무지개 컬러휠" : "무지개 컬러휠", onClick: () => c((_) => !_), className: `pointer-events-auto w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${a ? "border-slate-700 hover:bg-slate-800" : "border-slate-200 hover:bg-slate-50"}`, children: /* @__PURE__ */ M("span", { className: "canvas-color-wheel-trigger", "aria-hidden": "true", children: /* @__PURE__ */ M("span", { className: "canvas-color-wheel-trigger-dot", style: { background: X } }) }) }),
+      d && /* @__PURE__ */ W("div", { "data-canvas-color-popover": !0, className: `pointer-events-auto absolute left-0 top-10 z-50 flex flex-col gap-2 p-2.5 rounded-xl border shadow-xl ${a ? "bg-slate-900 border-slate-700" : "bg-white border-slate-200"}`, children: [
+        !b && /* @__PURE__ */ W("div", { className: "canvas-color-targets", role: "tablist", "aria-label": "세부 색상 대상", children: [
+          Ar(t) && /* @__PURE__ */ M("button", { type: "button", role: "tab", "aria-selected": f === "fill", onClick: () => I("fill"), className: f === "fill" ? "is-active" : "", children: "배경" }),
+          gi(t) && /* @__PURE__ */ M("button", { type: "button", role: "tab", "aria-selected": f === "stroke", onClick: () => I("stroke"), className: f === "stroke" ? "is-active" : "", children: "선" }),
+          /* @__PURE__ */ M("button", { type: "button", role: "tab", "aria-selected": f === "text", onClick: () => I("text"), className: f === "text" ? "is-active" : "", children: "글씨" })
         ] }),
-        /* @__PURE__ */ M("div", { className: "canvas-color-presets", "aria-label": "기본 색상", children: xr.map((A) => /* @__PURE__ */ M("button", { type: "button", title: Lt[A].label, "aria-label": `색 ${Lt[A].label}`, onClick: () => D(A), className: "canvas-color-preset", style: { background: Lt[A].bg, borderColor: Lt[A].border, outline: t.color === A && !t.fillColor && !t.strokeColor ? `2px solid ${st.blue}` : void 0, outlineOffset: 1 } }, A)) }),
-        /* @__PURE__ */ M(Ia, { value: X, onChange: I }),
-        /* @__PURE__ */ H("label", { className: "canvas-color-hex", children: [
+        /* @__PURE__ */ M("div", { className: "canvas-color-presets", "aria-label": "기본 색상", children: gr.map((_) => /* @__PURE__ */ M("button", { type: "button", title: Et[_].label, "aria-label": `색 ${Et[_].label}`, onClick: () => T(_), className: "canvas-color-preset", style: { background: Et[_][f === "stroke" ? "border" : f === "text" ? "text" : "bg"], borderColor: Et[_].border, outline: t.color === _ && !t.fillColor && !t.strokeColor ? `2px solid ${ct.blue}` : void 0, outlineOffset: 1 } }, _)) }),
+        /* @__PURE__ */ M(Xa, { value: S, onChange: $, onPickWhite: () => c(!1) }),
+        /* @__PURE__ */ W("label", { className: "canvas-color-hex", children: [
           /* @__PURE__ */ M("span", { children: "#" }),
           /* @__PURE__ */ M(
             "input",
@@ -1869,104 +1915,103 @@ function Al({
               type: "text",
               inputMode: "text",
               "aria-label": "HEX 색상",
-              value: $.replace(/^#/, ""),
-              onChange: (A) => {
-                const Q = A.currentTarget.value.replace(/[^0-9a-f]/gi, "").slice(0, 6);
-                w(`#${Q}`.toUpperCase()), Q.length === 6 && I(`#${Q}`);
+              value: N.replace(/^#/, ""),
+              onChange: (_) => {
+                const ot = _.currentTarget.value.replace(/[^0-9a-f]/gi, "").slice(0, 6);
+                k(`#${ot}`.toUpperCase()), ot.length === 6 && $(`#${ot}`);
               },
-              onBlur: () => w(Tn(X).toUpperCase()),
-              onPointerDown: (A) => A.stopPropagation(),
+              onBlur: () => k(Mn(S).toUpperCase()),
+              onPointerDown: (_) => _.stopPropagation(),
               className: "canvas-color-hex-input"
             }
           )
         ] })
       ] })
     ] }),
-    !l && vt !== "color" && !d && /* @__PURE__ */ H(Bt, { children: [
-      vt === "text" && /* @__PURE__ */ M(Fl, { s: t, isDarkMode: a, editing: s, installedFontFamilies: m, patchSelected: u, applyFormat: v, applyList: x, applyCustomFontFamily: b }),
-      (vt === "arrange" && t.type === "card" || vt === "arrow" && t.type === "arrow") && /* @__PURE__ */ H("div", { className: `flex flex-wrap items-center gap-2 pt-1.5 border-t pointer-events-auto ${a ? "border-slate-700" : "border-slate-100"}`, children: [
-        t.type === "card" && /* @__PURE__ */ H(Bt, { children: [
+    !l && wt !== "color" && !b && /* @__PURE__ */ W(Bt, { children: [
+      wt === "text" && /* @__PURE__ */ M(_l, { s: t, isDarkMode: a, editing: s, installedFontFamilies: m, patchSelected: u, applyFormat: v, applyList: x, applyCustomFontFamily: w }),
+      (wt === "arrange" && t.type === "card" || wt === "arrow" && t.type === "arrow") && /* @__PURE__ */ W("div", { className: `flex flex-wrap items-center gap-2 pt-1.5 border-t pointer-events-auto ${a ? "border-slate-700" : "border-slate-100"}`, children: [
+        t.type === "card" && /* @__PURE__ */ W(Bt, { children: [
           /* @__PURE__ */ M("div", { className: `w-px h-6 ${a ? "bg-slate-700" : "bg-slate-200"}` }),
-          /* @__PURE__ */ M("input", { type: "text", title: "카드 Type", "aria-label": "카드 Type", value: t.category ?? "", placeholder: "TYPE", onPointerDown: (A) => A.stopPropagation(), onChange: (A) => u({ category: A.target.value.toUpperCase() }), className: `h-7 w-24 rounded text-[11px] px-1.5 border uppercase ${a ? "bg-slate-950 border-slate-700 text-slate-200" : "bg-white border-slate-200 text-slate-700"}` })
+          /* @__PURE__ */ M("input", { type: "text", title: "카드 Type", "aria-label": "카드 Type", value: t.category ?? "", placeholder: "TYPE", onPointerDown: (_) => _.stopPropagation(), onChange: (_) => u({ category: _.target.value.toUpperCase() }), className: `h-7 w-24 rounded text-[11px] px-1.5 border uppercase ${a ? "bg-slate-950 border-slate-700 text-slate-200" : "bg-white border-slate-200 text-slate-700"}` })
         ] }),
-        t.type === "arrow" && /* @__PURE__ */ H("div", { className: "flex flex-wrap items-center gap-2", children: [
-          /* @__PURE__ */ H("div", { className: "flex items-center gap-1", children: [
-            U("경로"),
-            K("직선", (t.routing ?? "straight") === "straight", () => u({ routing: "straight", bend: 0, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), "직선"),
-            K("직각", t.routing === "orthogonal", () => u({ routing: "orthogonal", bend: 0, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), "직각: 자동으로 장애물 회피"),
-            K("곡선", (t.routing ?? "") === "curved", () => u({ routing: "curved", bend: t.bend || 60, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), "곡선"),
-            ht && K("자동", !1, () => u({ routing: "orthogonal", orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), "직각 경로를 자동으로 다시 계산")
+        t.type === "arrow" && /* @__PURE__ */ W("div", { className: "flex flex-wrap items-center gap-2", children: [
+          /* @__PURE__ */ W("div", { className: "flex items-center gap-1", children: [
+            B("경로"),
+            H("직선", (t.routing ?? "straight") === "straight", () => u({ routing: "straight", bend: 0, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), "직선"),
+            H("직각", t.routing === "orthogonal", () => u({ routing: "orthogonal", bend: 0, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), "직각: 자동으로 장애물 회피"),
+            H("곡선", (t.routing ?? "") === "curved", () => u({ routing: "curved", bend: t.bend || 60, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), "곡선"),
+            dt && H("자동", !1, () => u({ routing: "orthogonal", orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), "직각 경로를 자동으로 다시 계산")
           ] }),
-          /* @__PURE__ */ H("div", { className: "flex items-center gap-1", children: [
-            U("선"),
-            K("—", (t.strokeStyle ?? "solid") === "solid", () => u({ strokeStyle: "solid" }), "실선"),
-            K("- -", t.strokeStyle === "dashed", () => u({ strokeStyle: "dashed" }), "파선"),
-            K("···", t.strokeStyle === "dotted", () => u({ strokeStyle: "dotted" }), "점선")
+          /* @__PURE__ */ W("div", { className: "flex items-center gap-1", children: [
+            B("선"),
+            H("—", (t.strokeStyle ?? "solid") === "solid", () => u({ strokeStyle: "solid" }), "실선"),
+            H("- -", t.strokeStyle === "dashed", () => u({ strokeStyle: "dashed" }), "파선"),
+            H("···", t.strokeStyle === "dotted", () => u({ strokeStyle: "dotted" }), "점선")
           ] }),
-          /* @__PURE__ */ H("div", { className: "flex items-center gap-1", children: [
-            U("시작"),
-            K(kt === "none" ? "○" : kt === "dot" ? "●" : "◀", kt !== "none", () => u({ arrowStart: kt === "none" ? "arrow" : kt === "arrow" ? "dot" : "none" }), "시작점 표식", `시작점 표식: ${kt === "none" ? "없음" : kt === "dot" ? "점" : "화살표"}`)
+          /* @__PURE__ */ W("div", { className: "flex items-center gap-1", children: [
+            B("시작"),
+            H(Mt === "none" ? "○" : Mt === "dot" ? "●" : "◀", Mt !== "none", () => u({ arrowStart: Mt === "none" ? "arrow" : Mt === "arrow" ? "dot" : "none" }), "시작점 표식", `시작점 표식: ${Mt === "none" ? "없음" : Mt === "dot" ? "점" : "화살표"}`)
           ] }),
-          /* @__PURE__ */ H("div", { className: "flex items-center gap-1", children: [
-            U("끝"),
-            K($t === "none" ? "○" : $t === "dot" ? "●" : "▶", $t !== "none", () => u({ arrowEnd: $t === "arrow" ? "dot" : $t === "dot" ? "none" : "arrow" }), "끝점 표식", `끝점 표식: ${$t === "none" ? "없음" : $t === "dot" ? "점" : "화살표"}`)
+          /* @__PURE__ */ W("div", { className: "flex items-center gap-1", children: [
+            B("끝"),
+            H(St === "none" ? "○" : St === "dot" ? "●" : "▶", St !== "none", () => u({ arrowEnd: St === "arrow" ? "dot" : St === "dot" ? "none" : "arrow" }), "끝점 표식", `끝점 표식: ${St === "none" ? "없음" : St === "dot" ? "점" : "화살표"}`)
           ] })
         ] })
       ] }),
-      vt === "diagram" && /* @__PURE__ */ M("div", { className: `pt-1.5 border-t text-[11px] opacity-70 ${a ? "border-slate-700" : "border-slate-100"}`, children: "Mermaid 소스는 오른쪽 Diagram 편집기에서 수정할 수 있습니다." })
+      wt === "diagram" && /* @__PURE__ */ M("div", { className: `pt-1.5 border-t text-[11px] opacity-70 ${a ? "border-slate-700" : "border-slate-100"}`, children: "Mermaid 소스는 오른쪽 Diagram 편집기에서 수정할 수 있습니다." })
     ] }),
-    (l || vt === "arrange") && /* @__PURE__ */ H("div", { className: "flex flex-wrap items-center gap-1 pointer-events-auto", children: [
-      j(Ws, "맨 앞으로", () => n.reorderSelected("front"), !0),
-      j(Ui, "앞으로", () => n.reorderSelected("forward"), !0),
-      j(Gi, "뒤로", () => n.reorderSelected("backward"), !0),
-      j(Hs, "맨 뒤로", () => n.reorderSelected("back"), !0)
+    (l || wt === "arrange") && /* @__PURE__ */ W("div", { className: "flex flex-wrap items-center gap-1 pointer-events-auto", children: [
+      j(As, "맨 앞으로", () => n.reorderSelected("front"), !0),
+      j(qi, "앞으로", () => n.reorderSelected("forward"), !0),
+      j(Zi, "뒤로", () => n.reorderSelected("backward"), !0),
+      j(Ws, "맨 뒤로", () => n.reorderSelected("back"), !0)
     ] }),
-    _ && (l || vt === "color" || vt === "arrow") && /* @__PURE__ */ H("div", { className: `flex flex-wrap items-center gap-1 pt-1.5 border-t pointer-events-auto ${a ? "border-slate-700" : "border-slate-100"}`, children: [
-      U("굵기"),
-      Ol.map((A) => /* @__PURE__ */ M(tt.Fragment, { children: K(String(A), et === A, () => u({ strokeWidth: A }), `굵기 ${A}`) }, A))
+    O && (l || wt === "color" || wt === "arrow") && /* @__PURE__ */ W("div", { className: `flex flex-wrap items-center gap-1 pt-1.5 border-t pointer-events-auto ${a ? "border-slate-700" : "border-slate-100"}`, children: [
+      B("굵기"),
+      Al.map((_) => /* @__PURE__ */ M(Q.Fragment, { children: H(String(_), rt === _, () => u({ strokeWidth: _ }), `굵기 ${_}`) }, _))
     ] }),
-    /* @__PURE__ */ H("div", { className: `canvas-selection-actions flex flex-wrap items-center gap-1 pt-1.5 border-t pointer-events-auto ${a ? "border-slate-700" : "border-slate-100"}`, children: [
-      U("선택", "canvas-selection-label"),
-      /* @__PURE__ */ H("div", { className: "canvas-selection-action-buttons flex flex-wrap items-center gap-1 pointer-events-auto", children: [
-        j(Bi, "그룹 (Ctrl+G)", n.group, l),
-        j(_s, "그룹 해제 (Ctrl+Shift+G)", n.ungroup, g),
-        j(As, "복사 (Ctrl+C)", n.copySelected, !0),
-        j(Ks, "붙여넣기 (Ctrl+V)", () => {
+    /* @__PURE__ */ W("div", { className: `canvas-selection-actions flex flex-wrap items-center gap-1 pt-1.5 border-t pointer-events-auto ${a ? "border-slate-700" : "border-slate-100"}`, children: [
+      B("선택", "canvas-selection-label"),
+      /* @__PURE__ */ W("div", { className: "canvas-selection-action-buttons flex flex-wrap items-center gap-1 pointer-events-auto", children: [
+        j(Ui, "그룹 (Ctrl+G)", n.group, l),
+        j(Os, "그룹 해제 (Ctrl+Shift+G)", n.ungroup, p),
+        j(_s, "복사 (Ctrl+C)", n.copySelected, !0),
+        j(Hs, "붙여넣기 (Ctrl+V)", () => {
           n.pasteClipboard();
         }, !0),
         j(qr, "복제", n.duplicateSelected, !0),
-        j(ji, "잠금/잠금 해제 (⇧⌘L)", n.toggleLocked, !0),
-        j(Bs, "왼쪽으로 15도 회전", () => n.rotateSelected(-ui), !0),
-        j(Vi, "오른쪽으로 15도 회전", () => n.rotateSelected(ui), !0),
-        j(js, "회전 초기화", () => n.rotateSelected(0), !0),
-        j(Ri, "삭제 (Delete)", n.deleteSelected, !0, !0)
+        j(Gi, "잠금/잠금 해제 (⇧⌘L)", n.toggleLocked, !0),
+        j(Ks, "왼쪽으로 15도 회전", () => n.rotateSelected(-mi), !0),
+        j(Ji, "오른쪽으로 15도 회전", () => n.rotateSelected(mi), !0),
+        j(Bs, "회전 초기화", () => n.rotateSelected(0), !0),
+        j(Vi, "삭제 (Delete)", n.deleteSelected, !0, !0)
       ] })
     ] })
   ] });
 }
-const fi = [2, 4, 6, 8], Wl = ["small", "medium", "large"], pi = { small: "작게", medium: "보통", large: "크게" }, tr = 28, ie = 36, Hl = [
-  { tool: "draw", label: "펜", Icon: qi },
-  { tool: "highlighter", label: "형광펜", Icon: Zi },
+const Kl = [2, 4, 6, 8], Bl = ["small", "medium", "large"], vi = { small: "작게", medium: "보통", large: "크게" }, er = 28, Zt = 36, jl = [
+  { tool: "draw", label: "펜", Icon: Qi },
+  { tool: "highlighter", label: "형광펜", Icon: Rs },
   { tool: "eraser", label: "지우개", Icon: Us },
   { tool: "lasso", label: "올가미 선택", Icon: Gs }
-], Kl = [
-  { key: "raw", label: "필압 펜", tool: "draw", inkStyle: "raw", Icon: qi },
-  { key: "smoothed", label: "매끈한 펜", tool: "draw", inkStyle: "smoothed", Icon: qs },
-  { key: "highlighter", label: "형광펜", tool: "highlighter", inkStyle: null, Icon: Zi }
-], za = "chois_canvas_strip_layout", mi = { orientation: "horizontal", position: null };
-function Bl() {
+], Rl = [
+  { key: "raw", label: "필압 펜", Icon: Qi },
+  { key: "smoothed", label: "매끈한 펜", Icon: qs }
+], Na = "chois_canvas_strip_layout", yi = { orientation: "horizontal", position: null };
+function Ul() {
   try {
-    const t = typeof window > "u" ? null : window.localStorage.getItem(za);
-    if (!t) return mi;
+    const t = typeof window > "u" ? null : window.localStorage.getItem(Na);
+    if (!t) return yi;
     const e = JSON.parse(t), n = e.orientation === "vertical" ? "vertical" : "horizontal", r = e.position && Number.isFinite(e.position.x) && Number.isFinite(e.position.y) ? { x: e.position.x, y: e.position.y } : null;
     return { orientation: n, position: r };
   } catch {
-    return mi;
+    return yi;
   }
 }
-function xi(t) {
+function bi(t) {
   try {
-    typeof window < "u" && window.localStorage.setItem(za, JSON.stringify(t));
+    typeof window < "u" && window.localStorage.setItem(Na, JSON.stringify(t));
   } catch {
   }
 }
@@ -1976,13 +2021,13 @@ function Wr(t, e, n) {
     y: Math.round(Math.min(Math.max(8, t.y), Math.max(8, n.height - e.height - 8)))
   };
 }
-function jl(t) {
+function Gl(t) {
   return t === "draw" || t === "highlighter" || t === "eraser" || t === "lasso";
 }
 function oo(t, e) {
   return { boxShadow: `0 0 0 2px ${e ? "#0f172a" : "#ffffff"}, 0 0 0 4px ${t}` };
 }
-function Rl({
+function Vl({
   tool: t,
   activeColor: e,
   customColor: n,
@@ -1991,141 +2036,143 @@ function Rl({
   drawInkStyle: i,
   objectSnapEnabled: a,
   onSelectInkStyle: s,
-  onSelectObjectSnap: p,
+  onSelectObjectSnap: d,
   openPanel: m,
   onOpenPanelChange: c,
   isDarkMode: y,
   onSelectColor: u,
   onSelectStrokeWidth: v,
   onSelectTool: x,
-  eraserSettings: b,
-  onSelectEraserSettings: f,
-  holdToShape: h,
+  eraserSettings: w,
+  onSelectEraserSettings: h,
+  holdToShape: g,
   onSelectHoldToShape: l,
-  fastPenInput: g,
-  onSelectFastPenInput: d
+  fastPenInput: p,
+  onSelectFastPenInput: b
 }) {
-  const [S, k] = xt(null), C = m ?? S, $ = (L) => {
-    c ? c(L) : k(L);
-  }, [w, X] = xt(Bl), N = gt(null), I = gt(null), D = gt(null), O = jl(t), F = w.orientation === "vertical", _ = (L) => {
-    X(L), xi(L);
+  const [C, f] = vt(null), I = m === void 0 ? C : m, N = (D) => {
+    c ? c(D) : f(D);
+  }, [k, S] = vt(Ul), X = yt(null), $ = yt(null), T = yt(null), L = Gl(t), F = k.orientation === "vertical", O = (D) => {
+    S(D), bi(D);
   }, z = () => {
-    const L = N.current, T = (L == null ? void 0 : L.offsetParent) ?? (L == null ? void 0 : L.parentElement);
-    return !L || !T ? null : { wrapper: L.getBoundingClientRect(), container: T.getBoundingClientRect() };
+    const D = X.current, V = (D == null ? void 0 : D.offsetParent) ?? (D == null ? void 0 : D.parentElement);
+    return !D || !V ? null : { wrapper: D.getBoundingClientRect(), container: V.getBoundingClientRect() };
   };
   ge(() => {
-    if (!O || !w.position) return;
-    const L = z();
-    if (!L || L.container.width === 0) return;
-    const T = Wr(w.position, L.wrapper, L.container);
-    (T.x !== w.position.x || T.y !== w.position.y) && _({ ...w, position: T });
+    if (!L || !k.position) return;
+    const D = z();
+    if (!D || D.container.width === 0) return;
+    const V = Wr(k.position, D.wrapper, D.container);
+    (V.x !== k.position.x || V.y !== k.position.y) && O({ ...k, position: V });
   });
-  const et = (L) => {
-    const T = z();
-    if (T) {
-      L.preventDefault(), D.current = {
-        pointerId: L.pointerId,
-        startX: L.clientX,
-        startY: L.clientY,
-        originX: T.wrapper.left - T.container.left,
-        originY: T.wrapper.top - T.container.top
+  const rt = (D) => {
+    const V = z();
+    if (V) {
+      D.preventDefault(), T.current = {
+        pointerId: D.pointerId,
+        startX: D.clientX,
+        startY: D.clientY,
+        originX: V.wrapper.left - V.container.left,
+        originY: V.wrapper.top - V.container.top
       };
       try {
-        L.currentTarget.setPointerCapture(L.pointerId);
+        D.currentTarget.setPointerCapture(D.pointerId);
       } catch {
       }
     }
-  }, wt = (L) => {
-    const T = D.current;
-    if (!T || T.pointerId !== L.pointerId) return;
-    const ut = z();
-    if (!ut) return;
-    const ot = Wr(
-      { x: T.originX + L.clientX - T.startX, y: T.originY + L.clientY - T.startY },
-      ut.wrapper,
-      ut.container
+  }, bt = (D) => {
+    const V = T.current;
+    if (!V || V.pointerId !== D.pointerId) return;
+    const nt = z();
+    if (!nt) return;
+    const pt = Wr(
+      { x: V.originX + D.clientX - V.startX, y: V.originY + D.clientY - V.startY },
+      nt.wrapper,
+      nt.container
     );
-    X((It) => ({ ...It, position: ot }));
-  }, Mt = (L) => {
-    !D.current || D.current.pointerId !== L.pointerId || (D.current = null, X((T) => (xi(T), T)));
-  }, vt = (L) => {
-    const T = L.shiftKey ? 64 : 16, ut = { ArrowLeft: [-T, 0], ArrowRight: [T, 0], ArrowUp: [0, -T], ArrowDown: [0, T] }[L.key];
-    if (L.key === "Home") {
-      L.preventDefault(), _({ ...w, position: null });
+    S((_t) => ({ ..._t, position: pt }));
+  }, Ct = (D) => {
+    !T.current || T.current.pointerId !== D.pointerId || (T.current = null, S((V) => (bi(V), V)));
+  }, wt = (D) => {
+    const V = D.shiftKey ? 64 : 16, nt = { ArrowLeft: [-V, 0], ArrowRight: [V, 0], ArrowUp: [0, -V], ArrowDown: [0, V] }[D.key];
+    if (D.key === "Home") {
+      D.preventDefault(), O({ ...k, position: null });
       return;
     }
-    if (!ut) return;
-    const ot = z();
-    if (!ot) return;
-    L.preventDefault();
-    const It = w.position ?? { x: ot.wrapper.left - ot.container.left, y: ot.wrapper.top - ot.container.top };
-    _({ ...w, position: Wr({ x: It.x + ut[0], y: It.y + ut[1] }, ot.wrapper, ot.container) });
-  }, at = gt(null), ht = O && (t === "draw" || t === "highlighter") && C === "settings";
+    if (!nt) return;
+    const pt = z();
+    if (!pt) return;
+    D.preventDefault();
+    const _t = k.position ?? { x: pt.wrapper.left - pt.container.left, y: pt.wrapper.top - pt.container.top };
+    O({ ...k, position: Wr({ x: _t.x + nt[0], y: _t.y + nt[1] }, pt.wrapper, pt.container) });
+  }, lt = yt(null), dt = L && (t === "draw" || t === "highlighter") && I === "settings";
   if (ge(() => {
-    var L;
-    ht && ((L = at.current) == null || L.focus());
-  }, [ht]), !O) return null;
-  const kt = w.position ? w.position.x > (typeof window > "u" ? 0 : window.innerWidth / 2) : !0, $t = t === "draw" || t === "highlighter", K = t === "eraser", U = n ?? Lt[e].border, j = t === "highlighter", V = $t ? C : null, B = (L) => $(C === L ? null : L), A = (L) => {
-    var T;
-    L.key === "Escape" && (L.stopPropagation(), $(null), (T = I.current) == null || T.focus());
-  }, Q = V !== "settings" ? null : (() => {
-    const L = o, T = t === "highlighter" ? "highlighter" : "pen", ut = [];
-    for (let It = 12; It <= 208; It += 6) ut.push([It, 28 + Math.sin((It - 12) / 36) * 11]);
-    const ot = i === "raw";
+    var D;
+    dt && ((D = lt.current) == null || D.focus());
+  }, [dt]), !L) return null;
+  const Mt = k.position ? k.position.x > (typeof window > "u" ? 0 : window.innerWidth / 2) : !0, St = t === "draw" || t === "highlighter", H = t === "eraser", B = n ?? Et[e].border, j = t === "highlighter", G = St ? I : null, K = G === "settings" && !F, _ = (D) => N(I === D ? null : D), ot = () => {
+    var D;
+    N(null), (D = $.current) == null || D.focus();
+  }, Nt = (D) => {
+    D.key === "Escape" && (D.stopPropagation(), ot());
+  }, Y = G !== "settings" ? null : (() => {
+    const D = o, V = t === "highlighter" ? "highlighter" : "pen", nt = [];
+    for (let _t = 12; _t <= 208; _t += 6) nt.push([_t, 28 + Math.sin((_t - 12) / 36) * 11]);
+    const pt = i === "raw";
     return {
-      d: ot ? pa(ut) : to(ut, L, T),
-      filled: !ot,
-      width: T === "highlighter" ? L * 2.5 : L,
-      opacity: T === "highlighter" ? 0.35 : 1,
-      color: U
+      d: pt ? ma(nt) : to(nt, D, V),
+      filled: !pt,
+      width: V === "highlighter" ? D * 2.5 : D,
+      opacity: V === "highlighter" ? 0.35 : 1,
+      color: B
     };
-  })(), Ft = y ? "bg-slate-900/90 border-slate-700 text-slate-200 shadow-slate-950/40" : "bg-white/90 border-slate-200 text-slate-700 shadow-slate-300/40", Y = y ? "hover:bg-slate-800 text-slate-300" : "hover:bg-slate-100 text-slate-700", R = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500", q = /* @__PURE__ */ M(
+  })(), q = y ? "bg-slate-900/90 border-slate-700 text-slate-200 shadow-slate-950/40" : "bg-white/90 border-slate-200 text-slate-700 shadow-slate-300/40", U = y ? "hover:bg-slate-800 text-slate-300" : "hover:bg-slate-100 text-slate-700", tt = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500", it = /* @__PURE__ */ M(
     "span",
     {
       "aria-hidden": "true",
       style: { width: F ? 24 : 1, height: F ? 1 : 24, flex: "none", alignSelf: "center", background: y ? "#334155" : "#e2e8f0" }
     }
-  ), nt = (L, T, ut = 0) => F ? { display: "grid", gridTemplateColumns: `repeat(${T}, auto)`, gap: L, padding: ut, justifyContent: "center", flex: "none" } : { display: "flex", alignItems: "center", gap: L, padding: ut, flex: "none" }, rt = { background: "#2563eb", color: "#ffffff" }, zt = (L, T, ut, ot) => /* @__PURE__ */ M(
+  ), Yt = (D, V, nt = 0) => F ? { display: "grid", gridTemplateColumns: `repeat(${V}, auto)`, gap: D, padding: nt, justifyContent: "center", flex: "none" } : { display: "flex", alignItems: "center", gap: D, padding: nt, flex: "none" }, ht = { background: "#2563eb", color: "#ffffff" }, Xt = (D, V, nt, pt) => /* @__PURE__ */ M(
     "button",
     {
       type: "button",
-      "aria-label": L,
-      "aria-pressed": T,
-      title: ot,
-      onClick: ut,
-      className: `rounded-lg px-2 py-1 text-xs font-semibold ${R} ${Y}`,
-      style: { minHeight: ie, whiteSpace: "nowrap", flex: "none", ...T ? rt : {} },
-      children: L
+      "aria-label": D,
+      "aria-pressed": V,
+      title: pt,
+      onClick: nt,
+      className: `rounded-lg px-2 py-1 text-xs font-semibold ${tt} ${U}`,
+      style: { minHeight: Zt, whiteSpace: "nowrap", flex: "none", ...V ? ht : {} },
+      children: D
     },
-    L
-  ), ft = j ? "형광펜 설정" : K ? "지우개 설정" : t === "lasso" ? "올가미 선택" : "펜 설정";
-  return /* @__PURE__ */ H(
+    D
+  ), at = j ? "형광펜 설정" : H ? "지우개 설정" : t === "lasso" ? "올가미 선택" : "펜 설정";
+  return /* @__PURE__ */ W(
     "div",
     {
-      ref: N,
+      ref: X,
       "data-canvas-pen-palette": "true",
-      "data-canvas-pen-current-color": U,
-      "data-canvas-strip-orientation": w.orientation,
-      "data-canvas-strip-moved": w.position ? "true" : void 0,
-      className: `absolute z-40 pointer-events-auto${w.position ? "" : " top-4"}`,
-      style: w.position ? { left: w.position.x, top: w.position.y, maxWidth: "calc(100% - 16px)", maxHeight: "calc(100% - 16px)", display: "flex", flexDirection: "column" } : F ? { right: 16, maxHeight: "calc(100% - 96px)", display: "flex", flexDirection: "column" } : { left: "50%", transform: "translateX(-50%)", maxWidth: "calc(100% - 32px)", maxHeight: "calc(100% - 96px)", display: "flex", flexDirection: "column" },
-      onPointerDown: (L) => L.stopPropagation(),
-      onClick: (L) => L.stopPropagation(),
+      "data-canvas-pen-current-color": B,
+      "data-canvas-strip-orientation": k.orientation,
+      "data-canvas-strip-moved": k.position ? "true" : void 0,
+      className: `absolute z-40 pointer-events-auto${k.position ? "" : " top-4"}`,
+      style: k.position ? { left: k.position.x, top: k.position.y, maxWidth: "calc(100% - 16px)", maxHeight: "calc(100% - 16px)", display: "flex", flexDirection: "column" } : F ? { right: 16, maxHeight: "calc(100% - 96px)", display: "flex", flexDirection: "column" } : { left: "50%", transform: "translateX(-50%)", maxWidth: "calc(100% - 32px)", maxHeight: "calc(100% - 96px)", display: "flex", flexDirection: "column" },
+      onPointerDown: (D) => D.stopPropagation(),
+      onClick: (D) => D.stopPropagation(),
       children: [
-        /* @__PURE__ */ H(
+        /* @__PURE__ */ W(
           "div",
           {
             role: "toolbar",
-            "aria-label": ft,
-            "aria-orientation": w.orientation,
-            className: `border shadow-xl backdrop-blur-md ${Ft}`,
+            "aria-label": at,
+            "aria-orientation": k.orientation,
+            className: `border backdrop-blur-md ${K ? "" : "shadow-xl"} ${q}`,
             style: {
               display: "flex",
               flexDirection: F ? "column" : "row",
               alignItems: "center",
               gap: 8,
               padding: F ? "10px 6px" : "6px 10px",
-              borderRadius: F ? 24 : 999,
+              borderRadius: K ? "22px 22px 0 0" : F ? 24 : 999,
               overflowX: F ? "hidden" : "auto",
               overflowY: F ? "auto" : "hidden",
               // Shrinkable inside the flex-column wrapper, so a strip longer than
@@ -2137,72 +2184,74 @@ function Rl({
               minWidth: 0
             },
             children: [
-              /* @__PURE__ */ M("div", { style: nt(0, 2), children: /* @__PURE__ */ M(
+              /* @__PURE__ */ M("div", { style: Yt(0, 2), children: /* @__PURE__ */ M(
                 "button",
                 {
                   type: "button",
                   "aria-label": "필기 막대 이동",
                   title: "끌어서 옮기기 · 두 번 누르면 원래 자리 · 방향키로도 이동",
                   "data-canvas-strip-grip": "true",
-                  onPointerDown: et,
-                  onPointerMove: wt,
-                  onPointerUp: Mt,
-                  onPointerCancel: Mt,
-                  onDoubleClick: () => _({ ...w, position: null }),
-                  onKeyDown: vt,
-                  className: `rounded-lg flex items-center justify-center ${R} ${Y}`,
-                  style: { width: F ? ie : 22, height: F ? 22 : ie, flex: "none", cursor: "grab", touchAction: "none" },
-                  children: /* @__PURE__ */ M(Rs, { className: "w-4 h-4", "aria-hidden": "true", style: F ? { transform: "rotate(90deg)" } : void 0 })
+                  onPointerDown: rt,
+                  onPointerMove: bt,
+                  onPointerUp: Ct,
+                  onPointerCancel: Ct,
+                  onDoubleClick: () => O({ ...k, position: null }),
+                  onKeyDown: wt,
+                  className: `rounded-lg flex items-center justify-center ${tt} ${U}`,
+                  style: { width: F ? Zt : 22, height: F ? 22 : Zt, flex: "none", cursor: "grab", touchAction: "none" },
+                  children: /* @__PURE__ */ M(js, { className: "w-4 h-4", "aria-hidden": "true", style: F ? { transform: "rotate(90deg)" } : void 0 })
                 }
               ) }),
-              x && /* @__PURE__ */ H(Bt, { children: [
-                /* @__PURE__ */ M("div", { role: "radiogroup", "aria-label": "필기 도구", style: nt(2, 2), children: Hl.map(({ tool: L, label: T, Icon: ut }) => {
-                  const ot = t === L;
+              x && /* @__PURE__ */ W(Bt, { children: [
+                /* @__PURE__ */ M("div", { role: "radiogroup", "aria-label": "필기 도구", style: Yt(2, 2), children: jl.map(({ tool: D, label: V, Icon: nt }) => {
+                  const pt = t === D;
                   return /* @__PURE__ */ M(
                     "button",
                     {
                       type: "button",
                       role: "radio",
-                      "aria-checked": ot,
-                      "aria-label": T,
-                      title: T,
-                      "data-canvas-strip-tool": L,
-                      onClick: () => x(L),
-                      className: `rounded-lg flex items-center justify-center ${R} ${Y}`,
-                      style: { width: ie, height: ie, flex: "none", ...ot ? rt : {} },
-                      children: /* @__PURE__ */ M(ut, { className: "w-4 h-4", "aria-hidden": "true" })
+                      "aria-checked": pt,
+                      "aria-label": V,
+                      title: V,
+                      "data-canvas-strip-tool": D,
+                      onClick: () => {
+                        pt && St ? _("settings") : x(D);
+                      },
+                      className: `rounded-lg flex items-center justify-center ${tt} ${U}`,
+                      style: { width: Zt, height: Zt, flex: "none", ...pt ? ht : {} },
+                      children: /* @__PURE__ */ M(nt, { className: "w-4 h-4", "aria-hidden": "true" })
                     },
-                    L
+                    D
                   );
                 }) }),
-                q
+                it
               ] }),
-              $t && /* @__PURE__ */ H(Bt, { children: [
-                /* @__PURE__ */ H("div", { role: "radiogroup", "aria-label": "펜 색상 선택", style: nt(6, 3, 4), children: [
-                  xr.map((L) => {
-                    const T = Lt[L], ut = !n && e === L;
+              St && /* @__PURE__ */ W(Bt, { children: [
+                /* @__PURE__ */ W("div", { role: "radiogroup", "aria-label": "펜 색상 선택", style: Yt(6, 3, 4), children: [
+                  gr.map((D) => {
+                    const V = Et[D], nt = !n && e === D;
                     return /* @__PURE__ */ M(
                       "button",
                       {
                         type: "button",
                         role: "radio",
-                        "aria-checked": ut,
-                        title: `${T.label} 선택`,
-                        "aria-label": T.label,
-                        onClick: () => u(L),
-                        "data-canvas-pen-color": L,
-                        "data-selected": ut ? "true" : void 0,
-                        className: `rounded-full ${R}`,
+                        "aria-checked": nt,
+                        title: `${V.label} 선택`,
+                        "aria-label": V.label,
+                        onClick: () => u(D),
+                        "data-canvas-pen-color": D,
+                        "data-selected": nt ? "true" : void 0,
+                        className: `rounded-full ${tt}`,
                         style: {
-                          width: tr,
-                          height: tr,
+                          width: er,
+                          height: er,
                           flex: "none",
-                          backgroundColor: T.border,
-                          border: `1px solid ${T.border}`,
-                          ...ut ? oo(T.border, y) : {}
+                          backgroundColor: V.border,
+                          border: y ? "1px solid #ffffff66" : `1px solid ${V.border}`,
+                          ...nt ? oo(y && D === "ink" ? "#e2e8f0" : V.border, y) : {}
                         }
                       },
-                      L
+                      D
                     );
                   }),
                   r && /* @__PURE__ */ M(
@@ -2211,16 +2260,16 @@ function Rl({
                       type: "button",
                       role: "radio",
                       "aria-checked": !!n,
-                      "aria-expanded": V === "wheel",
+                      "aria-expanded": G === "wheel",
                       title: "직접 색상 고르기",
                       "aria-label": "직접 색상",
                       "data-canvas-pen-custom-color": "true",
                       "data-selected": n ? "true" : void 0,
-                      onClick: () => B("wheel"),
-                      className: `relative rounded-full ${R}`,
+                      onClick: () => _("wheel"),
+                      className: `relative rounded-full ${tt}`,
                       style: {
-                        width: tr,
-                        height: tr,
+                        width: er,
+                        height: er,
                         flex: "none",
                         background: "conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899, #ef4444)",
                         ...n ? oo(n, y) : {}
@@ -2229,82 +2278,83 @@ function Rl({
                     }
                   )
                 ] }),
-                q,
-                /* @__PURE__ */ M("div", { role: "group", "aria-label": "두께", style: nt(2, 2), children: fi.map((L) => {
-                  const T = o === L;
+                it,
+                /* @__PURE__ */ M("div", { role: "group", "aria-label": "두께", style: Yt(2, 2), children: Kl.map((D) => {
+                  const V = o === D;
                   return /* @__PURE__ */ M(
                     "button",
                     {
                       type: "button",
-                      title: `두께 ${L}px`,
-                      "aria-label": `두께 ${L}px`,
-                      "aria-pressed": T,
-                      onClick: () => v(L),
-                      className: `rounded-lg flex items-center justify-center transition-colors ${R} ${T ? "bg-blue-600 text-white" : Y}`,
-                      style: { width: ie, height: ie },
+                      title: `두께 ${D}px`,
+                      "aria-label": `두께 ${D}px`,
+                      "data-canvas-pen-width": D,
+                      "aria-pressed": V,
+                      onClick: () => v(D),
+                      className: `rounded-lg flex items-center justify-center transition-colors ${tt} ${V ? "bg-blue-600 text-white" : U}`,
+                      style: { width: Zt, height: Zt },
                       children: /* @__PURE__ */ M(
                         "span",
                         {
                           className: "rounded-full bg-current",
-                          style: { width: `${Math.max(3, L + 1)}px`, height: `${Math.max(3, L + 1)}px` }
+                          style: { width: `${Math.max(3, D + 1)}px`, height: `${Math.max(3, D + 1)}px` }
                         }
                       )
                     },
-                    L
+                    D
                   );
                 }) }),
-                q,
+                it,
                 /* @__PURE__ */ M(
                   "button",
                   {
-                    ref: I,
+                    ref: $,
                     type: "button",
                     "aria-label": "펜 도구",
-                    "aria-expanded": V === "settings",
+                    "aria-expanded": G === "settings",
                     title: "펜 도구",
                     "data-canvas-pen-settings-toggle": "true",
-                    onClick: () => B("settings"),
-                    className: `rounded-lg flex items-center justify-center ${R} ${Y}`,
-                    style: { width: ie, height: ie, flex: "none", ...V === "settings" ? rt : {} },
+                    onClick: () => _("settings"),
+                    className: `rounded-lg flex items-center justify-center ${tt} ${U}`,
+                    style: { width: Zt, height: Zt, flex: "none", ...G === "settings" ? ht : {} },
                     children: /* @__PURE__ */ M(Vs, { className: "w-4 h-4", "aria-hidden": "true" })
                   }
                 )
               ] }),
-              K && b && f && /* @__PURE__ */ H(Bt, { children: [
-                /* @__PURE__ */ M("div", { role: "radiogroup", "aria-label": "지우개 크기", style: nt(2, 1), children: Wl.map((L) => {
-                  const T = b.size === L, ut = Math.round(mo[L] * 0.8);
+              H && w && h && /* @__PURE__ */ W(Bt, { children: [
+                /* @__PURE__ */ M("div", { role: "radiogroup", "aria-label": "지우개 크기", style: Yt(2, 1), children: Bl.map((D) => {
+                  const V = w.size === D, nt = Math.round(go[D] * 0.8);
                   return /* @__PURE__ */ M(
                     "button",
                     {
                       type: "button",
                       role: "radio",
-                      "aria-checked": T,
-                      "aria-label": `지우개 ${pi[L]}`,
-                      title: `지우개 ${pi[L]}`,
-                      onClick: () => f({ size: L }),
-                      className: `rounded-lg flex items-center justify-center ${R} ${Y}`,
-                      style: { width: ie, height: ie, flex: "none", ...T ? rt : {} },
-                      children: /* @__PURE__ */ M("span", { "aria-hidden": "true", style: { width: ut, height: ut, borderRadius: 999, border: "1.5px solid currentColor" } })
+                      "aria-checked": V,
+                      "aria-label": `지우개 ${vi[D]}`,
+                      title: `지우개 ${vi[D]}`,
+                      onClick: () => h({ size: D }),
+                      className: `rounded-lg flex items-center justify-center ${tt} ${U}`,
+                      style: { width: Zt, height: Zt, flex: "none", ...V ? ht : {} },
+                      children: /* @__PURE__ */ M("span", { "aria-hidden": "true", style: { width: nt, height: nt, borderRadius: 999, border: "1.5px solid currentColor" } })
                     },
-                    L
+                    D
                   );
                 }) }),
-                q,
-                zt(
+                it,
+                Xt(
                   "손글씨만",
-                  b.inkOnly,
-                  () => f({ inkOnly: !b.inkOnly }),
+                  w.inkOnly,
+                  () => h({ inkOnly: !w.inkOnly }),
                   "켜면 메모지·도형·이미지는 지우지 않고 손글씨만 지웁니다"
                 ),
-                zt(
+                Xt(
                   "획 전체",
-                  b.wholeStroke,
-                  () => f({ wholeStroke: !b.wholeStroke }),
+                  w.wholeStroke,
+                  () => h({ wholeStroke: !w.wholeStroke }),
                   "켜면 닿은 획을 통째로 지웁니다. 끄면 닿은 부분만 지웁니다"
                 )
               ] }),
               t === "lasso" && /* @__PURE__ */ M("span", { className: "text-xs font-semibold", style: { whiteSpace: "nowrap", padding: F ? "2px 0" : "0 6px", flex: "none" }, children: "감싸서 선택" }),
-              q,
+              it,
               /* @__PURE__ */ M(
                 "button",
                 {
@@ -2313,124 +2363,109 @@ function Rl({
                   title: F ? "필기 막대를 가로로" : "필기 막대를 세로로",
                   "data-canvas-strip-orientation-toggle": "true",
                   onClick: () => {
-                    $(null), _({ ...w, orientation: F ? "horizontal" : "vertical" });
+                    N(null), O({ ...k, orientation: F ? "horizontal" : "vertical" });
                   },
-                  className: `rounded-lg flex items-center justify-center ${R} ${Y}`,
-                  style: { width: ie, height: ie, flex: "none" },
-                  children: /* @__PURE__ */ M(Vi, { className: "w-4 h-4", "aria-hidden": "true" })
+                  className: `rounded-lg flex items-center justify-center ${tt} ${U}`,
+                  style: { width: Zt, height: Zt, flex: "none" },
+                  children: /* @__PURE__ */ M(Ji, { className: "w-4 h-4", "aria-hidden": "true" })
                 }
               )
             ]
           }
         ),
-        V && /* @__PURE__ */ H(
+        G && /* @__PURE__ */ W(
           "div",
           {
-            "data-canvas-pen-color-wheel": V === "wheel" ? "true" : void 0,
-            "data-canvas-pen-settings": V === "settings" ? "true" : void 0,
-            ref: V === "settings" ? at : void 0,
-            tabIndex: V === "settings" ? -1 : void 0,
-            role: V === "settings" ? "dialog" : void 0,
-            "aria-label": V === "settings" ? "펜 도구" : void 0,
-            onKeyDown: V === "settings" ? A : void 0,
-            className: `border shadow-xl backdrop-blur-md ${Ft}`,
+            "data-canvas-pen-color-wheel": G === "wheel" ? "true" : void 0,
+            "data-canvas-pen-settings": G === "settings" ? "true" : void 0,
+            ref: G === "settings" ? lt : void 0,
+            tabIndex: G === "settings" ? -1 : void 0,
+            role: G === "settings" ? "dialog" : void 0,
+            "aria-label": G === "settings" ? "펜 도구" : void 0,
+            onKeyDown: G === "settings" ? Nt : void 0,
+            className: `border shadow-xl backdrop-blur-md ${q}`,
             style: {
               position: "absolute",
               // Below a horizontal strip; beside a vertical one, on the side with room.
-              ...F ? kt ? { top: 0, right: "calc(100% + 8px)" } : { top: 0, left: "calc(100% + 8px)" } : { top: "calc(100% + 8px)", left: "50%", transform: "translateX(-50%)" },
+              ...K ? { top: "100%", left: 0, right: 0, borderTop: 0, borderRadius: "0 0 22px 22px" } : F ? Mt ? { top: 0, right: "calc(100% + 8px)" } : { top: 0, left: "calc(100% + 8px)" } : { top: "calc(100% + 8px)", left: "50%", transform: "translateX(-50%)" },
               padding: 10,
-              borderRadius: 16,
               display: "flex",
-              flexDirection: "column",
+              flexDirection: K ? "row" : "column",
+              flexWrap: "wrap",
               alignItems: "center",
-              gap: 8
+              justifyContent: "center",
+              gap: 12,
+              ...K ? {} : { borderRadius: 16 }
             },
             children: [
-              V === "wheel" && r && /* @__PURE__ */ M(Ia, { value: U, onChange: r }),
-              V === "settings" && /* @__PURE__ */ H(Bt, { children: [
-                /* @__PURE__ */ M("span", { role: "heading", "aria-level": 2, className: "text-sm font-semibold", style: { whiteSpace: "nowrap" }, children: "펜 도구" }),
+              G === "wheel" && r && /* @__PURE__ */ M(Xa, { value: B, onChange: r, onPickWhite: () => N(null) }),
+              G === "settings" && /* @__PURE__ */ W(Bt, { children: [
+                /* @__PURE__ */ W("div", { className: "flex flex-wrap items-center justify-center", style: { gap: 8 }, children: [
+                  /* @__PURE__ */ M(
+                    "svg",
+                    {
+                      width: 150,
+                      height: 44,
+                      viewBox: "0 0 220 56",
+                      role: "img",
+                      "aria-label": "필기 미리보기",
+                      "data-canvas-pen-preview": "true",
+                      style: { display: "block", borderRadius: 8, background: "linear-gradient(90deg, #f8fafc 50%, #1e293b 50%)" },
+                      children: Y && (Y.filled ? /* @__PURE__ */ M("path", { d: Y.d, fill: Y.color, fillOpacity: Y.opacity }) : /* @__PURE__ */ M("path", { d: Y.d, fill: "none", stroke: Y.color, strokeOpacity: Y.opacity, strokeWidth: Y.width, strokeLinecap: "round", strokeLinejoin: "round" }))
+                    }
+                  ),
+                  /* @__PURE__ */ M("div", { role: "radiogroup", "aria-label": "획 스타일", style: { display: "flex", gap: 8 }, children: Rl.map((D) => {
+                    const V = D.key === i;
+                    return /* @__PURE__ */ W("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }, children: [
+                      /* @__PURE__ */ M(
+                        "button",
+                        {
+                          type: "button",
+                          role: "radio",
+                          "aria-checked": V,
+                          "aria-label": D.label,
+                          title: D.label,
+                          "data-canvas-pen-kind": D.key,
+                          onClick: () => s(D.key),
+                          className: `rounded-full flex items-center justify-center ${tt} ${V ? "bg-blue-600 text-white" : U}`,
+                          style: { width: 40, height: 40, flex: "none" },
+                          children: /* @__PURE__ */ M(D.Icon, { className: "w-4 h-4", "aria-hidden": "true" })
+                        }
+                      ),
+                      /* @__PURE__ */ M("span", { className: "text-xs", style: { lineHeight: 1, whiteSpace: "nowrap" }, children: D.label })
+                    ] }, D.key);
+                  }) })
+                ] }),
+                /* @__PURE__ */ W("div", { className: "flex flex-wrap justify-center", style: { gap: 6, maxWidth: K ? 340 : 220 }, children: [
+                  l && Xt(
+                    "멈추면 도형",
+                    !!g,
+                    () => l(!g),
+                    "그리고 펜을 잠깐 멈추면 직선·원·사각형·삼각형으로 바꿉니다"
+                  ),
+                  Xt(
+                    "개체 정렬",
+                    a,
+                    () => d(!a),
+                    "개체 이동 시 주변 개체에 자동 정렬"
+                  ),
+                  p !== void 0 && b && Xt(
+                    "빠른 필기 (실험)",
+                    !!p,
+                    () => b(!p),
+                    "예측 점과 저지연 캔버스로 펜 지연을 줄입니다. 아이패드에서 비교해 보세요."
+                  )
+                ] }),
                 /* @__PURE__ */ M(
-                  "svg",
+                  "button",
                   {
-                    width: 220,
-                    height: 56,
-                    viewBox: "0 0 220 56",
-                    role: "img",
-                    "aria-label": "필기 미리보기",
-                    "data-canvas-pen-preview": "true",
-                    style: { display: "block" },
-                    children: Q && (Q.filled ? /* @__PURE__ */ M("path", { d: Q.d, fill: Q.color, fillOpacity: Q.opacity }) : /* @__PURE__ */ M("path", { d: Q.d, fill: "none", stroke: Q.color, strokeOpacity: Q.opacity, strokeWidth: Q.width, strokeLinecap: "round", strokeLinejoin: "round" }))
+                    type: "button",
+                    "aria-label": "펜 도구 닫기",
+                    onClick: ot,
+                    className: `rounded-lg flex items-center justify-center ${tt} ${U}`,
+                    style: { width: Zt, height: Zt },
+                    children: /* @__PURE__ */ M(uo, { className: "w-4 h-4", "aria-hidden": "true" })
                   }
-                ),
-                /* @__PURE__ */ M("div", { role: "radiogroup", "aria-label": "펜 종류", style: { display: "flex", gap: 8 }, children: Kl.map((L) => {
-                  const T = t === "highlighter" ? L.key === "highlighter" : L.key === (i === "smoothed" ? "smoothed" : "raw");
-                  return /* @__PURE__ */ H("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }, children: [
-                    /* @__PURE__ */ M(
-                      "button",
-                      {
-                        type: "button",
-                        role: "radio",
-                        "aria-checked": T,
-                        "aria-label": L.label,
-                        title: L.label,
-                        "data-canvas-pen-kind": L.key,
-                        onClick: () => {
-                          L.inkStyle === null ? x == null || x("highlighter") : (x == null || x("draw"), s(L.inkStyle));
-                        },
-                        className: `rounded-full flex items-center justify-center ${R} ${T ? "bg-blue-600 text-white" : Y}`,
-                        style: { width: 40, height: 40, flex: "none" },
-                        children: /* @__PURE__ */ M(L.Icon, { className: "w-4 h-4", "aria-hidden": "true" })
-                      }
-                    ),
-                    /* @__PURE__ */ M("span", { className: "text-xs", style: { lineHeight: 1, whiteSpace: "nowrap" }, children: L.label })
-                  ] }, L.key);
-                }) }),
-                /* @__PURE__ */ M("div", { role: "radiogroup", "aria-label": "두께", style: { display: "flex", gap: 8 }, children: fi.map((L) => {
-                  const T = o === L;
-                  return /* @__PURE__ */ H("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }, children: [
-                    /* @__PURE__ */ M(
-                      "button",
-                      {
-                        type: "button",
-                        role: "radio",
-                        "aria-checked": T,
-                        "aria-label": `두께 ${L}px`,
-                        title: `두께 ${L}px`,
-                        "data-canvas-pen-width": L,
-                        onClick: () => v(L),
-                        className: `rounded-full flex items-center justify-center ${R} ${Y}`,
-                        style: {
-                          width: 40,
-                          height: 40,
-                          flex: "none",
-                          ...T ? { boxShadow: `0 0 0 2px ${y ? "#0f172a" : "#ffffff"}, 0 0 0 4px #2563eb` } : {}
-                        },
-                        children: /* @__PURE__ */ M("span", { className: "rounded-full bg-current", style: { width: L + 4, height: L + 4 } })
-                      }
-                    ),
-                    /* @__PURE__ */ H("span", { className: "text-xs", style: { lineHeight: 1, whiteSpace: "nowrap" }, children: [
-                      L,
-                      "px"
-                    ] })
-                  ] }, L);
-                }) }),
-                l && zt(
-                  "멈추면 도형",
-                  !!h,
-                  () => l(!h),
-                  "그리고 펜을 잠깐 멈추면 직선·원·사각형·삼각형으로 바꿉니다"
-                ),
-                zt(
-                  "개체 정렬",
-                  a,
-                  () => p(!a),
-                  "개체 이동 시 주변 개체에 자동 정렬"
-                ),
-                g !== void 0 && d && zt(
-                  "빠른 필기 (실험)",
-                  !!g,
-                  () => d(!g),
-                  "예측 점과 저지연 캔버스로 펜 지연을 줄입니다. 아이패드에서 비교해 보세요."
                 )
               ] })
             ]
@@ -2440,7 +2475,7 @@ function Rl({
     }
   );
 }
-const Ul = {
+const ql = {
   note: !0,
   card: !0,
   text: !0,
@@ -2450,9 +2485,9 @@ const Ul = {
   diamond: !0,
   hexagon: !0,
   star: !0
-}, Gl = 80, Na = 0.5;
-function br(t) {
-  return Ul[t] === !0;
+}, Zl = 80, Ya = 0.5;
+function wr(t) {
+  return ql[t] === !0;
 }
 function hr(t) {
   return {
@@ -2462,45 +2497,45 @@ function hr(t) {
     maxY: Math.max(t.y, t.y + t.h)
   };
 }
-function Vl(t, e) {
+function Jl(t, e) {
   const n = new Map(t.map((o) => [o.id, o])), r = [];
   for (const o of t) {
     if (o.type !== "arrow" || o.fromId !== e || typeof o.toId != "string" || o.toId === e) continue;
     const i = n.get(o.toId);
-    i && br(i.type) && !r.includes(i) && r.push(i);
+    i && wr(i.type) && !r.includes(i) && r.push(i);
   }
   return r;
 }
-function ql(t, e) {
+function Ql(t, e) {
   const n = new Map(t.map((r) => [r.id, r]));
   for (const r of t) {
     if (r.type !== "arrow" || r.toId !== e || typeof r.fromId != "string" || r.fromId === e) continue;
     const o = n.get(r.fromId);
-    if (o && br(o.type)) return o;
+    if (o && wr(o.type)) return o;
   }
   return null;
 }
-function Ya(t, e, n, r) {
+function Pa(t, e, n, r) {
   const o = t.filter((a) => a.type !== "arrow" && a.type !== "draw").map(hr);
   let i = e.y;
   for (let a = 0; a <= o.length; a++) {
-    const s = o.find((p) => e.x < p.maxX && e.x + n.w > p.minX && i < p.maxY + r && i + n.h > p.minY - r);
+    const s = o.find((d) => e.x < d.maxX && e.x + n.w > d.minX && i < d.maxY + r && i + n.h > d.minY - r);
     if (!s) break;
     i = s.maxY + r;
   }
   return { x: e.x, y: i };
 }
-function Pa(t, e, n) {
-  const r = hr(e), o = n ?? { w: r.maxX - r.minX, h: r.maxY - r.minY }, i = o.h * Na, a = r.maxX + Gl, s = Vl(t, e.id).map(hr), p = s.length === 0 ? r.minY : Math.max(...s.map((m) => m.maxY)) + i;
-  return Ya(t, { x: a, y: p }, o, i);
+function Ea(t, e, n) {
+  const r = hr(e), o = n ?? { w: r.maxX - r.minX, h: r.maxY - r.minY }, i = o.h * Ya, a = r.maxX + Zl, s = Jl(t, e.id).map(hr), d = s.length === 0 ? r.minY : Math.max(...s.map((m) => m.maxY)) + i;
+  return Pa(t, { x: a, y: d }, o, i);
 }
-function Zl(t, e) {
-  const n = hr(e), r = { w: n.maxX - n.minX, h: n.maxY - n.minY }, o = ql(t, e.id);
-  if (o) return { placement: Pa(t, o, r), parent: o };
-  const i = r.h * Na;
-  return { placement: Ya(t, { x: n.minX, y: n.maxY + i }, r, i), parent: null };
+function tu(t, e) {
+  const n = hr(e), r = { w: n.maxX - n.minX, h: n.maxY - n.minY }, o = Ql(t, e.id);
+  if (o) return { placement: Ea(t, o, r), parent: o };
+  const i = r.h * Ya;
+  return { placement: Pa(t, { x: n.minX, y: n.maxY + i }, r, i), parent: null };
 }
-function go(t, e, n) {
+function yo(t, e, n) {
   return {
     ...t,
     id: n,
@@ -2527,7 +2562,7 @@ function go(t, e, n) {
     comments: void 0
   };
 }
-function wr(t, e, n) {
+function kr(t, e, n) {
   return {
     id: n,
     type: "arrow",
@@ -2542,24 +2577,15 @@ function wr(t, e, n) {
     text: ""
   };
 }
-function Jl(t, e, n) {
-  const r = go(e, Pa(t, e), n());
-  return { additions: [r, wr(e.id, r.id, n())], nodeId: r.id };
+function eu(t, e, n) {
+  const r = yo(e, Ea(t, e), n());
+  return { additions: [r, kr(e.id, r.id, n())], nodeId: r.id };
 }
-function Ql(t, e, n) {
-  const { placement: r, parent: o } = Zl(t, e), i = go(e, r, n());
-  return { additions: o ? [i, wr(o.id, i.id, n())] : [i], nodeId: i.id };
+function nu(t, e, n) {
+  const { placement: r, parent: o } = tu(t, e), i = yo(e, r, n());
+  return { additions: o ? [i, kr(o.id, i.id, n())] : [i], nodeId: i.id };
 }
-const gi = 12, Qe = 8;
-function tu(t, e, n) {
-  const r = (t.minX + t.maxX) / 2, o = t.minY - gi - n.height, i = o >= Qe ? "above" : "below", a = i === "above" ? o : t.maxY + gi, s = Math.max(Qe, e.width - n.width - Qe), p = Math.max(Qe, e.height - n.height - Qe);
-  return {
-    placement: i,
-    left: Math.min(Math.max(Qe, r - n.width / 2), s),
-    top: Math.min(Math.max(Qe, a), p)
-  };
-}
-function eu(t, e) {
+function ru(t, e) {
   let n = "";
   for (const r of t) {
     if (n.length + r.length > e) break;
@@ -2567,7 +2593,7 @@ function eu(t, e) {
   }
   return n;
 }
-const nu = [2, 4, 6, 8], ru = {
+const ou = [2, 4, 6, 8], iu = {
   note: !0,
   card: !0,
   text: !0,
@@ -2578,10 +2604,10 @@ const nu = [2, 4, 6, 8], ru = {
   hexagon: !0,
   star: !0
 };
-function ou(t) {
+function au(t) {
   throw new Error(`Unhandled canvas shape: ${String(t)}.`);
 }
-function vi(t) {
+function wi(t) {
   switch (t.type) {
     case "arrow":
     case "draw":
@@ -2599,21 +2625,21 @@ function vi(t) {
     case "image":
       return !1;
     default:
-      return ou(t);
+      return au(t);
   }
 }
-const yi = [
+const ki = [
   { mode: "left", Icon: Zs, label: "왼쪽 맞춤" },
-  { mode: "center", Icon: Ji, label: "가운데 맞춤" },
+  { mode: "center", Icon: ta, label: "가운데 맞춤" },
   { mode: "right", Icon: Js, label: "오른쪽 맞춤" },
   { mode: "top", Icon: Qs, label: "위쪽 맞춤" },
   { mode: "middle", Icon: tc, label: "중간 맞춤" },
   { mode: "bottom", Icon: ec, label: "아래쪽 맞춤" }
-], iu = [
+], su = [
   { mode: "horizontal", Icon: nc, label: "가로 간격 같게" },
   { mode: "vertical", Icon: rc, label: "세로 간격 같게" }
 ];
-function au({
+function cu({
   selection: t,
   selectionActions: e,
   camera: n,
@@ -2622,272 +2648,287 @@ function au({
   setActiveColor: i,
   patchSelected: a,
   onOpenInspector: s,
-  onConvertInk: p,
+  onConvertInk: d,
   convertingInk: m,
   onSaveImage: c,
   savingImage: y,
   onCopyImage: u,
   addMindMapChild: v,
   addMindMapSibling: x,
-  currentUserName: b
+  currentUserName: w
 }) {
-  var je, Re, fe;
-  const f = gt(null), [h, l] = xt({ width: 320, height: 44 });
+  var Re, pe, dn;
+  const h = yt(null), [g, l] = vt({ width: 320, height: 44 });
   ge(() => {
-    const E = f.current;
-    if (!E) return;
-    const it = () => {
-      const Pt = E.getBoundingClientRect(), pe = Math.max(1, Math.ceil(Pt.width)), Le = Math.max(1, Math.ceil(Pt.height));
-      l((Ue) => Ue.width === pe && Ue.height === Le ? Ue : { width: pe, height: Le });
+    const P = h.current;
+    if (!P) return;
+    const et = () => {
+      const ee = P.getBoundingClientRect(), ke = Math.max(1, Math.ceil(ee.width)), Te = Math.max(1, Math.ceil(ee.height));
+      l((Ue) => Ue.width === ke && Ue.height === Te ? Ue : { width: ke, height: Te });
     };
-    if (it(), typeof ResizeObserver > "u") return;
-    const bt = new ResizeObserver(it);
-    return bt.observe(E), () => bt.disconnect();
+    if (et(), typeof ResizeObserver > "u") return;
+    const xt = new ResizeObserver(et);
+    return xt.observe(P), () => xt.disconnect();
   }, [t]);
-  const g = t.every((E) => !!E.locked), d = t.every((E) => E.type === "draw"), S = t.length === 1 ? t[0] : null, k = t.length > 1, C = t.filter((E) => !E.locked), $ = C.length >= 2, w = new Set(C.map((E) => E.groupId ?? E.id)).size >= 3, X = S !== null && ru[S.type] === !0, N = S !== null && !S.locked && br(S.type), I = S !== null && !S.locked && S.type !== "draw" && S.type !== "arrow" ? S : null, D = t.every(vi), O = t.reduce(
-    (E, it) => {
-      const bt = Et(it);
+  const p = t.every((P) => !!P.locked), b = t.every((P) => P.type === "draw"), C = t.length === 1 ? t[0] : null, f = t.length > 1, I = t.filter((P) => !P.locked), N = I.length >= 2, k = new Set(I.map((P) => P.groupId ?? P.id)).size >= 3, S = C !== null && iu[C.type] === !0, X = C !== null && !C.locked && wr(C.type), $ = C !== null && !C.locked && C.type !== "draw" && C.type !== "arrow" ? C : null, T = t.every(wi), L = t.reduce(
+    (P, et) => {
+      const xt = Tt(et);
       return {
-        minX: Math.min(E.minX, bt.minX),
-        minY: Math.min(E.minY, bt.minY),
-        maxX: Math.max(E.maxX, bt.maxX),
-        maxY: Math.max(E.maxY, bt.maxY)
+        minX: Math.min(P.minX, xt.minX),
+        minY: Math.min(P.minY, xt.minY),
+        maxX: Math.max(P.maxX, xt.maxX),
+        maxY: Math.max(P.maxY, xt.maxY)
       };
     },
-    Et(t[0])
+    Tt(t[0])
   ), F = {
-    minX: (O.minX - n.x) * n.z,
-    minY: (O.minY - n.y) * n.z,
-    maxX: (O.maxX - n.x) * n.z,
-    maxY: (O.maxY - n.y) * n.z
-  }, _ = tu(F, r, h), [z, et] = xt(!1), [wt, Mt] = xt(!1), [vt, at] = xt(null), [ht, kt] = xt(""), [$t, K] = xt(null), [U, j] = xt(""), [V, B] = xt(""), [A, Q] = xt(null), Ft = t.map((E) => E.id).join("\0");
+    minX: (L.minX - n.x) * n.z,
+    minY: (L.minY - n.y) * n.z,
+    maxX: (L.maxX - n.x) * n.z,
+    maxY: (L.maxY - n.y) * n.z
+  }, O = !p && (f || (C == null ? void 0 : C.type) !== "arrow"), z = fl(F, r, g, { hasRotationHandle: O }), [rt, bt] = vt(!1), [Ct, wt] = vt(!1), [lt, dt] = vt(null), [Mt, St] = vt(""), [H, B] = vt(null), [j, G] = vt(""), [K, _] = vt(""), [ot, Nt] = vt(null), Y = t.map((P) => P.id).join("\0");
   ge(() => {
-    et(!1), Mt(!1), at(null), j(""), B(""), kt(""), K(null), Q(null);
-  }, [Ft]);
-  const Y = (E) => {
-    E === "link" && (kt((I == null ? void 0 : I.link) ?? ""), K(null)), Q(null), at((it) => it === E ? null : E);
-  }, R = (E) => E.key === "Enter" && !E.nativeEvent.isComposing && E.keyCode !== 229, q = () => {
+    bt(!1), wt(!1), dt(null), G(""), _(""), St(""), B(null), Nt(null);
+  }, [Y]);
+  const q = (P) => {
+    P === "link" && (St(($ == null ? void 0 : $.link) ?? ""), B(null)), Nt(null), dt((et) => et === P ? null : P);
+  }, U = (P) => P.key === "Enter" && !P.nativeEvent.isComposing && P.keyCode !== 229, tt = () => {
     try {
-      const E = Ho(ht);
-      a({ link: E }), K(null), at(null);
+      const P = Ro(Mt);
+      a({ link: P }), B(null), dt(null);
     } catch {
-      K("http 또는 https 주소만 저장할 수 있어요.");
+      B("http 또는 https 주소만 저장할 수 있어요.");
     }
-  }, nt = () => {
-    const E = I == null ? void 0 : I.link;
-    if (!E) return;
-    let it;
+  }, it = () => {
+    const P = $ == null ? void 0 : $.link;
+    if (!P) return;
+    let et;
     try {
-      it = Ho(E);
+      et = Ro(P);
     } catch {
-      K("열 수 없는 주소예요.");
+      B("열 수 없는 주소예요.");
       return;
     }
-    window.open(it, "_blank", "noopener,noreferrer");
-  }, rt = () => {
-    const E = U.trim().normalize("NFC"), it = (I == null ? void 0 : I.tags) ?? [];
-    if (E) {
-      if (E.length > oe.tagLength) {
-        Q(`태그는 ${oe.tagLength}자까지예요.`);
+    window.open(et, "_blank", "noopener,noreferrer");
+  }, Yt = () => {
+    const P = j.trim().normalize("NFC"), et = ($ == null ? void 0 : $.tags) ?? [];
+    if (P) {
+      if (P.length > oe.tagLength) {
+        Nt(`태그는 ${oe.tagLength}자까지예요.`);
         return;
       }
-      if (it.includes(E)) {
-        j("");
+      if (et.includes(P)) {
+        G("");
         return;
       }
-      if (it.length >= oe.tags) {
-        Q(`태그는 ${oe.tags}개까지예요.`);
+      if (et.length >= oe.tags) {
+        Nt(`태그는 ${oe.tags}개까지예요.`);
         return;
       }
-      Q(null), a({ tags: [...it, E] }), j("");
+      Nt(null), a({ tags: [...et, P] }), G("");
     }
-  }, zt = (E) => {
-    const it = ((I == null ? void 0 : I.tags) ?? []).filter((bt) => bt !== E);
-    a({ tags: it.length > 0 ? it : void 0 });
-  }, ft = () => {
-    var it;
-    const E = V.trim();
-    if (E) {
-      if (E.length > oe.commentLength) {
-        Q(`댓글은 ${oe.commentLength}자까지예요.`);
+  }, ht = (P) => {
+    const et = (($ == null ? void 0 : $.tags) ?? []).filter((xt) => xt !== P);
+    a({ tags: et.length > 0 ? et : void 0 });
+  }, Xt = () => {
+    var et;
+    const P = K.trim();
+    if (P) {
+      if (P.length > oe.commentLength) {
+        Nt(`댓글은 ${oe.commentLength}자까지예요.`);
         return;
       }
-      if ((((it = I == null ? void 0 : I.comments) == null ? void 0 : it.length) ?? 0) >= oe.comments) {
-        Q(`댓글은 ${oe.comments}개까지예요. 오래된 댓글을 지운 뒤 다시 써 주세요.`);
+      if ((((et = $ == null ? void 0 : $.comments) == null ? void 0 : et.length) ?? 0) >= oe.comments) {
+        Nt(`댓글은 ${oe.comments}개까지예요. 오래된 댓글을 지운 뒤 다시 써 주세요.`);
         return;
       }
-      Q(null), a({
-        comments: [...(I == null ? void 0 : I.comments) ?? [], {
+      Nt(null), a({
+        comments: [...($ == null ? void 0 : $.comments) ?? [], {
           id: `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 9)}`,
-          text: E,
+          text: P,
           createdAt: (/* @__PURE__ */ new Date()).toISOString(),
-          author: b ? eu(b, oe.commentAuthorLength) : void 0
+          author: w ? ru(w, oe.commentAuthorLength) : void 0
         }]
-      }), B("");
+      }), _("");
     }
-  }, L = (E) => {
-    const it = ((I == null ? void 0 : I.comments) ?? []).filter((bt) => bt.id !== E);
-    a({ comments: it.length > 0 ? it : void 0 });
-  }, T = (E) => {
-    const it = new Date(E);
-    if (Number.isNaN(it.getTime())) return E;
-    const bt = String(it.getMonth() + 1).padStart(2, "0"), Pt = String(it.getDate()).padStart(2, "0"), pe = String(it.getHours()).padStart(2, "0"), Le = String(it.getMinutes()).padStart(2, "0");
-    return `${bt}.${Pt} ${pe}:${Le}`;
-  }, ut = o ? "text-slate-200 hover:bg-slate-800" : "text-slate-700 hover:bg-slate-100", ot = (E, it, bt, Pt = {}) => /* @__PURE__ */ M(
+  }, at = (P) => {
+    const et = (($ == null ? void 0 : $.comments) ?? []).filter((xt) => xt.id !== P);
+    a({ comments: et.length > 0 ? et : void 0 });
+  }, D = (P) => {
+    const et = new Date(P);
+    if (Number.isNaN(et.getTime())) return P;
+    const xt = String(et.getMonth() + 1).padStart(2, "0"), ee = String(et.getDate()).padStart(2, "0"), ke = String(et.getHours()).padStart(2, "0"), Te = String(et.getMinutes()).padStart(2, "0");
+    return `${xt}.${ee} ${ke}:${Te}`;
+  }, V = o ? "text-slate-200 hover:bg-slate-800" : "text-slate-700 hover:bg-slate-100", nt = (P, et, xt, ee = {}) => /* @__PURE__ */ M(
     "button",
     {
       type: "button",
-      title: E,
-      "aria-label": E,
-      disabled: Pt.disabled,
-      onClick: it,
-      className: `w-10 h-10 rounded-lg flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${Pt.active ? "bg-blue-600 text-white" : ut}`,
-      children: /* @__PURE__ */ M(bt, { className: "w-4 h-4" })
+      title: P,
+      "aria-label": P,
+      disabled: ee.disabled,
+      onClick: et,
+      className: `w-10 h-10 rounded-lg flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${ee.active ? "bg-blue-600 text-white" : V}`,
+      children: /* @__PURE__ */ M(xt, { className: "w-4 h-4" })
     },
-    E
-  ), It = (E, it, bt, Pt = !1, pe = !1) => /* @__PURE__ */ M(
+    P
+  ), pt = (P, et, xt, ee = !1, ke = !1) => /* @__PURE__ */ M(
     "button",
     {
       type: "button",
-      title: it,
-      "aria-label": it,
-      disabled: pe,
-      onClick: bt,
-      className: `h-10 min-w-10 px-2 rounded-lg text-[11px] font-bold transition-colors disabled:opacity-30 disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${Pt ? "bg-blue-600 text-white" : ut}`,
-      children: E
+      title: et,
+      "aria-label": et,
+      disabled: ke,
+      onClick: xt,
+      className: `h-10 min-w-10 px-2 rounded-lg text-[11px] font-bold transition-colors disabled:opacity-30 disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${ee ? "bg-blue-600 text-white" : V}`,
+      children: P
     },
-    `${it}-${E}`
-  ), _t = (E) => {
-    i(E), a(d ? { color: E, strokeColor: void 0 } : { color: E, fillColor: void 0 }), et(!1);
-  }, ee = new Set(t.map((E) => (d ? E.strokeColor : E.fillColor) ? null : E.color ?? null)), yt = ee.size === 1 ? [...ee][0] : null, pt = d ? Wn(t[0]) : wn(t[0]), Ct = S ? se(S) : 14, Nt = (S == null ? void 0 : S.type) === "arrow" ? S : null, dt = Nt ? Nt.arrowStart ?? "none" : "none", Ht = Nt ? Nt.arrowEnd ?? "arrow" : "arrow", Vt = (Nt == null ? void 0 : Nt.routing) ?? "straight", ne = new Set(t.filter(vi).map((E) => E.strokeWidth)), Ne = ne.size === 1 ? [...ne][0] : void 0, Tt = /* @__PURE__ */ H("div", { className: "relative", children: [
+    `${et}-${P}`
+  ), _t = (P) => {
+    i(P), a(b ? { color: P, strokeColor: void 0 } : { color: P, fillColor: void 0 }), bt(!1);
+  }, kt = new Set(t.map((P) => (b ? P.strokeColor : P.fillColor) ? null : P.color ?? null)), mt = kt.size === 1 ? [...kt][0] : null, It = b ? Cn(t[0]) : Sn(t[0]), Dt = C ? ae(C) : 14, st = (C == null ? void 0 : C.type) === "arrow" ? C : null, Ht = st ? st.arrowStart ?? "none" : "none", Ut = st ? st.arrowEnd ?? "arrow" : "arrow", te = (st == null ? void 0 : st.routing) ?? "straight", ye = new Set(t.filter(wi).map((P) => P.strokeWidth)), Ft = ye.size === 1 ? [...ye][0] : void 0, Gt = /* @__PURE__ */ W("div", { className: "relative", children: [
     /* @__PURE__ */ M(
       "button",
       {
         type: "button",
         title: "색상",
         "aria-label": "색상",
-        disabled: g,
-        onClick: () => et((E) => !E),
-        className: `w-10 h-10 rounded-lg flex items-center justify-center disabled:opacity-30 ${ut}`,
+        disabled: p,
+        onClick: () => bt((P) => !P),
+        className: `w-10 h-10 rounded-lg flex items-center justify-center disabled:opacity-30 ${V}`,
         children: /* @__PURE__ */ M(
           "span",
           {
             "aria-hidden": "true",
             className: "block w-5 h-5 rounded-full border",
             style: {
-              background: pt,
-              borderColor: o ? st.slate600 : st.slate300
+              background: It,
+              borderColor: o ? ct.slate600 : ct.slate300
             }
           }
         )
       }
     ),
-    z && !g && /* @__PURE__ */ M(
+    rt && !p && /* @__PURE__ */ M(
       "div",
       {
         "data-canvas-color-popover": !0,
         className: `absolute left-0 z-50 p-2 rounded-xl border shadow-xl ${o ? "bg-slate-900 border-slate-700" : "bg-white border-slate-200"}`,
-        style: { top: _.placement === "above" ? "100%" : void 0, bottom: _.placement === "below" ? "100%" : void 0 },
-        children: /* @__PURE__ */ M("div", { className: "canvas-color-presets", "aria-label": "기본 색상", style: { width: 180 }, children: xr.map((E) => {
-          const it = yt === E;
-          return /* @__PURE__ */ M(
+        style: { top: z.placement === "above" ? "100%" : void 0, bottom: z.placement === "below" ? "100%" : void 0 },
+        children: /* @__PURE__ */ W("div", { className: "canvas-color-presets", "aria-label": "기본 색상", style: { width: 180 }, children: [
+          b && /* @__PURE__ */ M(
             "button",
             {
               type: "button",
-              title: Lt[E].label,
-              "aria-label": `색 ${Lt[E].label}`,
-              "aria-pressed": it,
-              onClick: () => _t(E),
+              "aria-label": "흰색",
+              "aria-pressed": t.every((P) => P.strokeColor === "#ffffff"),
               className: "canvas-color-preset",
-              style: {
-                background: Lt[E].bg,
-                borderColor: Lt[E].border,
-                ...it ? oo(Lt[E].border, o) : {}
+              style: { background: "#ffffff", borderColor: "#94a3b8" },
+              onClick: () => {
+                a({ strokeColor: "#ffffff" }), bt(!1);
               }
-            },
-            E
-          );
-        }) })
+            }
+          ),
+          gr.map((P) => {
+            const et = mt === P;
+            return /* @__PURE__ */ M(
+              "button",
+              {
+                type: "button",
+                title: Et[P].label,
+                "aria-label": `색 ${Et[P].label}`,
+                "aria-pressed": et,
+                onClick: () => _t(P),
+                className: "canvas-color-preset",
+                style: {
+                  background: b ? Et[P].border : Et[P].bg,
+                  borderColor: Et[P].border,
+                  ...et ? oo(Et[P].border, o) : {}
+                }
+              },
+              P
+            );
+          })
+        ] })
       }
     )
-  ] }), Gt = $ && /* @__PURE__ */ H("div", { className: "relative", children: [
+  ] }), se = N && /* @__PURE__ */ W("div", { className: "relative", children: [
     /* @__PURE__ */ M(
       "button",
       {
         type: "button",
         title: "정렬",
         "aria-label": "정렬",
-        onClick: () => Mt((E) => !E),
-        className: `w-10 h-10 rounded-lg flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${ut}`,
-        children: /* @__PURE__ */ M(Ji, { className: "w-4 h-4" })
+        onClick: () => wt((P) => !P),
+        className: `w-10 h-10 rounded-lg flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${V}`,
+        children: /* @__PURE__ */ M(ta, { className: "w-4 h-4" })
       }
     ),
-    wt && /* @__PURE__ */ M(
+    Ct && /* @__PURE__ */ M(
       "div",
       {
         "data-canvas-align-popover": !0,
         className: `absolute left-0 z-50 p-2 rounded-xl border shadow-xl ${o ? "bg-slate-900 border-slate-700" : "bg-white border-slate-200"}`,
-        style: { top: _.placement === "above" ? "100%" : void 0, bottom: _.placement === "below" ? "100%" : void 0 },
-        children: /* @__PURE__ */ H("div", { style: { display: "flex", flexDirection: "column", gap: 4 }, children: [
-          /* @__PURE__ */ M("div", { style: { display: "flex", gap: 4 }, children: yi.slice(0, 3).map(({ mode: E, Icon: it, label: bt }) => /* @__PURE__ */ M(
+        style: { top: z.placement === "above" ? "100%" : void 0, bottom: z.placement === "below" ? "100%" : void 0 },
+        children: /* @__PURE__ */ W("div", { style: { display: "flex", flexDirection: "column", gap: 4 }, children: [
+          /* @__PURE__ */ M("div", { style: { display: "flex", gap: 4 }, children: ki.slice(0, 3).map(({ mode: P, Icon: et, label: xt }) => /* @__PURE__ */ M(
             "button",
             {
               type: "button",
-              title: bt,
-              "aria-label": bt,
+              title: xt,
+              "aria-label": xt,
               onClick: () => {
-                e.alignSelected(E), Mt(!1);
+                e.alignSelected(P), wt(!1);
               },
-              className: `w-8 h-8 rounded-md flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${ut}`,
-              children: /* @__PURE__ */ M(it, { className: "w-4 h-4" })
+              className: `w-8 h-8 rounded-md flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${V}`,
+              children: /* @__PURE__ */ M(et, { className: "w-4 h-4" })
             },
-            E
+            P
           )) }),
-          /* @__PURE__ */ M("div", { style: { display: "flex", gap: 4 }, children: yi.slice(3).map(({ mode: E, Icon: it, label: bt }) => /* @__PURE__ */ M(
+          /* @__PURE__ */ M("div", { style: { display: "flex", gap: 4 }, children: ki.slice(3).map(({ mode: P, Icon: et, label: xt }) => /* @__PURE__ */ M(
             "button",
             {
               type: "button",
-              title: bt,
-              "aria-label": bt,
+              title: xt,
+              "aria-label": xt,
               onClick: () => {
-                e.alignSelected(E), Mt(!1);
+                e.alignSelected(P), wt(!1);
               },
-              className: `w-8 h-8 rounded-md flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${ut}`,
-              children: /* @__PURE__ */ M(it, { className: "w-4 h-4" })
+              className: `w-8 h-8 rounded-md flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${V}`,
+              children: /* @__PURE__ */ M(et, { className: "w-4 h-4" })
             },
-            E
+            P
           )) }),
-          /* @__PURE__ */ M("div", { style: { display: "flex", gap: 4 }, children: iu.map(({ mode: E, Icon: it, label: bt }) => /* @__PURE__ */ M(
+          /* @__PURE__ */ M("div", { style: { display: "flex", gap: 4 }, children: su.map(({ mode: P, Icon: et, label: xt }) => /* @__PURE__ */ M(
             "button",
             {
               type: "button",
-              title: bt,
-              "aria-label": bt,
-              disabled: !w,
+              title: xt,
+              "aria-label": xt,
+              disabled: !k,
               onClick: () => {
-                e.distributeSelected(E), Mt(!1);
+                e.distributeSelected(P), wt(!1);
               },
-              className: `w-8 h-8 rounded-md flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${ut}`,
-              children: /* @__PURE__ */ M(it, { className: "w-4 h-4" })
+              className: `w-8 h-8 rounded-md flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${V}`,
+              children: /* @__PURE__ */ M(et, { className: "w-4 h-4" })
             },
-            E
+            P
           )) })
         ] })
       }
     )
-  ] }), ce = D && /* @__PURE__ */ M(Bt, { children: nu.map((E) => It(
-    String(E),
-    `굵기 ${E}`,
-    () => a({ strokeWidth: E }),
-    Ne === E,
-    g
-  )) }), qt = `absolute z-50 p-2 rounded-xl border shadow-xl ${o ? "bg-slate-900 border-slate-700" : "bg-white border-slate-200"}`, Pe = (E) => ({
-    top: _.placement === "above" ? "100%" : void 0,
-    bottom: _.placement === "below" ? "100%" : void 0,
-    ...E === "right" ? { right: 0 } : { left: 0 }
-  }), ye = (E) => {
-    E.key === "Escape" && (E.stopPropagation(), at(null));
-  }, be = {
+  ] }), ce = T && /* @__PURE__ */ M(Bt, { children: ou.map((P) => pt(
+    String(P),
+    `굵기 ${P}`,
+    () => a({ strokeWidth: P }),
+    Ft === P,
+    p
+  )) }), Pe = `absolute z-50 p-2 rounded-xl border shadow-xl ${o ? "bg-slate-900 border-slate-700" : "bg-white border-slate-200"}`, be = (P) => ({
+    top: z.placement === "above" ? "100%" : void 0,
+    bottom: z.placement === "below" ? "100%" : void 0,
+    ...P === "right" ? { right: 0 } : { left: 0 }
+  }), he = (P) => {
+    P.key === "Escape" && (P.stopPropagation(), dt(null));
+  }, je = {
     width: "100%",
     height: 30,
     padding: "0 8px",
@@ -2907,9 +2948,9 @@ function au({
     fontSize: 12,
     fontWeight: 600,
     cursor: "pointer"
-  }, Sn = I && /* @__PURE__ */ H("div", { className: "relative", children: [
-    ot("링크", () => Y("link"), oc),
-    vt === "link" && /* @__PURE__ */ H("div", { "data-canvas-link-popover": !0, role: "dialog", "aria-label": "링크", className: `${qt} w-56`, style: Pe("left"), onKeyDown: ye, children: [
+  }, ln = $ && /* @__PURE__ */ W("div", { className: "relative", children: [
+    nt("링크", () => q("link"), oc),
+    lt === "link" && /* @__PURE__ */ W("div", { "data-canvas-link-popover": !0, role: "dialog", "aria-label": "링크", className: `${Pe} w-56`, style: be("left"), onKeyDown: he, children: [
       /* @__PURE__ */ M(
         "input",
         {
@@ -2917,32 +2958,32 @@ function au({
           type: "url",
           autoFocus: !0,
           maxLength: oe.linkLength,
-          value: ht,
+          value: Mt,
           placeholder: "https://example.com",
           "aria-label": "링크 주소",
-          onChange: (E) => kt(E.target.value),
-          onKeyDown: (E) => {
-            R(E) && q();
+          onChange: (P) => St(P.target.value),
+          onKeyDown: (P) => {
+            U(P) && tt();
           },
-          style: be
+          style: je
         }
       ),
-      $t && /* @__PURE__ */ M("div", { role: "alert", className: "text-[11px] text-rose-500 mt-1", children: $t }),
-      /* @__PURE__ */ H("div", { className: "flex gap-1 mt-2", children: [
-        /* @__PURE__ */ M("button", { "data-canvas-link-save": !0, type: "button", onClick: q, style: we, children: "저장" }),
-        /* @__PURE__ */ M("button", { "data-canvas-link-open": !0, type: "button", disabled: !I.link, onClick: nt, style: { ...we, opacity: I.link ? 1 : 0.4 }, children: "열기" }),
-        /* @__PURE__ */ M("button", { "data-canvas-link-delete": !0, type: "button", disabled: !I.link, onClick: () => {
-          a({ link: void 0 }), at(null);
-        }, style: { ...we, opacity: I.link ? 1 : 0.4 }, children: "삭제" })
+      H && /* @__PURE__ */ M("div", { role: "alert", className: "text-[11px] text-rose-500 mt-1", children: H }),
+      /* @__PURE__ */ W("div", { className: "flex gap-1 mt-2", children: [
+        /* @__PURE__ */ M("button", { "data-canvas-link-save": !0, type: "button", onClick: tt, style: we, children: "저장" }),
+        /* @__PURE__ */ M("button", { "data-canvas-link-open": !0, type: "button", disabled: !$.link, onClick: it, style: { ...we, opacity: $.link ? 1 : 0.4 }, children: "열기" }),
+        /* @__PURE__ */ M("button", { "data-canvas-link-delete": !0, type: "button", disabled: !$.link, onClick: () => {
+          a({ link: void 0 }), dt(null);
+        }, style: { ...we, opacity: $.link ? 1 : 0.4 }, children: "삭제" })
       ] })
     ] })
-  ] }), ln = I && /* @__PURE__ */ H("div", { className: "relative", children: [
-    ot("태그", () => Y("tags"), ic),
-    vt === "tags" && /* @__PURE__ */ H("div", { "data-canvas-tags-popover": !0, role: "dialog", "aria-label": "태그", className: `${qt} w-56`, style: Pe("left"), onKeyDown: ye, children: [
-      (((je = I.tags) == null ? void 0 : je.length) ?? 0) > 0 && /* @__PURE__ */ M("div", { className: "flex flex-wrap gap-1 mb-2", children: I.tags.map((E) => /* @__PURE__ */ H("span", { className: "flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px]", style: { background: o ? "#334155" : "#e2e8f0", color: o ? "#e2e8f0" : "#0f172a" }, children: [
-        E,
-        /* @__PURE__ */ M("button", { type: "button", "aria-label": `${E} 태그 삭제`, onClick: () => zt(E), className: "flex items-center justify-center", style: { cursor: "pointer" }, children: /* @__PURE__ */ M(Qi, { className: "w-3 h-3" }) })
-      ] }, E)) }),
+  ] }), Ee = $ && /* @__PURE__ */ W("div", { className: "relative", children: [
+    nt("태그", () => q("tags"), ic),
+    lt === "tags" && /* @__PURE__ */ W("div", { "data-canvas-tags-popover": !0, role: "dialog", "aria-label": "태그", className: `${Pe} w-56`, style: be("left"), onKeyDown: he, children: [
+      (((Re = $.tags) == null ? void 0 : Re.length) ?? 0) > 0 && /* @__PURE__ */ M("div", { className: "flex flex-wrap gap-1 mb-2", children: $.tags.map((P) => /* @__PURE__ */ W("span", { className: "flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px]", style: { background: o ? "#334155" : "#e2e8f0", color: o ? "#e2e8f0" : "#0f172a" }, children: [
+        P,
+        /* @__PURE__ */ M("button", { type: "button", "aria-label": `${P} 태그 삭제`, onClick: () => ht(P), className: "flex items-center justify-center", style: { cursor: "pointer" }, children: /* @__PURE__ */ M(uo, { className: "w-3 h-3" }) })
+      ] }, P)) }),
       /* @__PURE__ */ M(
         "input",
         {
@@ -2950,44 +2991,44 @@ function au({
           type: "text",
           autoFocus: !0,
           maxLength: oe.tagLength,
-          value: U,
+          value: j,
           placeholder: "태그 입력 후 Enter",
           "aria-label": "태그 입력",
-          onChange: (E) => j(E.target.value),
-          onKeyDown: (E) => {
-            R(E) && rt();
+          onChange: (P) => G(P.target.value),
+          onKeyDown: (P) => {
+            U(P) && Yt();
           },
-          style: be
+          style: je
         }
       ),
-      A && /* @__PURE__ */ M("div", { role: "status", className: "text-[11px] text-rose-500 mt-1", children: A })
+      ot && /* @__PURE__ */ M("div", { role: "status", className: "text-[11px] text-rose-500 mt-1", children: ot })
     ] })
-  ] }), Ee = I && /* @__PURE__ */ H("div", { className: "relative", children: [
-    ot("투표", () => Y("votes"), ac),
-    vt === "votes" && /* @__PURE__ */ H("div", { "data-canvas-votes-popover": !0, role: "dialog", "aria-label": "투표", className: `${qt} flex items-center gap-2`, style: Pe("right"), onKeyDown: ye, children: [
+  ] }), le = $ && /* @__PURE__ */ W("div", { className: "relative", children: [
+    nt("투표", () => q("votes"), ac),
+    lt === "votes" && /* @__PURE__ */ W("div", { "data-canvas-votes-popover": !0, role: "dialog", "aria-label": "투표", className: `${Pe} flex items-center gap-2`, style: be("right"), onKeyDown: he, children: [
       /* @__PURE__ */ M("button", { "data-canvas-vote-minus": !0, type: "button", "aria-label": "투표 줄이기", onClick: () => {
-        (I.votes ?? 0) > 0 && a({ votes: (I.votes ?? 0) - 1 });
-      }, style: we, children: /* @__PURE__ */ M(_i, { className: "w-4 h-4" }) }),
-      /* @__PURE__ */ M("span", { "data-canvas-votes-count": "true", role: "status", "aria-live": "polite", "aria-label": `투표 ${I.votes ?? 0}표`, className: "min-w-6 text-center text-sm font-bold tabular-nums", children: I.votes ?? 0 }),
+        ($.votes ?? 0) > 0 && a({ votes: ($.votes ?? 0) - 1 });
+      }, style: we, children: /* @__PURE__ */ M(Hi, { className: "w-4 h-4" }) }),
+      /* @__PURE__ */ M("span", { "data-canvas-votes-count": "true", role: "status", "aria-live": "polite", "aria-label": `투표 ${$.votes ?? 0}표`, className: "min-w-6 text-center text-sm font-bold tabular-nums", children: $.votes ?? 0 }),
       /* @__PURE__ */ M("button", { "data-canvas-vote-plus": !0, type: "button", "aria-label": "투표 늘리기", onClick: () => {
-        (I.votes ?? 0) < oe.votes && a({ votes: (I.votes ?? 0) + 1 });
-      }, style: we, children: /* @__PURE__ */ M(Ai, { className: "w-4 h-4" }) })
+        ($.votes ?? 0) < oe.votes && a({ votes: ($.votes ?? 0) + 1 });
+      }, style: we, children: /* @__PURE__ */ M(Ki, { className: "w-4 h-4" }) })
     ] })
-  ] }), le = I && /* @__PURE__ */ H("div", { className: "relative", children: [
-    ot("댓글", () => Y("comments"), sc),
-    vt === "comments" && /* @__PURE__ */ H("div", { "data-canvas-comments-popover": !0, role: "dialog", "aria-label": "댓글", className: `${qt} w-64`, style: Pe("right"), onKeyDown: ye, children: [
-      /* @__PURE__ */ H("div", { className: "max-h-48 overflow-y-auto flex flex-col gap-2", children: [
-        (((Re = I.comments) == null ? void 0 : Re.length) ?? 0) === 0 && /* @__PURE__ */ M("div", { className: "text-[11px] opacity-60", children: "아직 댓글이 없어요." }),
-        (fe = I.comments) == null ? void 0 : fe.map((E) => /* @__PURE__ */ H("div", { "data-canvas-comment": "true", className: "rounded-lg p-2", style: { background: o ? "rgba(148,163,184,0.15)" : "#f1f5f9" }, children: [
-          /* @__PURE__ */ H("div", { className: "flex items-center justify-between gap-2", children: [
-            /* @__PURE__ */ M("span", { className: "text-[11px] font-bold", children: E.author || "익명" }),
-            /* @__PURE__ */ M("span", { className: "text-[10px] opacity-60", children: T(E.createdAt) })
+  ] }), un = $ && /* @__PURE__ */ W("div", { className: "relative", children: [
+    nt("댓글", () => q("comments"), sc),
+    lt === "comments" && /* @__PURE__ */ W("div", { "data-canvas-comments-popover": !0, role: "dialog", "aria-label": "댓글", className: `${Pe} w-64`, style: be("right"), onKeyDown: he, children: [
+      /* @__PURE__ */ W("div", { className: "max-h-48 overflow-y-auto flex flex-col gap-2", children: [
+        (((pe = $.comments) == null ? void 0 : pe.length) ?? 0) === 0 && /* @__PURE__ */ M("div", { className: "text-[11px] opacity-60", children: "아직 댓글이 없어요." }),
+        (dn = $.comments) == null ? void 0 : dn.map((P) => /* @__PURE__ */ W("div", { "data-canvas-comment": "true", className: "rounded-lg p-2", style: { background: o ? "rgba(148,163,184,0.15)" : "#f1f5f9" }, children: [
+          /* @__PURE__ */ W("div", { className: "flex items-center justify-between gap-2", children: [
+            /* @__PURE__ */ M("span", { className: "text-[11px] font-bold", children: P.author || "익명" }),
+            /* @__PURE__ */ M("span", { className: "text-[10px] opacity-60", children: D(P.createdAt) })
           ] }),
-          /* @__PURE__ */ M("div", { className: "text-xs whitespace-pre-wrap break-words mt-0.5", children: E.text }),
-          /* @__PURE__ */ M("button", { type: "button", "aria-label": `${E.author || "익명"} ${T(E.createdAt)} 댓글 삭제`, onClick: () => L(E.id), className: "text-[10px] underline opacity-60 hover:opacity-100 mt-1", style: { cursor: "pointer" }, children: "삭제" })
-        ] }, E.id))
+          /* @__PURE__ */ M("div", { className: "text-xs whitespace-pre-wrap break-words mt-0.5", children: P.text }),
+          /* @__PURE__ */ M("button", { type: "button", "aria-label": `${P.author || "익명"} ${D(P.createdAt)} 댓글 삭제`, onClick: () => at(P.id), className: "text-[10px] underline opacity-60 hover:opacity-100 mt-1", style: { cursor: "pointer" }, children: "삭제" })
+        ] }, P.id))
       ] }),
-      /* @__PURE__ */ H("div", { className: "flex gap-1 mt-2", children: [
+      /* @__PURE__ */ W("div", { className: "flex gap-1 mt-2", children: [
         /* @__PURE__ */ M(
           "input",
           {
@@ -2995,103 +3036,103 @@ function au({
             type: "text",
             autoFocus: !0,
             maxLength: oe.commentLength,
-            value: V,
+            value: K,
             placeholder: "댓글 입력",
             "aria-label": "댓글 입력",
-            onChange: (E) => B(E.target.value),
-            onKeyDown: (E) => {
-              R(E) && ft();
+            onChange: (P) => _(P.target.value),
+            onKeyDown: (P) => {
+              U(P) && Xt();
             },
-            style: be
+            style: je
           }
         ),
-        /* @__PURE__ */ M("button", { "data-canvas-comment-submit": !0, type: "button", "aria-label": "댓글 등록", onClick: ft, className: "shrink-0", style: we, children: "등록" })
+        /* @__PURE__ */ M("button", { "data-canvas-comment-submit": !0, type: "button", "aria-label": "댓글 등록", onClick: Xt, className: "shrink-0", style: we, children: "등록" })
       ] }),
-      A && /* @__PURE__ */ M("div", { role: "status", className: "text-[11px] text-rose-500 mt-1", children: A })
+      ot && /* @__PURE__ */ M("div", { role: "status", className: "text-[11px] text-rose-500 mt-1", children: ot })
     ] })
   ] });
   return /* @__PURE__ */ M(
     "div",
     {
-      ref: f,
+      ref: h,
       "data-canvas-floating-bar": !0,
       role: "toolbar",
       "aria-label": "선택 개체 도구",
       className: `absolute z-40 pointer-events-auto flex items-center gap-1 px-1 rounded-xl border shadow-xl backdrop-blur-sm ${o ? "bg-slate-900/95 border-slate-700 text-slate-200" : "bg-white/95 border-slate-200 text-slate-700"}`,
-      style: { left: _.left, top: _.top },
-      onPointerDown: (E) => {
-        E.stopPropagation();
-        const it = E.target instanceof Element ? E.target : null;
-        it != null && it.closest("input, select, textarea") || E.preventDefault();
+      style: { left: `max(${z.left}px, var(--canvas-selection-inset, 8px))`, top: z.top },
+      onPointerDown: (P) => {
+        P.stopPropagation();
+        const et = P.target instanceof Element ? P.target : null;
+        et != null && et.closest("input, select, textarea") || P.preventDefault();
       },
-      onClick: (E) => E.stopPropagation(),
-      children: g ? /* @__PURE__ */ H(Bt, { children: [
-        ot("잠금 해제", e.toggleLocked, Ao),
-        Tt,
-        ot("복제", () => {
-        }, qr, { disabled: !0 }),
-        ot("자세한 설정", () => {
-        }, Wo, { disabled: !0 })
-      ] }) : /* @__PURE__ */ H(Bt, { children: [
-        Tt,
+      onClick: (P) => P.stopPropagation(),
+      children: p ? /* @__PURE__ */ W(Bt, { children: [
+        nt("잠금 해제", e.toggleLocked, Bo),
         Gt,
-        X && /* @__PURE__ */ H(Bt, { children: [
-          It("−", "글씨 작게", () => a({ fontSize: Math.max(8, Ct - 2) })),
-          /* @__PURE__ */ M("span", { className: "w-8 text-center text-xs font-semibold tabular-nums", children: Ct }),
-          It("＋", "글씨 크게", () => a({ fontSize: Math.min(96, Ct + 2) })),
+        nt("복제", () => {
+        }, qr, { disabled: !0 }),
+        nt("자세한 설정", () => {
+        }, jo, { disabled: !0 })
+      ] }) : /* @__PURE__ */ W(Bt, { children: [
+        Gt,
+        se,
+        S && /* @__PURE__ */ W(Bt, { children: [
+          pt("−", "글씨 작게", () => a({ fontSize: Math.max(8, Dt - 2) })),
+          /* @__PURE__ */ M("span", { className: "w-8 text-center text-xs font-semibold tabular-nums", children: Dt }),
+          pt("＋", "글씨 크게", () => a({ fontSize: Math.min(96, Dt + 2) })),
           [
-            ["left", Wi, "왼쪽 정렬"],
-            ["center", Hi, "가운데 정렬"],
-            ["right", Ki, "오른쪽 정렬"]
-          ].map(([E, it, bt]) => /* @__PURE__ */ M(
+            ["left", Bi, "왼쪽 정렬"],
+            ["center", ji, "가운데 정렬"],
+            ["right", Ri, "오른쪽 정렬"]
+          ].map(([P, et, xt]) => /* @__PURE__ */ M(
             "button",
             {
               type: "button",
-              title: bt,
-              "aria-label": bt,
-              onClick: () => a({ textAlign: E }),
-              className: `w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${ae(S) === E ? "bg-blue-600 text-white" : ut}`,
-              children: /* @__PURE__ */ M(it, { className: "w-4 h-4" })
+              title: xt,
+              "aria-label": xt,
+              onClick: () => a({ textAlign: P }),
+              className: `w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${ie(C) === P ? "bg-blue-600 text-white" : V}`,
+              children: /* @__PURE__ */ M(et, { className: "w-4 h-4" })
             },
-            E
+            P
           ))
         ] }),
-        N && /* @__PURE__ */ H(Bt, { children: [
-          ot("하위 가지 추가 (Alt+→)", v, cc),
-          ot("같은 단계 추가 (Alt+↓)", x, lc)
+        X && /* @__PURE__ */ W(Bt, { children: [
+          nt("하위 가지 추가 (Alt+→)", v, cc),
+          nt("같은 단계 추가 (Alt+↓)", x, lc)
         ] }),
-        Nt && /* @__PURE__ */ H(Bt, { children: [
-          It("직선", "직선", () => a({ routing: "straight", bend: 0, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), Vt === "straight"),
-          It("곡선", "곡선", () => a({ routing: "curved", bend: Nt.bend || 60, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), Vt === "curved"),
-          It("꺾임", "꺾임", () => a({ routing: "orthogonal", bend: 0, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), Vt === "orthogonal"),
-          It(
-            dt === "none" ? "○" : dt === "dot" ? "●" : "◀",
+        st && /* @__PURE__ */ W(Bt, { children: [
+          pt("직선", "직선", () => a({ routing: "straight", bend: 0, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), te === "straight"),
+          pt("곡선", "곡선", () => a({ routing: "curved", bend: st.bend || 60, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), te === "curved"),
+          pt("꺾임", "꺾임", () => a({ routing: "orthogonal", bend: 0, orthogonalVariant: void 0, orthogonalWaypoints: void 0 }), te === "orthogonal"),
+          pt(
+            Ht === "none" ? "○" : Ht === "dot" ? "●" : "◀",
             "시작점 표식",
-            () => a({ arrowStart: dt === "none" ? "arrow" : dt === "arrow" ? "dot" : "none" }),
-            dt !== "none"
-          ),
-          It(
-            Ht === "none" ? "○" : Ht === "dot" ? "●" : "▶",
-            "끝점 표식",
-            () => a({ arrowEnd: Ht === "arrow" ? "dot" : Ht === "dot" ? "none" : "arrow" }),
+            () => a({ arrowStart: Ht === "none" ? "arrow" : Ht === "arrow" ? "dot" : "none" }),
             Ht !== "none"
+          ),
+          pt(
+            Ut === "none" ? "○" : Ut === "dot" ? "●" : "▶",
+            "끝점 표식",
+            () => a({ arrowEnd: Ut === "arrow" ? "dot" : Ut === "dot" ? "none" : "arrow" }),
+            Ut !== "none"
           )
         ] }),
         ce,
-        I && /* @__PURE__ */ H(Bt, { children: [
-          Sn,
+        $ && /* @__PURE__ */ W(Bt, { children: [
           ln,
           Ee,
-          le
+          le,
+          un
         ] }),
-        p && t.length > 0 && t.every((E) => E.type === "draw") && ot(m ? "글자로 변환 중…" : "글자로 변환", p, uc, { disabled: m }),
-        ot(g ? "잠금 해제" : "잠금", e.toggleLocked, g ? Ao : ji),
-        ot("복제", e.duplicateSelected, qr),
-        c && ot(y ? "이미지 만드는 중…" : "이미지로 저장", c, dc, { disabled: y }),
-        u && ot("이미지로 복사", u, hc),
-        ot("앞으로", () => e.reorderSelected("forward"), Ui),
-        ot("뒤로", () => e.reorderSelected("backward"), Gi),
-        k && ot("그룹", e.group, Bi),
+        d && t.length > 0 && t.every((P) => P.type === "draw") && nt(m ? "글자로 변환 중…" : "글자로 변환", d, uc, { disabled: m }),
+        nt(p ? "잠금 해제" : "잠금", e.toggleLocked, p ? Bo : Gi),
+        nt("복제", e.duplicateSelected, qr),
+        c && nt(y ? "이미지 만드는 중…" : "이미지로 저장", c, dc, { disabled: y }),
+        u && nt("이미지로 복사", u, fc),
+        nt("앞으로", () => e.reorderSelected("forward"), qi),
+        nt("뒤로", () => e.reorderSelected("backward"), Zi),
+        f && nt("그룹", e.group, Ui),
         /* @__PURE__ */ M(
           "button",
           {
@@ -3101,16 +3142,16 @@ function au({
             "data-canvas-floating-delete": "true",
             onClick: e.deleteSelected,
             className: "w-10 h-10 rounded-lg flex items-center justify-center transition-colors text-rose-500 hover:bg-rose-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600",
-            children: /* @__PURE__ */ M(Ri, { className: "w-4 h-4" })
+            children: /* @__PURE__ */ M(Vi, { className: "w-4 h-4" })
           }
         ),
-        ot("자세한 설정", s, Wo)
+        nt("자세한 설정", s, jo)
       ] })
     }
   );
 }
-function su({ isDarkMode: t, onExit: e }) {
-  return /* @__PURE__ */ H(
+function lu({ isDarkMode: t, onExit: e }) {
+  return /* @__PURE__ */ W(
     "button",
     {
       type: "button",
@@ -3122,7 +3163,7 @@ function su({ isDarkMode: t, onExit: e }) {
       },
       className: `absolute right-safe-4 bottom-safe-4 z-50 pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-2xl border px-3.5 py-2 text-sm font-semibold shadow-xl backdrop-blur-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${t ? "border-slate-700 bg-slate-900/90 text-slate-100 shadow-slate-950/40 hover:bg-slate-800" : "border-slate-200 bg-white/90 text-slate-700 shadow-slate-300/40 hover:bg-slate-50"}`,
       children: [
-        /* @__PURE__ */ M(fc, { "aria-hidden": "true", className: "h-4 w-4" }),
+        /* @__PURE__ */ M(hc, { "aria-hidden": "true", className: "h-4 w-4" }),
         /* @__PURE__ */ M("span", { children: "펜 모드 종료" })
       ]
     }
@@ -3132,12 +3173,12 @@ function Hr(t) {
   const e = t.closest("[data-canvas-board-id]");
   return (e == null ? void 0 : e.getAttribute("data-canvas-pen-mode")) === "true" || ["draw", "highlighter", "eraser"].includes((e == null ? void 0 : e.getAttribute("data-canvas-active-tool")) ?? "");
 }
-function cu({ category: t, onCommit: e }) {
-  const [n, r] = xt(!1), o = gt(null);
+function uu({ category: t, onCommit: e }) {
+  const [n, r] = vt(!1), o = yt(null);
   return Wt(() => {
     var i;
     n && ((i = o.current) == null || i.focus());
-  }, [n]), /* @__PURE__ */ H(
+  }, [n]), /* @__PURE__ */ W(
     "div",
     {
       ref: o,
@@ -3172,7 +3213,7 @@ function cu({ category: t, onCommit: e }) {
     n ? "edit" : "view"
   );
 }
-function lu({
+function du({
   camera: t,
   editingId: e,
   isDarkMode: n,
@@ -3181,7 +3222,7 @@ function lu({
   onEditorKeyDown: i,
   setShapes: a,
   onDirty: s,
-  renderDiagram: p
+  renderDiagram: d
 }) {
   const m = "canvas-rich-text w-full h-full outline-none whitespace-pre-wrap break-words overflow-hidden", c = (u, v) => /* @__PURE__ */ M(
     "div",
@@ -3203,15 +3244,15 @@ function lu({
     "canvas-editor"
   );
   return { renderEditor: c, renderShapeBody: (u) => {
-    const v = Lt[u.color ?? "blue"], x = e === u.id, b = gr(u);
+    const v = Et[u.color ?? "blue"], x = e === u.id, w = vr(u);
     if (u.type === "frame") {
-      const k = u.strokeWidth ?? 2;
+      const f = u.strokeWidth ?? 2;
       return /* @__PURE__ */ M(
         "div",
         {
-          "data-canvas-stroke-width": k,
+          "data-canvas-stroke-width": f,
           className: "w-full h-full rounded",
-          style: { border: `${k / t.z}px solid ${n ? st.slate600 : st.slate400}` },
+          style: { border: `${f / t.z}px solid ${n ? ct.slate600 : ct.slate400}` },
           children: /* @__PURE__ */ M(
             "div",
             {
@@ -3221,55 +3262,55 @@ function lu({
                 top: -22 / t.z,
                 left: 0,
                 fontSize: 13 / t.z,
-                color: n ? st.slate400 : st.muted
+                color: n ? ct.slate400 : ct.muted
               },
-              children: x ? c("", { fontSize: 13 / t.z }) : Mn(u) || "프레임"
+              children: x ? c("", { fontSize: 13 / t.z }) : In(u) || "프레임"
             }
           )
         }
       );
     }
     if (u.type === "note") {
-      const k = Ca(u);
+      const f = Ia(u);
       return /* @__PURE__ */ M(
         "div",
         {
           className: "w-full h-full flex items-center p-3",
           style: {
-            background: wn(u),
+            background: Sn(u),
             color: v.text,
             borderRadius: 2,
             boxShadow: `0 ${3 / t.z}px ${10 / t.z}px rgba(15,23,42,0.18)`
           },
-          children: x ? c("font-medium", { color: Ae(u), fontSize: k, fontFamily: Jt(u), textAlign: ae(u) }) : b ? /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, className: "canvas-rich-text w-full font-medium whitespace-pre-wrap break-words overflow-hidden", style: { maxHeight: "100%", color: Ae(u), fontSize: k, fontFamily: Jt(u), textAlign: ae(u) }, dangerouslySetInnerHTML: { __html: b } }, "canvas-view") : /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, className: "canvas-rich-text w-full font-medium whitespace-pre-wrap break-words overflow-hidden", style: { color: Ae(u), fontSize: k, fontFamily: Jt(u), textAlign: ae(u) }, children: /* @__PURE__ */ M("span", { className: "opacity-40", children: "메모 입력..." }) }, "canvas-view")
+          children: x ? c("font-medium", { color: Ae(u), fontSize: f, fontFamily: Jt(u), textAlign: ie(u) }) : w ? /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, className: "canvas-rich-text w-full font-medium whitespace-pre-wrap break-words overflow-hidden", style: { maxHeight: "100%", color: Ae(u), fontSize: f, fontFamily: Jt(u), textAlign: ie(u) }, dangerouslySetInnerHTML: { __html: w } }, "canvas-view") : /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, className: "canvas-rich-text w-full font-medium whitespace-pre-wrap break-words overflow-hidden", style: { color: Ae(u), fontSize: f, fontFamily: Jt(u), textAlign: ie(u) }, children: /* @__PURE__ */ M("span", { className: "opacity-40", children: "메모 입력..." }) }, "canvas-view")
         }
       );
     }
     if (u.type === "card") {
-      const k = u.cardStyle === "glass";
-      return xo(u) && p && !x ? /* @__PURE__ */ M("div", { className: "w-full h-full overflow-hidden rounded-2xl", "data-canvas-diagram": !0, children: p(u) }) : /* @__PURE__ */ H(
+      const f = u.cardStyle === "glass";
+      return vo(u) && d && !x ? /* @__PURE__ */ M("div", { className: "w-full h-full overflow-hidden rounded-2xl", "data-canvas-diagram": !0, children: d(u) }) : /* @__PURE__ */ W(
         "div",
         {
           className: "w-full h-full flex flex-col p-4 rounded-2xl text-white overflow-hidden",
           style: {
-            background: k ? st.glassFill : u.fillColor ?? st.slateCard,
-            backdropFilter: k ? "blur(12px)" : void 0,
-            WebkitBackdropFilter: k ? "blur(12px)" : void 0,
-            border: `1px solid ${k ? st.glassBorder : st.darkBorder}`,
-            boxShadow: k ? st.glassShadow : st.cardShadow
+            background: f ? ct.glassFill : u.fillColor ?? ct.slateCard,
+            backdropFilter: f ? "blur(12px)" : void 0,
+            WebkitBackdropFilter: f ? "blur(12px)" : void 0,
+            border: `1px solid ${f ? ct.glassBorder : ct.darkBorder}`,
+            boxShadow: f ? ct.glassShadow : ct.cardShadow
           },
           children: [
             /* @__PURE__ */ M(
-              cu,
+              uu,
               {
                 category: u.category,
-                onCommit: (C) => {
-                  a(($) => $.map((w) => w.id === u.id ? { ...w, category: C } : w)), s();
+                onCommit: (I) => {
+                  a((N) => N.map((k) => k.id === u.id ? { ...k, category: I } : k)), s();
                 }
               }
             ),
-            x ? c("flex-1 font-medium", { color: u.textColor ?? st.white, fontSize: se(u), fontFamily: Jt(u), textAlign: ae(u) }) : /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, className: "canvas-rich-text flex-1 font-medium break-words overflow-hidden", style: { color: u.textColor ?? st.white, fontSize: se(u), fontFamily: Jt(u), textAlign: ae(u) }, dangerouslySetInnerHTML: { __html: b } }, "canvas-view"),
-            /* @__PURE__ */ H("div", { className: "text-[11px] text-slate-300 border-t border-white/10 pt-2 mt-1", children: [
+            x ? c("flex-1 font-medium", { color: u.textColor ?? ct.white, fontSize: ae(u), fontFamily: Jt(u), textAlign: ie(u) }) : /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, className: "canvas-rich-text flex-1 font-medium break-words overflow-hidden", style: { color: u.textColor ?? ct.white, fontSize: ae(u), fontFamily: Jt(u), textAlign: ie(u) }, dangerouslySetInnerHTML: { __html: w } }, "canvas-view"),
+            /* @__PURE__ */ W("div", { className: "text-[11px] text-slate-300 border-t border-white/10 pt-2 mt-1", children: [
               "• Type: ",
               u.category || "Entity"
             ] })
@@ -3278,56 +3319,56 @@ function lu({
       );
     }
     if (u.type === "text") {
-      const k = n ? "text-slate-100" : "text-slate-900", C = {
-        className: `canvas-rich-text w-full h-full font-medium whitespace-pre-wrap break-words ${k}`,
-        style: { color: u.textColor, fontSize: se(u), fontFamily: Jt(u), textAlign: ae(u) }
+      const f = n ? "text-slate-100" : "text-slate-900", I = {
+        className: `canvas-rich-text w-full h-full font-medium whitespace-pre-wrap break-words ${f}`,
+        style: { color: u.textColor, fontSize: ae(u), fontFamily: Jt(u), textAlign: ie(u) }
       };
-      return x ? c(`font-medium ${k}`, C.style) : b ? /* @__PURE__ */ M(
+      return x ? c(`font-medium ${f}`, I.style) : w ? /* @__PURE__ */ M(
         "div",
         {
           "data-canvas-text-view": !0,
-          ...C,
-          dangerouslySetInnerHTML: { __html: b }
+          ...I,
+          dangerouslySetInnerHTML: { __html: w }
         },
         "canvas-view"
-      ) : /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, ...C, children: /* @__PURE__ */ M("span", { className: "opacity-40", children: "텍스트 입력..." }) }, "canvas-view");
+      ) : /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, ...I, children: /* @__PURE__ */ M("span", { className: "opacity-40", children: "텍스트 입력..." }) }, "canvas-view");
     }
     if (u.type === "image") {
-      const k = no(u.src);
-      return k ? /* @__PURE__ */ M(
+      const f = no(u.src);
+      return f ? /* @__PURE__ */ M(
         "img",
         {
-          src: k,
+          src: f,
           alt: u.fileName || "캔버스 이미지",
           className: "w-full h-full object-contain pointer-events-none rounded-lg",
           draggable: !1
         }
       ) : null;
     }
-    const f = wn(u), h = da(u), l = Ae(u);
+    const h = Sn(u), g = fa(u), l = Ae(u);
     if (u.type === "triangle" || u.type === "diamond" || u.type === "hexagon" || u.type === "star") {
-      const k = u.strokeWidth ?? 2;
-      return /* @__PURE__ */ H("div", { className: "relative w-full h-full", children: [
-        /* @__PURE__ */ M("svg", { className: "absolute inset-0 w-full h-full pointer-events-none", viewBox: `0 0 ${u.w} ${u.h}`, preserveAspectRatio: "none", children: /* @__PURE__ */ M("polygon", { "data-canvas-stroke-width": k, points: ha(u.type, u.w, u.h), fill: f, stroke: h, strokeWidth: k / t.z, strokeLinejoin: "round" }) }),
-        /* @__PURE__ */ M("div", { className: "absolute inset-0 flex items-center justify-center p-3", style: { color: l }, children: x ? c("font-medium", { color: l, fontSize: se(u), fontFamily: Jt(u), textAlign: ae(u) }) : /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, className: "canvas-rich-text font-medium whitespace-pre-wrap break-words overflow-hidden", style: { fontSize: se(u), fontFamily: Jt(u), textAlign: ae(u) }, dangerouslySetInnerHTML: { __html: b } }, "canvas-view") })
+      const f = u.strokeWidth ?? 2;
+      return /* @__PURE__ */ W("div", { className: "relative w-full h-full", children: [
+        /* @__PURE__ */ M("svg", { className: "absolute inset-0 w-full h-full pointer-events-none", viewBox: `0 0 ${u.w} ${u.h}`, preserveAspectRatio: "none", children: /* @__PURE__ */ M("polygon", { "data-canvas-stroke-width": f, points: ha(u.type, u.w, u.h), fill: h, stroke: g, strokeWidth: f / t.z, strokeLinejoin: "round" }) }),
+        /* @__PURE__ */ M("div", { className: "absolute inset-0 flex items-center justify-center p-3", style: { color: l }, children: x ? c("font-medium", { color: l, fontSize: ae(u), fontFamily: Jt(u), textAlign: ie(u) }) : /* @__PURE__ */ M("div", { "data-canvas-text-view": !0, className: "canvas-rich-text font-medium whitespace-pre-wrap break-words overflow-hidden", style: { fontSize: ae(u), fontFamily: Jt(u), textAlign: ie(u) }, dangerouslySetInnerHTML: { __html: w } }, "canvas-view") })
       ] });
     }
-    const d = no(u.src), S = u.type === "rect" || u.type === "ellipse" ? u.strokeWidth ?? 2 : 2;
+    const b = no(u.src), C = u.type === "rect" || u.type === "ellipse" ? u.strokeWidth ?? 2 : 2;
     return /* @__PURE__ */ M(
       "div",
       {
-        "data-canvas-stroke-width": S,
+        "data-canvas-stroke-width": C,
         className: `w-full h-full flex items-center justify-center p-3 ${u.type === "ellipse" ? "rounded-full" : "rounded-xl"}`,
-        style: { background: f, border: `${S / t.z}px solid ${h}`, color: l },
-        children: x ? c("font-medium", { color: l, fontSize: se(u), fontFamily: Jt(u), textAlign: ae(u) }) : /* @__PURE__ */ H("div", { "data-canvas-text-view": !0, className: "canvas-rich-text font-medium whitespace-pre-wrap break-words overflow-hidden", style: { fontSize: se(u), fontFamily: Jt(u), textAlign: ae(u) }, children: [
-          /* @__PURE__ */ M("div", { dangerouslySetInnerHTML: { __html: b } }),
-          d && /* @__PURE__ */ M(
+        style: { background: h, border: `${C / t.z}px solid ${g}`, color: l },
+        children: x ? c("font-medium", { color: l, fontSize: ae(u), fontFamily: Jt(u), textAlign: ie(u) }) : /* @__PURE__ */ W("div", { "data-canvas-text-view": !0, className: "canvas-rich-text font-medium whitespace-pre-wrap break-words overflow-hidden", style: { fontSize: ae(u), fontFamily: Jt(u), textAlign: ie(u) }, children: [
+          /* @__PURE__ */ M("div", { dangerouslySetInnerHTML: { __html: w } }),
+          b && /* @__PURE__ */ M(
             "a",
             {
-              href: d,
+              href: b,
               target: "_blank",
               rel: "noreferrer",
-              onPointerDown: (k) => k.stopPropagation(),
+              onPointerDown: (f) => f.stopPropagation(),
               className: "block mt-1 text-[11px] underline opacity-70",
               children: "파일 열기"
             }
@@ -3337,7 +3378,7 @@ function lu({
     );
   } };
 }
-function uu({
+function fu({
   containerRef: t,
   shapesRef: e,
   shapes: n,
@@ -3346,26 +3387,26 @@ function uu({
   editingId: i,
   boardIdentity: a
 }) {
-  const [s, p] = xt({ width: 0, height: 0 });
+  const [s, d] = vt({ width: 0, height: 0 });
   Wt(() => {
     const x = t.current;
     if (!x) return;
-    let b = -1, f = -1;
-    const h = (g = x.clientWidth, d = x.clientHeight) => {
-      g === b && d === f || (b = g, f = d, p({ width: g, height: d }));
+    let w = -1, h = -1;
+    const g = (p = x.clientWidth, b = x.clientHeight) => {
+      p === w && b === h || (w = p, h = b, d({ width: p, height: b }));
     };
-    if (h(), typeof ResizeObserver < "u") {
-      const g = new ResizeObserver((d) => {
-        var k;
-        const S = (k = d[0]) == null ? void 0 : k.contentRect;
-        h((S == null ? void 0 : S.width) ?? x.clientWidth, (S == null ? void 0 : S.height) ?? x.clientHeight);
+    if (g(), typeof ResizeObserver < "u") {
+      const p = new ResizeObserver((b) => {
+        var f;
+        const C = (f = b[0]) == null ? void 0 : f.contentRect;
+        g((C == null ? void 0 : C.width) ?? x.clientWidth, (C == null ? void 0 : C.height) ?? x.clientHeight);
       });
-      return g.observe(x), () => g.disconnect();
+      return p.observe(x), () => p.disconnect();
     }
-    const l = () => h();
+    const l = () => g();
     return window.addEventListener("resize", l), () => window.removeEventListener("resize", l);
   }, [a, t]);
-  const m = Xe(() => new Map(n.map((x) => [x.id, x])), [n]), c = n, y = Xe(() => {
+  const m = ze(() => new Map(n.map((x) => [x.id, x])), [n]), c = n, y = ze(() => {
     if (!t.current || s.width <= 0 || s.height <= 0) return null;
     const x = 200 / r.z;
     return {
@@ -3378,18 +3419,18 @@ function uu({
     if (!y) return !1;
     if (x.id === i || o.has(x.id)) return !0;
     if (x.type === "arrow") {
-      const f = ve(x, m, e.current), l = (f.routing === "orthogonal" ? f.pathPoints : null) ?? [f.start, f.end], g = Math.min(...l.map((C) => C.x)), d = Math.max(...l.map((C) => C.x)), S = Math.min(...l.map((C) => C.y)), k = Math.max(...l.map((C) => C.y));
-      return d >= y.minX && g <= y.maxX && k >= y.minY && S <= y.maxY;
+      const h = ve(x, m, e.current), l = (h.routing === "orthogonal" ? h.pathPoints : null) ?? [h.start, h.end], p = Math.min(...l.map((I) => I.x)), b = Math.max(...l.map((I) => I.x)), C = Math.min(...l.map((I) => I.y)), f = Math.max(...l.map((I) => I.y));
+      return b >= y.minX && p <= y.maxX && f >= y.minY && C <= y.maxY;
     }
-    const b = Et(x);
-    return b.maxX >= y.minX && b.minX <= y.maxX && b.maxY >= y.minY && b.minY <= y.maxY;
-  }, [i, o, m, e, y]), v = Xe(
+    const w = Tt(x);
+    return w.maxX >= y.minX && w.minX <= y.maxX && w.maxY >= y.minY && w.minY <= y.maxY;
+  }, [i, o, m, e, y]), v = ze(
     () => c.filter(u),
     [u, c]
   );
   return { shapeById: m, visiblePaintOrder: v };
 }
-function du({
+function hu({
   editorRef: t,
   editingId: e,
   setShapes: n,
@@ -3402,59 +3443,59 @@ function du({
     if (!v || !e) return;
     let x;
     try {
-      x = mr(v.innerHTML);
+      x = xr(v.innerHTML);
     } catch {
       r("입력 내용이 너무 깊거나 깁니다. 일부 내용을 줄인 뒤 다시 시도해 주세요.");
       return;
     }
-    const b = v.scrollHeight;
-    n((f) => f.map((h) => {
-      if (h.id !== e) return h;
-      const l = xo(h) ? { ...h, text: Mn({ ...h, html: x, text: void 0 }), html: void 0 } : { ...h, html: x, text: void 0 };
-      if (h.type === "text")
-        return h.manualSize ? l : { ...l, ...$l(v, h) };
-      if (h.type === "arrow") return l;
-      const g = h.type === "note" ? 32 : h.type === "card" ? 96 : (
+    const w = v.scrollHeight;
+    n((h) => h.map((g) => {
+      if (g.id !== e) return g;
+      const l = vo(g) ? { ...g, text: In({ ...g, html: x, text: void 0 }), html: void 0 } : { ...g, html: x, text: void 0 };
+      if (g.type === "text")
+        return g.manualSize ? l : { ...l, ...Il(v, g) };
+      if (g.type === "arrow") return l;
+      const p = g.type === "note" ? 32 : g.type === "card" ? 96 : (
         // category header + type footer
-        (h.type === "frame", 24)
+        (g.type === "frame", 24)
       );
-      if (h.type === "note" && Ca(l) > $a) return l;
-      const d = Math.max(h.h, b + g);
-      return { ...l, h: d };
+      if (g.type === "note" && Ia(l) > Ca) return l;
+      const b = Math.max(g.h, w + p);
+      return { ...l, h: b };
     })), o();
   }, [e, o]), s = (v) => {
     var x;
     (x = t.current) == null || x.focus(), document.execCommand("styleWithCSS", !1, "false"), document.execCommand(v), a();
-  }, p = () => {
-    var f;
-    const v = (f = window.getSelection()) == null ? void 0 : f.anchorNode, x = v instanceof Element ? v : v == null ? void 0 : v.parentElement, b = x == null ? void 0 : x.closest("ul, ol");
-    return b instanceof HTMLElement ? b : null;
-  }, m = (v, x, b) => {
-    const f = document.createElement(x);
-    for (; v.firstChild; ) f.append(v.firstChild);
-    return v.replaceWith(f), f;
+  }, d = () => {
+    var h;
+    const v = (h = window.getSelection()) == null ? void 0 : h.anchorNode, x = v instanceof Element ? v : v == null ? void 0 : v.parentElement, w = x == null ? void 0 : x.closest("ul, ol");
+    return w instanceof HTMLElement ? w : null;
+  }, m = (v, x, w) => {
+    const h = document.createElement(x);
+    for (; v.firstChild; ) h.append(v.firstChild);
+    return v.replaceWith(h), h;
   }, c = (v) => {
     const x = t.current;
     if (!x) return;
     x.focus();
-    const b = p();
+    const w = d();
     if (v === "number")
-      if ((b == null ? void 0 : b.tagName) === "OL")
-        b.removeAttribute("data-list-style");
-      else if ((b == null ? void 0 : b.tagName) === "UL")
-        m(b, "ol");
+      if ((w == null ? void 0 : w.tagName) === "OL")
+        w.removeAttribute("data-list-style");
+      else if ((w == null ? void 0 : w.tagName) === "UL")
+        m(w, "ol");
       else {
         document.execCommand("insertOrderedList");
-        const f = p();
-        f == null || f.removeAttribute("data-list-style");
+        const h = d();
+        h == null || h.removeAttribute("data-list-style");
       }
-    else if ((b == null ? void 0 : b.tagName) === "UL") {
-      const f = b.dataset.listStyle;
-      v === f ? document.execCommand("insertUnorderedList") : b.dataset.listStyle = v;
+    else if ((w == null ? void 0 : w.tagName) === "UL") {
+      const h = w.dataset.listStyle;
+      v === h ? document.execCommand("insertUnorderedList") : w.dataset.listStyle = v;
     } else {
-      (b == null ? void 0 : b.tagName) === "OL" && document.execCommand("insertOrderedList"), document.execCommand("insertUnorderedList");
-      const f = p();
-      f && (f.dataset.listStyle = v);
+      (w == null ? void 0 : w.tagName) === "OL" && document.execCommand("insertOrderedList"), document.execCommand("insertUnorderedList");
+      const h = d();
+      h && (h.dataset.listStyle = v);
     }
     a();
   };
@@ -3466,25 +3507,25 @@ function du({
     if (v.key === " ") {
       const x = window.getSelection();
       if (x && x.isCollapsed && x.anchorNode) {
-        const b = x.anchorNode, f = b.textContent || "", h = x.anchorOffset, l = f.slice(0, h).trim();
-        if (!p()) {
+        const w = x.anchorNode, h = w.textContent || "", g = x.anchorOffset, l = h.slice(0, g).trim();
+        if (!d()) {
           if (l === "-" || l === "–") {
-            v.preventDefault(), b.textContent = f.slice(h), c("dash");
+            v.preventDefault(), w.textContent = h.slice(g), c("dash");
             return;
           }
           if (l === "*") {
-            v.preventDefault(), b.textContent = f.slice(h), c("bullet");
+            v.preventDefault(), w.textContent = h.slice(g), c("bullet");
             return;
           }
           if (l === "1.") {
-            v.preventDefault(), b.textContent = f.slice(h), c("number");
+            v.preventDefault(), w.textContent = h.slice(g), c("number");
             return;
           }
         }
       }
     }
   }, applyCustomFontFamily: (v) => {
-    const x = Ma(v);
+    const x = Sa(v);
     if (!x) {
       i({
         fontFamily: "sans",
@@ -3498,19 +3539,19 @@ function du({
     });
   } };
 }
-const bi = "chois_canvas_ink_style", wi = "chois_canvas_object_snap", ki = "chois_canvas_show_grid", Mi = "chois_canvas_show_minimap", Ea = "chois_canvas_eraser", Si = "chois_canvas_hold_to_shape", $i = "chois_canvas_fast_pen_input";
-function hu() {
+const Mi = "chois_canvas_ink_style", Si = "chois_canvas_object_snap", $i = "chois_canvas_show_grid", Ci = "chois_canvas_show_minimap", Ta = "chois_canvas_eraser", Ii = "chois_canvas_hold_to_shape", Xi = "chois_canvas_fast_pen_input";
+function pu() {
   try {
-    const t = on(Ea);
-    if (!t) return gn;
+    const t = on(Ta);
+    if (!t) return yn;
     const e = JSON.parse(t);
     return {
-      size: e.size === "small" || e.size === "large" || e.size === "medium" ? e.size : gn.size,
-      inkOnly: typeof e.inkOnly == "boolean" ? e.inkOnly : gn.inkOnly,
-      wholeStroke: typeof e.wholeStroke == "boolean" ? e.wholeStroke : gn.wholeStroke
+      size: e.size === "small" || e.size === "large" || e.size === "medium" ? e.size : yn.size,
+      inkOnly: typeof e.inkOnly == "boolean" ? e.inkOnly : yn.inkOnly,
+      wholeStroke: typeof e.wholeStroke == "boolean" ? e.wholeStroke : yn.wholeStroke
     };
   } catch {
-    return gn;
+    return yn;
   }
 }
 function on(t) {
@@ -3526,56 +3567,56 @@ function tn(t, e) {
   } catch {
   }
 }
-function fu(t) {
-  const [e, n] = xt(() => on(bi) === "smoothed" ? "smoothed" : "raw"), [r, o] = xt(() => on(wi) !== "false"), [i, a] = xt(() => on(ki) !== "false"), [s, p] = xt(() => on(Mi) !== "false"), m = t.drawInkStyle ?? e, c = t.objectSnapEnabled ?? r, y = t.showGrid ?? i, u = t.showMinimap ?? s;
-  Wt(() => tn(bi, m), [m]), Wt(() => tn(wi, String(c)), [c]), Wt(() => tn(ki, String(y)), [y]), Wt(() => tn(Mi, String(u)), [u]);
-  const [v, x] = xt(() => on(Si) !== "false");
-  Wt(() => tn(Si, String(v)), [v]);
-  const [b, f] = xt(() => on($i) === "true"), h = t.fastPenInput ?? b;
-  Wt(() => tn($i, String(h)), [h]);
-  const [l, g] = xt(hu);
-  return Wt(() => tn(Ea, JSON.stringify(l)), [l]), {
+function mu(t) {
+  const [e, n] = vt(() => on(Mi) === "smoothed" ? "smoothed" : "raw"), [r, o] = vt(() => on(Si) !== "false"), [i, a] = vt(() => on($i) !== "false"), [s, d] = vt(() => on(Ci) !== "false"), m = t.drawInkStyle ?? e, c = t.objectSnapEnabled ?? r, y = t.showGrid ?? i, u = t.showMinimap ?? s;
+  Wt(() => tn(Mi, m), [m]), Wt(() => tn(Si, String(c)), [c]), Wt(() => tn($i, String(y)), [y]), Wt(() => tn(Ci, String(u)), [u]);
+  const [v, x] = vt(() => on(Ii) !== "false");
+  Wt(() => tn(Ii, String(v)), [v]);
+  const [w, h] = vt(() => on(Xi) === "true"), g = t.fastPenInput ?? w;
+  Wt(() => tn(Xi, String(g)), [g]);
+  const [l, p] = vt(pu);
+  return Wt(() => tn(Ta, JSON.stringify(l)), [l]), {
     drawInkStyle: m,
     objectSnapEnabled: c,
     showGrid: y,
     minimapEnabled: u,
     eraserSettings: l,
     holdToShape: v,
-    fastPenInput: h,
-    selectInkStyle: (X) => {
-      var N;
-      t.drawInkStyle === void 0 && n(X), (N = t.onDrawInkStyleChange) == null || N.call(t, X);
+    fastPenInput: g,
+    selectInkStyle: (S) => {
+      var X;
+      t.drawInkStyle === void 0 && n(S), (X = t.onDrawInkStyleChange) == null || X.call(t, S);
     },
-    selectObjectSnap: (X) => {
-      var N;
-      t.objectSnapEnabled === void 0 && o(X), (N = t.onObjectSnapEnabledChange) == null || N.call(t, X);
+    selectObjectSnap: (S) => {
+      var X;
+      t.objectSnapEnabled === void 0 && o(S), (X = t.onObjectSnapEnabledChange) == null || X.call(t, S);
     },
-    selectShowGrid: (X) => {
-      var N;
-      t.showGrid === void 0 && a(X), (N = t.onShowGridChange) == null || N.call(t, X);
+    selectShowGrid: (S) => {
+      var X;
+      t.showGrid === void 0 && a(S), (X = t.onShowGridChange) == null || X.call(t, S);
     },
-    selectMinimap: (X) => {
-      var N;
-      t.showMinimap === void 0 && p(X), (N = t.onShowMinimapChange) == null || N.call(t, X);
+    selectMinimap: (S) => {
+      var X;
+      t.showMinimap === void 0 && d(S), (X = t.onShowMinimapChange) == null || X.call(t, S);
     },
-    selectEraserSettings: (X) => g((N) => ({ ...N, ...X })),
+    selectEraserSettings: (S) => p((X) => ({ ...X, ...S })),
     selectHoldToShape: x,
-    selectFastPenInput: (X) => {
-      var N;
-      t.fastPenInput === void 0 && f(X), (N = t.onFastPenInputChange) == null || N.call(t, X);
+    selectFastPenInput: (S) => {
+      var X;
+      t.fastPenInput === void 0 && h(S), (X = t.onFastPenInputChange) == null || X.call(t, S);
     }
   };
 }
-const La = "chois_canvas_pen_memory", pu = [2, 4, 6, 8], mu = /^#[0-9a-f]{6}$/i, Kr = {
+const La = "chois_canvas_pen_memory", xu = [2, 4, 6, 8], gu = /^#[0-9a-f]{6}$/i, Kr = {
   pen: { color: "ink", strokeWidth: 4 },
   highlighter: { color: "yellow", strokeWidth: 4 }
 };
-function Ci(t, e) {
+function zi(t, e) {
   if (typeof t != "object" || t === null) return e;
-  const n = t, r = typeof n.color == "string" && xr.includes(n.color) ? n.color : e.color, o = pu.includes(n.strokeWidth) ? n.strokeWidth : e.strokeWidth, i = typeof n.customColor == "string" && mu.test(n.customColor) ? n.customColor : void 0;
+  const n = t, r = typeof n.color == "string" && gr.includes(n.color) ? n.color : e.color, o = xu.includes(n.strokeWidth) ? n.strokeWidth : e.strokeWidth, i = typeof n.customColor == "string" && gu.test(n.customColor) ? n.customColor : void 0;
   return i ? { color: r, customColor: i, strokeWidth: o } : { color: r, strokeWidth: o };
 }
-function xu(t) {
+function vu(t) {
   const e = t ? {
     pen: { ...Kr.pen, strokeWidth: t },
     highlighter: { ...Kr.highlighter, strokeWidth: t }
@@ -3585,18 +3626,18 @@ function xu(t) {
     const n = window.localStorage.getItem(La);
     if (!n) return e;
     const r = JSON.parse(n);
-    return { pen: Ci(r.pen, e.pen), highlighter: Ci(r.highlighter, e.highlighter) };
+    return { pen: zi(r.pen, e.pen), highlighter: zi(r.highlighter, e.highlighter) };
   } catch {
     return e;
   }
 }
-function gu(t) {
+function yu(t) {
   try {
     typeof window < "u" && window.localStorage.setItem(La, JSON.stringify(t));
   } catch {
   }
 }
-function Td(t, e) {
+function Fd(t, e) {
   const n = new Map(t.map((a) => [a.id, a])), r = [], o = /* @__PURE__ */ new Set();
   for (const a of e) {
     o.add(a.id);
@@ -3606,10 +3647,10 @@ function Td(t, e) {
   const i = t.filter((a) => !o.has(a.id)).map((a) => a.id);
   return { upserts: r, removes: i };
 }
-function vu(t) {
+function bu(t) {
   return t.upserts.length === 0 && t.removes.length === 0;
 }
-function sr(t, e) {
+function cr(t, e) {
   const n = new Set(e.removes), r = /* @__PURE__ */ new Map();
   for (const a of e.upserts) n.has(a.id) || r.set(a.id, a);
   let o = !1;
@@ -3626,28 +3667,28 @@ function sr(t, e) {
     i.push(a), o = !0;
   return o ? i : t;
 }
-function yu(t, e) {
+function wu(t, e) {
   const n = new Set(e);
   if (n.size === 0) return [];
   for (const r of t)
     n.has(r.id) || (r.parentId && n.has(r.parentId) || r.type === "arrow" && (r.fromId && n.has(r.fromId) || r.toId && n.has(r.toId))) && n.add(r.id);
   return [...n];
 }
-function bu(t, e) {
+function ku(t, e) {
   if (t === e) return !0;
   if (t.length !== e.length) return !1;
   for (let n = 0; n < t.length; n += 1) if (t[n] !== e[n]) return !1;
   return !0;
 }
-function Ii(t, e, n, r) {
-  const o = t.map((p) => sr(p, e)), i = r === "undo" ? [...o].reverse() : o, a = [];
+function Ni(t, e, n, r) {
+  const o = t.map((d) => cr(d, e)), i = r === "undo" ? [...o].reverse() : o, a = [];
   let s = n;
-  for (const p of i)
-    bu(p, s) || (a.push(p), s = p);
+  for (const d of i)
+    ku(d, s) || (a.push(d), s = d);
   return r === "undo" ? a.reverse() : a;
 }
-const Xi = 2e3;
-function wu({
+const Yi = 2e3;
+function Mu({
   boardIdentity: t,
   tool: e,
   activeColor: n,
@@ -3656,173 +3697,173 @@ function wu({
   controlledShapes: i,
   onShapesChange: a,
   onDirty: s,
-  defaultDrawStrokeWidth: p
+  defaultDrawStrokeWidth: d
 }) {
-  const m = gt(null), c = gt(null), [y, u] = xt([]), v = i !== void 0 && a !== void 0, x = gt(/* @__PURE__ */ new WeakMap()), b = Xe(() => {
+  const m = yt(null), c = yt(null), [y, u] = vt([]), v = i !== void 0 && a !== void 0, x = yt(/* @__PURE__ */ new WeakMap()), w = ze(() => {
     const Z = x.current;
-    return (v ? i ?? [] : y).map((ct) => {
-      let mt = Z.get(ct);
-      return mt === void 0 && (mt = sn(ct), Z.set(ct, mt)), mt;
-    }).filter((ct) => ct !== null);
-  }, [v, i, y]), f = gt(a);
-  f.current = a;
-  const h = Ot((Z) => {
-    const ct = f.current;
-    if (!ct) {
+    return (v ? i ?? [] : y).map((ut) => {
+      let gt = Z.get(ut);
+      return gt === void 0 && (gt = sn(ut), Z.set(ut, gt)), gt;
+    }).filter((ut) => ut !== null);
+  }, [v, i, y]), h = yt(a);
+  h.current = a;
+  const g = Ot((Z) => {
+    const ut = h.current;
+    if (!ut) {
       u(Z);
       return;
     }
-    ct(typeof Z == "function" ? Z : () => Z);
-  }, []), [l, g] = xt({ x: -400, y: -300, z: 1 }), [d, S] = xt(/* @__PURE__ */ new Set()), [k, C] = xt(null), [$, w] = xt({ kind: "none" }), [X, N] = xt(!1), [I, D] = xt([]), [O, F] = xt(""), [_, z] = xt(!1), [et, wt] = xt(null), [Mt, vt] = xt(!1), [at, ht] = xt(n ?? r ?? "blue"), kt = n ?? at, $t = gt(o);
-  $t.current = o;
-  const K = Ot((Z) => {
-    ht((ct) => {
+    ut(typeof Z == "function" ? Z : () => Z);
+  }, []), [l, p] = vt({ x: -400, y: -300, z: 1 }), [b, C] = vt(/* @__PURE__ */ new Set()), [f, I] = vt(null), [N, k] = vt({ kind: "none" }), [S, X] = vt(!1), [$, T] = vt([]), [L, F] = vt(""), [O, z] = vt(!1), [rt, bt] = vt(null), [Ct, wt] = vt(!1), [lt, dt] = vt(n ?? r ?? "blue"), Mt = n ?? lt, St = yt(o);
+  St.current = o;
+  const H = Ot((Z) => {
+    dt((ut) => {
       var J;
-      const mt = typeof Z == "function" ? Z(ct) : Z;
-      return (J = $t.current) == null || J.call($t, mt), mt;
+      const gt = typeof Z == "function" ? Z(ut) : Z;
+      return (J = St.current) == null || J.call(St, gt), gt;
     });
-  }, []), [U, j] = xt(ir), V = gt(kt);
-  V.current = kt;
-  const B = gt([]), A = gt([]), Q = gt(null), Ft = gt(/* @__PURE__ */ new Map()), Y = gt(null), R = gt(null), q = gt([]), nt = gt(/* @__PURE__ */ new Set()), rt = gt(b), zt = gt(l), ft = gt(e), L = gt(d), T = gt(k), ut = gt(!1);
-  rt.current = b, zt.current = l, ft.current = e, L.current = d, T.current = k;
-  const ot = Ot((Z) => {
-    var ct;
-    ut.current = Z, Z && typeof window < "u" && ((ct = window.getSelection()) == null || ct.removeAllRanges()), vt(Z);
-  }, []), [It] = xt(() => xu(p)), [_t, ee] = xt(It.pen.color), [yt, pt] = xt(It.highlighter.color), Ct = e === "highlighter" ? yt : _t, Nt = gt(Ct);
-  Nt.current = Ct;
-  const [dt, Ht] = xt(It.pen.customColor), [Vt, ne] = xt(It.highlighter.customColor), [Ne, Tt] = xt(It.pen.strokeWidth), [Gt, ce] = xt(It.highlighter.strokeWidth), qt = e === "highlighter" ? Gt : Ne, Pe = Ot((Z) => {
-    ft.current === "highlighter" ? ce(Z) : Tt(Z);
+  }, []), [B, j] = vt(ar), G = yt(Mt);
+  G.current = Mt;
+  const K = yt([]), _ = yt([]), ot = yt(null), Nt = yt(/* @__PURE__ */ new Map()), Y = yt(null), q = yt(null), U = yt([]), tt = yt(/* @__PURE__ */ new Set()), it = yt(w), Yt = yt(l), ht = yt(e), Xt = yt(b), at = yt(f), D = yt(!1);
+  it.current = w, Yt.current = l, ht.current = e, Xt.current = b, at.current = f;
+  const V = Ot((Z) => {
+    var ut;
+    D.current = Z, Z && typeof window < "u" && ((ut = window.getSelection()) == null || ut.removeAllRanges()), wt(Z);
+  }, []), [nt] = vt(() => vu(d)), [pt, _t] = vt(nt.pen.color), [kt, mt] = vt(nt.highlighter.color), It = e === "highlighter" ? kt : pt, Dt = yt(It);
+  Dt.current = It;
+  const [st, Ht] = vt(nt.pen.customColor), [Ut, te] = vt(nt.highlighter.customColor), [ye, Ft] = vt(nt.pen.strokeWidth), [Gt, se] = vt(nt.highlighter.strokeWidth), ce = e === "highlighter" ? Gt : ye, Pe = Ot((Z) => {
+    ht.current === "highlighter" ? se(Z) : Ft(Z);
   }, []);
   Wt(() => {
-    gu({
-      pen: { color: _t, ...dt ? { customColor: dt } : {}, strokeWidth: Ne },
+    yu({
+      pen: { color: pt, ...st ? { customColor: st } : {}, strokeWidth: ye },
       highlighter: {
-        color: yt,
-        ...Vt ? { customColor: Vt } : {},
+        color: kt,
+        ...Ut ? { customColor: Ut } : {},
         strokeWidth: Gt
       }
     });
-  }, [_t, dt, Ne, yt, Vt, Gt]);
-  const ye = e === "highlighter" ? Vt : dt, be = gt(ye);
-  be.current = ye;
-  const we = Ot((Z) => {
-    ft.current === "highlighter" ? (pt(Z), ne(void 0)) : (ee(Z), Ht(void 0));
-  }, []), Sn = Ot((Z) => {
-    ft.current === "highlighter" ? ne(Z) : Ht(Z);
-  }, []), ln = gt({ kind: "none" }), Ee = Ot((Z) => {
-    ln.current = Z, w(Z);
+  }, [pt, st, ye, kt, Ut, Gt]);
+  const be = e === "highlighter" ? Ut : st, he = yt(be);
+  he.current = be;
+  const je = Ot((Z) => {
+    ht.current === "highlighter" ? (mt(Z), te(void 0)) : (_t(Z), Ht(void 0));
+  }, []), we = Ot((Z) => {
+    ht.current === "highlighter" ? te(Z) : Ht(Z);
+  }, []), ln = yt({ kind: "none" }), Ee = Ot((Z) => {
+    ln.current = Z, k(Z);
   }, []), le = Ot((Z) => {
-    L.current = Z, S(Z);
+    Xt.current = Z, C(Z);
   }, []);
   ge(() => {
-    var ct;
+    var ut;
     const Z = /* @__PURE__ */ new Set();
-    L.current = Z, T.current = null, Ft.current.clear(), B.current = [], A.current = [], Q.current = null, R.current = null, q.current = [], nt.current.clear(), ut.current = !1, Ee({ kind: "none" }), S(Z), C(null), N(!1), D([]), wt(null), vt(!1), F(""), (ct = m.current) == null || ct.focus();
+    Xt.current = Z, at.current = null, Nt.current.clear(), K.current = [], _.current = [], ot.current = null, q.current = null, U.current = [], tt.current.clear(), D.current = !1, Ee({ kind: "none" }), C(Z), I(null), X(!1), T([]), bt(null), wt(!1), F(""), (ut = m.current) == null || ut.focus();
   }, [Ee, t]), Wt(() => {
     let Z = !1;
-    const ct = () => {
-      const J = vl();
+    const ut = () => {
+      const J = bl();
       Z || j(J);
     };
-    if (ct(), typeof document > "u" || !("fonts" in document)) return;
-    const mt = () => ct();
-    return document.fonts.addEventListener("loadingdone", mt), () => {
-      Z = !0, document.fonts.removeEventListener("loadingdone", mt);
+    if (ut(), typeof document > "u" || !("fonts" in document)) return;
+    const gt = () => ut();
+    return document.fonts.addEventListener("loadingdone", gt), () => {
+      Z = !0, document.fonts.removeEventListener("loadingdone", gt);
     };
   }, [t]);
-  const Re = (k ? b.find((Z) => Z.id === k) : void 0) !== void 0;
+  const Re = (f ? w.find((Z) => Z.id === f) : void 0) !== void 0;
   ge(() => {
-    if (!k || !Re) return;
+    if (!f || !Re) return;
     const Z = () => {
-      const mt = c.current, J = rt.current.find((me) => me.id === k);
-      if (!mt || !J || (mt.dataset.seeded !== k && (mt.innerHTML = gr(J), mt.dataset.seeded = k), document.activeElement === mt)) return;
-      mt.focus();
+      const gt = c.current, J = it.current.find((me) => me.id === f);
+      if (!gt || !J || (gt.dataset.seeded !== f && (gt.innerHTML = vr(J), gt.dataset.seeded = f), document.activeElement === gt)) return;
+      gt.focus();
       const jt = document.createRange();
-      jt.selectNodeContents(mt), jt.collapse(!1);
-      const Qt = window.getSelection();
-      Qt == null || Qt.removeAllRanges(), Qt == null || Qt.addRange(jt);
+      jt.selectNodeContents(gt), jt.collapse(!1);
+      const ne = window.getSelection();
+      ne == null || ne.removeAllRanges(), ne == null || ne.addRange(jt);
     };
     Z();
-    const ct = requestAnimationFrame(Z);
-    return () => cancelAnimationFrame(ct);
-  }, [k, Re]);
-  const fe = Ot((Z) => {
-    h((ct) => {
-      const mt = typeof Z == "function" ? Z(ct) : Z;
-      return B.current.push(ct), B.current.length > 100 && B.current.shift(), A.current = [], mt;
+    const ut = requestAnimationFrame(Z);
+    return () => cancelAnimationFrame(ut);
+  }, [f, Re]);
+  const pe = Ot((Z) => {
+    g((ut) => {
+      const gt = typeof Z == "function" ? Z(ut) : Z;
+      return K.current.push(ut), K.current.length > 100 && K.current.shift(), _.current = [], gt;
     }), s();
-  }, [s]), E = Ot((Z) => {
+  }, [s]), dn = Ot((Z) => {
     if (Z.length === 0) return;
-    let ct = rt.current;
-    for (const mt of Z)
-      B.current.push(ct), ct = [...ct, mt];
-    B.current.length > 100 && B.current.splice(0, B.current.length - 100), A.current = [], h((mt) => [...mt, ...Z]), s();
-  }, [s, h]), it = Ot((Z) => {
-    const ct = new Set(rt.current.filter((mt) => !mt.locked && Z.has(mt.id)).map((mt) => mt.id));
-    return ct.size === 0 ? !1 : (fe((mt) => mt.filter((J) => ct.has(J.id) || J.parentId && ct.has(J.parentId) ? !1 : J.type !== "arrow" ? !0 : !(J.fromId && ct.has(J.fromId)) && !(J.toId && ct.has(J.toId)))), le(/* @__PURE__ */ new Set()), F(`${ct.size}개 삭제됨`), !0);
-  }, [fe, le]), bt = Ot(() => {
-    Q.current = rt.current;
-  }, []), Pt = Ot(() => {
-    const Z = Q.current;
-    Q.current = null, !(!Z || Z === rt.current) && (B.current.push(Z), B.current.length > 100 && B.current.shift(), A.current = [], s());
-  }, [s]), pe = Ot(() => {
-    const Z = Q.current;
-    Q.current = null, !(!Z || Z === rt.current) && (rt.current = Z, h(Z));
-  }, [h]), Le = Ot((Z) => {
-    const ct = [], mt = [], J = (Yt) => ({ applied: Yt, skipped: ct, rejected: mt });
+    let ut = it.current;
+    for (const gt of Z)
+      K.current.push(ut), ut = [...ut, gt];
+    K.current.length > 100 && K.current.splice(0, K.current.length - 100), _.current = [], g((gt) => [...gt, ...Z]), s();
+  }, [s, g]), P = Ot((Z) => {
+    const ut = new Set(it.current.filter((gt) => !gt.locked && Z.has(gt.id)).map((gt) => gt.id));
+    return ut.size === 0 ? !1 : (pe((gt) => gt.filter((J) => ut.has(J.id) || J.parentId && ut.has(J.parentId) ? !1 : J.type !== "arrow" ? !0 : !(J.fromId && ut.has(J.fromId)) && !(J.toId && ut.has(J.toId)))), le(/* @__PURE__ */ new Set()), F(`${ut.size}개 삭제됨`), !0);
+  }, [pe, le]), et = Ot(() => {
+    ot.current = it.current;
+  }, []), xt = Ot(() => {
+    const Z = ot.current;
+    ot.current = null, !(!Z || Z === it.current) && (K.current.push(Z), K.current.length > 100 && K.current.shift(), _.current = [], s());
+  }, [s]), ee = Ot(() => {
+    const Z = ot.current;
+    ot.current = null, !(!Z || Z === it.current) && (it.current = Z, g(Z));
+  }, [g]), ke = Ot((Z) => {
+    const ut = [], gt = [], J = (Pt) => ({ applied: Pt, skipped: ut, rejected: gt });
     if (!Z || typeof Z != "object") return J(0);
-    const jt = Z, Qt = Array.isArray(jt.upserts) ? jt.upserts.slice(0, Xi) : [], me = Array.isArray(jt.removes) ? jt.removes.slice(0, Xi) : [], Ge = T.current, $n = rt.current, Kn = new Map($n.map((Yt) => [Yt.id, Yt])), Ve = /* @__PURE__ */ new Map();
-    for (const Yt of Qt) {
-      const Rt = sn(Yt);
+    const jt = Z, ne = Array.isArray(jt.upserts) ? jt.upserts.slice(0, Yi) : [], me = Array.isArray(jt.removes) ? jt.removes.slice(0, Yi) : [], Ge = at.current, Xn = it.current, Bn = new Map(Xn.map((Pt) => [Pt.id, Pt])), Ve = /* @__PURE__ */ new Map();
+    for (const Pt of ne) {
+      const Rt = sn(Pt);
       if (!Rt) {
-        const hn = Yt && typeof Yt == "object" ? Yt.id : void 0;
-        typeof hn == "string" && mt.push(hn);
+        const pn = Pt && typeof Pt == "object" ? Pt.id : void 0;
+        typeof pn == "string" && gt.push(pn);
         continue;
       }
       if (Rt.id === Ge) {
-        ct.push(Rt.id);
+        ut.push(Rt.id);
         continue;
       }
-      const dn = Kn.get(Rt.id);
-      dn && JSON.stringify(dn) === JSON.stringify(Rt) || Ve.set(Rt.id, Rt);
+      const hn = Bn.get(Rt.id);
+      hn && JSON.stringify(hn) === JSON.stringify(Rt) || Ve.set(Rt.id, Rt);
     }
     const qe = /* @__PURE__ */ new Set();
-    for (const Yt of me)
-      if (typeof Yt == "string") {
-        if (Yt === Ge) {
-          ct.push(Yt);
+    for (const Pt of me)
+      if (typeof Pt == "string") {
+        if (Pt === Ge) {
+          ut.push(Pt);
           continue;
         }
-        qe.add(Yt);
+        qe.add(Pt);
       }
-    const Cn = yu($n, [...qe]).filter((Yt) => Yt !== Ge), In = new Set(Cn);
-    for (const Yt of In) Ve.delete(Yt);
-    const ke = { upserts: [...Ve.values()], removes: Cn };
-    if (vu(ke)) return J(0);
-    const un = Ve.size + Cn.filter((Yt) => Kn.has(Yt)).length;
-    if (un === 0) return J(0);
-    if (rt.current = sr($n, ke), h((Yt) => {
-      const Rt = sr(Yt, ke);
-      return B.current = Ii(B.current, ke, Rt, "undo"), A.current = Ii(A.current, ke, Rt, "redo"), Q.current && (Q.current = sr(Q.current, ke)), Rt;
-    }), In.size > 0) {
-      const Yt = L.current, Rt = new Set([...Yt].filter((dn) => !In.has(dn)));
-      Rt.size !== Yt.size && le(Rt);
+    const zn = wu(Xn, [...qe]).filter((Pt) => Pt !== Ge), Nn = new Set(zn);
+    for (const Pt of Nn) Ve.delete(Pt);
+    const Me = { upserts: [...Ve.values()], removes: zn };
+    if (bu(Me)) return J(0);
+    const fn = Ve.size + zn.filter((Pt) => Bn.has(Pt)).length;
+    if (fn === 0) return J(0);
+    if (it.current = cr(Xn, Me), g((Pt) => {
+      const Rt = cr(Pt, Me);
+      return K.current = Ni(K.current, Me, Rt, "undo"), _.current = Ni(_.current, Me, Rt, "redo"), ot.current && (ot.current = cr(ot.current, Me)), Rt;
+    }), Nn.size > 0) {
+      const Pt = Xt.current, Rt = new Set([...Pt].filter((hn) => !Nn.has(hn)));
+      Rt.size !== Pt.size && le(Rt);
     }
-    return J(un);
-  }, [le, h]), Ue = Ot((Z, ct) => {
+    return J(fn);
+  }, [le, g]), Te = Ot((Z, ut) => {
     var jt;
-    const mt = (jt = m.current) == null ? void 0 : jt.getBoundingClientRect(), J = zt.current;
-    return mt ? { x: (Z - mt.left) / J.z + J.x, y: (ct - mt.top) / J.z + J.y } : { x: 0, y: 0 };
-  }, []), Mr = Ot(() => {
-    var mt;
-    const Z = (mt = m.current) == null ? void 0 : mt.getBoundingClientRect(), ct = zt.current;
-    return Z ? { x: ct.x + Z.width / 2 / ct.z, y: ct.y + Z.height / 2 / ct.z } : { x: 0, y: 0 };
-  }, []), Hn = Ot((Z) => {
-    const ct = new Set(rt.current.filter((J) => Z.has(J.id) && J.groupId).map((J) => J.groupId));
-    if (ct.size === 0) return Z;
-    const mt = new Set(Z);
-    for (const J of rt.current) J.groupId && ct.has(J.groupId) && mt.add(J.id);
-    return mt;
+    const gt = (jt = m.current) == null ? void 0 : jt.getBoundingClientRect(), J = Yt.current;
+    return gt ? { x: (Z - gt.left) / J.z + J.x, y: (ut - gt.top) / J.z + J.y } : { x: 0, y: 0 };
+  }, []), Ue = Ot(() => {
+    var gt;
+    const Z = (gt = m.current) == null ? void 0 : gt.getBoundingClientRect(), ut = Yt.current;
+    return Z ? { x: ut.x + Z.width / 2 / ut.z, y: ut.y + Z.height / 2 / ut.z } : { x: 0, y: 0 };
+  }, []), Kn = Ot((Z) => {
+    const ut = new Set(it.current.filter((J) => Z.has(J.id) && J.groupId).map((J) => J.groupId));
+    if (ut.size === 0) return Z;
+    const gt = new Set(Z);
+    for (const J of it.current) J.groupId && ut.has(J.groupId) && gt.add(J.id);
+    return gt;
   }, []);
   return {
     containerRef: m,
@@ -3830,68 +3871,68 @@ function wu({
     localShapes: y,
     setLocalShapes: u,
     controlled: v,
-    shapes: b,
-    setShapes: h,
+    shapes: w,
+    setShapes: g,
     camera: l,
-    setCamera: g,
-    cameraRef: zt,
-    selected: d,
-    setSelected: S,
-    selectedRef: L,
-    editingId: k,
-    setEditingId: C,
-    editingIdRef: T,
-    interaction: $,
+    setCamera: p,
+    cameraRef: Yt,
+    selected: b,
+    setSelected: C,
+    selectedRef: Xt,
+    editingId: f,
+    setEditingId: I,
+    editingIdRef: at,
+    interaction: N,
     interactionRef: ln,
     applyInteraction: Ee,
-    isSpaceDown: X,
-    setIsSpaceDown: N,
-    guides: I,
-    setGuides: D,
-    announcement: O,
+    isSpaceDown: S,
+    setIsSpaceDown: X,
+    guides: $,
+    setGuides: T,
+    announcement: L,
     setAnnouncement: F,
-    showInspectorPalette: _,
+    showInspectorPalette: O,
     setShowInspectorPalette: z,
-    eraserPos: et,
-    setEraserPos: wt,
-    isPenMode: Mt,
-    setIsPenMode: ot,
-    penModeRef: ut,
-    activeColor: kt,
-    setActiveColor: K,
-    activeColorRef: V,
-    drawColor: Ct,
-    setDrawColor: we,
-    drawColorRef: Nt,
-    drawCustomColor: ye,
-    setDrawCustomColor: Sn,
-    drawCustomColorRef: be,
-    drawStrokeWidth: qt,
+    eraserPos: rt,
+    setEraserPos: bt,
+    isPenMode: Ct,
+    setIsPenMode: V,
+    penModeRef: D,
+    activeColor: Mt,
+    setActiveColor: H,
+    activeColorRef: G,
+    drawColor: It,
+    setDrawColor: je,
+    drawColorRef: Dt,
+    drawCustomColor: be,
+    setDrawCustomColor: we,
+    drawCustomColorRef: he,
+    drawStrokeWidth: ce,
     setDrawStrokeWidth: Pe,
-    installedFontFamilies: U,
-    pointers: Ft,
-    past: B,
-    future: A,
+    installedFontFamilies: B,
+    pointers: Nt,
+    past: K,
+    future: _,
     selectNow: le,
-    commit: fe,
-    deleteSelection: it,
-    beginHistory: bt,
-    endHistory: Pt,
-    cancelHistory: pe,
-    applyRemoteChanges: Le,
-    toPage: Ue,
-    viewportCentre: Mr,
-    expandToGroups: Hn,
-    toolRef: ft,
-    shapesRef: rt,
+    commit: pe,
+    deleteSelection: P,
+    beginHistory: et,
+    endHistory: xt,
+    cancelHistory: ee,
+    applyRemoteChanges: ke,
+    toPage: Te,
+    viewportCentre: Ue,
+    expandToGroups: Kn,
+    toolRef: ht,
+    shapesRef: it,
     liveStrokeCanvasRef: Y,
-    activeDrawRef: R,
-    pendingDrawsRef: q,
-    queuedDrawIdsRef: nt,
-    commitDrawBatch: E
+    activeDrawRef: q,
+    pendingDrawsRef: U,
+    queuedDrawIdsRef: tt,
+    commitDrawBatch: dn
   };
 }
-function ku({
+function Su({
   containerRef: t,
   camera: e,
   interactionRef: n,
@@ -3900,95 +3941,95 @@ function ku({
   shapesRef: i,
   setCamera: a,
   minZoom: s,
-  maxZoom: p,
+  maxZoom: d,
   shapes: m,
   selected: c,
   editingId: y,
   textualTypes: u,
   onZoomChange: v,
   onSelectionChange: x,
-  onLocalCursor: b,
-  toPage: f
+  onLocalCursor: w,
+  toPage: h
 }) {
   Wt(() => {
     v == null || v(e.z);
   }, [e.z, v]), Wt(() => {
-    const w = t.current;
-    if (!w) return;
-    const X = (N) => {
-      if (N.preventDefault(), w.dataset.canvasPresenting !== "true")
-        if (N.ctrlKey || N.metaKey) {
-          const I = w.getBoundingClientRect();
-          a((D) => {
-            const O = Math.min(p, Math.max(s, D.z * Math.exp(-N.deltaY * 0.01))), F = N.clientX - I.left, _ = N.clientY - I.top;
-            return { x: D.x + F / D.z - F / O, y: D.y + _ / D.z - _ / O, z: O };
+    const k = t.current;
+    if (!k) return;
+    const S = (X) => {
+      if (X.preventDefault(), k.dataset.canvasPresenting !== "true")
+        if (X.ctrlKey || X.metaKey) {
+          const $ = k.getBoundingClientRect();
+          a((T) => {
+            const L = Math.min(d, Math.max(s, T.z * Math.exp(-X.deltaY * 0.01))), F = X.clientX - $.left, O = X.clientY - $.top;
+            return { x: T.x + F / T.z - F / L, y: T.y + O / T.z - O / L, z: L };
           });
         } else
-          a((I) => ({ ...I, x: I.x + N.deltaX / I.z, y: I.y + N.deltaY / I.z }));
+          a(($) => ({ ...$, x: $.x + X.deltaX / $.z, y: $.y + X.deltaY / $.z }));
     };
-    return w.addEventListener("wheel", X, { passive: !1 }), () => w.removeEventListener("wheel", X);
-  }, [t, p, s, a]);
-  const h = Xe(() => {
-    const w = m.filter((X) => c.has(X.id));
+    return k.addEventListener("wheel", S, { passive: !1 }), () => k.removeEventListener("wheel", S);
+  }, [t, d, s, a]);
+  const g = ze(() => {
+    const k = m.filter((S) => c.has(S.id));
     return {
-      count: w.length,
-      canGroup: w.length > 1,
-      canUngroup: w.some((X) => !!X.groupId),
-      isTextual: w.length === 1 && u.includes(w[0].type),
-      selectedIds: w.map((X) => X.id)
+      count: k.length,
+      canGroup: k.length > 1,
+      canUngroup: k.some((S) => !!S.groupId),
+      isTextual: k.length === 1 && u.includes(k[0].type),
+      selectedIds: k.map((S) => S.id)
     };
   }, [c, m, u]);
   Wt(() => {
-    x == null || x(h);
-  }, [x, h]);
-  const l = Xe(() => {
+    x == null || x(g);
+  }, [x, g]);
+  const l = ze(() => {
     if (y) {
-      const X = m.find((N) => N.id === y);
-      return X && X.type !== "image" && X.type !== "draw" ? [X] : [];
+      const S = m.find((X) => X.id === y);
+      return S && S.type !== "image" && S.type !== "draw" ? [S] : [];
     }
-    const w = m.filter((X) => c.has(X.id));
-    return w.length === 1, w;
-  }, [y, c, m]), g = Xe(() => l.length === 0 ? null : l[0] ?? null, [l]), d = gt(0), [S, k] = xt(null);
-  return { selectionInfo: h, inspectorSelection: l, inspectorShape: g, hoveredShapeId: S, onContainerPointerMove: (w) => {
-    if (r.current === "select" && n.current.kind === "none" && o.current.size === 0 && w.pointerType !== "touch") {
-      const X = f(w.clientX, w.clientY), N = i.current, I = new Map(N.map((F) => [F.id, F])), D = [...N].reverse().find((F) => dr.includes(F.type) && bn(F, X.x, X.y, e.z, I, N)), O = (D == null ? void 0 : D.id) ?? null;
-      O !== S && k(O);
-    } else S !== null && k(null);
-    if (b) {
-      const X = performance.now();
-      if (X - d.current < 60) return;
-      d.current = X, b(f(w.clientX, w.clientY));
+    const k = m.filter((S) => c.has(S.id));
+    return k.length === 1, k;
+  }, [y, c, m]), p = ze(() => l.length === 0 ? null : l[0] ?? null, [l]), b = yt(0), [C, f] = vt(null);
+  return { selectionInfo: g, inspectorSelection: l, inspectorShape: p, hoveredShapeId: C, onContainerPointerMove: (k) => {
+    if (r.current === "select" && n.current.kind === "none" && o.current.size === 0 && k.pointerType !== "touch") {
+      const S = h(k.clientX, k.clientY), X = i.current, $ = new Map(X.map((F) => [F.id, F])), T = [...X].reverse().find((F) => fr.includes(F.type) && kn(F, S.x, S.y, e.z, $, X)), L = (T == null ? void 0 : T.id) ?? null;
+      L !== C && f(L);
+    } else C !== null && f(null);
+    if (w) {
+      const S = performance.now();
+      if (S - b.current < 60) return;
+      b.current = S, w(h(k.clientX, k.clientY));
     }
   }, onContainerPointerLeave: () => {
-    S !== null && k(null), b == null || b(null);
+    C !== null && f(null), w == null || w(null);
   } };
 }
-function fr(t, e) {
+function pr(t, e) {
   const n = new Set(e);
   for (const r of t) r.parentId && e.has(r.parentId) && n.add(r.id);
   return n;
 }
-const kr = (t) => ({ x: t.x + t.w / 2, y: t.y + t.h / 2 });
-function Mu(t) {
+const Mr = (t) => ({ x: t.x + t.w / 2, y: t.y + t.h / 2 });
+function $u(t) {
   const e = [t.x, t.x + t.w], n = [t.y, t.y + t.h], r = t.rotation ?? 0;
   if (!r) return { minX: Math.min(...e), minY: Math.min(...n), maxX: Math.max(...e), maxY: Math.max(...n) };
-  const o = kr(t), i = Math.cos(r), a = Math.sin(r), s = [[e[0], n[0]], [e[1], n[0]], [e[1], n[1]], [e[0], n[1]]].map(([p, m]) => vn({ x: p, y: m }, o, i, a));
+  const o = Mr(t), i = Math.cos(r), a = Math.sin(r), s = [[e[0], n[0]], [e[1], n[0]], [e[1], n[1]], [e[0], n[1]]].map(([d, m]) => bn({ x: d, y: m }, o, i, a));
   return {
-    minX: Math.min(...s.map((p) => p.x)),
-    minY: Math.min(...s.map((p) => p.y)),
-    maxX: Math.max(...s.map((p) => p.x)),
-    maxY: Math.max(...s.map((p) => p.y))
+    minX: Math.min(...s.map((d) => d.x)),
+    minY: Math.min(...s.map((d) => d.y)),
+    maxX: Math.max(...s.map((d) => d.x)),
+    maxY: Math.max(...s.map((d) => d.y))
   };
 }
-const vn = (t, e, n, r) => {
+const bn = (t, e, n, r) => {
   const o = t.x - e.x, i = t.y - e.y;
   return { x: e.x + o * n - i * r, y: e.y + o * r + i * n };
 }, io = (t) => t.type === "draw" || t.type === "arrow";
-function Ta(t, e) {
+function Da(t, e) {
   const n = t.filter((o) => e.has(o.id));
   if (n.length === 0) return null;
-  if (n.length === 1 && !io(n[0])) return kr(n[0]);
-  const r = n.map(Mu).reduce((o, i) => ({
+  if (n.length === 1 && !io(n[0])) return Mr(n[0]);
+  const r = n.map($u).reduce((o, i) => ({
     minX: Math.min(o.minX, i.minX),
     minY: Math.min(o.minY, i.minY),
     maxX: Math.max(o.maxX, i.maxX),
@@ -3997,79 +4038,81 @@ function Ta(t, e) {
   return { x: (r.minX + r.maxX) / 2, y: (r.minY + r.maxY) / 2 };
 }
 function ao(t, e, n, r) {
-  const o = fr(t, e), i = Math.cos(n), a = Math.sin(n);
+  const o = pr(t, e), i = Math.cos(n), a = Math.sin(n);
   return t.map((s) => {
     var c;
     if (!o.has(s.id) || s.locked || n === 0) return s;
     if (s.type === "draw" && s.points) {
-      const y = s.points.map(([f, h]) => {
-        const l = vn({ x: f, y: h }, r, i, a);
+      const y = s.points.map(([h, g]) => {
+        const l = bn({ x: h, y: g }, r, i, a);
         return [l.x, l.y];
-      }), u = y.map((f) => f[0]), v = y.map((f) => f[1]), x = Math.min(...u), b = Math.min(...v);
-      return { ...s, points: y, x, y: b, w: Math.max(...u) - x, h: Math.max(...v) - b };
+      }), u = y.map((h) => h[0]), v = y.map((h) => h[1]), x = Math.min(...u), w = Math.min(...v);
+      return { ...s, points: y, x, y: w, w: Math.max(...u) - x, h: Math.max(...v) - w };
     }
     if (s.type === "arrow") {
       if (s.fromId || s.toId) return s;
-      const y = vn({ x: s.x, y: s.y }, r, i, a), u = vn({ x: s.x + s.w, y: s.y + s.h }, r, i, a);
+      const y = bn({ x: s.x, y: s.y }, r, i, a), u = bn({ x: s.x + s.w, y: s.y + s.h }, r, i, a);
       return {
         ...s,
         x: y.x,
         y: y.y,
         w: u.x - y.x,
         h: u.y - y.y,
-        orthogonalWaypoints: (c = s.orthogonalWaypoints) == null ? void 0 : c.map((v) => vn(v, r, i, a))
+        orthogonalWaypoints: (c = s.orthogonalWaypoints) == null ? void 0 : c.map((v) => bn(v, r, i, a))
       };
     }
-    const p = kr(s), m = vn(p, r, i, a);
+    const d = Mr(s), m = bn(d, r, i, a);
     return {
       ...s,
-      x: s.x + m.x - p.x,
-      y: s.y + m.y - p.y,
+      x: s.x + m.x - d.x,
+      y: s.y + m.y - d.y,
       rotation: (s.rotation ?? 0) + n
     };
   });
 }
-function Su(t, e, n) {
+function Cu(t, e, n) {
   if (n === 0) {
     let o = t;
     for (const i of t)
-      !e.has(i.id) || i.locked || io(i) || !i.rotation || (o = ao(o, /* @__PURE__ */ new Set([i.id]), -i.rotation, kr(i)));
+      !e.has(i.id) || i.locked || io(i) || !i.rotation || (o = ao(o, /* @__PURE__ */ new Set([i.id]), -i.rotation, Mr(i)));
     return o.map((i) => e.has(i.id) && !io(i) && i.rotation !== void 0 && Math.abs(i.rotation) < 1e-9 ? { ...i, rotation: void 0 } : i);
   }
-  const r = Ta(t, e);
+  const r = Da(t, e);
   return r ? ao(t, e, n, r) : t;
 }
-function $u(t, e, n) {
-  const r = fr(t, e), o = [...t];
+function Iu(t, e, n) {
+  const r = pr(t, e);
   switch (n) {
     case "front":
-      return [...t.filter((i) => !r.has(i.id)), ...t.filter((i) => r.has(i.id))];
+      return [...t.filter((o) => !r.has(o.id)), ...t.filter((o) => r.has(o.id))];
     case "back":
-      return [...t.filter((i) => r.has(i.id)), ...t.filter((i) => !r.has(i.id))];
+      return [...t.filter((o) => r.has(o.id)), ...t.filter((o) => !r.has(o.id))];
     case "forward":
-      for (let i = o.length - 2; i >= 0; i--) {
-        const a = o[i], s = o[i + 1];
-        a && s && r.has(a.id) && !r.has(s.id) && (o[i] = s, o[i + 1] = a);
+    case "backward": {
+      const o = t.some((s) => r.has(s.id) && s.type !== "draw"), i = [];
+      for (const s of t) {
+        const d = i[i.length - 1], m = d == null ? void 0 : d[0];
+        o && m && !r.has(m.id) && !r.has(s.id) && s.type === "draw" && (s.parentId === m.id || m.type === "draw" && !m.parentId && !s.parentId) ? d.push(s) : i.push([s]);
       }
-      return o;
-    case "backward":
-      for (let i = 1; i < o.length; i++) {
-        const a = o[i], s = o[i - 1];
-        a && s && r.has(a.id) && !r.has(s.id) && (o[i] = s, o[i - 1] = a);
+      const a = n === "forward" ? 1 : -1;
+      for (let s = a === 1 ? i.length - 2 : 1; s >= 0 && s < i.length; s -= a) {
+        const d = i[s], m = i[s + a];
+        m && r.has(d[0].id) && !r.has(m[0].id) && (i[s] = m, i[s + a] = d);
       }
-      return o;
+      return i.flat();
+    }
     default: {
-      const i = n;
-      throw new Error(String(i));
+      const o = n;
+      throw new Error(String(o));
     }
   }
 }
-const Cu = 2048, Iu = 480;
-function Xu(t, e) {
-  const n = Math.min(1, Iu / Math.max(t, e, 1));
+const Xu = 2048, zu = 480;
+function Nu(t, e) {
+  const n = Math.min(1, zu / Math.max(t, e, 1));
   return { w: Math.max(1, Math.round(t * n)), h: Math.max(1, Math.round(e * n)) };
 }
-function zu(t) {
+function Yu(t) {
   if (!t) return { images: [], text: null };
   const e = [];
   for (const r of Array.from(t.items ?? []))
@@ -4082,7 +4125,7 @@ function zu(t) {
   const n = t.getData("text/plain");
   return { images: e, text: n || null };
 }
-async function Nu() {
+async function Pu() {
   if (typeof navigator > "u" || !navigator.clipboard) return null;
   const t = navigator.clipboard;
   if (typeof t.read == "function")
@@ -4104,7 +4147,7 @@ async function Nu() {
     }
   return null;
 }
-async function Yu(t) {
+async function Eu(t) {
   if (typeof createImageBitmap == "function") {
     const n = await createImageBitmap(t);
     return { source: n, width: n.width, height: n.height, close: () => n.close() };
@@ -4117,23 +4160,23 @@ async function Yu(t) {
     throw URL.revokeObjectURL(e), n;
   }
 }
-async function Pu(t, e = "붙여넣은 이미지") {
-  const n = await Yu(t);
+async function Tu(t, e = "붙여넣은 이미지") {
+  const n = await Eu(t);
   try {
-    const r = Math.min(1, Cu / Math.max(n.width, n.height, 1)), o = Math.max(1, Math.round(n.width * r)), i = Math.max(1, Math.round(n.height * r)), a = document.createElement("canvas");
+    const r = Math.min(1, Xu / Math.max(n.width, n.height, 1)), o = Math.max(1, Math.round(n.width * r)), i = Math.max(1, Math.round(n.height * r)), a = document.createElement("canvas");
     a.width = o, a.height = i;
     const s = a.getContext("2d");
     if (!s) throw new Error("이미지를 그릴 수 없습니다.");
-    return s.drawImage(n.source, 0, 0, o, i), { src: t.type === "image/png" ? a.toDataURL("image/png") : a.toDataURL("image/jpeg", 0.9), fileName: e, ...Xu(n.width, n.height) };
+    return s.drawImage(n.source, 0, 0, o, i), { src: t.type === "image/png" ? a.toDataURL("image/png") : a.toDataURL("image/jpeg", 0.9), fileName: e, ...Nu(n.width, n.height) };
   } finally {
     n.close();
   }
 }
-const Da = (t) => ({
+const Fa = (t) => ({
   x: t.x + t.w / 2,
   y: t.y + t.h / 2
 });
-function Eu(t) {
+function Lu(t) {
   return {
     minX: Math.min(t.x, t.x + t.w),
     minY: Math.min(t.y, t.y + t.h),
@@ -4141,10 +4184,10 @@ function Eu(t) {
     maxY: Math.max(t.y, t.y + t.h)
   };
 }
-function zi(t) {
-  const e = t.rotation ?? 0, n = Eu(t);
+function Pi(t) {
+  const e = t.rotation ?? 0, n = Lu(t);
   if (!e) return n;
-  const r = Da(t), o = Math.cos(e), i = Math.sin(e), a = [
+  const r = Fa(t), o = Math.cos(e), i = Math.sin(e), a = [
     [n.minX, n.minY],
     [n.maxX, n.minY],
     [n.maxX, n.maxY],
@@ -4152,23 +4195,23 @@ function zi(t) {
   ].map(([m, c]) => {
     const y = m - r.x, u = c - r.y;
     return [r.x + y * o - u * i, r.y + y * i + u * o];
-  }), s = a.map((m) => m[0]), p = a.map((m) => m[1]);
+  }), s = a.map((m) => m[0]), d = a.map((m) => m[1]);
   return {
     minX: Math.min(...s),
-    minY: Math.min(...p),
+    minY: Math.min(...d),
     maxX: Math.max(...s),
-    maxY: Math.max(...p)
+    maxY: Math.max(...d)
   };
 }
-function Lu(t, e) {
+function Du(t, e) {
   const n = new Set(e), r = /* @__PURE__ */ new Set();
   for (const o of t) e.has(o.id) && o.groupId && r.add(o.groupId);
   if (r.size === 0) return n;
   for (const o of t) o.groupId && r.has(o.groupId) && n.add(o.id);
   return n;
 }
-function Fa(t, e) {
-  const n = Lu(t, e), r = new Map(t.map((u) => [u.id, u])), o = /* @__PURE__ */ new Set();
+function Oa(t, e) {
+  const n = Du(t, e), r = new Map(t.map((u) => [u.id, u])), o = /* @__PURE__ */ new Set();
   for (const u of t) u.locked || o.add(u.id);
   const i = /* @__PURE__ */ new Set();
   for (const u of t) {
@@ -4178,11 +4221,11 @@ function Fa(t, e) {
   }
   for (const u of t) {
     if (u.type !== "frame" || u.locked || !n.has(u.id)) continue;
-    const v = zi(u);
+    const v = Pi(u);
     for (const x of t) {
       if (x.id === u.id || x.locked || i.has(x.id)) continue;
-      const b = Da(x);
-      b.x >= v.minX && b.x <= v.maxX && b.y >= v.minY && b.y <= v.maxY && i.add(x.id);
+      const w = Fa(x);
+      w.x >= v.minX && w.x <= v.maxX && w.y >= v.minY && w.y <= v.maxY && i.add(x.id);
     }
   }
   if (i.size === 0) return [];
@@ -4193,9 +4236,9 @@ function Fa(t, e) {
     if (v === u) return u;
     const x = s(v);
     return a.set(u, x), x;
-  }, p = (u, v) => {
-    const x = s(u), b = s(v);
-    x !== b && a.set(x, b);
+  }, d = (u, v) => {
+    const x = s(u), w = s(v);
+    x !== w && a.set(x, w);
   }, m = /* @__PURE__ */ new Map();
   for (const u of t) {
     if (!i.has(u.id) || !u.groupId) continue;
@@ -4204,10 +4247,10 @@ function Fa(t, e) {
   }
   for (const u of m.values()) {
     const v = u[0];
-    for (let x = 1; x < u.length; x++) p(v, u[x]);
+    for (let x = 1; x < u.length; x++) d(v, u[x]);
   }
   for (const u of t)
-    !i.has(u.id) || u.parentId === void 0 || i.has(u.parentId) && p(u.id, u.parentId);
+    !i.has(u.id) || u.parentId === void 0 || i.has(u.parentId) && d(u.id, u.parentId);
   const c = /* @__PURE__ */ new Map();
   for (const u of i) {
     const v = s(u), x = c.get(v);
@@ -4215,18 +4258,18 @@ function Fa(t, e) {
   }
   const y = [];
   for (const u of c.values()) {
-    let v = 1 / 0, x = 1 / 0, b = -1 / 0, f = -1 / 0;
-    for (const h of u) {
-      const l = r.get(h);
+    let v = 1 / 0, x = 1 / 0, w = -1 / 0, h = -1 / 0;
+    for (const g of u) {
+      const l = r.get(g);
       if (!l) continue;
-      const g = zi(l);
-      g.minX < v && (v = g.minX), g.minY < x && (x = g.minY), g.maxX > b && (b = g.maxX), g.maxY > f && (f = g.maxY);
+      const p = Pi(l);
+      p.minX < v && (v = p.minX), p.minY < x && (x = p.minY), p.maxX > w && (w = p.maxX), p.maxY > h && (h = p.maxY);
     }
-    y.push({ ids: new Set(u), box: { minX: v, minY: x, maxX: b, maxY: f } });
+    y.push({ ids: new Set(u), box: { minX: v, minY: x, maxX: w, maxY: h } });
   }
   return y;
 }
-function Oa(t, e, n) {
+function _a(t, e, n) {
   var r;
   return {
     ...t,
@@ -4236,33 +4279,33 @@ function Oa(t, e, n) {
     ...t.type === "arrow" && t.orthogonalWaypoints ? { orthogonalWaypoints: t.orthogonalWaypoints.map((o) => ({ x: o.x + e, y: o.y + n })) } : {}
   };
 }
-function Tu(t, e, n) {
-  const r = Fa(t, e);
+function Fu(t, e, n) {
+  const r = Oa(t, e);
   if (r.length < 2) return t;
   let o = 1 / 0, i = 1 / 0, a = -1 / 0, s = -1 / 0;
   for (const c of r)
     c.box.minX < o && (o = c.box.minX), c.box.minY < i && (i = c.box.minY), c.box.maxX > a && (a = c.box.maxX), c.box.maxY > s && (s = c.box.maxY);
-  const p = { minX: o, minY: i, maxX: a, maxY: s }, m = /* @__PURE__ */ new Map();
+  const d = { minX: o, minY: i, maxX: a, maxY: s }, m = /* @__PURE__ */ new Map();
   for (const c of r) {
     let y = 0, u = 0;
     switch (n) {
       case "left":
-        y = p.minX - c.box.minX;
+        y = d.minX - c.box.minX;
         break;
       case "center":
-        y = (p.minX + p.maxX) / 2 - (c.box.minX + c.box.maxX) / 2;
+        y = (d.minX + d.maxX) / 2 - (c.box.minX + c.box.maxX) / 2;
         break;
       case "right":
-        y = p.maxX - c.box.maxX;
+        y = d.maxX - c.box.maxX;
         break;
       case "top":
-        u = p.minY - c.box.minY;
+        u = d.minY - c.box.minY;
         break;
       case "middle":
-        u = (p.minY + p.maxY) / 2 - (c.box.minY + c.box.maxY) / 2;
+        u = (d.minY + d.maxY) / 2 - (c.box.minY + c.box.maxY) / 2;
         break;
       case "bottom":
-        u = p.maxY - c.box.maxY;
+        u = d.maxY - c.box.maxY;
         break;
     }
     if (!(y === 0 && u === 0))
@@ -4270,34 +4313,34 @@ function Tu(t, e, n) {
   }
   return m.size === 0 ? t : t.map((c) => {
     const y = m.get(c.id);
-    return y ? Oa(c, y.dx, y.dy) : c;
+    return y ? _a(c, y.dx, y.dy) : c;
   });
 }
-function Du(t, e, n) {
-  const r = Fa(t, e);
+function Ou(t, e, n) {
+  const r = Oa(t, e);
   if (r.length < 3) return t;
-  const o = n === "horizontal", i = [...r].sort((b, f) => o ? b.box.minX - f.box.minX : b.box.minY - f.box.minY), a = i[0], s = i[i.length - 1], p = i.slice(1, -1), m = o ? a.box.maxX : a.box.maxY, c = o ? s.box.minX : s.box.minY, y = p.reduce((b, f) => b + (o ? f.box.maxX - f.box.minX : f.box.maxY - f.box.minY), 0), u = (c - m - y) / (i.length - 1), v = /* @__PURE__ */ new Map();
+  const o = n === "horizontal", i = [...r].sort((w, h) => o ? w.box.minX - h.box.minX : w.box.minY - h.box.minY), a = i[0], s = i[i.length - 1], d = i.slice(1, -1), m = o ? a.box.maxX : a.box.maxY, c = o ? s.box.minX : s.box.minY, y = d.reduce((w, h) => w + (o ? h.box.maxX - h.box.minX : h.box.maxY - h.box.minY), 0), u = (c - m - y) / (i.length - 1), v = /* @__PURE__ */ new Map();
   let x = m + u;
-  for (const b of p) {
-    const f = x - (o ? b.box.minX : b.box.minY), h = o ? b.box.maxX - b.box.minX : b.box.maxY - b.box.minY, l = o ? { dx: f, dy: 0 } : { dx: 0, dy: f };
-    for (const g of b.ids) v.set(g, l);
-    x += h + u;
+  for (const w of d) {
+    const h = x - (o ? w.box.minX : w.box.minY), g = o ? w.box.maxX - w.box.minX : w.box.maxY - w.box.minY, l = o ? { dx: h, dy: 0 } : { dx: 0, dy: h };
+    for (const p of w.ids) v.set(p, l);
+    x += g + u;
   }
-  return v.size === 0 ? t : t.map((b) => {
-    const f = v.get(b.id);
-    return f ? Oa(b, f.dx, f.dy) : b;
+  return v.size === 0 ? t : t.map((w) => {
+    const h = v.get(w.id);
+    return h ? _a(w, h.dx, h.dy) : w;
   });
 }
-function Ln(t) {
+function Fn(t) {
   if (t.length === 0) return null;
   let e = 1 / 0, n = 1 / 0, r = -1 / 0, o = -1 / 0;
   for (const i of t) {
-    const a = Et(i);
+    const a = Tt(i);
     e = Math.min(e, a.minX), n = Math.min(n, a.minY), r = Math.max(r, a.maxX), o = Math.max(o, a.maxY);
   }
   return { minX: e, minY: n, maxX: r, maxY: o };
 }
-function _a(t, e, n, r, o, i) {
+function Aa(t, e, n, r, o, i) {
   const a = Math.min(o, Math.max(
     r,
     Math.min(e / (t.maxX - t.minX + i * 2), n / (t.maxY - t.minY + i * 2))
@@ -4308,39 +4351,39 @@ function _a(t, e, n, r, o, i) {
     z: a
   };
 }
-function yn(t, e, n, r, o) {
-  return _a(t, e, n, r, o, 80);
+function wn(t, e, n, r, o) {
+  return Aa(t, e, n, r, o, 80);
 }
 function Br(t, e, n, r) {
   return { x: t.x - e / 2 / r, y: t.y - n / 2 / r, z: r };
 }
-function Fu(t, e, n, r) {
+function _u(t, e, n, r) {
   return t.minX >= e.x && t.maxX <= e.x + n / e.z && t.minY >= e.y && t.maxY <= e.y + r / e.z;
 }
-const Aa = (t) => ({
+const Wa = (t) => ({
   id: "view",
   version: 1,
   shapes: t
 });
 function so(t) {
-  return t.filter((e) => e.type === "frame").map((e) => ({ id: e.id, name: Mn(e) }));
+  return t.filter((e) => e.type === "frame").map((e) => ({ id: e.id, name: In(e) }));
 }
-function Ou(t, e) {
-  return vc(Aa(t), e);
+function Au(t, e) {
+  return vc(Wa(t), e);
 }
-function _u(t, e, n) {
-  return yc(Aa(t), e, n);
+function Wu(t, e, n) {
+  return yc(Wa(t), e, n);
 }
-function Wa(t) {
+function Ha(t) {
   const e = t.filter((n) => !(n.type === "arrow" && (n.fromId || n.toId)));
-  return Ln(e.length > 0 ? e : t);
+  return Fn(e.length > 0 ? e : t);
 }
 function jr(t, e, { dx: n, dy: r, externalRefs: o }) {
   const i = t.map(() => e()), a = /* @__PURE__ */ new Map();
   t.forEach((m, c) => {
     a.has(m.id) || a.set(m.id, i[c]);
   });
-  const s = /* @__PURE__ */ new Map(), p = (m) => {
+  const s = /* @__PURE__ */ new Map(), d = (m) => {
     if (m)
       return a.get(m) ?? (o === "keep" ? m : void 0);
   };
@@ -4350,9 +4393,9 @@ function jr(t, e, { dx: n, dy: r, externalRefs: o }) {
     return y && (s.has(y) || s.set(y, e("g")), y = s.get(y)), {
       ...m,
       id: i[c],
-      parentId: p(m.parentId),
-      fromId: p(m.fromId),
-      toId: p(m.toId),
+      parentId: d(m.parentId),
+      fromId: d(m.fromId),
+      toId: d(m.toId),
       x: m.x + n,
       y: m.y + r,
       groupId: y,
@@ -4362,8 +4405,8 @@ function jr(t, e, { dx: n, dy: r, externalRefs: o }) {
     };
   });
 }
-const er = 24, Ha = "choi01-canvas-selection";
-function Au(t) {
+const nr = 24, Ka = "choi01-canvas-selection";
+function Hu(t) {
   var e;
   return {
     ...t,
@@ -4371,15 +4414,15 @@ function Au(t) {
     orthogonalWaypoints: t.type === "arrow" && t.orthogonalWaypoints ? t.orthogonalWaypoints.map((n) => ({ ...n })) : void 0
   };
 }
-function Wu(t) {
+function Ku(t) {
   try {
     const e = JSON.parse(t);
-    return !e || typeof e != "object" || !("marker" in e) || e.marker !== Ha || !("shapes" in e) || !Array.isArray(e.shapes) ? null : e.shapes.map((n) => ta(n));
+    return !e || typeof e != "object" || !("marker" in e) || e.marker !== Ka || !("shapes" in e) || !Array.isArray(e.shapes) ? null : e.shapes.map((n) => ea(n));
   } catch {
     return null;
   }
 }
-function Hu({
+function Bu({
   containerRef: t,
   shapesRef: e,
   clipboardRef: n,
@@ -4388,54 +4431,54 @@ function Hu({
   deleteSelection: i,
   selectNow: a,
   setAnnouncement: s,
-  createId: p,
+  createId: d,
   viewportCentre: m
 }) {
-  return Xe(() => {
-    const c = () => (m == null ? void 0 : m()) ?? { x: 0, y: 0 }, y = (h, l) => {
-      o((g) => [...g, ...h]), e.current = [...e.current, ...h], a(new Set(h.map((g) => g.id))), s(l);
-    }, u = async (h) => {
-      const l = await Promise.all(h.map((k) => Pu(k).catch(() => null))), g = c();
-      let d = g.y;
-      const S = [];
-      for (const k of l) {
-        if (!k) continue;
-        const C = sn({ id: p(), type: "image", ...k, x: g.x - k.w / 2, y: d - (S.length === 0 ? k.h / 2 : 0) });
-        C && (S.push(C), d = C.y + k.h + 32);
+  return ze(() => {
+    const c = () => (m == null ? void 0 : m()) ?? { x: 0, y: 0 }, y = (g, l) => {
+      o((p) => [...p, ...g]), e.current = [...e.current, ...g], a(new Set(g.map((p) => p.id))), s(l);
+    }, u = async (g) => {
+      const l = await Promise.all(g.map((f) => Tu(f).catch(() => null))), p = c();
+      let b = p.y;
+      const C = [];
+      for (const f of l) {
+        if (!f) continue;
+        const I = sn({ id: d(), type: "image", ...f, x: p.x - f.w / 2, y: b - (C.length === 0 ? f.h / 2 : 0) });
+        I && (C.push(I), b = I.y + f.h + 32);
       }
-      return S.length === 0 ? (s("이미지를 붙여넣지 못했습니다"), !1) : (y(S, String(S.length) + "개 이미지 붙여넣음"), !0);
-    }, v = (h) => {
-      const l = h.replace(/\r\n?/g, `
+      return C.length === 0 ? (s("이미지를 붙여넣지 못했습니다"), !1) : (y(C, String(C.length) + "개 이미지 붙여넣음"), !0);
+    }, v = (g) => {
+      const l = g.replace(/\r\n?/g, `
 `).split(`
-`), g = Math.max(...l.map(($) => $.length)), d = Math.min(480, Math.max(120, g * 9 + 24)), S = Math.max(44, l.length * 24 + 20), k = c(), C = sn({ id: p(), type: "text", x: k.x - d / 2, y: k.y - S / 2, w: d, h: S, text: h });
-      return C ? (y([C], "텍스트 붙여넣음"), !0) : !1;
-    }, x = (h) => {
-      const l = jr(h, p, { dx: er, dy: er, externalRefs: "keep" });
-      o((g) => [...g, ...l]), a(new Set(l.map((g) => g.id))), s(String(l.length) + "개 붙여넣음");
-    }, b = (h, l) => {
-      const g = h.map((C) => sn(C)).filter((C) => C !== null), d = Wa(g);
-      if (!d) return [];
-      const S = c(), k = jr(g, p, {
-        dx: S.x - (d.minX + d.maxX) / 2,
-        dy: S.y - (d.minY + d.maxY) / 2,
+`), p = Math.max(...l.map((N) => N.length)), b = Math.min(480, Math.max(120, p * 9 + 24)), C = Math.max(44, l.length * 24 + 20), f = c(), I = sn({ id: d(), type: "text", x: f.x - b / 2, y: f.y - C / 2, w: b, h: C, text: g });
+      return I ? (y([I], "텍스트 붙여넣음"), !0) : !1;
+    }, x = (g) => {
+      const l = jr(g, d, { dx: nr, dy: nr, externalRefs: "keep" });
+      o((p) => [...p, ...l]), a(new Set(l.map((p) => p.id))), s(String(l.length) + "개 붙여넣음");
+    }, w = (g, l) => {
+      const p = g.map((I) => sn(I)).filter((I) => I !== null), b = Ha(p);
+      if (!b) return [];
+      const C = c(), f = jr(p, d, {
+        dx: C.x - (b.minX + b.maxX) / 2,
+        dy: C.y - (b.minY + b.maxY) / 2,
         externalRefs: "drop"
       });
-      return y(k, l ?? String(k.length) + "개 추가됨"), k;
-    }, f = async (h) => {
-      if (h.images.length > 0) return u(h.images);
-      const l = h.text ? Wu(h.text) : null;
+      return y(f, l ?? String(f.length) + "개 추가됨"), f;
+    }, h = async (g) => {
+      if (g.images.length > 0) return u(g.images);
+      const l = g.text ? Ku(g.text) : null;
       if (l && l.length > 0)
         return x(l), !0;
-      if (h.text && h.text.trim()) return v(h.text);
-      const g = n.current;
-      return g && g.length > 0 ? (x(g), !0) : !1;
+      if (g.text && g.text.trim()) return v(g.text);
+      const p = n.current;
+      return p && p.length > 0 ? (x(p), !0) : !1;
     };
     return {
-      pasteContent: f,
-      insertShapesAtCentre: b,
+      pasteContent: h,
+      insertShapesAtCentre: w,
       pasteClipboard: async () => {
-        const h = await Nu();
-        if (h && await f(h)) return;
+        const g = await Pu();
+        if (g && await h(g)) return;
         const l = n.current;
         if (l && l.length > 0) {
           x(l);
@@ -4444,152 +4487,152 @@ function Hu({
         s("붙여넣을 내용이 없습니다");
       },
       copySelected: () => {
-        var g;
-        const h = fr(e.current, r.current), l = e.current.filter((d) => h.has(d.id)).map(Au);
-        l.length !== 0 && (n.current = l, typeof navigator < "u" && ((g = navigator.clipboard) != null && g.writeText) && navigator.clipboard.writeText(JSON.stringify({ marker: Ha, shapes: l })).catch(() => {
+        var p;
+        const g = pr(e.current, r.current), l = e.current.filter((b) => g.has(b.id)).map(Hu);
+        l.length !== 0 && (n.current = l, typeof navigator < "u" && ((p = navigator.clipboard) != null && p.writeText) && navigator.clipboard.writeText(JSON.stringify({ marker: Ka, shapes: l })).catch(() => {
         }), s(String(l.length) + "개 복사됨"));
       },
-      rotateSelected: (h) => {
+      rotateSelected: (g) => {
         const l = r.current;
-        l.size !== 0 && (o((g) => Su(g, l, h)), s(h === 0 ? "회전 초기화됨" : "회전됨"));
+        l.size !== 0 && (o((p) => Cu(p, l, g)), s(g === 0 ? "회전 초기화됨" : "회전됨"));
       },
-      alignSelected: (h) => {
+      alignSelected: (g) => {
         const l = r.current;
         if (l.size < 2) return;
-        const g = e.current, d = Tu(g, l, h);
-        d !== g && (o(d), s("정렬됨"));
+        const p = e.current, b = Fu(p, l, g);
+        b !== p && (o(b), s("정렬됨"));
       },
-      distributeSelected: (h) => {
+      distributeSelected: (g) => {
         const l = r.current;
         if (l.size < 3) return;
-        const g = e.current, d = Du(g, l, h);
-        d !== g && (o(d), s("간격 정렬됨"));
+        const p = e.current, b = Ou(p, l, g);
+        b !== p && (o(b), s("간격 정렬됨"));
       },
-      reorderSelected: (h) => {
+      reorderSelected: (g) => {
         const l = r.current;
-        l.size !== 0 && (o((g) => $u(g, l, h)), s("레이어 순서 변경됨"));
+        l.size !== 0 && (o((p) => Iu(p, l, g)), s("레이어 순서 변경됨"));
       },
       deleteSelected: () => {
         i(r.current);
       },
       toggleLocked: () => {
-        const h = r.current;
-        if (h.size === 0) return;
-        const l = e.current.filter((g) => h.has(g.id)).every((g) => g.locked);
-        o((g) => g.map((d) => h.has(d.id) ? { ...d, locked: !l || void 0 } : d)), s(l ? "잠금 해제됨" : "잠김");
+        const g = r.current;
+        if (g.size === 0) return;
+        const l = e.current.filter((p) => g.has(p.id)).every((p) => p.locked);
+        o((p) => p.map((b) => g.has(b.id) ? { ...b, locked: !l || void 0 } : b)), s(l ? "잠금 해제됨" : "잠김");
       },
       duplicateSelected: () => {
-        const h = fr(e.current, r.current);
-        if (h.size === 0) return;
+        const g = pr(e.current, r.current);
+        if (g.size === 0) return;
         const l = jr(
-          e.current.filter((g) => h.has(g.id)),
-          p,
-          { dx: er, dy: er, externalRefs: "keep" }
+          e.current.filter((p) => g.has(p.id)),
+          d,
+          { dx: nr, dy: nr, externalRefs: "keep" }
         );
-        o((g) => [...g, ...l]), a(new Set(l.map((g) => g.id))), s(`${l.length}개 복제됨`);
+        o((p) => [...p, ...l]), a(new Set(l.map((p) => p.id))), s(`${l.length}개 복제됨`);
       },
       group: () => {
-        var g;
-        const h = r.current;
-        if (h.size < 2) return;
-        const l = p("g");
-        o((d) => d.map((S) => h.has(S.id) ? { ...S, groupId: l } : S)), s(`${h.size}개 그룹화됨`), (g = t.current) == null || g.focus();
+        var p;
+        const g = r.current;
+        if (g.size < 2) return;
+        const l = d("g");
+        o((b) => b.map((C) => g.has(C.id) ? { ...C, groupId: l } : C)), s(`${g.size}개 그룹화됨`), (p = t.current) == null || p.focus();
       },
       ungroup: () => {
         var l;
-        const h = r.current;
-        h.size !== 0 && (o((g) => g.map((d) => h.has(d.id) ? { ...d, groupId: void 0 } : d)), s("그룹 해제됨"), (l = t.current) == null || l.focus());
+        const g = r.current;
+        g.size !== 0 && (o((p) => p.map((b) => g.has(b.id) ? { ...b, groupId: void 0 } : b)), s("그룹 해제됨"), (l = t.current) == null || l.focus());
       }
     };
-  }, [n, o, t, p, i, a, r, s, e, m]);
+  }, [n, o, t, d, i, a, r, s, e, m]);
 }
-function Ka(t, e, n = t) {
+function Ba(t, e, n = t) {
   if (t.length === 0) return null;
-  const r = new Map(n.map((f) => [f.id, f])), o = /* @__PURE__ */ new Map(), i = (f) => {
-    const h = o.get(f.id);
-    if (h) return h;
-    const l = ve(f, r, n);
-    return o.set(f.id, l), l;
-  }, a = (f) => {
-    var g;
-    if (f.type !== "arrow") return Et(f);
-    const h = i(f), l = (g = h.pathPoints) != null && g.length ? h.pathPoints : h.routing === "curved" ? [h.start, h.control, h.end] : [h.start, h.end];
+  const r = new Map(n.map((h) => [h.id, h])), o = /* @__PURE__ */ new Map(), i = (h) => {
+    const g = o.get(h.id);
+    if (g) return g;
+    const l = ve(h, r, n);
+    return o.set(h.id, l), l;
+  }, a = (h) => {
+    var p;
+    if (h.type !== "arrow") return Tt(h);
+    const g = i(h), l = (p = g.pathPoints) != null && p.length ? g.pathPoints : g.routing === "curved" ? [g.start, g.control, g.end] : [g.start, g.end];
     return {
-      minX: Math.min(...l.map((d) => d.x)),
-      minY: Math.min(...l.map((d) => d.y)),
-      maxX: Math.max(...l.map((d) => d.x)),
-      maxY: Math.max(...l.map((d) => d.y))
+      minX: Math.min(...l.map((b) => b.x)),
+      minY: Math.min(...l.map((b) => b.y)),
+      maxX: Math.max(...l.map((b) => b.x)),
+      maxY: Math.max(...l.map((b) => b.y))
     };
   };
-  let s = 1 / 0, p = 1 / 0, m = -1 / 0, c = -1 / 0;
-  for (const f of t) {
-    const h = a(f);
-    s = Math.min(s, h.minX), p = Math.min(p, h.minY), m = Math.max(m, h.maxX), c = Math.max(c, h.maxY);
+  let s = 1 / 0, d = 1 / 0, m = -1 / 0, c = -1 / 0;
+  for (const h of t) {
+    const g = a(h);
+    s = Math.min(s, g.minX), d = Math.min(d, g.minY), m = Math.max(m, g.maxX), c = Math.max(c, g.maxY);
   }
-  const y = 40, u = m - s + y * 2, v = c - p + y * 2;
+  const y = 40, u = m - s + y * 2, v = c - d + y * 2;
   if (!Number.isFinite(u) || !Number.isFinite(v) || u > We.maxExportDimension || v > We.maxExportDimension || u * v > We.maxExportPixels) return null;
-  const x = (f, h, l, g, d) => {
-    const S = f.fontSize ?? l, k = Jt(f), C = va(gr(f));
-    if (C.length === 0) return "";
-    const $ = te(f), w = f.textAlign === "right" ? "end" : f.textAlign === "center" ? "middle" : f.textAlign === "left" ? "start" : d, X = w === "end" ? $.maxX - 12 : w === "middle" ? ($.minX + $.maxX) / 2 : $.minX + 12, N = $.minY + S + 12;
-    return C.map((I, D) => {
-      const O = I.map((F) => `<tspan style="${[
-        F.bold ? "font-weight:700" : `font-weight:${g}`,
+  const x = (h, g, l, p, b) => {
+    const C = h.fontSize ?? l, f = Jt(h), I = va(vr(h));
+    if (I.length === 0) return "";
+    const N = Qt(h), k = h.textAlign === "right" ? "end" : h.textAlign === "center" ? "middle" : h.textAlign === "left" ? "start" : b, S = k === "end" ? N.maxX - 12 : k === "middle" ? (N.minX + N.maxX) / 2 : N.minX + 12, X = N.minY + C + 12;
+    return I.map(($, T) => {
+      const L = $.map((F) => `<tspan style="${[
+        F.bold ? "font-weight:700" : `font-weight:${p}`,
         F.italic ? "font-style:italic" : "",
         F.underline ? "text-decoration:underline" : ""
-      ].filter(Boolean).join(";")}">${$e(F.text)}</tspan>`).join("");
-      return `<text x="${X}" y="${N + D * S * 1.4}" font-family="${$e(k)}" font-size="${S}" fill="${h}" text-anchor="${w}">${O}</text>`;
+      ].filter(Boolean).join(";")}">${Ce(F.text)}</tspan>`).join("");
+      return `<text x="${S}" y="${X + T * C * 1.4}" font-family="${Ce(f)}" font-size="${C}" fill="${g}" text-anchor="${k}">${L}</text>`;
     }).join("");
-  }, b = t.map((f) => {
-    const h = Lt[f.color ?? "blue"], l = te(f), g = he(f), d = f.rotation ? ` transform="rotate(${f.rotation * 180 / Math.PI} ${g.x} ${g.y})"` : "", S = f.strokeColor ?? (f.color ? Lt[f.color].border : st.ink);
-    if (f.type === "draw" && f.points) {
-      const I = ga(f), D = $e(Wn(f)), O = I.opacity === 1 ? "" : ` stroke-opacity="${I.opacity}" fill-opacity="${I.opacity}"`;
-      return `<path d="${I.d}" fill="${I.filled ? D : "none"}" stroke="${I.filled ? "none" : D}" stroke-width="${I.width}"${O} stroke-linecap="round" stroke-linejoin="round"/>`;
+  }, w = t.map((h) => {
+    const g = Et[h.color ?? "blue"], l = Qt(h), p = fe(h), b = h.rotation ? ` transform="rotate(${h.rotation * 180 / Math.PI} ${p.x} ${p.y})"` : "", C = h.strokeColor ?? (h.color ? Et[h.color].border : ct.ink);
+    if (h.type === "draw" && h.points) {
+      const $ = mo(h), T = Ce(Cn(h)), L = $.opacity === 1 ? "" : ` stroke-opacity="${$.opacity}" fill-opacity="${$.opacity}"`;
+      return `<path d="${$.d}" fill="${$.filled ? T : "none"}" stroke="${$.filled ? "none" : T}" stroke-width="${$.width}"${L} stroke-linecap="round" stroke-linejoin="round"/>`;
     }
-    if (f.type === "arrow") {
-      const I = i(f), D = f.strokeWidth ?? 2.5, O = Math.max(10, 8 + D * 2), F = Math.max(4, 2 + D), _ = I.routing === "orthogonal" && I.pathPoints ? I.pathPoints : null, z = _ && _.length > 1, et = z ? Zr(_) : I.routing === "curved" ? `M ${I.start.x} ${I.start.y} Q ${I.control.x} ${I.control.y} ${I.end.x} ${I.end.y}` : `M ${I.start.x} ${I.start.y} L ${I.end.x} ${I.end.y}`, wt = z ? ia(_) : I.routing === "curved" ? (() => {
-        const K = kn(0.94, I.start, I.control, I.end);
-        return Math.atan2(I.end.y - K.y, I.end.x - K.x);
-      })() : Math.atan2(I.end.y - I.start.y, I.end.x - I.start.x), Mt = z ? On(_[0], _[1]) : I.routing === "orthogonal" && I.start.side ? I.start.side === "e" ? 0 : I.start.side === "w" ? Math.PI : I.start.side === "s" ? Math.PI / 2 : -Math.PI / 2 : On(I.start, I.end), vt = f.strokeStyle === "dashed" ? ' stroke-dasharray="8 5"' : f.strokeStyle === "dotted" ? ' stroke-dasharray="1.5 4"' : "", at = (K, U, j, V) => {
-        if (K === "dot") return `<circle cx="${U}" cy="${j}" r="${F}" fill="${S}"/>`;
-        if (K === "none") return "";
-        const B = `${U - O * Math.cos(V - 0.4)},${j - O * Math.sin(V - 0.4)}`, A = `${U - O * Math.cos(V + 0.4)},${j - O * Math.sin(V + 0.4)}`;
-        return `<polygon points="${U},${j} ${B} ${A}" fill="${S}"/>`;
-      }, ht = I.routing === "orthogonal" && I.pathPoints ? ho(I.pathPoints) : I.bend === 0 ? { x: (I.start.x + I.end.x) / 2, y: (I.start.y + I.end.y) / 2 } : kn(0.5, I.start, I.control, I.end), kt = Mn(f), $t = kt ? `<text x="${ht.x}" y="${ht.y - 6}" text-anchor="middle" font-family="${$e(Jt(f))}" font-size="${f.fontSize ?? 12}" fill="${S}">${$e(kt)}</text>` : "";
-      return `<path d="${et}" fill="none" stroke="${S}" stroke-width="${D}" stroke-linecap="round" stroke-linejoin="round"${vt}/>` + at(f.arrowEnd ?? "arrow", I.end.x, I.end.y, wt) + at(f.arrowStart ?? "none", I.start.x, I.start.y, Mt + Math.PI) + $t;
+    if (h.type === "arrow") {
+      const $ = i(h), T = h.strokeWidth ?? 2.5, L = Math.max(10, 8 + T * 2), F = Math.max(4, 2 + T), O = $.routing === "orthogonal" && $.pathPoints ? $.pathPoints : null, z = O && O.length > 1, rt = z ? Zr(O) : $.routing === "curved" ? `M ${$.start.x} ${$.start.y} Q ${$.control.x} ${$.control.y} ${$.end.x} ${$.end.y}` : `M ${$.start.x} ${$.start.y} L ${$.end.x} ${$.end.y}`, bt = z ? aa(O) : $.routing === "curved" ? (() => {
+        const H = $n(0.94, $.start, $.control, $.end);
+        return Math.atan2($.end.y - H.y, $.end.x - H.x);
+      })() : Math.atan2($.end.y - $.start.y, $.end.x - $.start.x), Ct = z ? An(O[0], O[1]) : $.routing === "orthogonal" && $.start.side ? $.start.side === "e" ? 0 : $.start.side === "w" ? Math.PI : $.start.side === "s" ? Math.PI / 2 : -Math.PI / 2 : An($.start, $.end), wt = h.strokeStyle === "dashed" ? ' stroke-dasharray="8 5"' : h.strokeStyle === "dotted" ? ' stroke-dasharray="1.5 4"' : "", lt = (H, B, j, G) => {
+        if (H === "dot") return `<circle cx="${B}" cy="${j}" r="${F}" fill="${C}"/>`;
+        if (H === "none") return "";
+        const K = `${B - L * Math.cos(G - 0.4)},${j - L * Math.sin(G - 0.4)}`, _ = `${B - L * Math.cos(G + 0.4)},${j - L * Math.sin(G + 0.4)}`;
+        return `<polygon points="${B},${j} ${K} ${_}" fill="${C}"/>`;
+      }, dt = $.routing === "orthogonal" && $.pathPoints ? ho($.pathPoints) : $.bend === 0 ? { x: ($.start.x + $.end.x) / 2, y: ($.start.y + $.end.y) / 2 } : $n(0.5, $.start, $.control, $.end), Mt = In(h), St = Mt ? `<text x="${dt.x}" y="${dt.y - 6}" text-anchor="middle" font-family="${Ce(Jt(h))}" font-size="${h.fontSize ?? 12}" fill="${C}">${Ce(Mt)}</text>` : "";
+      return `<path d="${rt}" fill="none" stroke="${C}" stroke-width="${T}" stroke-linecap="round" stroke-linejoin="round"${wt}/>` + lt(h.arrowEnd ?? "arrow", $.end.x, $.end.y, bt) + lt(h.arrowStart ?? "none", $.start.x, $.start.y, Ct + Math.PI) + St;
     }
-    if (f.type === "image" && f.src) {
-      const I = no(f.src);
-      return I ? `<image href="${$e(I)}" x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}"${d}/>` : "";
+    if (h.type === "image" && h.src) {
+      const $ = no(h.src);
+      return $ ? `<image href="${Ce($)}" x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}"${b}/>` : "";
     }
-    if (f.type === "frame")
-      return `<g${d}><rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}" fill="none" stroke="${st.slate400}" stroke-width="${f.strokeWidth ?? 2}" rx="4"/><text x="${l.minX}" y="${l.minY - 8}" font-family="Inter, system-ui, sans-serif" font-size="13" fill="${st.muted}">${$e(f.text ?? "프레임")}</text></g>`;
-    if (f.type === "note")
-      return `<g${d}><rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}" fill="${wn(f)}"/><rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="6" fill="${h.border}"/>` + x(f, Ae(f), 14, "600", "start") + "</g>";
-    if (f.type === "card") {
-      const I = f.cardStyle === "glass";
-      return `<g${d}><rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}" rx="16" fill="${I ? st.glassFill : st.slateCard}"/><text x="${l.minX + 16}" y="${l.minY + 24}" font-family="Inter, system-ui, sans-serif" font-size="10" fill="${st.slate400}">[ ${$e(f.category ?? "ENTITY")} ]</text>` + x(f, st.white, 16, "700", "start") + "</g>";
+    if (h.type === "frame")
+      return `<g${b}><rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}" fill="none" stroke="${ct.slate400}" stroke-width="${h.strokeWidth ?? 2}" rx="4"/><text x="${l.minX}" y="${l.minY - 8}" font-family="Inter, system-ui, sans-serif" font-size="13" fill="${ct.muted}">${Ce(h.text ?? "프레임")}</text></g>`;
+    if (h.type === "note")
+      return `<g${b}><rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}" fill="${Sn(h)}"/><rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="6" fill="${g.border}"/>` + x(h, Ae(h), 14, "600", "start") + "</g>";
+    if (h.type === "card") {
+      const $ = h.cardStyle === "glass";
+      return `<g${b}><rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}" rx="16" fill="${$ ? ct.glassFill : ct.slateCard}"/><text x="${l.minX + 16}" y="${l.minY + 24}" font-family="Inter, system-ui, sans-serif" font-size="10" fill="${ct.slate400}">[ ${Ce(h.category ?? "ENTITY")} ]</text>` + x(h, ct.white, 16, "700", "start") + "</g>";
     }
-    const k = f.type === "rect" || f.type === "ellipse" || f.type === "triangle" || f.type === "diamond" || f.type === "hexagon" || f.type === "star" ? f.strokeWidth ?? 2 : 2, C = wn(f), $ = da(f), w = f.type === "triangle" || f.type === "diamond" || f.type === "hexagon" || f.type === "star", X = w ? ha(f.type, l.maxX - l.minX, l.maxY - l.minY).split(" ").map((I) => {
-      const [D, O] = I.split(",").map(Number);
-      return `${D + l.minX},${O + l.minY}`;
-    }).join(" ") : "", N = f.type === "ellipse" ? `<ellipse cx="${(l.minX + l.maxX) / 2}" cy="${(l.minY + l.maxY) / 2}" rx="${(l.maxX - l.minX) / 2}" ry="${(l.maxY - l.minY) / 2}" fill="${C}" stroke="${$}" stroke-width="${k}"/>` : w ? `<polygon points="${X}" fill="${C}" stroke="${$}" stroke-width="${k}" stroke-linejoin="round"/>` : `<rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}" rx="12" fill="${C}" stroke="${$}" stroke-width="${k}"/>`;
-    return `<g${d}>${N}${x(f, h.text, 14, "700", "middle")}</g>`;
+    const f = h.type === "rect" || h.type === "ellipse" || h.type === "triangle" || h.type === "diamond" || h.type === "hexagon" || h.type === "star" ? h.strokeWidth ?? 2 : 2, I = Sn(h), N = fa(h), k = h.type === "triangle" || h.type === "diamond" || h.type === "hexagon" || h.type === "star", S = k ? ha(h.type, l.maxX - l.minX, l.maxY - l.minY).split(" ").map(($) => {
+      const [T, L] = $.split(",").map(Number);
+      return `${T + l.minX},${L + l.minY}`;
+    }).join(" ") : "", X = h.type === "ellipse" ? `<ellipse cx="${(l.minX + l.maxX) / 2}" cy="${(l.minY + l.maxY) / 2}" rx="${(l.maxX - l.minX) / 2}" ry="${(l.maxY - l.minY) / 2}" fill="${I}" stroke="${N}" stroke-width="${f}"/>` : k ? `<polygon points="${S}" fill="${I}" stroke="${N}" stroke-width="${f}" stroke-linejoin="round"/>` : `<rect x="${l.minX}" y="${l.minY}" width="${l.maxX - l.minX}" height="${l.maxY - l.minY}" rx="12" fill="${I}" stroke="${N}" stroke-width="${f}"/>`;
+    return `<g${b}>${X}${x(h, g.text, 14, "700", "middle")}</g>`;
   }).join(`
 `);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${u}" height="${v}" viewBox="${s - y} ${p - y} ${u} ${v}"><rect x="${s - y}" y="${p - y}" width="${u}" height="${v}" fill="${e ? st.canvasDark : st.canvasLight}"/>` + b + "</svg>";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${u}" height="${v}" viewBox="${s - y} ${d - y} ${u} ${v}"><rect x="${s - y}" y="${d - y}" width="${u}" height="${v}" fill="${e ? ct.canvasDark : ct.canvasLight}"/>` + w + "</svg>";
 }
-function Ku(t, e) {
-  return Ka(t, e);
+function ju(t, e) {
+  return Ba(t, e);
 }
-function cr(t, e, n) {
-  return Ka(
+function lr(t, e, n) {
+  return Ba(
     t.filter((r) => e.has(r.id)),
     n,
     t
   );
 }
-async function Dn(t) {
+async function On(t) {
   const e = t();
   if (!e) return null;
   const n = /width="([\d.]+)" height="([\d.]+)"/.exec(e), r = Math.ceil(Number((n == null ? void 0 : n[1]) ?? 1200)), o = Math.ceil(Number((n == null ? void 0 : n[2]) ?? 800)), i = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(e)}`, a = new Image();
@@ -4601,10 +4644,10 @@ async function Dn(t) {
   } catch {
     return null;
   }
-  const s = 2, p = r * s, m = o * s;
-  if (!Number.isSafeInteger(p) || !Number.isSafeInteger(m) || p > We.maxExportDimension || m > We.maxExportDimension || p * m > We.maxExportPixels) return null;
+  const s = 2, d = r * s, m = o * s;
+  if (!Number.isSafeInteger(d) || !Number.isSafeInteger(m) || d > We.maxExportDimension || m > We.maxExportDimension || d * m > We.maxExportPixels) return null;
   const c = document.createElement("canvas");
-  c.width = p, c.height = m;
+  c.width = d, c.height = m;
   const y = c.getContext("2d");
   return y ? (y.scale(s, s), y.drawImage(a, 0, 0), new Promise((u) => {
     try {
@@ -4614,7 +4657,7 @@ async function Dn(t) {
     }
   })) : null;
 }
-function Bu(t, e, n) {
+function Ru(t, e, n) {
   if (t.length < 2) return;
   const r = t.filter(
     (u) => u.type !== "draw" && u.type !== "arrow" && u.type !== "frame" && u.type !== "image"
@@ -4623,11 +4666,11 @@ function Bu(t, e, n) {
   const o = r.map((u, v) => ({
     id: u.id,
     i: v,
-    x: he(u).x,
+    x: fe(u).x,
     // Deterministic jitter breaks the singularity when nodes start at
     // identical positions — otherwise every unit vector is (0, 0) and no
     // force ever separates them.
-    y: he(u).y,
+    y: fe(u).y,
     vx: 0,
     vy: 0
   }));
@@ -4644,7 +4687,7 @@ function Bu(t, e, n) {
     const v = u.fromId ? i.get(u.fromId) : null, x = u.toId ? i.get(u.toId) : null;
     v && x && a.push([v, x]);
   }
-  const s = 220, p = s * s, m = 80;
+  const s = 220, d = s * s, m = 80;
   let c = 400;
   const y = c / m;
   for (let u = 0; u < m; u++) {
@@ -4652,16 +4695,16 @@ function Bu(t, e, n) {
       o[v].vx = 0, o[v].vy = 0;
     for (let v = 0; v < o.length; v++)
       for (let x = v + 1; x < o.length; x++) {
-        const b = o[v], f = o[x], h = b.x - f.x, l = b.y - f.y, g = Math.hypot(h, l) || 0.01, d = p / g, S = h / g * d, k = l / g * d;
-        b.vx += S, b.vy += k, f.vx -= S, f.vy -= k;
+        const w = o[v], h = o[x], g = w.x - h.x, l = w.y - h.y, p = Math.hypot(g, l) || 0.01, b = d / p, C = g / p * b, f = l / p * b;
+        w.vx += C, w.vy += f, h.vx -= C, h.vy -= f;
       }
     for (const [v, x] of a) {
-      const b = v.x - x.x, f = v.y - x.y, h = Math.hypot(b, f) || 0.01, l = h * h / s, g = b / h * l, d = f / h * l;
-      v.vx -= g, v.vy -= d, x.vx += g, x.vy += d;
+      const w = v.x - x.x, h = v.y - x.y, g = Math.hypot(w, h) || 0.01, l = g * g / s, p = w / g * l, b = h / g * l;
+      v.vx -= p, v.vy -= b, x.vx += p, x.vy += b;
     }
     for (const v of o) {
-      const x = Math.hypot(v.vx, v.vy) || 0.01, b = Math.min(x, c);
-      v.x += v.vx / x * b, v.y += v.vy / x * b;
+      const x = Math.hypot(v.vx, v.vy) || 0.01, w = Math.min(x, c);
+      v.x += v.vx / x * w, v.y += v.vy / x * w;
     }
     c = Math.max(0.5, c - y);
   }
@@ -4670,7 +4713,7 @@ function Bu(t, e, n) {
     return x ? { ...v, x: x.x - v.w / 2, y: x.y - v.h / 2 } : v;
   })), n();
 }
-function ju(t, {
+function Uu(t, {
   controlled: e,
   past: n,
   future: r,
@@ -4679,15 +4722,15 @@ function ju(t, {
   selectNow: a,
   setEditingId: s
 }) {
-  let p;
+  let d;
   try {
-    p = bc(t);
+    d = bc(t);
   } catch {
     return;
   }
-  e || (n.current = [], r.current = [], o(p.shapes.map(Ru))), i(p.camera), a(/* @__PURE__ */ new Set()), s(null);
+  e || (n.current = [], r.current = [], o(d.shapes.map(Gu))), i(d.camera), a(/* @__PURE__ */ new Set()), s(null);
 }
-function Ru(t) {
+function Gu(t) {
   var r;
   const e = t.tags ? [...t.tags] : void 0, n = t.comments ? [...t.comments] : void 0;
   switch (t.type) {
@@ -4719,14 +4762,14 @@ function Ru(t) {
     case "star":
       return { ...t, tags: e, comments: n };
     default:
-      return Uu(t);
+      return Vu(t);
   }
 }
-function Uu(t) {
+function Vu(t) {
   throw new wc(`Unhandled canvas shape type: ${String(t)}.`);
 }
 const Rr = (t) => t === "draw" || t === "highlighter";
-function Gu({
+function qu({
   ref: t,
   containerRef: e,
   shapesRef: n,
@@ -4735,104 +4778,104 @@ function Gu({
   toolRef: i,
   activeColorRef: a,
   drawColorRef: s,
-  setDrawColor: p,
+  setDrawColor: d,
   setActiveColor: m,
   past: c,
   future: y,
   controlled: u,
   isDarkMode: v,
   minZoom: x,
-  maxZoom: b,
-  onToolChange: f,
-  setSelectedStrokeWidth: h,
+  maxZoom: w,
+  onToolChange: h,
+  setSelectedStrokeWidth: g,
   onDirty: l,
-  commit: g,
-  selectNow: d,
-  selectionActions: S,
-  viewportCentre: k,
-  setShapes: C,
-  setLocalShapes: $,
-  setCamera: w,
-  setEditingId: X,
-  setAnnouncement: N,
-  setPenPanel: I,
-  createId: D,
-  addMindMapChild: O,
+  commit: p,
+  selectNow: b,
+  selectionActions: C,
+  viewportCentre: f,
+  setShapes: I,
+  setLocalShapes: N,
+  setCamera: k,
+  setEditingId: S,
+  setAnnouncement: X,
+  setPenPanel: $,
+  createId: T,
+  addMindMapChild: L,
   addMindMapSibling: F,
-  interactionRef: _,
+  interactionRef: O,
   activeDrawRef: z,
-  pendingDrawsRef: et,
-  startPresentation: wt,
-  stopPresentation: Mt,
-  isPresenting: vt,
-  applyRemoteChanges: at
+  pendingDrawsRef: rt,
+  startPresentation: bt,
+  stopPresentation: Ct,
+  isPresenting: wt,
+  applyRemoteChanges: lt
 }) {
-  const ht = Ot((K) => {
-    const U = k(), j = sn({
-      id: D(),
-      x: K.x ?? U.x - K.w / 2,
-      y: K.y ?? U.y - K.h / 2,
-      ...K
+  const dt = Ot((H) => {
+    const B = f(), j = sn({
+      id: T(),
+      x: H.x ?? B.x - H.w / 2,
+      y: H.y ?? B.y - H.h / 2,
+      ...H
     });
     if (!j) throw new Error("Canvas could not create a valid shape.");
-    return g((V) => [...V, j]), d(/* @__PURE__ */ new Set([j.id])), f("select"), N(`${j.type} 추가됨`), j;
-  }, [g, D, f, d, N, k]), kt = Ot(() => Ku(n.current, v), [v, n]), $t = Ot(() => cr(
+    return p((G) => [...G, j]), b(/* @__PURE__ */ new Set([j.id])), h("select"), X(`${j.type} 추가됨`), j;
+  }, [p, T, h, b, X, f]), Mt = Ot(() => ju(n.current, v), [v, n]), St = Ot(() => lr(
     n.current,
     (r == null ? void 0 : r.current) ?? /* @__PURE__ */ new Set(),
     v
   ), [v, r, n]);
-  Ys(t, () => ({
-    addNote: (K) => {
-      ht({ type: "note", w: 180, h: 180, color: K, text: "" }), X(null);
+  Ns(t, () => ({
+    addNote: (H) => {
+      dt({ type: "note", w: 180, h: 180, color: H, text: "" }), S(null);
     },
-    addCard: (K, U, j, V) => {
-      ht({ type: "card", w: 260, h: 150, text: K, category: U, cardStyle: j, color: V });
+    addCard: (H, B, j, G) => {
+      dt({ type: "card", w: 260, h: 150, text: H, category: B, cardStyle: j, color: G });
     },
     addText: () => {
-      const K = ht({ type: "text", w: 220, h: 44, text: "" });
-      X(K.id);
+      const H = dt({ type: "text", w: 220, h: 44, text: "" });
+      S(H.id);
     },
-    addShape: (K, U, j) => {
-      ht({
-        type: K,
-        w: K === "ellipse" ? 220 : 200,
-        h: K === "ellipse" ? 110 : 140,
-        color: U,
+    addShape: (H, B, j) => {
+      dt({
+        type: H,
+        w: H === "ellipse" ? 220 : 200,
+        h: H === "ellipse" ? 110 : 140,
+        color: B,
         text: j ?? ""
       });
     },
     addArrow: () => {
-      const K = k(), U = { id: D(), type: "arrow", x: K.x - 140, y: K.y, w: 280, h: 0 };
-      g((j) => [...j, U]), d(/* @__PURE__ */ new Set([U.id])), f("select");
+      const H = f(), B = { id: T(), type: "arrow", x: H.x - 140, y: H.y, w: 280, h: 0 };
+      p((j) => [...j, B]), b(/* @__PURE__ */ new Set([B.id])), h("select");
     },
-    addImages: (K) => {
-      const U = k();
-      let j = U.y;
-      const V = K.map((B) => {
-        const A = sn({ id: D(), type: "image", ...B, x: U.x - B.w / 2, y: j });
-        if (!A) throw new Error("Invalid canvas image.");
-        return j += B.h + 32, A;
+    addImages: (H) => {
+      const B = f();
+      let j = B.y;
+      const G = H.map((K) => {
+        const _ = sn({ id: T(), type: "image", ...K, x: B.x - K.w / 2, y: j });
+        if (!_) throw new Error("Invalid canvas image.");
+        return j += K.h + 32, _;
       });
-      g((B) => [...B, ...V]), n.current = [...n.current, ...V], d(new Set(V.map((B) => B.id))), X(null), f("select");
+      p((K) => [...K, ...G]), n.current = [...n.current, ...G], b(new Set(G.map((K) => K.id))), S(null), h("select");
     },
-    addImage: (K, U, j, V) => {
-      ht({ type: "image", w: j, h: V, src: K, fileName: U });
+    addImage: (H, B, j, G) => {
+      dt({ type: "image", w: j, h: G, src: H, fileName: B });
     },
-    addFileCard: (K, U, j) => {
-      ht({ type: "rect", w: 260, h: 120, color: "purple", text: j, src: U, fileName: K });
+    addFileCard: (H, B, j) => {
+      dt({ type: "rect", w: 260, h: 120, color: "purple", text: j, src: B, fileName: H });
     },
-    updateShapeText: (K, U) => {
-      g((j) => j.map((V) => V.id === K && !V.locked ? { ...V, text: U, html: void 0 } : V));
+    updateShapeText: (H, B) => {
+      p((j) => j.map((G) => G.id === H && !G.locked ? { ...G, text: B, html: void 0 } : G));
     },
-    setSelectedStrokeWidth: h,
+    setSelectedStrokeWidth: g,
     // While a pen tool is active the "active colour" is the pen colour, so
     // hosts that drive the palette through the handle see the same thing the
     // user sees on the canvas. Other tools keep the note/shape colour.
-    setActiveColor: (K) => {
-      Rr(i.current) ? p(K) : m(K);
+    setActiveColor: (H) => {
+      Rr(i.current) ? d(H) : m(H);
     },
     getActiveColor: () => Rr(i.current) ? s.current : a.current,
-    setTool: f,
+    setTool: h,
     /**
      * Noteful's pen button: the first tap picks the pen, the second opens its
      * settings. From a non-ink tool it switches to `draw` and opens the panel
@@ -4840,148 +4883,148 @@ function Gu({
      */
     togglePenSettings: () => {
       if (!Rr(i.current)) {
-        f("draw"), I("settings");
+        h("draw"), $("settings");
         return;
       }
-      I((K) => K === "settings" ? null : "settings");
+      $((H) => H === "settings" ? null : "settings");
     },
     undo: () => {
-      const K = c.current.pop();
-      K && (y.current.push(n.current), C(K), d(/* @__PURE__ */ new Set()), X(null), l(), N("실행 취소"));
+      const H = c.current.pop();
+      H && (y.current.push(n.current), I(H), b(/* @__PURE__ */ new Set()), S(null), l(), X("실행 취소"));
     },
     redo: () => {
-      const K = y.current.pop();
-      K && (c.current.push(n.current), C(K), d(/* @__PURE__ */ new Set()), X(null), l(), N("다시 실행"));
+      const H = y.current.pop();
+      H && (c.current.push(n.current), I(H), b(/* @__PURE__ */ new Set()), S(null), l(), X("다시 실행"));
     },
-    copySelected: S.copySelected,
-    pasteClipboard: S.pasteClipboard,
-    deleteSelected: S.deleteSelected,
-    duplicateSelected: S.duplicateSelected,
-    rotateSelected: S.rotateSelected,
-    group: S.group,
-    ungroup: S.ungroup,
-    reorderSelected: S.reorderSelected,
-    addMindMapChild: O,
+    copySelected: C.copySelected,
+    pasteClipboard: C.pasteClipboard,
+    deleteSelected: C.deleteSelected,
+    duplicateSelected: C.duplicateSelected,
+    rotateSelected: C.rotateSelected,
+    group: C.group,
+    ungroup: C.ungroup,
+    reorderSelected: C.reorderSelected,
+    addMindMapChild: L,
     addMindMapSibling: F,
-    insertShapes: (K, U) => {
-      var A;
-      f("select");
-      const j = S.insertShapesAtCentre(K, U == null ? void 0 : U.announcement);
+    insertShapes: (H, B) => {
+      var _;
+      h("select");
+      const j = C.insertShapesAtCentre(H, B == null ? void 0 : B.announcement);
       if (j.length === 0) return [];
-      const V = (A = e.current) == null ? void 0 : A.getBoundingClientRect(), B = Wa(j);
-      return V && B && V.width > 0 && V.height > 0 && w((Q) => {
-        const Ft = yn(B, V.width, V.height, x, b);
-        return Ft.z < Q.z ? Ft : Q;
-      }), j.map((Q) => Q.id);
+      const G = (_ = e.current) == null ? void 0 : _.getBoundingClientRect(), K = Ha(j);
+      return G && K && G.width > 0 && G.height > 0 && k((ot) => {
+        const Nt = wn(K, G.width, G.height, x, w);
+        return Nt.z < ot.z ? Nt : ot;
+      }), j.map((ot) => ot.id);
     },
-    zoomBy: (K) => {
-      w((U) => {
-        var Q;
-        const j = (Q = e.current) == null ? void 0 : Q.getBoundingClientRect(), V = Math.min(b, Math.max(x, U.z * K));
-        if (!j) return { ...U, z: V };
-        const B = U.x + j.width / 2 / U.z, A = U.y + j.height / 2 / U.z;
-        return { x: B - j.width / 2 / V, y: A - j.height / 2 / V, z: V };
+    zoomBy: (H) => {
+      k((B) => {
+        var ot;
+        const j = (ot = e.current) == null ? void 0 : ot.getBoundingClientRect(), G = Math.min(w, Math.max(x, B.z * H));
+        if (!j) return { ...B, z: G };
+        const K = B.x + j.width / 2 / B.z, _ = B.y + j.height / 2 / B.z;
+        return { x: K - j.width / 2 / G, y: _ - j.height / 2 / G, z: G };
       });
     },
-    zoomTo: (K) => {
-      w((U) => {
-        var Q;
-        const j = (Q = e.current) == null ? void 0 : Q.getBoundingClientRect(), V = Math.min(b, Math.max(x, K));
-        if (!j) return { ...U, z: V };
-        const B = U.x + j.width / 2 / U.z, A = U.y + j.height / 2 / U.z;
-        return { x: B - j.width / 2 / V, y: A - j.height / 2 / V, z: V };
+    zoomTo: (H) => {
+      k((B) => {
+        var ot;
+        const j = (ot = e.current) == null ? void 0 : ot.getBoundingClientRect(), G = Math.min(w, Math.max(x, H));
+        if (!j) return { ...B, z: G };
+        const K = B.x + j.width / 2 / B.z, _ = B.y + j.height / 2 / B.z;
+        return { x: K - j.width / 2 / G, y: _ - j.height / 2 / G, z: G };
       });
     },
     resetZoom: () => {
-      w((K) => {
-        var B;
-        const U = (B = e.current) == null ? void 0 : B.getBoundingClientRect();
-        if (!U) return { ...K, z: 1 };
-        const j = K.x + U.width / 2 / K.z, V = K.y + U.height / 2 / K.z;
-        return { x: j - U.width / 2, y: V - U.height / 2, z: 1 };
+      k((H) => {
+        var K;
+        const B = (K = e.current) == null ? void 0 : K.getBoundingClientRect();
+        if (!B) return { ...H, z: 1 };
+        const j = H.x + B.width / 2 / H.z, G = H.y + B.height / 2 / H.z;
+        return { x: j - B.width / 2, y: G - B.height / 2, z: 1 };
       });
     },
     zoomToFit: () => {
       var Y;
-      const K = n.current, U = (Y = e.current) == null ? void 0 : Y.getBoundingClientRect();
-      if (K.length === 0 || !U) return;
-      let j = 1 / 0, V = 1 / 0, B = -1 / 0, A = -1 / 0;
-      for (const R of K) {
-        const q = Et(R);
-        j = Math.min(j, q.minX), V = Math.min(V, q.minY), B = Math.max(B, q.maxX), A = Math.max(A, q.maxY);
+      const H = n.current, B = (Y = e.current) == null ? void 0 : Y.getBoundingClientRect();
+      if (H.length === 0 || !B) return;
+      let j = 1 / 0, G = 1 / 0, K = -1 / 0, _ = -1 / 0;
+      for (const q of H) {
+        const U = Tt(q);
+        j = Math.min(j, U.minX), G = Math.min(G, U.minY), K = Math.max(K, U.maxX), _ = Math.max(_, U.maxY);
       }
-      const Q = 80, Ft = Math.min(b, Math.max(
+      const ot = 80, Nt = Math.min(w, Math.max(
         x,
-        Math.min(U.width / (B - j + Q * 2), U.height / (A - V + Q * 2))
+        Math.min(B.width / (K - j + ot * 2), B.height / (_ - G + ot * 2))
       ));
-      w({
-        x: (j + B) / 2 - U.width / 2 / Ft,
-        y: (V + A) / 2 - U.height / 2 / Ft,
-        z: Ft
+      k({
+        x: (j + K) / 2 - B.width / 2 / Nt,
+        y: (G + _) / 2 - B.height / 2 / Nt,
+        z: Nt
       });
     },
     listFrames: () => so(n.current),
-    startPresentation: wt,
-    stopPresentation: Mt,
-    isPresenting: vt,
-    focusShape: (K) => {
-      var A;
-      const U = n.current.find((Q) => Q.id === K), j = (A = e.current) == null ? void 0 : A.getBoundingClientRect();
-      if (!U || !j) return;
-      const V = Et(U), B = yn(V, j.width, j.height, x, b);
-      w({ ...B, z: Math.min(B.z, 1) });
+    startPresentation: bt,
+    stopPresentation: Ct,
+    isPresenting: wt,
+    focusShape: (H) => {
+      var _;
+      const B = n.current.find((ot) => ot.id === H), j = (_ = e.current) == null ? void 0 : _.getBoundingClientRect();
+      if (!B || !j) return;
+      const G = Tt(B), K = wn(G, j.width, j.height, x, w);
+      k({ ...K, z: Math.min(K.z, 1) });
     },
-    autoLayout: () => Bu(n.current, g, () => N("자동 배치 완료")),
-    exportSvg: kt,
-    exportPng: () => Dn(kt),
-    exportSvgForSelection: $t,
-    exportPngForSelection: () => Dn($t),
-    applyRemoteChanges: at,
+    autoLayout: () => Ru(n.current, p, () => X("자동 배치 완료")),
+    exportSvg: Mt,
+    exportPng: () => On(Mt),
+    exportSvgForSelection: St,
+    exportPngForSelection: () => On(St),
+    applyRemoteChanges: lt,
     getSnapshot: () => ({ version: "canvas-v1", shapes: n.current, camera: o.current }),
-    isInteracting: () => ((_ == null ? void 0 : _.current.kind) ?? "none") !== "none" || !!(z != null && z.current) || ((et == null ? void 0 : et.current.length) ?? 0) > 0,
-    loadSnapshot: (K) => ju(K, {
+    isInteracting: () => ((O == null ? void 0 : O.current.kind) ?? "none") !== "none" || !!(z != null && z.current) || ((rt == null ? void 0 : rt.current.length) ?? 0) > 0,
+    loadSnapshot: (H) => Uu(H, {
       controlled: u,
       past: c,
       future: y,
-      setLocalShapes: $,
-      setCamera: w,
-      selectNow: d,
-      setEditingId: X
+      setLocalShapes: N,
+      setCamera: k,
+      selectNow: b,
+      setEditingId: S
     })
   }), [
-    ht,
-    O,
+    dt,
+    L,
     F,
-    kt,
-    $t,
-    g,
-    D,
+    Mt,
+    St,
+    p,
+    T,
     v,
-    b,
+    w,
     x,
     l,
-    f,
-    S,
-    d,
-    w,
-    X,
-    $,
     h,
     C,
-    N,
+    b,
     k,
-    u,
+    S,
+    N,
+    g,
     I,
+    X,
+    f,
+    u,
+    $,
+    bt,
+    Ct,
     wt,
-    Mt,
-    vt,
-    at
+    lt
   ]);
 }
-function Vu(t) {
+function Zu(t) {
   return t.altKey || !t.ctrlKey && !t.metaKey ? null : t.code === "KeyZ" ? t.shiftKey ? "redo" : "undo" : t.code === "KeyY" ? "redo" : null;
 }
-function qu(t) {
+function Ju(t) {
   if (t.altKey || t.ctrlKey || t.metaKey) return null;
   switch (t.code) {
     case "KeyV":
@@ -4998,7 +5041,7 @@ function qu(t) {
       return null;
   }
 }
-function Zu(t) {
+function Qu(t) {
   if (t.altKey || t.ctrlKey || t.metaKey) return null;
   switch (t.code) {
     case "Space":
@@ -5019,7 +5062,7 @@ function Zu(t) {
       return null;
   }
 }
-function Ju({
+function td({
   containerRef: t,
   editorRef: e,
   shapesRef: n,
@@ -5028,111 +5071,111 @@ function Ju({
   interactionRef: i,
   applyInteraction: a,
   toolRef: s,
-  past: p,
+  past: d,
   future: m,
   textualTypes: c,
   setIsSpaceDown: y,
   setEditingId: u,
   setShapes: v,
   setAnnouncement: x,
-  commit: b,
-  deleteSelection: f,
-  selectNow: h,
+  commit: w,
+  deleteSelection: h,
+  selectNow: g,
   onDirty: l,
-  onToolChange: g,
-  viewActionsRef: d,
-  createId: S,
-  selectionActions: k,
-  addMindMapChild: C,
-  addMindMapSibling: $,
-  presentingRef: w,
-  presentationActionsRef: X
+  onToolChange: p,
+  viewActionsRef: b,
+  createId: C,
+  selectionActions: f,
+  addMindMapChild: I,
+  addMindMapSibling: N,
+  presentingRef: k,
+  presentationActionsRef: S
 }) {
-  const N = Ot((I, D) => {
-    const O = r.current;
-    O.size !== 0 && b((F) => F.map((_) => {
+  const X = Ot(($, T) => {
+    const L = r.current;
+    L.size !== 0 && w((F) => F.map((O) => {
       var z;
-      return O.has(_.id) && !_.locked ? {
-        ..._,
-        x: _.x + I,
-        y: _.y + D,
-        points: (z = _.points) == null ? void 0 : z.map(([et, wt]) => [et + I, wt + D])
-      } : _;
+      return L.has(O.id) && !O.locked ? {
+        ...O,
+        x: O.x + $,
+        y: O.y + T,
+        points: (z = O.points) == null ? void 0 : z.map(([rt, bt]) => [rt + $, bt + T])
+      } : O;
     }));
-  }, [b, r]);
+  }, [w, r]);
   Wt(() => {
-    const I = (z) => {
-      const et = z;
-      return !!et && (et.tagName === "INPUT" || et.tagName === "TEXTAREA" || et.isContentEditable);
-    }, D = (z) => z instanceof Element && !!z.closest("input, select, button, textarea, option, label, [data-canvas-control]"), O = (z) => {
-      var K, U, j, V, B, A, Q, Ft, Y, R, q, nt, rt, zt, ft, L, T, ut, ot, It, _t, ee;
-      const et = t.current, wt = document.activeElement, Mt = z.target instanceof Node && !!(et != null && et.contains(z.target)), vt = !!et && (wt === et || et.contains(wt));
-      if (!Mt && !vt) return;
-      if (w != null && w.current) {
-        if (D(z.target) && (z.code === "Space" || z.key === "Enter") || z.key === "Tab" || z.ctrlKey || z.metaKey || z.altKey) return;
-        const yt = Zu(z);
-        if (yt) {
+    const $ = (z) => {
+      const rt = z;
+      return !!rt && (rt.tagName === "INPUT" || rt.tagName === "TEXTAREA" || rt.isContentEditable);
+    }, T = (z) => z instanceof Element && !!z.closest("input, select, button, textarea, option, label, [data-canvas-control]"), L = (z) => {
+      var H, B, j, G, K, _, ot, Nt, Y, q, U, tt, it, Yt, ht, Xt, at, D, V, nt, pt, _t;
+      const rt = t.current, bt = document.activeElement, Ct = z.target instanceof Node && !!(rt != null && rt.contains(z.target)), wt = !!rt && (bt === rt || rt.contains(bt));
+      if (!Ct && !wt) return;
+      if (k != null && k.current) {
+        if (T(z.target) && (z.code === "Space" || z.key === "Enter") || z.key === "Tab" || z.ctrlKey || z.metaKey || z.altKey) return;
+        const kt = Qu(z);
+        if (kt) {
           z.preventDefault();
-          const pt = X == null ? void 0 : X.current;
-          yt === "next" ? (K = pt == null ? void 0 : pt.next) == null || K.call(pt) : yt === "previous" ? (U = pt == null ? void 0 : pt.previous) == null || U.call(pt) : yt === "first" ? (j = pt == null ? void 0 : pt.first) == null || j.call(pt) : yt === "last" ? (V = pt == null ? void 0 : pt.last) == null || V.call(pt) : (B = pt == null ? void 0 : pt.end) == null || B.call(pt);
-        } else D(z.target) || z.preventDefault();
+          const mt = S == null ? void 0 : S.current;
+          kt === "next" ? (H = mt == null ? void 0 : mt.next) == null || H.call(mt) : kt === "previous" ? (B = mt == null ? void 0 : mt.previous) == null || B.call(mt) : kt === "first" ? (j = mt == null ? void 0 : mt.first) == null || j.call(mt) : kt === "last" ? (G = mt == null ? void 0 : mt.last) == null || G.call(mt) : (K = mt == null ? void 0 : mt.end) == null || K.call(mt);
+        } else T(z.target) || z.preventDefault();
         return;
       }
-      if (D(z.target)) return;
-      if (z.code === "Space" && !I(z.target)) {
+      if (T(z.target)) return;
+      if (z.code === "Space" && !$(z.target)) {
         y(!0), z.preventDefault();
         return;
       }
-      if (I(z.target)) {
+      if ($(z.target)) {
         if (z.key === "Escape")
-          z.preventDefault(), u(null), (A = e.current) == null || A.blur(), (Q = t.current) == null || Q.focus();
+          z.preventDefault(), u(null), (_ = e.current) == null || _.blur(), (ot = t.current) == null || ot.focus();
         else if ((z.key === "Delete" || z.key === "Backspace") && !o.current) {
-          const yt = r.current;
-          f(yt) && z.preventDefault();
+          const kt = r.current;
+          h(kt) && z.preventDefault();
         }
         return;
       }
-      const at = r.current, ht = Vu(z);
-      if (ht) {
-        if (z.preventDefault(), ht === "redo") {
-          const yt = m.current.pop();
-          yt && (p.current.push(n.current), v(yt), l(), x("다시 실행"));
+      const lt = r.current, dt = Zu(z);
+      if (dt) {
+        if (z.preventDefault(), dt === "redo") {
+          const kt = m.current.pop();
+          kt && (d.current.push(n.current), v(kt), l(), x("다시 실행"));
         } else {
-          const yt = p.current.pop();
-          yt && (m.current.push(n.current), v(yt), l(), x("실행 취소"));
+          const kt = d.current.pop();
+          kt && (m.current.push(n.current), v(kt), l(), x("실행 취소"));
         }
-        h(/* @__PURE__ */ new Set());
+        g(/* @__PURE__ */ new Set());
         return;
       }
-      const kt = z.metaKey || z.ctrlKey;
-      if (kt && z.key.toLowerCase() === "c") {
-        z.preventDefault(), k.copySelected();
+      const Mt = z.metaKey || z.ctrlKey;
+      if (Mt && z.key.toLowerCase() === "c") {
+        z.preventDefault(), f.copySelected();
         return;
       }
-      if (kt && z.key.toLowerCase() === "v") return;
-      if (kt && z.key.toLowerCase() === "d") {
-        z.preventDefault(), k.duplicateSelected();
+      if (Mt && z.key.toLowerCase() === "v") return;
+      if (Mt && z.key.toLowerCase() === "d") {
+        z.preventDefault(), f.duplicateSelected();
         return;
       }
-      if (kt && z.key.toLowerCase() === "g") {
+      if (Mt && z.key.toLowerCase() === "g") {
         if (z.preventDefault(), z.shiftKey)
-          at.size > 0 && (b((yt) => yt.map((pt) => at.has(pt.id) ? { ...pt, groupId: void 0 } : pt)), x("그룹 해제됨"));
-        else if (at.size > 1) {
-          const yt = S("g");
-          b((pt) => pt.map((Ct) => at.has(Ct.id) ? { ...Ct, groupId: yt } : Ct)), x(`${at.size}개 그룹화됨`);
+          lt.size > 0 && (w((kt) => kt.map((mt) => lt.has(mt.id) ? { ...mt, groupId: void 0 } : mt)), x("그룹 해제됨"));
+        else if (lt.size > 1) {
+          const kt = C("g");
+          w((mt) => mt.map((It) => lt.has(It.id) ? { ...It, groupId: kt } : It)), x(`${lt.size}개 그룹화됨`);
         }
         return;
       }
-      if (kt && z.shiftKey && z.code === "KeyL") {
-        z.preventDefault(), at.size > 0 && k.toggleLocked();
+      if (Mt && z.shiftKey && z.code === "KeyL") {
+        z.preventDefault(), lt.size > 0 && f.toggleLocked();
         return;
       }
-      if (kt && z.key.toLowerCase() === "a") {
-        z.preventDefault(), h(new Set(n.current.map((yt) => yt.id))), x(`전체 ${n.current.length}개 선택됨`);
+      if (Mt && z.key.toLowerCase() === "a") {
+        z.preventDefault(), g(new Set(n.current.map((kt) => kt.id))), x(`전체 ${n.current.length}개 선택됨`);
         return;
       }
       if (z.key === "Delete" || z.key === "Backspace") {
-        f(at) && z.preventDefault();
+        h(lt) && z.preventDefault();
         return;
       }
       if (z.altKey && !z.metaKey && !z.ctrlKey && (z.code === "ArrowRight" || z.code === "ArrowDown")) {
@@ -5140,49 +5183,49 @@ function Ju({
           z.preventDefault();
           return;
         }
-        if (z.code === "ArrowRight" ? C() : $()) {
+        if (z.code === "ArrowRight" ? I() : N()) {
           z.preventDefault();
           return;
         }
       }
       if (z.key.startsWith("Arrow")) {
         z.preventDefault();
-        const yt = z.shiftKey ? 10 : 1;
-        z.key === "ArrowLeft" && N(-yt, 0), z.key === "ArrowRight" && N(yt, 0), z.key === "ArrowUp" && N(0, -yt), z.key === "ArrowDown" && N(0, yt);
+        const kt = z.shiftKey ? 10 : 1;
+        z.key === "ArrowLeft" && X(-kt, 0), z.key === "ArrowRight" && X(kt, 0), z.key === "ArrowUp" && X(0, -kt), z.key === "ArrowDown" && X(0, kt);
         return;
       }
       if (z.key === "Tab" && !o.current && n.current.length > 0) {
         z.preventDefault();
-        const yt = ((Ft = n.current.find((Nt) => at.has(Nt.id))) == null ? void 0 : Ft.id) ?? null, pt = _u(n.current, yt, z.shiftKey ? -1 : 1);
-        if (!pt) return;
-        h(/* @__PURE__ */ new Set([pt])), (R = (Y = d == null ? void 0 : d.current) == null ? void 0 : Y.revealShape) == null || R.call(Y, pt);
-        const Ct = n.current.find((Nt) => Nt.id === pt);
-        Ct && x(`${Ct.type} 선택됨: ${Mn(Ct) || "내용 없음"}`);
+        const kt = ((Nt = n.current.find((Dt) => lt.has(Dt.id))) == null ? void 0 : Nt.id) ?? null, mt = Wu(n.current, kt, z.shiftKey ? -1 : 1);
+        if (!mt) return;
+        g(/* @__PURE__ */ new Set([mt])), (q = (Y = b == null ? void 0 : b.current) == null ? void 0 : Y.revealShape) == null || q.call(Y, mt);
+        const It = n.current.find((Dt) => Dt.id === mt);
+        It && x(`${It.type} 선택됨: ${In(It) || "내용 없음"}`);
         return;
       }
       if ((z.metaKey || z.ctrlKey) && !z.altKey && z.code === "KeyF") {
-        z.preventDefault(), (nt = (q = d == null ? void 0 : d.current) == null ? void 0 : q.openFind) == null || nt.call(q);
+        z.preventDefault(), (tt = (U = b == null ? void 0 : b.current) == null ? void 0 : U.openFind) == null || tt.call(U);
         return;
       }
       if (z.altKey && !z.metaKey && !z.ctrlKey && z.code === "Digit1") {
-        z.preventDefault(), (zt = (rt = d == null ? void 0 : d.current) == null ? void 0 : rt.fitAll) == null || zt.call(rt);
+        z.preventDefault(), (Yt = (it = b == null ? void 0 : b.current) == null ? void 0 : it.fitAll) == null || Yt.call(it);
         return;
       }
       if (z.altKey && !z.metaKey && !z.ctrlKey && z.code === "Digit2") {
-        z.preventDefault(), (L = (ft = d == null ? void 0 : d.current) == null ? void 0 : ft.fitSelection) == null || L.call(ft);
+        z.preventDefault(), (Xt = (ht = b == null ? void 0 : b.current) == null ? void 0 : ht.fitSelection) == null || Xt.call(ht);
         return;
       }
       if (z.altKey && !z.metaKey && !z.ctrlKey && z.code === "Digit3") {
-        z.preventDefault(), (ut = (T = d == null ? void 0 : d.current) == null ? void 0 : T.zoomMax) == null || ut.call(T);
+        z.preventDefault(), (D = (at = b == null ? void 0 : b.current) == null ? void 0 : at.zoomMax) == null || D.call(at);
         return;
       }
       if (!o.current && (z.code === "BracketRight" || z.code === "BracketLeft") && !z.metaKey && !z.ctrlKey && !z.altKey) {
-        z.preventDefault(), (It = (ot = d == null ? void 0 : d.current) == null ? void 0 : ot.smartZoom) == null || It.call(ot, z.code === "BracketRight" ? 1 : -1);
+        z.preventDefault(), (nt = (V = b == null ? void 0 : b.current) == null ? void 0 : V.smartZoom) == null || nt.call(V, z.code === "BracketRight" ? 1 : -1);
         return;
       }
-      if (z.key === "Enter" && at.size === 1) {
-        const yt = n.current.find((pt) => at.has(pt.id));
-        yt && !yt.locked && c.includes(yt.type) && (z.preventDefault(), u(yt.id));
+      if (z.key === "Enter" && lt.size === 1) {
+        const kt = n.current.find((mt) => lt.has(mt.id));
+        kt && !kt.locked && c.includes(kt.type) && (z.preventDefault(), u(kt.id));
         return;
       }
       if (z.key === "Escape") {
@@ -5191,72 +5234,72 @@ function Ju({
           return;
         }
         if (o.current) {
-          z.preventDefault(), u(null), (_t = e.current) == null || _t.blur(), (ee = t.current) == null || ee.focus(), g("select");
+          z.preventDefault(), u(null), (pt = e.current) == null || pt.blur(), (_t = t.current) == null || _t.focus(), p("select");
           return;
         }
-        h(/* @__PURE__ */ new Set()), g("select");
+        g(/* @__PURE__ */ new Set()), p("select");
         return;
       }
-      const $t = qu(z);
-      $t && (z.preventDefault(), s.current = $t, g($t));
+      const St = Ju(z);
+      St && (z.preventDefault(), s.current = St, p(St));
     }, F = (z) => {
-      const et = t.current;
-      !et || !(document.activeElement === et || et.contains(document.activeElement)) || z.code === "Space" && y(!1);
-    }, _ = (z) => {
-      const et = t.current;
-      if (!et) return;
-      const wt = document.activeElement, Mt = wt === et || et.contains(wt), vt = z.target instanceof Node && et.contains(z.target);
-      if (!Mt && !vt || I(z.target) || I(wt) || D(z.target)) return;
-      const at = zu(z.clipboardData);
-      z.preventDefault(), k.pasteContent(at).then((ht) => {
-        ht || x("붙여넣을 내용이 없습니다");
+      const rt = t.current;
+      !rt || !(document.activeElement === rt || rt.contains(document.activeElement)) || z.code === "Space" && y(!1);
+    }, O = (z) => {
+      const rt = t.current;
+      if (!rt) return;
+      const bt = document.activeElement, Ct = bt === rt || rt.contains(bt), wt = z.target instanceof Node && rt.contains(z.target);
+      if (!Ct && !wt || $(z.target) || $(bt) || T(z.target)) return;
+      const lt = Yu(z.clipboardData);
+      z.preventDefault(), f.pasteContent(lt).then((dt) => {
+        dt || x("붙여넣을 내용이 없습니다");
       });
     };
-    return window.addEventListener("keydown", O), window.addEventListener("keyup", F), document.addEventListener("paste", _), () => {
-      window.removeEventListener("keydown", O), window.removeEventListener("keyup", F), document.removeEventListener("paste", _);
+    return window.addEventListener("keydown", L), window.addEventListener("keyup", F), document.addEventListener("paste", O), () => {
+      window.removeEventListener("keydown", L), window.removeEventListener("keyup", F), document.removeEventListener("paste", O);
     };
   }, [
-    C,
-    $,
-    b,
+    I,
+    N,
+    w,
     t,
-    S,
-    f,
+    C,
+    h,
     o,
     e,
     m,
-    N,
+    X,
     l,
-    g,
     p,
-    h,
+    d,
+    g,
     r,
     x,
     u,
     y,
     v,
-    k,
+    f,
     n,
     c,
     s
   ]);
 }
-function Fn(t) {
+function _n(t) {
   return t.pointerType === "pen";
 }
-function Qu() {
+function ed() {
   return typeof navigator < "u" && navigator.maxTouchPoints > 0 ? !0 : typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(any-pointer: coarse)").matches;
 }
-function td(t, e) {
-  return e && Fn(t);
+function nd(t, e) {
+  return e && _n(t);
 }
-function ed(t, e) {
-  return !t || Fn(e);
+function rd(t, e) {
+  return !t || _n(e);
 }
 function en(t, e) {
   return [(t[0] - e.x) * e.z, (t[1] - e.y) * e.z];
 }
-function Ni(t, e, n, r, o, i) {
+function Ei(t, e, n, r, o, i) {
   if (r === "raw") {
     let c = t[t.length - 1];
     for (let y = 0; y < e.length; y++) {
@@ -5272,7 +5315,7 @@ function Ni(t, e, n, r, o, i) {
     }
     return;
   }
-  const a = Math.max(n, 0.1), s = 0.05 / a, p = 4 / a;
+  const a = Math.max(n, 0.1), s = 0.05 / a, d = 4 / a;
   let m = t[t.length - 1];
   for (const c of e) {
     if (!m) {
@@ -5281,24 +5324,24 @@ function Ni(t, e, n, r, o, i) {
     }
     const y = c[0] - m[0], u = c[1] - m[1], v = Math.hypot(y, u);
     if (v < s) continue;
-    const x = Math.max(1, Math.ceil(v / p)), b = Math.min(x, We.maxDrawPoints - t.length);
-    if (b <= 0) return;
-    for (let f = 1; f <= b; f++) {
-      const h = [
-        m[0] + y * (f / x),
-        m[1] + u * (f / x)
+    const x = Math.max(1, Math.ceil(v / d)), w = Math.min(x, We.maxDrawPoints - t.length);
+    if (w <= 0) return;
+    for (let h = 1; h <= w; h++) {
+      const g = [
+        m[0] + y * (h / x),
+        m[1] + u * (h / x)
       ];
-      t.push(h);
+      t.push(g);
     }
     m = t[t.length - 1];
   }
 }
-function nd(t) {
-  const e = (t.points ?? []).map(([s, p]) => [s, p]);
+function od(t) {
+  const e = (t.points ?? []).map(([s, d]) => [s, d]);
   if (e.length === 0) return t;
   let n = e[0][0], r = e[0][1], o = n, i = r;
-  for (const [s, p] of e)
-    n = Math.min(n, s), r = Math.min(r, p), o = Math.max(o, s), i = Math.max(i, p);
+  for (const [s, d] of e)
+    n = Math.min(n, s), r = Math.min(r, d), o = Math.max(o, s), i = Math.max(i, d);
   const a = { ...t, points: e, x: n, y: r, w: o - n, h: i - r };
   return t.pressures && t.pressures.length === e.length ? a.pressures = [...t.pressures] : delete a.pressures, a;
 }
@@ -5306,10 +5349,10 @@ function Ur(t, e, n) {
   if (e.type !== "draw") return;
   const r = e.points ?? [];
   if (r.length === 0) return;
-  const o = e.strokeWidth ?? 3, i = e.drawMode ?? "pen", a = Wn(e);
+  const o = e.strokeWidth ?? 3, i = e.drawMode ?? "pen", a = Cn(e);
   if (t.save(), t.globalAlpha = i === "highlighter" ? 0.35 : 1, t.fillStyle = a, r.length === 1 && e.inkStyle === void 0) {
     const [c, y] = en(r[0], n);
-    t.beginPath(), t.arc(c, y, Math.max(or(o, i) * n.z, 0.5), 0, Math.PI * 2), t.fill(), t.restore();
+    t.beginPath(), t.arc(c, y, Math.max(ir(o, i) * n.z, 0.5), 0, Math.PI * 2), t.fill(), t.restore();
     return;
   }
   if (typeof Path2D == "function") {
@@ -5321,18 +5364,18 @@ function Ur(t, e, n) {
   }
   if (r.length === 1 || e.inkStyle === "raw" && r.every(([c, y]) => c === r[0][0] && y === r[0][1])) {
     const [c, y] = en(r[0], n);
-    t.beginPath(), t.arc(c, y, or(o, i) * n.z, 0, Math.PI * 2), t.fill(), t.restore();
+    t.beginPath(), t.arc(c, y, ir(o, i) * n.z, 0, Math.PI * 2), t.fill(), t.restore();
     return;
   }
-  if (ma(e)) {
-    const c = xa(r, e.pressures, o);
+  if (xa(e)) {
+    const c = ga(r, e.pressures, o);
     if (c.length > 0) {
       t.beginPath();
       const [y, u] = en([c[0][0], c[0][1]], n);
       t.moveTo(y, u);
       for (let v = 1; v < c.length; v++) {
-        const [x, b] = en([c[v][0], c[v][1]], n);
-        t.lineTo(x, b);
+        const [x, w] = en([c[v][0], c[v][1]], n);
+        t.lineTo(x, w);
       }
       t.closePath(), t.fill();
     }
@@ -5344,38 +5387,38 @@ function Ur(t, e, n) {
     const c = r.map((v) => en(v, n));
     t.moveTo(c[0][0], c[0][1]);
     for (let v = 1; v < c.length - 1; v++) {
-      const [x, b] = c[v], [f, h] = c[v + 1];
-      t.quadraticCurveTo(x, b, (x + f) / 2, (b + h) / 2);
+      const [x, w] = c[v], [h, g] = c[v + 1];
+      t.quadraticCurveTo(x, w, (x + h) / 2, (w + g) / 2);
     }
     const [y, u] = c[c.length - 1];
-    t.lineTo(y, u), t.strokeStyle = a, t.lineWidth = or(o, i) * 2 * n.z, t.lineCap = "round", t.lineJoin = "round", t.stroke(), t.restore();
+    t.lineTo(y, u), t.strokeStyle = a, t.lineWidth = ir(o, i) * 2 * n.z, t.lineCap = "round", t.lineJoin = "round", t.stroke(), t.restore();
     return;
   }
-  const s = fa(r, o, i);
+  const s = pa(r, o, i);
   if (s.length === 0) {
     t.restore();
     return;
   }
   t.beginPath();
-  const [p, m] = en([s[0][0], s[0][1]], n);
-  t.moveTo(p, m);
+  const [d, m] = en([s[0][0], s[0][1]], n);
+  t.moveTo(d, m);
   for (let c = 1; c < s.length; c++) {
     const [y, u] = en([s[c][0], s[c][1]], n);
     t.lineTo(y, u);
   }
   t.closePath(), t.fill(), t.restore();
 }
-function rd(t, e, n, r) {
+function id(t, e, n, r) {
   const o = Math.max(1, Math.min(2, r)), i = Math.max(1, Math.round(e * o)), a = Math.max(1, Math.round(n * o));
   return t.width !== i && (t.width = i), t.height !== a && (t.height = a), t.style.width = `${e}px`, t.style.height = `${n}px`, o;
 }
-function pr(t, e, n, r, o = 1, i = null, a = !1) {
+function mr(t, e, n, r, o = 1, i = null, a = !1) {
   var m, c;
   if (!t) return;
   const s = a ? (m = t.getContext) == null ? void 0 : m.call(t, "2d", { desynchronized: !0 }) : (c = t.getContext) == null ? void 0 : c.call(t, "2d");
   if (!s) return;
-  const p = Math.max(1, Math.min(2, o || 1));
-  s.setTransform(1, 0, 0, 1, 0, 0), s.clearRect(0, 0, t.width, t.height), s.setTransform(p, 0, 0, p, 0, 0);
+  const d = Math.max(1, Math.min(2, o || 1));
+  s.setTransform(1, 0, 0, 1, 0, 0), s.clearRect(0, 0, t.width, t.height), s.setTransform(d, 0, 0, d, 0, 0);
   for (const y of e) Ur(s, y, r);
   if (n && Ur(s, n, r), n && n.type === "draw" && i && i.length > 0 && n.points && n.points.length > 0) {
     const y = {
@@ -5387,8 +5430,8 @@ function pr(t, e, n, r, o = 1, i = null, a = !1) {
   }
   s.setTransform(1, 0, 0, 1, 0, 0);
 }
-const od = 400;
-function id({
+const ad = 400;
+function sd({
   drawing: t,
   containerRef: e,
   editorRef: n,
@@ -5397,247 +5440,247 @@ function id({
   editingIdRef: i,
   cameraRef: a,
   shapesRef: s,
-  selectedRef: p,
+  selectedRef: d,
   toolRef: m,
   penModeRef: c,
   activeColorRef: y,
   drawColorRef: u,
   drawCustomColorRef: v,
   drawStrokeWidth: x,
-  drawInkStyle: b,
-  eraserSettings: f,
-  fastPenInput: h,
+  drawInkStyle: w,
+  eraserSettings: h,
+  fastPenInput: g,
   camera: l,
-  shapes: g,
-  selected: d,
-  isSpaceDown: S,
-  textualTypes: k,
-  setShapes: C,
-  setEditingId: $,
-  applyInteraction: w,
-  selectNow: X,
-  beginHistory: N,
-  cancelHistory: I,
-  commit: D,
-  onToolChange: O,
+  shapes: p,
+  selected: b,
+  isSpaceDown: C,
+  textualTypes: f,
+  setShapes: I,
+  setEditingId: N,
+  applyInteraction: k,
+  selectNow: S,
+  beginHistory: X,
+  cancelHistory: $,
+  commit: T,
+  onToolChange: L,
   expandToGroups: F,
-  toPage: _,
+  toPage: O,
   createId: z,
-  liveStrokeCanvasRef: et,
-  activeDrawRef: wt,
-  pendingDrawsRef: Mt,
-  setIsPenMode: vt
+  liveStrokeCanvasRef: rt,
+  activeDrawRef: bt,
+  pendingDrawsRef: Ct,
+  setIsPenMode: wt
 }) {
-  const at = z, ht = gt(null), kt = (Y, R) => {
-    var zt;
-    const q = ((zt = e.current) == null ? void 0 : zt.dataset.canvasActiveTool) === "text" ? "text" : m.current;
-    if (q !== "note" && q !== "text") return;
-    const nt = _(Y, R);
-    if (q === "text") {
-      const ft = new Map(s.current.map((T) => [T.id, T])), L = [...s.current].reverse().find((T) => k.includes(T.type) && bn(T, nt.x, nt.y, a.current.z, ft, s.current));
-      if (L) {
-        X(/* @__PURE__ */ new Set([L.id])), $(L.id), m.current = "select", O("select");
+  const lt = z, dt = yt(null), Mt = (Y, q) => {
+    var Yt;
+    const U = ((Yt = e.current) == null ? void 0 : Yt.dataset.canvasActiveTool) === "text" ? "text" : m.current;
+    if (U !== "note" && U !== "text") return;
+    const tt = O(Y, q);
+    if (U === "text") {
+      const ht = new Map(s.current.map((at) => [at.id, at])), Xt = [...s.current].reverse().find((at) => f.includes(at.type) && kn(at, tt.x, tt.y, a.current.z, ht, s.current));
+      if (Xt) {
+        S(/* @__PURE__ */ new Set([Xt.id])), N(Xt.id), m.current = "select", L("select");
         return;
       }
     }
-    const rt = q === "note" ? { id: at(), type: "note", x: nt.x - 90, y: nt.y - 90, w: 180, h: 180, color: "yellow", text: "" } : { id: at(), type: "text", x: nt.x, y: nt.y - 22, w: 220, h: 44, text: "" };
-    D((ft) => [...ft, rt]), X(/* @__PURE__ */ new Set([rt.id])), $(rt.id), m.current = "select", O("select");
+    const it = U === "note" ? { id: lt(), type: "note", x: tt.x - 90, y: tt.y - 90, w: 180, h: 180, color: "yellow", text: "" } : { id: lt(), type: "text", x: tt.x, y: tt.y - 22, w: 220, h: 44, text: "" };
+    T((ht) => [...ht, it]), S(/* @__PURE__ */ new Set([it.id])), N(it.id), m.current = "select", L("select");
   };
   Wt(() => {
-    const Y = (q) => {
-      var nt;
-      c.current || q.target instanceof Element && q.target.closest('[role="textbox"], [data-canvas-inspector], [data-canvas-find], [data-canvas-minimap], [data-canvas-floating-bar]') || (nt = e.current) != null && nt.contains(q.target) && kt(q.clientX, q.clientY);
-    }, R = (q) => {
-      var nt;
-      c.current && (q.target instanceof Element && q.target.closest("[data-canvas-editor]") || (q.preventDefault(), (nt = window.getSelection()) == null || nt.removeAllRanges()));
+    const Y = (U) => {
+      var tt;
+      c.current || U.target instanceof Element && U.target.closest('[role="textbox"], [data-canvas-inspector], [data-canvas-find], [data-canvas-minimap], [data-canvas-floating-bar]') || (tt = e.current) != null && tt.contains(U.target) && Mt(U.clientX, U.clientY);
+    }, q = (U) => {
+      var tt;
+      c.current && (U.target instanceof Element && U.target.closest("[data-canvas-editor]") || (U.preventDefault(), (tt = window.getSelection()) == null || tt.removeAllRanges()));
     };
-    return window.addEventListener("click", Y, !0), document.addEventListener("selectstart", R, !0), () => {
-      window.removeEventListener("click", Y, !0), document.removeEventListener("selectstart", R, !0);
+    return window.addEventListener("click", Y, !0), document.addEventListener("selectstart", q, !0), () => {
+      window.removeEventListener("click", Y, !0), document.removeEventListener("selectstart", q, !0);
     };
   }, [e, c]);
-  const $t = () => {
-    const [Y, R] = [...r.current.values()], q = a.current;
-    w({
+  const St = () => {
+    const [Y, q] = [...r.current.values()], U = a.current;
+    k({
       kind: "pinch",
-      startDist: Math.hypot(R.x - Y.x, R.y - Y.y) || 1,
-      startZoom: q.z,
-      startMidX: (Y.x + R.x) / 2,
-      startMidY: (Y.y + R.y) / 2,
-      camX: q.x,
-      camY: q.y
+      startDist: Math.hypot(q.x - Y.x, q.y - Y.y) || 1,
+      startZoom: U.z,
+      startMidX: (Y.x + q.x) / 2,
+      startMidY: (Y.y + q.y) / 2,
+      camX: U.x,
+      camY: U.y
     });
   };
   return { onPointerDown: (Y) => {
-    var ee, yt, pt;
-    let R = m.current;
-    const q = Y.target instanceof Element ? Y.target : Y.currentTarget;
-    if (Fn(Y) && i.current !== null && q.closest("[data-canvas-editor]")) return;
-    const nt = Y.currentTarget.hasPointerCapture(Y.pointerId) || q.hasPointerCapture(Y.pointerId);
-    if (!c.current && td(Y, nt || Qu()) && (I(), r.current.clear(), wt.current = null, pr(
-      et.current,
-      Mt.current,
+    var _t, kt, mt;
+    let q = m.current;
+    const U = Y.target instanceof Element ? Y.target : Y.currentTarget;
+    if (_n(Y) && i.current !== null && U.closest("[data-canvas-editor]")) return;
+    const tt = Y.currentTarget.hasPointerCapture(Y.pointerId) || U.hasPointerCapture(Y.pointerId);
+    if (!c.current && nd(Y, tt || ed()) && ($(), r.current.clear(), bt.current = null, mr(
+      rt.current,
+      Ct.current,
       null,
       a.current,
       window.devicePixelRatio || 1,
       null,
-      h
-    ), w({ kind: "none" }), R !== "draw" && R !== "highlighter" && R !== "eraser" && (R = "draw", m.current = "draw", O("draw")), vt(!0)), c.current && Y.pointerType === "touch") {
+      g
+    ), k({ kind: "none" }), q !== "draw" && q !== "highlighter" && q !== "eraser" && (q = "draw", m.current = "draw", L("draw")), wt(!0)), c.current && Y.pointerType === "touch") {
       if (Y.cancelable && Y.preventDefault(), o.current.kind !== "none") return;
       r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY });
       try {
         Y.currentTarget.setPointerCapture(Y.pointerId);
       } catch {
       }
-      r.current.size === 2 && $t();
+      r.current.size === 2 && St();
       return;
     }
-    if (!ed(c.current, Y)) {
+    if (!rd(c.current, Y)) {
       Y.cancelable && Y.preventDefault();
       return;
     }
-    Fn(Y) && o.current.kind === "drawing" && t.finish(), c.current && Fn(Y) && (o.current.kind === "none" || o.current.kind === "pinch") && (r.current.clear(), w({ kind: "none" }));
-    const rt = Y.target instanceof Element ? Y.target : null, zt = !!(rt != null && rt.closest("[data-canvas-editor]")) && i.current !== null;
+    _n(Y) && o.current.kind === "drawing" && t.finish(), c.current && _n(Y) && (o.current.kind === "none" || o.current.kind === "pinch") && (r.current.clear(), k({ kind: "none" }));
+    const it = Y.target instanceof Element ? Y.target : null, Yt = !!(it != null && it.closest("[data-canvas-editor]")) && i.current !== null;
     r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY });
-    const ft = o.current;
-    if (ft.kind === "drawing" && ft.pointerId !== Y.pointerId) {
+    const ht = o.current;
+    if (ht.kind === "drawing" && ht.pointerId !== Y.pointerId) {
       r.current.delete(Y.pointerId);
       return;
     }
-    !zt && Y.cancelable && Y.preventDefault();
-    const L = Y.currentTarget;
+    !Yt && Y.cancelable && Y.preventDefault();
+    const Xt = Y.currentTarget;
     try {
-      L.setPointerCapture(Y.pointerId);
+      Xt.setPointerCapture(Y.pointerId);
     } catch {
     }
     if (r.current.size === 2) {
-      $t();
+      St();
       return;
     }
     if (r.current.size > 2) return;
-    if (Y.button === 1 || S || R === "hand" || Y.button === 0 && R === "select" && Y.altKey) {
-      w({ kind: "pan", startX: Y.clientX, startY: Y.clientY, camX: l.x, camY: l.y });
+    if (Y.button === 1 || C || q === "hand" || Y.button === 0 && q === "select" && Y.altKey) {
+      k({ kind: "pan", startX: Y.clientX, startY: Y.clientY, camX: l.x, camY: l.y });
       return;
     }
     if (Y.button !== 0) return;
-    const T = _(Y.clientX, Y.clientY), ut = p.current;
-    if (zt || ($(null), (ee = n.current) == null || ee.blur(), (yt = e.current) == null || yt.focus()), R === "draw" || R === "highlighter") {
-      const Ct = new Map(g.map((Ht) => [Ht.id, Ht])), Nt = [...g].reverse().find((Ht) => Ht.type === "note" && bn(Ht, T.x, T.y, l.z, Ct, g)), dt = {
-        id: at(),
+    const at = O(Y.clientX, Y.clientY), D = d.current;
+    if (Yt || (N(null), (_t = n.current) == null || _t.blur(), (kt = e.current) == null || kt.focus()), q === "draw" || q === "highlighter") {
+      const It = new Map(p.map((Ht) => [Ht.id, Ht])), Dt = [...p].reverse().find((Ht) => Ht.type === "note" && kn(Ht, at.x, at.y, l.z, It, p)), st = {
+        id: lt(),
         type: "draw",
-        x: T.x,
-        y: T.y,
+        x: at.x,
+        y: at.y,
         w: 0,
         h: 0,
-        points: [[T.x, T.y]],
+        points: [[at.x, at.y]],
         color: u.current,
         ...v.current ? { strokeColor: v.current } : {},
         strokeWidth: x,
-        inkStyle: b,
-        drawMode: R === "highlighter" ? "highlighter" : "pen",
-        ...Nt ? { parentId: Nt.id } : {},
+        inkStyle: w,
+        drawMode: q === "highlighter" ? "highlighter" : "pen",
+        ...Dt ? { parentId: Dt.id } : {},
         // Real stylus pressure shapes raw pen ink. Mouse, touch and the
         // highlighter keep an even width, as does smoothed ink.
-        ...Y.pointerType === "pen" && Y.pressure > 0 && b === "raw" && R === "draw" ? { pressures: [Math.min(1, Y.pressure)] } : {}
+        ...Y.pointerType === "pen" && Y.pressure > 0 && w === "raw" && q === "draw" ? { pressures: [Math.min(1, Y.pressure)] } : {}
       };
-      t.start(dt, Y);
+      t.start(st, Y);
       return;
     }
-    if (R === "arrow" || R === "frame" || kc.includes(R)) {
-      const Ct = R, Nt = R === "arrow" ? { id: at(), type: "arrow", x: T.x, y: T.y, w: 0, h: 0, color: y.current } : R === "frame" ? { id: at(), type: "frame", x: T.x, y: T.y, w: 0, h: 0, text: "프레임" } : { id: at(), type: Ct, x: T.x, y: T.y, w: 0, h: 0, color: y.current, text: "" };
-      N(), C((dt) => [...dt, Nt]), w({ kind: "creating", id: Nt.id, startX: T.x, startY: T.y });
+    if (q === "arrow" || q === "frame" || kc.includes(q)) {
+      const It = q, Dt = q === "arrow" ? { id: lt(), type: "arrow", x: at.x, y: at.y, w: 0, h: 0, color: y.current } : q === "frame" ? { id: lt(), type: "frame", x: at.x, y: at.y, w: 0, h: 0, text: "프레임" } : { id: lt(), type: It, x: at.x, y: at.y, w: 0, h: 0, color: y.current, text: "" };
+      X(), I((st) => [...st, Dt]), k({ kind: "creating", id: Dt.id, startX: at.x, startY: at.y });
       return;
     }
-    if (R === "note" || R === "text") {
-      kt(Y.clientX, Y.clientY);
+    if (q === "note" || q === "text") {
+      Mt(Y.clientX, Y.clientY);
       return;
     }
-    if (R === "eraser") {
-      N();
-      const Ct = f ?? gn, Nt = mo[Ct.size] ?? ba, dt = { inkOnly: Ct.inkOnly, wholeStroke: Ct.wholeStroke };
-      C((Ht) => il(Ht, T.x, T.y, Nt, l.z, dt)), w({ kind: "erasing", lastX: T.x, lastY: T.y, radius: Nt, ...dt });
+    if (q === "eraser") {
+      X();
+      const It = h ?? yn, Dt = go[It.size] ?? wa, st = { inkOnly: It.inkOnly, wholeStroke: It.wholeStroke };
+      I((Ht) => al(Ht, at.x, at.y, Dt, l.z, st)), k({ kind: "erasing", lastX: at.x, lastY: at.y, radius: Dt, ...st });
       return;
     }
-    if (R === "lasso") {
-      ht.current = null, w({
+    if (q === "lasso") {
+      dt.current = null, k({
         kind: "lasso",
-        points: [{ x: T.x, y: T.y }],
-        baseSelection: [...ut],
+        points: [{ x: at.x, y: at.y }],
+        baseSelection: [...D],
         additive: Y.shiftKey
       });
       return;
     }
-    const ot = new Map(g.map((Ct) => [Ct.id, Ct])), It = i.current ? g.find((Ct) => Ct.id === i.current) : void 0, _t = zt && It ? It : [...g].reverse().find((Ct) => bn(Ct, T.x, T.y, l.z, ot, g));
-    if (!_t)
-      ht.current = null;
+    const V = new Map(p.map((It) => [It.id, It])), nt = i.current ? p.find((It) => It.id === i.current) : void 0, pt = Yt && nt ? nt : [...p].reverse().find((It) => kn(It, at.x, at.y, l.z, V, p));
+    if (!pt)
+      dt.current = null;
     else {
-      const Ct = Date.now(), Nt = !Y.shiftKey && k.includes(_t.type) && ((pt = ht.current) == null ? void 0 : pt.id) === _t.id && Ct - ht.current.time < od, dt = Nt && !_t.locked ? _t.id : void 0;
-      ht.current = Nt ? null : { id: _t.id, time: Ct };
-      const Ht = Y.shiftKey ? new Set(ut).add(_t.id) : ut.has(_t.id) ? ut : /* @__PURE__ */ new Set([_t.id]), Vt = F(Ht);
-      X(Vt);
-      const ne = /* @__PURE__ */ new Map(), Ne = new Set(g.filter((Tt) => !Tt.locked).map((Tt) => Tt.id));
-      for (const Tt of g) {
-        if (Tt.locked) continue;
-        const Gt = Tt.parentId !== void 0 && Vt.has(Tt.parentId) && Ne.has(Tt.parentId);
-        (Vt.has(Tt.id) || Gt) && ne.set(Tt.id, Tt);
+      const It = Date.now(), Dt = !Y.shiftKey && f.includes(pt.type) && ((mt = dt.current) == null ? void 0 : mt.id) === pt.id && It - dt.current.time < ad, st = Dt && !pt.locked ? pt.id : void 0;
+      dt.current = Dt ? null : { id: pt.id, time: It };
+      const Ht = Y.shiftKey ? new Set(D).add(pt.id) : D.has(pt.id) ? D : /* @__PURE__ */ new Set([pt.id]), Ut = F(Ht);
+      S(Ut);
+      const te = /* @__PURE__ */ new Map(), ye = new Set(p.filter((Ft) => !Ft.locked).map((Ft) => Ft.id));
+      for (const Ft of p) {
+        if (Ft.locked) continue;
+        const Gt = Ft.parentId !== void 0 && Ut.has(Ft.parentId) && ye.has(Ft.parentId);
+        (Ut.has(Ft.id) || Gt) && te.set(Ft.id, Ft);
       }
-      for (const Tt of g) {
-        if (Tt.type !== "frame" || Tt.locked || !Vt.has(Tt.id)) continue;
-        const Gt = Et(Tt);
-        for (const ce of g) {
-          if (ce.id === Tt.id || ce.locked || ne.has(ce.id)) continue;
-          const qt = he(ce);
-          qt.x >= Gt.minX && qt.x <= Gt.maxX && qt.y >= Gt.minY && qt.y <= Gt.maxY && ne.set(ce.id, ce);
+      for (const Ft of p) {
+        if (Ft.type !== "frame" || Ft.locked || !Ut.has(Ft.id)) continue;
+        const Gt = Tt(Ft);
+        for (const se of p) {
+          if (se.id === Ft.id || se.locked || te.has(se.id)) continue;
+          const ce = fe(se);
+          ce.x >= Gt.minX && ce.x <= Gt.maxX && ce.y >= Gt.minY && ce.y <= Gt.maxY && te.set(se.id, se);
         }
       }
-      if (ne.size === 0) return;
-      N(), w({ kind: "move", startX: T.x, startY: T.y, origin: ne, editOnReleaseId: dt });
+      if (te.size === 0) return;
+      X(), k({ kind: "move", startX: at.x, startY: at.y, origin: te, editOnReleaseId: st });
       return;
     }
-    Y.shiftKey || X(/* @__PURE__ */ new Set()), w({
+    Y.shiftKey || S(/* @__PURE__ */ new Set()), k({
       kind: "marquee",
-      startX: T.x,
-      startY: T.y,
-      curX: T.x,
-      curY: T.y,
+      startX: at.x,
+      startY: at.y,
+      curX: at.x,
+      curY: at.y,
       screenStartX: Y.clientX,
       screenStartY: Y.clientY
     });
-  }, onResizeHandleDown: (Y, R, q) => {
-    R.locked || (Y.stopPropagation(), r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY }), N(), w({ kind: "resize", id: R.id, handle: q, start: R }));
-  }, onRotateHandleDown: (Y, R) => {
-    if (Y.stopPropagation(), R.locked) return;
+  }, onResizeHandleDown: (Y, q, U) => {
+    q.locked || (Y.stopPropagation(), r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY }), X(), k({ kind: "resize", id: q.id, handle: U, start: q }));
+  }, onRotateHandleDown: (Y, q) => {
+    if (Y.stopPropagation(), q.locked) return;
     r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY });
-    const q = _(Y.clientX, Y.clientY), nt = he(R);
-    N(), w({
+    const U = O(Y.clientX, Y.clientY), tt = fe(q);
+    X(), k({
       kind: "rotate",
-      id: R.id,
-      startAngle: Math.atan2(q.y - nt.y, q.x - nt.x),
-      startRotation: R.rotation ?? 0
+      id: q.id,
+      startAngle: Math.atan2(U.y - tt.y, U.x - tt.x),
+      startRotation: q.rotation ?? 0
     });
   }, onSelectionRotateHandleDown: (Y) => {
     Y.stopPropagation(), Y.cancelable && Y.preventDefault();
-    const R = s.current, q = [...p.current].filter((zt) => R.some((ft) => ft.id === zt && !ft.locked)), nt = Ta(R, new Set(q));
-    if (!nt) return;
+    const q = s.current, U = [...d.current].filter((Yt) => q.some((ht) => ht.id === Yt && !ht.locked)), tt = Da(q, new Set(U));
+    if (!tt) return;
     r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY });
     try {
       Y.currentTarget.setPointerCapture(Y.pointerId);
     } catch {
     }
-    const rt = _(Y.clientX, Y.clientY);
-    N(), w({ kind: "rotate-selection", ids: q, pivot: nt, startAngle: Math.atan2(rt.y - nt.y, rt.x - nt.x), start: R });
-  }, onConnectHandleDown: (Y, R) => {
+    const it = O(Y.clientX, Y.clientY);
+    X(), k({ kind: "rotate-selection", ids: U, pivot: tt, startAngle: Math.atan2(it.y - tt.y, it.x - tt.x), start: q });
+  }, onConnectHandleDown: (Y, q) => {
     Y.stopPropagation(), r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY });
-    const q = _(Y.clientX, Y.clientY);
-    w({ kind: "connect", fromId: R.id, toX: q.x, toY: q.y, hoverId: null });
-  }, onBendHandleDown: (Y, R) => {
-    Y.stopPropagation(), !R.locked && (r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY }), N(), w({ kind: "bend", id: R.id }));
-  }, onOrthogonalSegmentHandleDown: (Y, R, q) => {
-    Y.stopPropagation(), r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY }), !R.locked && (N(), w({ kind: "orthogonal-segment", id: R.id, segmentIndex: q }));
-  }, onArrowEndpointDown: (Y, R, q) => {
-    Y.stopPropagation(), !R.locked && (r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY }), N(), w({ kind: "arrow-endpoint", id: R.id, endpoint: q, hoverId: null }));
+    const U = O(Y.clientX, Y.clientY);
+    k({ kind: "connect", fromId: q.id, toX: U.x, toY: U.y, hoverId: null });
+  }, onBendHandleDown: (Y, q) => {
+    Y.stopPropagation(), !q.locked && (r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY }), X(), k({ kind: "bend", id: q.id }));
+  }, onOrthogonalSegmentHandleDown: (Y, q, U) => {
+    Y.stopPropagation(), r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY }), !q.locked && (X(), k({ kind: "orthogonal-segment", id: q.id, segmentIndex: U }));
+  }, onArrowEndpointDown: (Y, q, U) => {
+    Y.stopPropagation(), !q.locked && (r.current.set(Y.pointerId, { x: Y.clientX, y: Y.clientY }), X(), k({ kind: "arrow-endpoint", id: q.id, endpoint: U, hoverId: null }));
   } };
 }
-function ad({
+function cd({
   pointers: t,
   interactionRef: e,
   cameraRef: n,
@@ -5646,122 +5689,133 @@ function ad({
   setShapes: i,
   setEditingId: a,
   setEraserPos: s,
-  setGuides: p,
+  setGuides: d,
   setAnnouncement: m,
   applyInteraction: c,
   selectNow: y,
   expandToGroups: u,
   endHistory: v,
   commit: x,
-  onToolChange: b,
-  createId: f,
-  drawing: h
+  onToolChange: w,
+  createId: h,
+  drawing: g
 }) {
-  const l = f;
+  const l = h;
   Wt(() => {
-    const g = (d) => {
-      var k, C;
-      if (!t.current.delete(d.pointerId)) return;
+    const p = (b) => {
+      var f, I;
+      if (!t.current.delete(b.pointerId)) return;
       try {
-        (C = (k = d.target) == null ? void 0 : k.releasePointerCapture) == null || C.call(k, d.pointerId);
+        (I = (f = b.target) == null ? void 0 : f.releasePointerCapture) == null || I.call(f, b.pointerId);
       } catch {
       }
-      const S = e.current;
-      if (S.kind !== "none") {
-        if (S.kind === "pinch") {
+      const C = e.current;
+      if (C.kind !== "none") {
+        if (C.kind === "pinch") {
           t.current.size < 2 && c({ kind: "none" });
           return;
         }
-        if (p([]), S.kind === "lasso") {
-          if (d.type === "pointerup") {
-            const $ = r(d.clientX, d.clientY), w = S.points[S.points.length - 1], X = w && Math.hypot($.x - w.x, $.y - w.y) > 1e-9 ? [...S.points, $] : S.points, N = X.length >= 3 ? o.current.filter((D) => !D.locked && Jc(he(D), X)).map((D) => D.id) : [], I = S.additive ? S.baseSelection : [];
-            y(u(/* @__PURE__ */ new Set([...I, ...N]))), m(N.length > 0 ? `${N.length}개 올가미 선택됨` : "올가미 안에 선택할 항목이 없습니다");
+        if (d([]), C.kind === "lasso") {
+          if (b.type === "pointerup") {
+            const N = r(b.clientX, b.clientY), k = C.points[C.points.length - 1], S = k && Math.hypot(N.x - k.x, N.y - k.y) > 1e-9 ? [...C.points, N] : C.points, X = S.length >= 3 ? o.current.filter((T) => !T.locked && Qc(fe(T), S)).map((T) => T.id) : [], $ = C.additive ? C.baseSelection : [];
+            y(u(/* @__PURE__ */ new Set([...$, ...X]))), m(X.length > 0 ? `${X.length}개 올가미 선택됨` : "올가미 안에 선택할 항목이 없습니다");
           }
           c({ kind: "none" });
           return;
         }
-        if (S.kind === "erasing") {
-          if (d.type === "pointerup") {
-            const $ = r(d.clientX, d.clientY);
-            i((w) => po(
-              w,
-              { x: S.lastX, y: S.lastY },
-              $,
-              S.radius,
+        if (C.kind === "erasing") {
+          if (b.type === "pointerup") {
+            const N = r(b.clientX, b.clientY);
+            i((k) => xo(
+              k,
+              { x: C.lastX, y: C.lastY },
+              N,
+              C.radius,
               n.current.z,
-              S
+              C
             ));
           }
           s(null), v(), c({ kind: "none" });
           return;
         }
-        if (S.kind === "connect") {
-          const w = o.current.find((_) => _.id === S.fromId);
-          if (c({ kind: "none" }), !w) return;
-          const X = { x: S.toX, y: S.toY }, N = he(w);
-          if (!S.hoverId && Math.hypot(X.x - N.x, X.y - N.y) < 30) return;
-          const I = [];
-          let D = S.hoverId, O = null;
-          if (!D) {
-            const _ = go(
-              w,
-              { x: X.x - Math.abs(w.w) / 2, y: X.y - Math.abs(w.h) / 2 },
+        if (C.kind === "connect") {
+          const k = o.current.find((O) => O.id === C.fromId);
+          if (c({ kind: "none" }), !k) return;
+          const S = { x: C.toX, y: C.toY }, X = fe(k);
+          if (!C.hoverId && Math.hypot(S.x - X.x, S.y - X.y) < 30) return;
+          const $ = [];
+          let T = C.hoverId, L = null;
+          if (!T) {
+            const O = yo(
+              k,
+              { x: S.x - Math.abs(k.w) / 2, y: S.y - Math.abs(k.h) / 2 },
               l()
             );
-            I.push(_), O = _, D = _.id;
+            $.push(O), L = O, T = O.id;
           }
-          const F = wr(w.id, D, l());
-          I.push(F), x((_) => [..._, ...I]), O ? (y(/* @__PURE__ */ new Set([O.id])), (typeof requestAnimationFrame == "function" ? requestAnimationFrame : (z) => {
+          const F = kr(k.id, T, l());
+          $.push(F), x((O) => [...O, ...$]), L ? (y(/* @__PURE__ */ new Set([L.id])), (typeof requestAnimationFrame == "function" ? requestAnimationFrame : (z) => {
             z();
-          })(() => a(O.type === "image" ? null : O.id)), m("개체 생성 및 연결됨")) : (y(/* @__PURE__ */ new Set([F.id])), typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => a(F.id)) : a(F.id), m("연결 생성됨"));
+          })(() => a(L.type === "image" ? null : L.id)), m("개체 생성 및 연결됨")) : (y(/* @__PURE__ */ new Set([F.id])), typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => a(F.id)) : a(F.id), m("연결 생성됨"));
           return;
         }
-        if (S.kind === "bend") {
+        if (C.kind === "bend") {
           v(), c({ kind: "none" });
           return;
         }
-        if (S.kind === "drawing") {
-          h.finish(d);
+        if (C.kind === "drawing") {
+          g.finish(b);
           return;
         }
-        if (S.kind === "creating") {
-          i(($) => $.map((w) => {
-            if (w.id !== S.id) return w;
-            const X = Math.abs(w.w) < 4 && Math.abs(w.h) < 4 ? {
-              ...w,
-              w: w.type === "arrow" ? 200 : w.type === "frame" ? 480 : 180,
-              h: w.type === "arrow" ? 0 : w.type === "frame" ? 320 : 120
-            } : w;
-            if (X.type === "arrow") return X;
-            const N = te(X);
-            return { ...X, x: N.minX, y: N.minY, w: N.maxX - N.minX, h: N.maxY - N.minY };
-          })), v(), y(/* @__PURE__ */ new Set([S.id])), b("select"), c({ kind: "none" });
+        if (C.kind === "creating") {
+          i((N) => {
+            const k = N.map(($) => {
+              if ($.id !== C.id) return $;
+              const T = Math.abs($.w) < 4 && Math.abs($.h) < 4 ? {
+                ...$,
+                w: $.type === "arrow" ? 200 : $.type === "frame" ? 480 : 180,
+                h: $.type === "arrow" ? 0 : $.type === "frame" ? 320 : 120
+              } : $;
+              if (T.type === "arrow") return T;
+              const L = Qt(T);
+              return { ...T, x: L.minX, y: L.minY, w: L.maxX - L.minX, h: L.maxY - L.minY };
+            }), S = k.findIndex(($) => $.id === C.id), X = k[S];
+            if ((X == null ? void 0 : X.type) === "rect" && (Math.abs(N[S].w) >= 4 || Math.abs(N[S].h) >= 4)) {
+              const $ = k.findIndex((T) => {
+                if (T.type !== "draw" || T.parentId) return !1;
+                const L = Qt(T);
+                return L.minX >= X.x && L.maxX <= X.x + X.w && L.minY >= X.y && L.maxY <= X.y + X.h;
+              });
+              $ >= 0 && $ < S && (k.splice(S, 1), k.splice($, 0, X));
+            }
+            return k;
+          }), v(), y(/* @__PURE__ */ new Set([C.id])), w("select"), c({ kind: "none" });
           return;
         }
-        if ((S.kind === "move" || S.kind === "resize" || S.kind === "rotate" || S.kind === "rotate-selection" || S.kind === "orthogonal-segment" || S.kind === "arrow-endpoint") && v(), S.kind === "move" && S.editOnReleaseId && d.type === "pointerup") {
-          const $ = r(d.clientX, d.clientY);
-          Math.hypot($.x - S.startX, $.y - S.startY) * n.current.z <= fl && a(S.editOnReleaseId);
+        if ((C.kind === "move" || C.kind === "resize" || C.kind === "rotate" || C.kind === "rotate-selection" || C.kind === "orthogonal-segment" || C.kind === "arrow-endpoint") && v(), C.kind === "move" && C.editOnReleaseId && b.type === "pointerup") {
+          const N = r(b.clientX, b.clientY);
+          Math.hypot(N.x - C.startX, N.y - C.startY) * n.current.z <= ml && a(C.editOnReleaseId);
         }
         c({ kind: "none" });
       }
     };
-    return window.addEventListener("pointerup", g), window.addEventListener("pointercancel", g), () => {
-      window.removeEventListener("pointerup", g), window.removeEventListener("pointercancel", g);
+    return window.addEventListener("pointerup", p), window.addEventListener("pointercancel", p), () => {
+      window.removeEventListener("pointerup", p), window.removeEventListener("pointercancel", p);
     };
   }, [
     c,
     n,
-    f,
     h,
+    g,
     v,
     e,
-    b,
+    w,
     t,
     y,
     u,
     m,
     a,
-    p,
+    d,
     s,
     i,
     o,
@@ -5769,19 +5823,19 @@ function ad({
     x
   ]);
 }
-function vo() {
+function bo() {
   return typeof navigator > "u" ? !1 : /iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
 }
 function co(t) {
   let e = [];
-  if (!vo() && typeof t.getCoalescedEvents == "function")
+  if (!bo() && typeof t.getCoalescedEvents == "function")
     try {
       e = t.getCoalescedEvents();
     } catch {
     }
   return [...e, t].filter((n) => Number.isFinite(n.clientX) && Number.isFinite(n.clientY));
 }
-function sd({
+function ld({
   objectSnapEnabled: t,
   containerRef: e,
   pointers: n,
@@ -5790,7 +5844,7 @@ function sd({
   shapesRef: i,
   setCamera: a,
   setShapes: s,
-  setEraserPos: p,
+  setEraserPos: d,
   setGuides: m,
   applyInteraction: c,
   selectNow: y,
@@ -5799,183 +5853,183 @@ function sd({
   drawing: x
 }) {
   Wt(() => {
-    const b = (f) => {
-      var d, S;
-      if (!n.current.has(f.pointerId)) return;
-      n.current.set(f.pointerId, { x: f.clientX, y: f.clientY });
-      const h = r.current;
-      if (h.kind === "none") return;
+    const w = (h) => {
+      var b, C;
+      if (!n.current.has(h.pointerId)) return;
+      n.current.set(h.pointerId, { x: h.clientX, y: h.clientY });
+      const g = r.current;
+      if (g.kind === "none") return;
       const l = o.current;
-      if (h.kind === "pinch") {
+      if (g.kind === "pinch") {
         if (n.current.size < 2) return;
-        const [k, C] = [...n.current.values()], $ = Math.hypot(C.x - k.x, C.y - k.y) || 1, w = (k.x + C.x) / 2, X = (k.y + C.y) / 2, N = (d = e.current) == null ? void 0 : d.getBoundingClientRect();
-        if (!N) return;
-        const I = Math.min(hl, Math.max(dl, h.startZoom * ($ / h.startDist))), D = h.camX + (h.startMidX - N.left) / h.startZoom, O = h.camY + (h.startMidY - N.top) / h.startZoom;
-        a({ x: D - (w - N.left) / I, y: O - (X - N.top) / I, z: I });
+        const [f, I] = [...n.current.values()], N = Math.hypot(I.x - f.x, I.y - f.y) || 1, k = (f.x + I.x) / 2, S = (f.y + I.y) / 2, X = (b = e.current) == null ? void 0 : b.getBoundingClientRect();
+        if (!X) return;
+        const $ = Math.min(pl, Math.max(hl, g.startZoom * (N / g.startDist))), T = g.camX + (g.startMidX - X.left) / g.startZoom, L = g.camY + (g.startMidY - X.top) / g.startZoom;
+        a({ x: T - (k - X.left) / $, y: L - (S - X.top) / $, z: $ });
         return;
       }
-      if (h.kind === "pan") {
+      if (g.kind === "pan") {
         a({
-          x: h.camX - (f.clientX - h.startX) / l.z,
-          y: h.camY - (f.clientY - h.startY) / l.z,
+          x: g.camX - (h.clientX - g.startX) / l.z,
+          y: g.camY - (h.clientY - g.startY) / l.z,
           z: l.z
         });
         return;
       }
-      const g = v(f.clientX, f.clientY);
-      if (h.kind === "erasing") {
-        const k = co(f).map((w) => v(w.clientX, w.clientY)), C = [{ x: h.lastX, y: h.lastY }, ...k];
-        s((w) => {
-          let X = w;
-          for (let N = 1; N < C.length; N++)
-            X = po(X, C[N - 1], C[N], h.radius, l.z, h);
-          return X;
+      const p = v(h.clientX, h.clientY);
+      if (g.kind === "erasing") {
+        const f = co(h).map((k) => v(k.clientX, k.clientY)), I = [{ x: g.lastX, y: g.lastY }, ...f];
+        s((k) => {
+          let S = k;
+          for (let X = 1; X < I.length; X++)
+            S = xo(S, I[X - 1], I[X], g.radius, l.z, g);
+          return S;
         });
-        const $ = k.at(-1);
-        $ && (p($), c({ ...h, lastX: $.x, lastY: $.y }));
+        const N = f.at(-1);
+        N && (d(N), c({ ...g, lastX: N.x, lastY: N.y }));
         return;
       }
-      if (h.kind === "connect") {
-        const k = i.current, C = new Map(k.map((w) => [w.id, w])), $ = [...k].reverse().find((w) => w.id !== h.fromId && dr.includes(w.type) && bn(w, g.x, g.y, l.z, C, k));
-        c({ ...h, toX: g.x, toY: g.y, hoverId: ($ == null ? void 0 : $.id) ?? null });
+      if (g.kind === "connect") {
+        const f = i.current, I = new Map(f.map((k) => [k.id, k])), N = [...f].reverse().find((k) => k.id !== g.fromId && fr.includes(k.type) && kn(k, p.x, p.y, l.z, I, f));
+        c({ ...g, toX: p.x, toY: p.y, hoverId: (N == null ? void 0 : N.id) ?? null });
         return;
       }
-      if (h.kind === "bend") {
-        const k = i.current, C = k.find((F) => F.id === h.id);
-        if (!C) return;
-        const $ = ve(C, new Map(k.map((F) => [F.id, F])), k), w = $.end.x - $.start.x, X = $.end.y - $.start.y, N = Math.hypot(w, X) || 1, I = ($.start.x + $.end.x) / 2, D = ($.start.y + $.end.y) / 2, O = (g.x - I) * (-X / N) + (g.y - D) * (w / N);
-        s((F) => F.map((_) => _.id === h.id ? { ..._, bend: O } : _));
+      if (g.kind === "bend") {
+        const f = i.current, I = f.find((F) => F.id === g.id);
+        if (!I) return;
+        const N = ve(I, new Map(f.map((F) => [F.id, F])), f), k = N.end.x - N.start.x, S = N.end.y - N.start.y, X = Math.hypot(k, S) || 1, $ = (N.start.x + N.end.x) / 2, T = (N.start.y + N.end.y) / 2, L = (p.x - $) * (-S / X) + (p.y - T) * (k / X);
+        s((F) => F.map((O) => O.id === g.id ? { ...O, bend: L } : O));
         return;
       }
-      if (h.kind === "orthogonal-segment") {
-        const k = i.current, C = k.find((O) => O.id === h.id);
-        if (!C) return;
-        const $ = ve(C, new Map(k.map((O) => [O.id, O])), k), w = $.routing === "orthogonal" ? $.pathPoints : void 0;
-        if (!w || w.length < 2) return;
-        const X = w[h.segmentIndex], N = w[h.segmentIndex + 1];
-        if (!X || !N) return;
-        const I = X.x === N.x ? g.x : g.y, D = zc(w, h.segmentIndex, I);
-        s((O) => O.map((F) => F.id === h.id ? { ...F, routing: "orthogonal", orthogonalVariant: void 0, orthogonalWaypoints: D.slice(1, -1).map((_) => ({ x: _.x, y: _.y })) } : F));
+      if (g.kind === "orthogonal-segment") {
+        const f = i.current, I = f.find((L) => L.id === g.id);
+        if (!I) return;
+        const N = ve(I, new Map(f.map((L) => [L.id, L])), f), k = N.routing === "orthogonal" ? N.pathPoints : void 0;
+        if (!k || k.length < 2) return;
+        const S = k[g.segmentIndex], X = k[g.segmentIndex + 1];
+        if (!S || !X) return;
+        const $ = S.x === X.x ? p.x : p.y, T = zc(k, g.segmentIndex, $);
+        s((L) => L.map((F) => F.id === g.id ? { ...F, routing: "orthogonal", orthogonalVariant: void 0, orthogonalWaypoints: T.slice(1, -1).map((O) => ({ x: O.x, y: O.y })) } : F));
         return;
       }
-      if (h.kind === "arrow-endpoint") {
-        const k = i.current, C = k.find((D) => D.id === h.id);
-        if (!C) return;
-        const $ = new Map(k.map((D) => [D.id, D])), w = ve(C, $, k), X = h.endpoint === "start" ? w.end : w.start, N = [...k].reverse().find((D) => D.id !== C.id && dr.includes(D.type) && bn(D, g.x, g.y, l.z, $, k)), I = N ? an(N, X.x, X.y) : { x: g.x, y: g.y };
-        c({ ...h, hoverId: (N == null ? void 0 : N.id) ?? null }), s((D) => D.map((O) => {
-          if (O.id !== C.id) return O;
-          const F = h.endpoint === "start" ? I : X, _ = h.endpoint === "end" ? I : X;
+      if (g.kind === "arrow-endpoint") {
+        const f = i.current, I = f.find((T) => T.id === g.id);
+        if (!I) return;
+        const N = new Map(f.map((T) => [T.id, T])), k = ve(I, N, f), S = g.endpoint === "start" ? k.end : k.start, X = [...f].reverse().find((T) => T.id !== I.id && fr.includes(T.type) && kn(T, p.x, p.y, l.z, N, f)), $ = X ? an(X, S.x, S.y) : { x: p.x, y: p.y };
+        c({ ...g, hoverId: (X == null ? void 0 : X.id) ?? null }), s((T) => T.map((L) => {
+          if (L.id !== I.id) return L;
+          const F = g.endpoint === "start" ? $ : S, O = g.endpoint === "end" ? $ : S;
           return {
-            ...O,
+            ...L,
             x: F.x,
             y: F.y,
-            w: _.x - F.x,
-            h: _.y - F.y,
-            fromId: h.endpoint === "start" ? N == null ? void 0 : N.id : O.fromId,
-            toId: h.endpoint === "end" ? N == null ? void 0 : N.id : O.toId
+            w: O.x - F.x,
+            h: O.y - F.y,
+            fromId: g.endpoint === "start" ? X == null ? void 0 : X.id : L.fromId,
+            toId: g.endpoint === "end" ? X == null ? void 0 : X.id : L.toId
           };
         }));
         return;
       }
-      if (h.kind === "marquee") {
-        c({ ...h, curX: g.x, curY: g.y });
-        const k = Math.min(h.startX, g.x), C = Math.max(h.startX, g.x), $ = Math.min(h.startY, g.y), w = Math.max(h.startY, g.y), X = Math.min(h.screenStartX, f.clientX), N = Math.max(h.screenStartX, f.clientX), I = Math.min(h.screenStartY, f.clientY), D = Math.max(h.screenStartY, f.clientY), O = /* @__PURE__ */ new Map();
-        (S = e.current) == null || S.querySelectorAll("[data-canvas-shape-id]").forEach((_) => {
-          const z = _.dataset.canvasShapeId;
-          z && O.set(z, _.getBoundingClientRect());
+      if (g.kind === "marquee") {
+        c({ ...g, curX: p.x, curY: p.y });
+        const f = Math.min(g.startX, p.x), I = Math.max(g.startX, p.x), N = Math.min(g.startY, p.y), k = Math.max(g.startY, p.y), S = Math.min(g.screenStartX, h.clientX), X = Math.max(g.screenStartX, h.clientX), $ = Math.min(g.screenStartY, h.clientY), T = Math.max(g.screenStartY, h.clientY), L = /* @__PURE__ */ new Map();
+        (C = e.current) == null || C.querySelectorAll("[data-canvas-shape-id]").forEach((O) => {
+          const z = O.dataset.canvasShapeId;
+          z && L.set(z, O.getBoundingClientRect());
         });
-        const F = i.current.filter((_) => {
-          if (_.locked) return !1;
-          const z = O.get(_.id);
+        const F = i.current.filter((O) => {
+          if (O.locked) return !1;
+          const z = L.get(O.id);
           if (z)
-            return z.right >= X && z.left <= N && z.bottom >= I && z.top <= D;
-          const et = Et(_);
-          return et.maxX >= k && et.minX <= C && et.maxY >= $ && et.minY <= w;
-        }).map((_) => _.id);
+            return z.right >= S && z.left <= X && z.bottom >= $ && z.top <= T;
+          const rt = Tt(O);
+          return rt.maxX >= f && rt.minX <= I && rt.maxY >= N && rt.minY <= k;
+        }).map((O) => O.id);
         y(u(new Set(F)));
         return;
       }
-      if (h.kind === "lasso") {
-        const k = 2 / Math.max(l.z, 0.1);
-        let C = h.points;
-        for (const $ of co(f)) {
-          const w = v($.clientX, $.clientY), X = C[C.length - 1];
-          (!X || Math.hypot(w.x - X.x, w.y - X.y) >= k) && (C = [...C, w]);
+      if (g.kind === "lasso") {
+        const f = 2 / Math.max(l.z, 0.1);
+        let I = g.points;
+        for (const N of co(h)) {
+          const k = v(N.clientX, N.clientY), S = I[I.length - 1];
+          (!S || Math.hypot(k.x - S.x, k.y - S.y) >= f) && (I = [...I, k]);
         }
-        C !== h.points && c({ ...h, points: C });
+        I !== g.points && c({ ...g, points: I });
         return;
       }
-      if (h.kind === "move") {
-        let k = g.x - h.startX, C = g.y - h.startY;
-        const $ = h.origin;
+      if (g.kind === "move") {
+        let f = p.x - g.startX, I = p.y - g.startY;
+        const N = g.origin;
         if (t) {
-          const w = (() => {
-            let I = 1 / 0, D = 1 / 0, O = -1 / 0, F = -1 / 0;
-            return $.forEach((_) => {
-              const z = Et({ ..._, x: _.x + k, y: _.y + C });
-              I = Math.min(I, z.minX), D = Math.min(D, z.minY), O = Math.max(O, z.maxX), F = Math.max(F, z.maxY);
-            }), { minX: I, minY: D, maxX: O, maxY: F };
-          })(), X = i.current.filter((I) => !$.has(I.id)), N = al(w, X, l.z);
-          k += N.dx, C += N.dy, m(N.guides);
+          const k = (() => {
+            let $ = 1 / 0, T = 1 / 0, L = -1 / 0, F = -1 / 0;
+            return N.forEach((O) => {
+              const z = Tt({ ...O, x: O.x + f, y: O.y + I });
+              $ = Math.min($, z.minX), T = Math.min(T, z.minY), L = Math.max(L, z.maxX), F = Math.max(F, z.maxY);
+            }), { minX: $, minY: T, maxX: L, maxY: F };
+          })(), S = i.current.filter(($) => !N.has($.id)), X = sl(k, S, l.z);
+          f += X.dx, I += X.dy, m(X.guides);
         } else
           m([]);
-        s((w) => w.map((X) => {
-          var I;
-          const N = $.get(X.id);
-          return N ? {
-            ...X,
-            x: N.x + k,
-            y: N.y + C,
-            points: (I = N.points) == null ? void 0 : I.map(([D, O]) => [D + k, O + C]),
-            ...N.type === "arrow" && N.orthogonalWaypoints ? { orthogonalWaypoints: N.orthogonalWaypoints.map((D) => ({ x: D.x + k, y: D.y + C })) } : {}
-          } : X;
+        s((k) => k.map((S) => {
+          var $;
+          const X = N.get(S.id);
+          return X ? {
+            ...S,
+            x: X.x + f,
+            y: X.y + I,
+            points: ($ = X.points) == null ? void 0 : $.map(([T, L]) => [T + f, L + I]),
+            ...X.type === "arrow" && X.orthogonalWaypoints ? { orthogonalWaypoints: X.orthogonalWaypoints.map((T) => ({ x: T.x + f, y: T.y + I })) } : {}
+          } : S;
         }));
         return;
       }
-      if (h.kind === "drawing") {
-        if (h.pointerId !== f.pointerId) return;
-        x.move(f);
+      if (g.kind === "drawing") {
+        if (g.pointerId !== h.pointerId) return;
+        x.move(h);
         return;
       }
-      if (h.kind === "creating") {
-        s((k) => k.map((C) => C.id === h.id ? { ...C, w: g.x - h.startX, h: g.y - h.startY } : C));
+      if (g.kind === "creating") {
+        s((f) => f.map((I) => I.id === g.id ? { ...I, w: p.x - g.startX, h: p.y - g.startY } : I));
         return;
       }
-      if (h.kind === "rotate") {
-        const k = i.current.find((X) => X.id === h.id);
-        if (!k) return;
-        const C = he(k), $ = Math.atan2(g.y - C.y, g.x - C.x);
-        let w = h.startRotation + ($ - h.startAngle);
-        f.shiftKey && (w = Math.round(w / (Math.PI / 12)) * (Math.PI / 12)), s((X) => X.map((N) => N.id === h.id ? { ...N, rotation: w } : N));
+      if (g.kind === "rotate") {
+        const f = i.current.find((S) => S.id === g.id);
+        if (!f) return;
+        const I = fe(f), N = Math.atan2(p.y - I.y, p.x - I.x);
+        let k = g.startRotation + (N - g.startAngle);
+        h.shiftKey && (k = Math.round(k / (Math.PI / 12)) * (Math.PI / 12)), s((S) => S.map((X) => X.id === g.id ? { ...X, rotation: k } : X));
         return;
       }
-      if (h.kind === "rotate-selection") {
-        const { pivot: k } = h;
-        let C = Math.atan2(g.y - k.y, g.x - k.x) - h.startAngle;
-        f.shiftKey && (C = Math.round(C / (Math.PI / 12)) * (Math.PI / 12));
-        const $ = new Set(h.ids), w = new Map(ao(h.start, $, C, k).filter((X, N) => X !== h.start[N]).map((X) => [X.id, X]));
-        s((X) => X.map((N) => w.get(N.id) ?? N));
+      if (g.kind === "rotate-selection") {
+        const { pivot: f } = g;
+        let I = Math.atan2(p.y - f.y, p.x - f.x) - g.startAngle;
+        h.shiftKey && (I = Math.round(I / (Math.PI / 12)) * (Math.PI / 12));
+        const N = new Set(g.ids), k = new Map(ao(g.start, N, I, f).filter((S, X) => S !== g.start[X]).map((S) => [S.id, S]));
+        s((S) => S.map((X) => k.get(X.id) ?? X));
         return;
       }
-      if (h.kind === "resize") {
-        const { start: k, handle: C } = h, $ = lr(k, g.x, g.y);
-        s((w) => w.map((X) => {
-          if (X.id !== k.id) return X;
-          let { x: N, y: I, w: D, h: O } = k;
-          if (C.includes("e") && (D = Math.max(20, $.x - k.x)), C.includes("s") && (O = Math.max(20, $.y - k.y)), C.includes("w")) {
-            const F = k.x + k.w;
-            N = Math.min($.x, F - 20), D = F - N;
+      if (g.kind === "resize") {
+        const { start: f, handle: I } = g, N = ur(f, p.x, p.y);
+        s((k) => k.map((S) => {
+          if (S.id !== f.id) return S;
+          let { x: X, y: $, w: T, h: L } = f;
+          if (I.includes("e") && (T = Math.max(20, N.x - f.x)), I.includes("s") && (L = Math.max(20, N.y - f.y)), I.includes("w")) {
+            const F = f.x + f.w;
+            X = Math.min(N.x, F - 20), T = F - X;
           }
-          if (C.includes("n")) {
-            const F = k.y + k.h;
-            I = Math.min($.y, F - 20), O = F - I;
+          if (I.includes("n")) {
+            const F = f.y + f.h;
+            $ = Math.min(N.y, F - 20), L = F - $;
           }
-          return { ...X, x: N, y: I, w: D, h: O, manualSize: X.type === "text" ? !0 : X.manualSize };
+          return { ...S, x: X, y: $, w: T, h: L, manualSize: S.type === "text" ? !0 : S.manualSize };
         }));
       }
     };
-    return window.addEventListener("pointermove", b), () => {
-      window.removeEventListener("pointermove", b);
+    return window.addEventListener("pointermove", w), () => {
+      window.removeEventListener("pointermove", w);
     };
   }, [
     c,
@@ -5991,21 +6045,21 @@ function sd({
     v
   ]);
 }
-function cd(t) {
-  sd(t), ad(t);
+function ud(t) {
+  ld(t), cd(t);
 }
-const ld = Math.PI * 2;
-function An(t, e) {
+const dd = Math.PI * 2;
+function Hn(t, e) {
   return Math.hypot(t[0] - e[0], t[1] - e[1]);
 }
-function ud(t) {
+function fd(t) {
   let e = 0;
-  for (let n = 1; n < t.length; n++) e += An(t[n - 1], t[n]);
+  for (let n = 1; n < t.length; n++) e += Hn(t[n - 1], t[n]);
   return e;
 }
-function yo(t, e, n) {
+function wo(t, e, n) {
   const r = n[0] - e[0], o = n[1] - e[1], i = r * r + o * o;
-  if (i === 0) return An(t, e);
+  if (i === 0) return Hn(t, e);
   const a = Math.max(0, Math.min(1, ((t[0] - e[0]) * r + (t[1] - e[1]) * o) / i));
   return Math.hypot(t[0] - (e[0] + a * r), t[1] - (e[1] + a * o));
 }
@@ -6013,19 +6067,19 @@ function lo(t, e) {
   if (t.length < 3) return [...t];
   let n = 0, r = 0;
   for (let a = 1; a < t.length - 1; a++) {
-    const s = yo(t[a], t[0], t[t.length - 1]);
+    const s = wo(t[a], t[0], t[t.length - 1]);
     s > n && (n = s, r = a);
   }
   if (n <= e) return [t[0], t[t.length - 1]];
   const o = lo(t.slice(0, r + 1), e), i = lo(t.slice(r), e);
   return [...o.slice(0, -1), ...i];
 }
-function Yi(t, e) {
+function Ti(t, e) {
   let n = 0;
   for (const r of t) {
     let o = 1 / 0;
     for (let i = 0; i < e.length; i++)
-      o = Math.min(o, yo(r, e[i], e[(i + 1) % e.length]));
+      o = Math.min(o, wo(r, e[i], e[(i + 1) % e.length]));
     n += o;
   }
   return n / t.length;
@@ -6033,86 +6087,86 @@ function Yi(t, e) {
 function Gr(t, e) {
   const n = [];
   for (let r = 0; r < t.length; r++) {
-    const o = t[r], i = t[(r + 1) % t.length], a = Math.max(1, Math.ceil(An(o, i) / e));
+    const o = t[r], i = t[(r + 1) % t.length], a = Math.max(1, Math.ceil(Hn(o, i) / e));
     for (let s = 0; s < a; s++) {
-      const p = s / a;
-      n.push([o[0] + (i[0] - o[0]) * p, o[1] + (i[1] - o[1]) * p]);
+      const d = s / a;
+      n.push([o[0] + (i[0] - o[0]) * d, o[1] + (i[1] - o[1]) * d]);
     }
   }
   return n.push([t[0][0], t[0][1]]), n;
 }
-function Pi(t, e, n, r, o) {
+function Li(t, e, n, r, o) {
   const i = [];
   for (let a = 0; a <= o; a++) {
-    const s = a / o * ld;
+    const s = a / o * dd;
     i.push([t + n * Math.cos(s), e + r * Math.sin(s)]);
   }
   return i;
 }
-function dd(t, e = 24) {
+function hd(t, e = 24) {
   const n = [];
-  for (const $ of t) {
-    const w = n[n.length - 1];
-    (!w || An(w, $) > 0.01) && n.push($);
+  for (const N of t) {
+    const k = n[n.length - 1];
+    (!k || Hn(k, N) > 0.01) && n.push(N);
   }
   if (n.length < 2) return null;
   let r = 1 / 0, o = 1 / 0, i = -1 / 0, a = -1 / 0;
-  for (const [$, w] of n)
-    r = Math.min(r, $), o = Math.min(o, w), i = Math.max(i, $), a = Math.max(a, w);
-  const s = i - r, p = a - o, m = Math.hypot(s, p);
+  for (const [N, k] of n)
+    r = Math.min(r, N), o = Math.min(o, k), i = Math.max(i, N), a = Math.max(a, k);
+  const s = i - r, d = a - o, m = Math.hypot(s, d);
   if (m < e) return null;
-  const c = n[0], y = n[n.length - 1], u = ud(n), v = An(c, y);
-  if (v >= m * 0.8 && Math.max(...n.map((w) => yo(w, c, y))) <= Math.max(3, v * 0.07) && u <= v * 1.15)
+  const c = n[0], y = n[n.length - 1], u = fd(n), v = Hn(c, y);
+  if (v >= m * 0.8 && Math.max(...n.map((k) => wo(k, c, y))) <= Math.max(3, v * 0.07) && u <= v * 1.15)
     return { kind: "line", points: [[c[0], c[1]], [y[0], y[1]]] };
   if (v > Math.max(m * 0.25, 12) || n.length < 8) return null;
-  const x = (r + i) / 2, b = (o + a) / 2, f = Math.max(s / 2, 1), h = Math.max(p / 2, 1);
+  const x = (r + i) / 2, w = (o + a) / 2, h = Math.max(s / 2, 1), g = Math.max(d / 2, 1);
   let l = 0;
-  for (const [$, w] of n) {
-    const X = Math.hypot(($ - x) / f, (w - b) / h);
-    l += Math.abs(X - 1) * Math.min(f, h);
+  for (const [N, k] of n) {
+    const S = Math.hypot((N - x) / h, (k - w) / g);
+    l += Math.abs(S - 1) * Math.min(h, g);
   }
   l /= n.length;
-  const g = [...n.slice(0, -1), c], d = lo(g, m * 0.09).slice(0, -1), S = d.length, k = S >= 3 ? Yi(n, d) : 1 / 0, C = Math.max(2, m / 60);
-  if (S >= 3 && S <= 6 && k < l * 0.8 && k <= m * 0.05) {
-    if (S === 4) {
-      const $ = [[r, o], [i, o], [i, a], [r, a]];
-      return Yi(n, $) <= m * 0.06 ? { kind: "rectangle", points: Gr($, C) } : { kind: "rectangle", points: Gr(d, C) };
+  const p = [...n.slice(0, -1), c], b = lo(p, m * 0.09).slice(0, -1), C = b.length, f = C >= 3 ? Ti(n, b) : 1 / 0, I = Math.max(2, m / 60);
+  if (C >= 3 && C <= 6 && f < l * 0.8 && f <= m * 0.05) {
+    if (C === 4) {
+      const N = [[r, o], [i, o], [i, a], [r, a]];
+      return Ti(n, N) <= m * 0.06 ? { kind: "rectangle", points: Gr(N, I) } : { kind: "rectangle", points: Gr(b, I) };
     }
-    return { kind: S === 3 ? "triangle" : "polygon", points: Gr(d, C) };
+    return { kind: C === 3 ? "triangle" : "polygon", points: Gr(b, I) };
   }
-  if (l <= Math.min(f, h) * 0.18 + 2) {
-    const $ = Math.abs(f - h) <= Math.max(f, h) * 0.15, w = (f + h) / 2;
-    return $ ? { kind: "circle", points: Pi(x, b, w, w, 72) } : { kind: "ellipse", points: Pi(x, b, f, h, 72) };
+  if (l <= Math.min(h, g) * 0.18 + 2) {
+    const N = Math.abs(h - g) <= Math.max(h, g) * 0.15, k = (h + g) / 2;
+    return N ? { kind: "circle", points: Li(x, w, k, k, 72) } : { kind: "ellipse", points: Li(x, w, h, g, 72) };
   }
   return null;
 }
-const hd = 550, fd = 6, pd = 28;
-function md(t) {
-  const e = gt(t);
+const pd = 550, md = 6, xd = 28;
+function gd(t) {
+  const e = yt(t);
   e.current = t;
-  const n = gt([]), r = gt([]), o = gt([]), i = gt(null), a = gt(null), s = gt(null), p = gt(null), m = Xe(() => {
+  const n = yt([]), r = yt([]), o = yt([]), i = yt(null), a = yt(null), s = yt(null), d = yt(null), m = ze(() => {
     const c = () => {
-      p.current !== null && clearTimeout(p.current), p.current = null;
+      d.current !== null && clearTimeout(d.current), d.current = null;
     }, y = () => {
-      var C;
-      p.current = null;
-      const l = e.current, g = s.current, d = l.activeDrawRef.current;
-      if (!l.holdToShape || !g || g.snapped || (d == null ? void 0 : d.id) !== g.shapeId || !d.points) return;
-      x(), b();
-      const S = Math.max(l.cameraRef.current.z, 0.1), k = dd(d.points, pd / S);
-      if (k) {
-        if (g.snapped = !0, o.current = [], d.pressures && d.pressures.length > 0) {
-          const $ = d.pressures.reduce((w, X) => w + X, 0) / d.pressures.length;
-          d.pressures = k.points.map(() => $);
+      var I;
+      d.current = null;
+      const l = e.current, p = s.current, b = l.activeDrawRef.current;
+      if (!l.holdToShape || !p || p.snapped || (b == null ? void 0 : b.id) !== p.shapeId || !b.points) return;
+      x(), w();
+      const C = Math.max(l.cameraRef.current.z, 0.1), f = hd(b.points, xd / C);
+      if (f) {
+        if (p.snapped = !0, o.current = [], b.pressures && b.pressures.length > 0) {
+          const N = b.pressures.reduce((k, S) => k + S, 0) / b.pressures.length;
+          b.pressures = f.points.map(() => N);
         }
-        d.points = k.points, v(), (C = l.onShapeRecognized) == null || C.call(l, k.kind);
+        b.points = f.points, v(), (I = l.onShapeRecognized) == null || I.call(l, f.kind);
       }
-    }, u = (l, g) => {
-      const d = s.current;
-      !e.current.holdToShape || !d || d.snapped || d.anchor && Math.hypot(l - d.anchor.x, g - d.anchor.y) <= fd || (d.anchor = { x: l, y: g }, c(), p.current = setTimeout(y, hd));
+    }, u = (l, p) => {
+      const b = s.current;
+      !e.current.holdToShape || !b || b.snapped || b.anchor && Math.hypot(l - b.anchor.x, p - b.anchor.y) <= md || (b.anchor = { x: l, y: p }, c(), d.current = setTimeout(y, pd));
     }, v = () => {
       const l = e.current;
-      pr(
+      mr(
         l.liveStrokeCanvasRef.current,
         l.pendingDrawsRef.current,
         l.activeDrawRef.current,
@@ -6123,119 +6177,119 @@ function md(t) {
       );
     }, x = () => {
       i.current !== null && cancelAnimationFrame(i.current), i.current = null;
-    }, b = () => {
-      var k;
-      const l = e.current, g = l.activeDrawRef.current, d = n.current.splice(0), S = r.current.splice(0);
-      (g == null ? void 0 : g.id) === ((k = s.current) == null ? void 0 : k.shapeId) && (g != null && g.points) && Ni(
-        g.points,
-        d,
+    }, w = () => {
+      var f;
+      const l = e.current, p = l.activeDrawRef.current, b = n.current.splice(0), C = r.current.splice(0);
+      (p == null ? void 0 : p.id) === ((f = s.current) == null ? void 0 : f.shapeId) && (p != null && p.points) && Ei(
+        p.points,
+        b,
         l.cameraRef.current.z,
-        g.type === "draw" ? g.inkStyle : void 0,
-        g.pressures,
-        S
+        p.type === "draw" ? p.inkStyle : void 0,
+        p.pressures,
+        C
       );
-    }, f = () => {
+    }, h = () => {
       a.current = null;
-      const l = e.current, g = l.pendingDrawsRef.current.filter((d) => !l.queuedDrawIdsRef.current.has(d.id));
-      if (g.length !== 0) {
-        for (const d of g) l.queuedDrawIdsRef.current.add(d.id);
-        l.commitDrawBatch(g);
+      const l = e.current, p = l.pendingDrawsRef.current.filter((b) => !l.queuedDrawIdsRef.current.has(b.id));
+      if (p.length !== 0) {
+        for (const b of p) l.queuedDrawIdsRef.current.add(b.id);
+        l.commitDrawBatch(p);
       }
     };
     return {
-      start(l, g) {
-        x(), n.current = [], r.current = [], o.current = [], c(), s.current = { shapeId: l.id, pointerId: g.pointerId, raw: !1, anchor: null, snapped: !1 }, e.current.activeDrawRef.current = l, e.current.applyInteraction({ kind: "drawing", id: l.id, pointerId: g.pointerId }), Number.isFinite(g.clientX) && Number.isFinite(g.clientY) && u(g.clientX, g.clientY), v();
+      start(l, p) {
+        x(), n.current = [], r.current = [], o.current = [], c(), s.current = { shapeId: l.id, pointerId: p.pointerId, raw: !1, anchor: null, snapped: !1 }, e.current.activeDrawRef.current = l, e.current.applyInteraction({ kind: "drawing", id: l.id, pointerId: p.pointerId }), Number.isFinite(p.clientX) && Number.isFinite(p.clientY) && u(p.clientX, p.clientY), v();
       },
       move(l) {
-        const g = e.current, d = s.current, S = g.activeDrawRef.current;
-        if (!(!d || d.pointerId !== l.pointerId || (S == null ? void 0 : S.id) !== d.shapeId || !S.points || g.interactionRef.current.kind !== "drawing")) {
+        const p = e.current, b = s.current, C = p.activeDrawRef.current;
+        if (!(!b || b.pointerId !== l.pointerId || (C == null ? void 0 : C.id) !== b.shapeId || !C.points || p.interactionRef.current.kind !== "drawing")) {
           if (l.type === "pointerrawupdate") {
-            if (vo()) return;
-            d.raw = !0;
-          } else if (d.raw)
+            if (bo()) return;
+            b.raw = !0;
+          } else if (b.raw)
             return;
-          if (!d.snapped) {
+          if (!b.snapped) {
             if (l.shiftKey) {
               x(), n.current = [], r.current = [], o.current = [];
-              const k = g.toPage(l.clientX, l.clientY);
-              S.points = [S.points[0], [k.x, k.y]], S.pressures && (S.pressures = [S.pressures[0], S.pressures[S.pressures.length - 1]]), v();
+              const f = p.toPage(l.clientX, l.clientY);
+              C.points = [C.points[0], [f.x, f.y]], C.pressures && (C.pressures = [C.pressures[0], C.pressures[C.pressures.length - 1]]), v();
               return;
             }
             o.current = [];
-            for (const k of co(l)) {
-              const C = g.toPage(k.clientX, k.clientY);
-              n.current.push([C.x, C.y]), r.current.push(k.pointerType === "pen" && k.pressure > 0 ? k.pressure : Number.NaN);
+            for (const f of co(l)) {
+              const I = p.toPage(f.clientX, f.clientY);
+              n.current.push([I.x, I.y]), r.current.push(f.pointerType === "pen" && f.pressure > 0 ? f.pressure : Number.NaN);
             }
-            if (g.fastPenInput && l.pointerType === "pen" && typeof l.getPredictedEvents == "function") {
-              let k = [];
+            if (p.fastPenInput && l.pointerType === "pen" && typeof l.getPredictedEvents == "function") {
+              let f = [];
               try {
-                k = l.getPredictedEvents();
+                f = l.getPredictedEvents();
               } catch {
-                k = [];
+                f = [];
               }
-              const C = [];
-              for (const $ of k) {
-                if (!Number.isFinite($.clientX) || !Number.isFinite($.clientY)) continue;
-                if (Math.hypot($.clientX - l.clientX, $.clientY - l.clientY) > 24) break;
-                const w = g.toPage($.clientX, $.clientY);
-                if (C.push([w.x, w.y]), C.length >= 4) break;
+              const I = [];
+              for (const N of f) {
+                if (!Number.isFinite(N.clientX) || !Number.isFinite(N.clientY)) continue;
+                if (Math.hypot(N.clientX - l.clientX, N.clientY - l.clientY) > 24) break;
+                const k = p.toPage(N.clientX, N.clientY);
+                if (I.push([k.x, k.y]), I.length >= 4) break;
               }
-              o.current = C;
+              o.current = I;
             }
             Number.isFinite(l.clientX) && Number.isFinite(l.clientY) && u(l.clientX, l.clientY), i.current === null && (i.current = requestAnimationFrame(() => {
-              i.current = null, b(), v();
+              i.current = null, w(), v();
             }));
           }
         }
       },
-      finish: (l, g = !1) => {
-        const d = s.current;
-        if (l && (d == null ? void 0 : d.pointerId) !== l.pointerId) return;
-        const S = e.current;
-        c(), x(), o.current = [], d != null && d.snapped && (n.current = []), d != null && d.snapped && (r.current = []), b();
-        const k = S.activeDrawRef.current;
-        if (d && (k == null ? void 0 : k.id) === d.shapeId && k.points) {
-          if (!d.snapped && (l == null ? void 0 : l.type) === "pointerup" && Number.isFinite(l.clientX) && Number.isFinite(l.clientY)) {
-            const C = S.toPage(l.clientX, l.clientY);
-            Ni(
-              k.points,
-              [[C.x, C.y]],
-              S.cameraRef.current.z,
-              k.type === "draw" ? k.inkStyle : void 0,
-              k.pressures,
+      finish: (l, p = !1) => {
+        const b = s.current;
+        if (l && (b == null ? void 0 : b.pointerId) !== l.pointerId) return;
+        const C = e.current;
+        c(), x(), o.current = [], b != null && b.snapped && (n.current = []), b != null && b.snapped && (r.current = []), w();
+        const f = C.activeDrawRef.current;
+        if (b && (f == null ? void 0 : f.id) === b.shapeId && f.points) {
+          if (!b.snapped && (l == null ? void 0 : l.type) === "pointerup" && Number.isFinite(l.clientX) && Number.isFinite(l.clientY)) {
+            const I = C.toPage(l.clientX, l.clientY);
+            Ei(
+              f.points,
+              [[I.x, I.y]],
+              C.cameraRef.current.z,
+              f.type === "draw" ? f.inkStyle : void 0,
+              f.pressures,
               [Number.NaN]
             );
           }
-          S.pendingDrawsRef.current.push(nd(k)), S.activeDrawRef.current = null, S.pointers.current.delete(d.pointerId), S.interactionRef.current.kind === "drawing" && S.applyInteraction({ kind: "none" }), v();
+          C.pendingDrawsRef.current.push(od(f)), C.activeDrawRef.current = null, C.pointers.current.delete(b.pointerId), C.interactionRef.current.kind === "drawing" && C.applyInteraction({ kind: "none" }), v();
         }
-        s.current = null, g ? (a.current !== null && cancelAnimationFrame(a.current), f()) : a.current === null && (a.current = requestAnimationFrame(f));
+        s.current = null, p ? (a.current !== null && cancelAnimationFrame(a.current), h()) : a.current === null && (a.current = requestAnimationFrame(h));
       },
       cancel() {
-        var d;
+        var b;
         c(), x(), n.current = [], r.current = [], o.current = [];
-        const l = e.current, g = s.current;
-        g && ((d = l.activeDrawRef.current) == null ? void 0 : d.id) === g.shapeId && (l.activeDrawRef.current = null, l.pointers.current.delete(g.pointerId), l.interactionRef.current.kind === "drawing" && l.applyInteraction({ kind: "none" }), v()), s.current = null;
+        const l = e.current, p = s.current;
+        p && ((b = l.activeDrawRef.current) == null ? void 0 : b.id) === p.shapeId && (l.activeDrawRef.current = null, l.pointers.current.delete(p.pointerId), l.interactionRef.current.kind === "drawing" && l.applyInteraction({ kind: "none" }), v()), s.current = null;
       }
     };
   }, []);
   return Wt(() => {
-    const c = t.containerRef.current, y = (b) => {
-      b.target === c && e.current.pointers.current.has(b.pointerId) && !(c != null && c.hasPointerCapture(b.pointerId)) && m.finish(b);
+    const c = t.containerRef.current, y = (w) => {
+      w.target === c && e.current.pointers.current.has(w.pointerId) && !(c != null && c.hasPointerCapture(w.pointerId)) && m.finish(w);
     }, u = () => {
       m.finish(void 0, !0);
-      const b = e.current;
-      b.interactionRef.current.kind === "pinch" && b.applyInteraction({ kind: "none" }), b.interactionRef.current.kind === "none" && b.pointers.current.clear();
+      const w = e.current;
+      w.interactionRef.current.kind === "pinch" && w.applyInteraction({ kind: "none" }), w.interactionRef.current.kind === "none" && w.pointers.current.clear();
     }, v = () => {
       document.visibilityState === "hidden" && u();
-    }, x = (b) => {
-      b.key === "Escape" && s.current && b.target instanceof Node && (c != null && c.contains(b.target)) && (b.preventDefault(), m.cancel());
+    }, x = (w) => {
+      w.key === "Escape" && s.current && w.target instanceof Node && (c != null && c.contains(w.target)) && (w.preventDefault(), m.cancel());
     };
     return window.addEventListener("pointerrawupdate", m.move), window.addEventListener("blur", u), window.addEventListener("keydown", x), document.addEventListener("visibilitychange", v), c == null || c.addEventListener("lostpointercapture", y), () => {
-      window.removeEventListener("pointerrawupdate", m.move), window.removeEventListener("blur", u), window.removeEventListener("keydown", x), document.removeEventListener("visibilitychange", v), c == null || c.removeEventListener("lostpointercapture", y), i.current !== null && cancelAnimationFrame(i.current), a.current !== null && cancelAnimationFrame(a.current), p.current !== null && clearTimeout(p.current), p.current = null, i.current = null, a.current = null, n.current = [], s.current = null;
+      window.removeEventListener("pointerrawupdate", m.move), window.removeEventListener("blur", u), window.removeEventListener("keydown", x), document.removeEventListener("visibilitychange", v), c == null || c.removeEventListener("lostpointercapture", y), i.current !== null && cancelAnimationFrame(i.current), a.current !== null && cancelAnimationFrame(a.current), d.current !== null && clearTimeout(d.current), d.current = null, i.current = null, a.current = null, n.current = [], s.current = null;
     };
   }, [m, t.containerRef]), m;
 }
-function xd({ containerRef: t, penModeRef: e, toolRef: n }) {
+function vd({ containerRef: t, penModeRef: e, toolRef: n }) {
   Wt(() => {
     const r = t.current;
     if (!r) return;
@@ -6246,33 +6300,33 @@ function xd({ containerRef: t, penModeRef: e, toolRef: n }) {
       if (c.type === "touchcancel") return;
       const v = c.target instanceof Element ? c.target : null;
       if (v != null && v.closest("button, input, textarea, select, a, [data-canvas-inspector], [data-canvas-pen-palette]")) return;
-      const x = n.current, b = x === "draw" || x === "highlighter" || x === "eraser", f = y.some((l) => l.touchType === "stylus"), h = c.type === "touchstart" && vo() && x !== "note" && x !== "text" && !(v != null && v.closest('[contenteditable="true"]')) && y.some((l) => {
-        const g = l.radiusX || 0;
-        return l.clientX - g < 10 || l.clientX + g > ((i == null ? void 0 : i.innerWidth) ?? 1 / 0) - 10;
+      const x = n.current, w = x === "draw" || x === "highlighter" || x === "eraser", h = y.some((l) => l.touchType === "stylus"), g = c.type === "touchstart" && bo() && x !== "note" && x !== "text" && !(v != null && v.closest('[contenteditable="true"]')) && y.some((l) => {
+        const p = l.radiusX || 0;
+        return l.clientX - p < 10 || l.clientX + p > ((i == null ? void 0 : i.innerWidth) ?? 1 / 0) - 10;
       });
-      if (!(!u && !e.current && !b && !f && !h)) {
+      if (!(!u && !e.current && !w && !h && !g)) {
         if (c.type === "touchstart")
           for (const l of y)
             Number.isFinite(l.identifier) && a.add(l.identifier);
         c.cancelable && c.preventDefault();
       }
-    }, p = (c) => {
+    }, d = (c) => {
       const y = c.target instanceof Node && r.contains(c.target), u = o.activeElement && r.contains(o.activeElement);
       (y || u) && c.cancelable && c.preventDefault();
     }, m = { passive: !1, capture: !0 };
     for (const c of ["touchstart", "touchend", "touchcancel"])
       r.addEventListener(c, s, m);
     for (const c of ["gesturestart", "gesturechange", "gestureend"])
-      o.addEventListener(c, p, m);
+      o.addEventListener(c, d, m);
     return () => {
       for (const c of ["touchstart", "touchend", "touchcancel"])
         r.removeEventListener(c, s, !0);
       for (const c of ["gesturestart", "gesturechange", "gestureend"])
-        o.removeEventListener(c, p, !0);
+        o.removeEventListener(c, d, !0);
     };
   }, [t, e, n]);
 }
-const gd = {
+const yd = {
   line: "직선",
   circle: "원",
   ellipse: "타원",
@@ -6280,7 +6334,7 @@ const gd = {
   rectangle: "사각형",
   polygon: "다각형"
 };
-function vd({
+function bd({
   containerRef: t,
   editorRef: e,
   pointers: n,
@@ -6289,63 +6343,63 @@ function vd({
   cameraRef: i,
   shapesRef: a,
   selectedRef: s,
-  toolRef: p,
+  toolRef: d,
   penModeRef: m,
   activeColorRef: c,
   drawColorRef: y,
   drawCustomColorRef: u,
   drawStrokeWidth: v,
   drawInkStyle: x,
-  eraserSettings: b,
-  holdToShape: f = !1,
-  fastPenInput: h = !1,
+  eraserSettings: w,
+  holdToShape: h = !1,
+  fastPenInput: g = !1,
   objectSnapEnabled: l,
-  camera: g,
-  shapes: d,
-  selected: S,
-  isSpaceDown: k,
-  textualTypes: C,
-  setCamera: $,
-  setShapes: w,
-  setEditingId: X,
-  setEraserPos: N,
-  setGuides: I,
-  setAnnouncement: D,
-  applyInteraction: O,
+  camera: p,
+  shapes: b,
+  selected: C,
+  isSpaceDown: f,
+  textualTypes: I,
+  setCamera: N,
+  setShapes: k,
+  setEditingId: S,
+  setEraserPos: X,
+  setGuides: $,
+  setAnnouncement: T,
+  applyInteraction: L,
   selectNow: F,
-  beginHistory: _,
+  beginHistory: O,
   endHistory: z,
-  cancelHistory: et,
-  commit: wt,
-  onToolChange: Mt,
-  expandToGroups: vt,
-  toPage: at,
-  createId: ht,
-  liveStrokeCanvasRef: kt,
-  activeDrawRef: $t,
-  pendingDrawsRef: K,
-  queuedDrawIdsRef: U,
+  cancelHistory: rt,
+  commit: bt,
+  onToolChange: Ct,
+  expandToGroups: wt,
+  toPage: lt,
+  createId: dt,
+  liveStrokeCanvasRef: Mt,
+  activeDrawRef: St,
+  pendingDrawsRef: H,
+  queuedDrawIdsRef: B,
   commitDrawBatch: j,
-  setIsPenMode: V
+  setIsPenMode: G
 }) {
-  xd({ containerRef: t, penModeRef: m, toolRef: p });
-  const B = md({
+  vd({ containerRef: t, penModeRef: m, toolRef: d });
+  const K = gd({
     containerRef: t,
     pointers: n,
     interactionRef: r,
     cameraRef: i,
-    toPage: at,
-    applyInteraction: O,
-    liveStrokeCanvasRef: kt,
-    activeDrawRef: $t,
-    pendingDrawsRef: K,
-    queuedDrawIdsRef: U,
+    toPage: lt,
+    applyInteraction: L,
+    liveStrokeCanvasRef: Mt,
+    activeDrawRef: St,
+    pendingDrawsRef: H,
+    queuedDrawIdsRef: B,
     commitDrawBatch: j,
-    holdToShape: f,
-    fastPenInput: h,
-    onShapeRecognized: (Q) => D(`도형으로 바꿈: ${gd[Q]}`)
-  }), A = id({
-    drawing: B,
+    holdToShape: h,
+    fastPenInput: g,
+    onShapeRecognized: (ot) => T(`도형으로 바꿈: ${yd[ot]}`)
+  }), _ = sd({
+    drawing: K,
     containerRef: t,
     editorRef: e,
     pointers: n,
@@ -6354,63 +6408,63 @@ function vd({
     cameraRef: i,
     shapesRef: a,
     selectedRef: s,
-    toolRef: p,
+    toolRef: d,
     penModeRef: m,
     activeColorRef: c,
     drawColorRef: y,
     drawCustomColorRef: u,
     drawStrokeWidth: v,
     drawInkStyle: x,
-    eraserSettings: b,
-    fastPenInput: h,
-    camera: g,
-    shapes: d,
-    selected: S,
-    isSpaceDown: k,
-    textualTypes: C,
-    setShapes: w,
-    setEditingId: X,
-    applyInteraction: O,
+    eraserSettings: w,
+    fastPenInput: g,
+    camera: p,
+    shapes: b,
+    selected: C,
+    isSpaceDown: f,
+    textualTypes: I,
+    setShapes: k,
+    setEditingId: S,
+    applyInteraction: L,
     selectNow: F,
-    beginHistory: _,
-    cancelHistory: et,
-    commit: wt,
-    onToolChange: Mt,
-    expandToGroups: vt,
-    toPage: at,
-    createId: ht,
-    liveStrokeCanvasRef: kt,
-    activeDrawRef: $t,
-    pendingDrawsRef: K,
-    setIsPenMode: V
+    beginHistory: O,
+    cancelHistory: rt,
+    commit: bt,
+    onToolChange: Ct,
+    expandToGroups: wt,
+    toPage: lt,
+    createId: dt,
+    liveStrokeCanvasRef: Mt,
+    activeDrawRef: St,
+    pendingDrawsRef: H,
+    setIsPenMode: G
   });
-  return cd({
+  return ud({
     objectSnapEnabled: l,
-    drawing: B,
+    drawing: K,
     containerRef: t,
     pointers: n,
     interactionRef: r,
     cameraRef: i,
     shapesRef: a,
-    setCamera: $,
-    setShapes: w,
-    setEditingId: X,
-    setEraserPos: N,
-    setGuides: I,
-    setAnnouncement: D,
-    applyInteraction: O,
+    setCamera: N,
+    setShapes: k,
+    setEditingId: S,
+    setEraserPos: X,
+    setGuides: $,
+    setAnnouncement: T,
+    applyInteraction: L,
     selectNow: F,
     endHistory: z,
-    commit: wt,
-    onToolChange: Mt,
-    expandToGroups: vt,
-    toPage: at,
-    createId: ht
-  }), A;
+    commit: bt,
+    onToolChange: Ct,
+    expandToGroups: wt,
+    toPage: lt,
+    createId: dt
+  }), _;
 }
-function yd(t) {
-  Gu(t);
-  const e = Xe(() => ({
+function wd(t) {
+  qu(t);
+  const e = ze(() => ({
     get current() {
       return t.toolRef.current === "highlighter" ? "draw" : t.toolRef.current;
     },
@@ -6418,57 +6472,57 @@ function yd(t) {
       t.toolRef.current = n;
     }
   }), [t.toolRef]);
-  return Ju({ ...t, toolRef: e }), vd(t);
+  return td({ ...t, toolRef: e }), bd(t);
 }
-function bd({
+function kd({
   isDarkMode: t,
   tool: e,
   isSpaceDown: n,
   interaction: r,
   zoom: o
 }) {
-  const i = n || r.kind === "pan" ? "grabbing" : e === "hand" ? "grab" : e === "draw" || e === "lasso" ? "crosshair" : e === "eraser" ? "cell" : e === "select" ? "default" : "crosshair", a = t ? st.gridDark : st.gridLight, s = 40 * o;
-  return { cursor: i, gridColor: a, gridSize: s, strokeColorOf: (m) => m.strokeColor ? Wn(m) : m.color ? Lt[m.color].border : t ? "var(--canvas-slate-200)" : st.ink };
+  const i = n || r.kind === "pan" ? "grabbing" : e === "hand" ? "grab" : e === "draw" || e === "lasso" ? "crosshair" : e === "eraser" ? "cell" : e === "select" ? "default" : "crosshair", a = t ? ct.gridDark : ct.gridLight, s = 40 * o;
+  return { cursor: i, gridColor: a, gridSize: s, strokeColorOf: (m) => m.strokeColor ? Cn(m) : m.color ? Et[m.color].border : t ? "var(--canvas-slate-200)" : ct.ink };
 }
 const nn = { width: 180, height: 120 };
-function wd({ shapes: t, camera: e, isDarkMode: n, viewSize: r, onCenter: o }) {
-  const i = gt(null), a = gt(!1), s = (h) => {
-    const l = Et(h);
-    return { x: l.minX, y: l.minY, width: l.maxX - l.minX, height: l.maxY - l.minY };
-  }, p = t.length > 0 ? t.map(s).reduce((h, l) => ({
-    x: Math.min(h.x, l.x),
-    y: Math.min(h.y, l.y),
-    width: Math.max(h.x + h.width, l.x + l.width) - Math.min(h.x, l.x),
-    height: Math.max(h.y + h.height, l.y + l.height) - Math.min(h.y, l.y)
+function Md({ shapes: t, camera: e, isDarkMode: n, viewSize: r, onCenter: o }) {
+  const i = yt(null), a = yt(!1), s = (l) => {
+    const p = Tt(l);
+    return { x: p.minX, y: p.minY, width: p.maxX - p.minX, height: p.maxY - p.minY };
+  }, d = t.length > 0 ? t.map(s).reduce((l, p) => ({
+    x: Math.min(l.x, p.x),
+    y: Math.min(l.y, p.y),
+    width: Math.max(l.x + l.width, p.x + p.width) - Math.min(l.x, p.x),
+    height: Math.max(l.y + l.height, p.y + p.height) - Math.min(l.y, p.y)
   })) : { x: 0, y: 0, width: 0, height: 0 }, m = {
     x: e.x,
     y: e.y,
     width: r.width / e.z,
     height: r.height / e.z
-  }, c = Mc(p, m, nn), y = (h) => {
-    const l = i.current;
-    if (!l) return null;
-    const g = l.getBoundingClientRect(), d = g.width > 0 ? nn.width / g.width : 1, S = g.height > 0 ? nn.height / g.height : 1;
+  }, c = Mc(d, m, nn), y = `translate(${c.origin.x} ${c.origin.y}) scale(${c.scale}) translate(${-c.world.x} ${-c.world.y})`, u = (l) => {
+    const p = i.current;
+    if (!p) return null;
+    const b = p.getBoundingClientRect(), C = b.width > 0 ? nn.width / b.width : 1, f = b.height > 0 ? nn.height / b.height : 1;
     return c.toWorld({
-      x: (h.clientX - g.left) * d,
-      y: (h.clientY - g.top) * S
+      x: (l.clientX - b.left) * C,
+      y: (l.clientY - b.top) * f
     });
-  }, u = (h) => {
-    h.stopPropagation(), h.preventDefault(), a.current = !0;
+  }, v = (l) => {
+    l.stopPropagation(), l.preventDefault(), a.current = !0;
     try {
-      h.currentTarget.setPointerCapture(h.pointerId);
+      l.currentTarget.setPointerCapture(l.pointerId);
     } catch {
     }
-    const l = y(h);
-    l && o(l);
-  }, v = (h) => {
+    const p = u(l);
+    p && o(p);
+  }, x = (l) => {
     if (!a.current) return;
-    h.stopPropagation();
-    const l = y(h);
-    l && o(l);
-  }, x = (h) => {
-    h.stopPropagation(), a.current = !1;
-  }, b = c.toMinimap(m);
+    l.stopPropagation();
+    const p = u(l);
+    p && o(p);
+  }, w = (l) => {
+    l.stopPropagation(), a.current = !1;
+  }, h = c.toMinimap(m);
   return /* @__PURE__ */ M(
     "div",
     {
@@ -6477,39 +6531,59 @@ function wd({ shapes: t, camera: e, isDarkMode: n, viewSize: r, onCenter: o }) {
       role: "presentation",
       className: `absolute z-30 border rounded-lg overflow-hidden shadow-md cursor-crosshair ${n ? "bg-slate-900/90 border-slate-700" : "bg-white/90 border-slate-300"}`,
       style: { right: 12, bottom: 12, width: nn.width, height: nn.height },
-      onPointerDown: u,
-      onPointerMove: v,
-      onPointerUp: x,
-      onClick: (h) => h.stopPropagation(),
-      children: /* @__PURE__ */ H("svg", { width: nn.width, height: nn.height, className: "block", children: [
-        t.map((h) => {
-          const l = s(h), g = c.toMinimap(l), d = h.color ? Lt[h.color].bg : st.marqueeFill;
+      onPointerDown: v,
+      onPointerMove: x,
+      onPointerUp: w,
+      onClick: (l) => l.stopPropagation(),
+      children: /* @__PURE__ */ W("svg", { width: nn.width, height: nn.height, className: "block", children: [
+        t.map((l) => {
+          const p = s(l), b = c.toMinimap(p), C = l.color ? Et[l.color] : void 0;
+          if (l.type === "draw") {
+            const I = mo(l), N = Cn(l);
+            return /* @__PURE__ */ M(
+              "path",
+              {
+                "data-canvas-minimap-shape": l.id,
+                transform: y,
+                d: I.d,
+                opacity: I.opacity,
+                fill: I.filled ? N : "none",
+                stroke: N,
+                strokeWidth: I.filled ? 0.6 : Math.max(0.8, I.width * c.scale),
+                vectorEffect: "non-scaling-stroke",
+                strokeLinejoin: "round",
+                strokeLinecap: "round"
+              },
+              l.id
+            );
+          }
+          const f = (C == null ? void 0 : C.bg) ?? ct.marqueeFill;
           return /* @__PURE__ */ M(
             "rect",
             {
-              "data-canvas-minimap-shape": h.id,
-              x: g.x,
-              y: g.y,
-              width: Math.max(1.5, g.width),
-              height: Math.max(1.5, g.height),
-              fill: d,
+              "data-canvas-minimap-shape": l.id,
+              x: b.x,
+              y: b.y,
+              width: Math.max(1.5, b.width),
+              height: Math.max(1.5, b.height),
+              fill: f,
               stroke: n ? "#475569" : "#94a3b8",
               strokeWidth: 0.5,
               rx: 1
             },
-            h.id
+            l.id
           );
         }),
         /* @__PURE__ */ M(
           "rect",
           {
             "data-canvas-minimap-view": "true",
-            x: b.x,
-            y: b.y,
-            width: Math.max(2, b.width),
-            height: Math.max(2, b.height),
+            x: h.x,
+            y: h.y,
+            width: Math.max(2, h.width),
+            height: Math.max(2, h.height),
             fill: "none",
-            stroke: st.blue,
+            stroke: ct.blue,
             strokeWidth: 1.2
           }
         )
@@ -6524,7 +6598,7 @@ function de(t, e, n, r, o, i, a) {
 function Be(t, e, n, r, o = "yellow", i = xe) {
   return { id: t, type: "note", x: n, y: r, w: i, h: i, color: o, text: e };
 }
-function kd() {
+function Sd() {
   const t = ue * 2 + xe * 3 + cn * 2, e = Ke + 64;
   return [
     de("frame", "회의록", 0, 0, t, e + xe + ue),
@@ -6534,14 +6608,14 @@ function kd() {
     Be("actions", "할 일", ue + (xe + cn) * 2, e, "blue")
   ];
 }
-function Md() {
+function $d() {
   const t = ["월", "화", "수", "목", "금", "토", "일"], o = ue * 2 + 160 * t.length + 16 * (t.length - 1), i = Ke + 48 + 12 + 160 + ue, a = [de("frame", "주간 계획", 0, 0, o, i)];
-  return t.forEach((s, p) => {
-    const m = ue + p * 176;
-    a.push({ id: `day-${p}`, type: "rect", x: m, y: Ke, w: 160, h: 48, color: p >= 5 ? "pink" : "grey", text: s }), a.push(Be(`plan-${p}`, "", m, Ke + 48 + 12, "yellow", 160));
+  return t.forEach((s, d) => {
+    const m = ue + d * 176;
+    a.push({ id: `day-${d}`, type: "rect", x: m, y: Ke, w: 160, h: 48, color: d >= 5 ? "pink" : "grey", text: s }), a.push(Be(`plan-${d}`, "", m, Ke + 48 + 12, "yellow", 160));
   }), a;
 }
-function Sd() {
+function Cd() {
   const t = xe + ue * 2 + 80, e = Ke + (xe + cn) * 2 + ue + 40, n = 40, r = (t - xe) / 2;
   return [
     de("todo", "할 일", 0, 0, t, e),
@@ -6551,7 +6625,7 @@ function Sd() {
     Be("todo-2", "예: 초안 쓰기", r, Ke + xe + cn, "yellow")
   ];
 }
-function $d() {
+function Id() {
   return [
     de("strengths", "강점 (S)", 0, 0, 400, 320, "green"),
     de("weaknesses", "약점 (W)", 424, 0, 400, 320, "red"),
@@ -6559,14 +6633,14 @@ function $d() {
     de("threats", "위협 (T)", 424, 344, 400, 320, "peach")
   ];
 }
-function Cd() {
+function Xd() {
   return [
     de("keep", "Keep · 계속할 것", 0, 0, 360, 480, "green"),
     de("problem", "Problem · 문제", 392, 0, 360, 480, "red"),
     de("try", "Try · 시도할 것", 392 * 2, 0, 360, 480, "blue")
   ];
 }
-function Id() {
+function zd() {
   const i = [
     ["idea-1", 320, -130],
     ["idea-2", 320, 130],
@@ -6575,44 +6649,44 @@ function Id() {
   ], a = [
     { id: "topic", type: "rect", x: -200 / 2, y: -80 / 2, w: 200, h: 80, color: "purple", text: "주제" }
   ];
-  return i.forEach(([s, p, m], c) => {
-    a.push(Be(s, `생각 ${c + 1}`, p - 140 / 2, m - 140 / 2, "yellow", 140)), a.push(wr("topic", s, `link-${c + 1}`));
+  return i.forEach(([s, d, m], c) => {
+    a.push(Be(s, `생각 ${c + 1}`, d - 140 / 2, m - 140 / 2, "yellow", 140)), a.push(kr("topic", s, `link-${c + 1}`));
   }), a;
 }
-const Dd = [
-  { id: "meeting", name: "회의록", description: "안건 · 결정 · 할 일 메모가 있는 회의 기록판", build: kd },
-  { id: "weekly", name: "주간 계획", description: "월요일부터 일요일까지 요일별 칸", build: Md },
-  { id: "kanban", name: "칸반", description: "할 일 · 진행 중 · 완료 세 칸", build: Sd },
-  { id: "swot", name: "SWOT", description: "강점 · 약점 · 기회 · 위협 2×2", build: $d },
-  { id: "kpt", name: "회고 (KPT)", description: "Keep · Problem · Try 세 칸", build: Cd },
-  { id: "mindmap", name: "마인드맵", description: "가운데 주제와 생각 네 개", build: Id }
-], Xd = 50, Ei = 5;
-function Fd(t, e = "yellow") {
+const Od = [
+  { id: "meeting", name: "회의록", description: "안건 · 결정 · 할 일 메모가 있는 회의 기록판", build: Sd },
+  { id: "weekly", name: "주간 계획", description: "월요일부터 일요일까지 요일별 칸", build: $d },
+  { id: "kanban", name: "칸반", description: "할 일 · 진행 중 · 완료 세 칸", build: Cd },
+  { id: "swot", name: "SWOT", description: "강점 · 약점 · 기회 · 위협 2×2", build: Id },
+  { id: "kpt", name: "회고 (KPT)", description: "Keep · Problem · Try 세 칸", build: Xd },
+  { id: "mindmap", name: "마인드맵", description: "가운데 주제와 생각 네 개", build: zd }
+], Nd = 50, Di = 5;
+function _d(t, e = "yellow") {
   return t.replace(/\r\n?/g, `
 `).split(`
-`).map((r) => r.trim()).filter((r) => r.length > 0).slice(0, Xd).map((r, o) => Be(
+`).map((r) => r.trim()).filter((r) => r.length > 0).slice(0, Nd).map((r, o) => Be(
     `line-${o}`,
     r,
-    o % Ei * (xe + cn),
-    Math.floor(o / Ei) * (xe + cn),
+    o % Di * (xe + cn),
+    Math.floor(o / Di) * (xe + cn),
     e
   ));
 }
-const nr = { minRows: 1, maxRows: 20, minCols: 1, maxCols: 10 }, Li = 160, Ti = 48;
-function Di(t, e, n) {
+const rr = { minRows: 1, maxRows: 20, minCols: 1, maxCols: 10 }, Fi = 160, Oi = 48;
+function _i(t, e, n) {
   return Number.isNaN(t) ? e : Math.min(n, Math.max(e, Math.round(t)));
 }
-function Od(t, e) {
-  const n = Di(t, nr.minRows, nr.maxRows), r = Di(e, nr.minCols, nr.maxCols), o = [];
+function Ad(t, e) {
+  const n = _i(t, rr.minRows, rr.maxRows), r = _i(e, rr.minCols, rr.maxCols), o = [];
   for (let i = 0; i < n; i += 1)
     for (let a = 0; a < r; a += 1)
       o.push({
         id: `cell-${i}-${a}`,
         type: "rect",
-        x: a * Li,
-        y: i * Ti,
-        w: Li,
-        h: Ti,
+        x: a * Fi,
+        y: i * Oi,
+        w: Fi,
+        h: Oi,
         groupId: "table",
         color: i === 0 ? "blue" : "grey",
         text: i === 0 ? `제목 ${a + 1}` : ""
@@ -6623,11 +6697,11 @@ if (typeof document < "u" && !document.querySelector("style[data-invoicex-canvas
   const t = document.createElement("style");
   t.setAttribute("data-invoicex-canvas", ""), t.textContent = $c, document.head.appendChild(t);
 }
-const Oe = 0.1, Se = 4, Fi = ["note", "card", "text", "rect", "ellipse", "triangle", "diamond", "hexagon", "star", "frame", "arrow"];
-function Ba(t) {
+const Oe = 0.1, $e = 4, Ai = ["note", "card", "text", "rect", "ellipse", "triangle", "diamond", "hexagon", "star", "frame", "arrow"];
+function ja(t) {
   throw new Error(`Unhandled canvas shape: ${String(t)}.`);
 }
-function Oi(t, e, n) {
+function Wi(t, e, n) {
   return t.map((r) => {
     if (!e.has(r.id) || r.locked) return r;
     switch (r.type) {
@@ -6647,22 +6721,22 @@ function Oi(t, e, n) {
       case "image":
         return r;
       default:
-        return Ba(r);
+        return ja(r);
     }
   });
 }
 function Vr(t, e, n) {
   return t.map((r) => e.has(r.id) && r.type === "draw" && !r.locked ? { ...r, ...n } : r);
 }
-function zd(t, e) {
+function Yd(t, e) {
   const n = Math.min(...t.map((s) => s.x)), r = Math.min(...t.map((s) => s.y)), o = Math.max(...t.map((s) => s.x + s.w)), i = Math.max(...t.map((s) => s.y + s.h)), a = Math.max(1, e.split(`
 `).length);
   return { x: n, y: r, w: Math.max(120, o - n), h: Math.max(44, Math.min(i - r, a * 40)) };
 }
-function rr(t = "s") {
+function or(t = "s") {
   return `${t}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 }
-const _d = Ps(function({
+const Wd = Ys(function({
   boardIdentity: e = "standalone",
   isDarkMode: n,
   tool: r,
@@ -6670,120 +6744,120 @@ const _d = Ps(function({
   defaultActiveColor: i,
   onActiveColorChange: a,
   drawStrokeWidth: s,
-  onDrawStrokeWidthChange: p,
+  onDrawStrokeWidthChange: d,
   onToolChange: m,
   onDirty: c,
   onZoomChange: y,
   onSelectionChange: u,
   shapes: v,
   onShapesChange: x,
-  peerCursors: b,
-  onLocalCursor: f,
-  renderDiagram: h,
+  peerCursors: w,
+  onLocalCursor: h,
+  renderDiagram: g,
   onRecognizeHandwriting: l,
-  onSaveSelectionImage: g,
-  onPresentationChange: d,
-  drawInkStyle: S,
-  onDrawInkStyleChange: k,
-  objectSnapEnabled: C,
-  onObjectSnapEnabledChange: $,
-  showGrid: w,
-  onShowGridChange: X,
-  showMinimap: N,
-  onShowMinimapChange: I,
-  fastPenInput: D,
-  onFastPenInputChange: O,
+  onSaveSelectionImage: p,
+  onPresentationChange: b,
+  drawInkStyle: C,
+  onDrawInkStyleChange: f,
+  objectSnapEnabled: I,
+  onObjectSnapEnabledChange: N,
+  showGrid: k,
+  onShowGridChange: S,
+  showMinimap: X,
+  onShowMinimapChange: $,
+  fastPenInput: T,
+  onFastPenInputChange: L,
   currentUserName: F
-}, _) {
-  var To, Do, Fo, Oo, _o;
+}, O) {
+  var _o, Ao, Wo, Ho, Ko;
   const {
     drawInkStyle: z,
-    objectSnapEnabled: et,
-    showGrid: wt,
-    minimapEnabled: Mt,
-    eraserSettings: vt,
-    holdToShape: at,
-    fastPenInput: ht,
-    selectInkStyle: kt,
-    selectObjectSnap: $t,
-    selectMinimap: K,
-    selectEraserSettings: U,
+    objectSnapEnabled: rt,
+    showGrid: bt,
+    minimapEnabled: Ct,
+    eraserSettings: wt,
+    holdToShape: lt,
+    fastPenInput: dt,
+    selectInkStyle: Mt,
+    selectObjectSnap: St,
+    selectMinimap: H,
+    selectEraserSettings: B,
     selectHoldToShape: j,
-    selectFastPenInput: V
-  } = fu({
-    drawInkStyle: S,
-    onDrawInkStyleChange: k,
-    objectSnapEnabled: C,
-    onObjectSnapEnabledChange: $,
-    showGrid: w,
-    onShowGridChange: X,
-    showMinimap: N,
-    onShowMinimapChange: I,
-    fastPenInput: D,
-    onFastPenInputChange: O
+    selectFastPenInput: G
+  } = mu({
+    drawInkStyle: C,
+    onDrawInkStyleChange: f,
+    objectSnapEnabled: I,
+    onObjectSnapEnabledChange: N,
+    showGrid: k,
+    onShowGridChange: S,
+    showMinimap: X,
+    onShowMinimapChange: $,
+    fastPenInput: T,
+    onFastPenInputChange: L
   }), {
-    containerRef: B,
-    editorRef: A,
-    setLocalShapes: Q,
-    controlled: Ft,
+    containerRef: K,
+    editorRef: _,
+    setLocalShapes: ot,
+    controlled: Nt,
     shapes: Y,
-    setShapes: R,
-    camera: q,
-    setCamera: nt,
-    cameraRef: rt,
-    selected: zt,
-    selectedRef: ft,
-    editingId: L,
-    setEditingId: T,
-    editingIdRef: ut,
-    interaction: ot,
-    interactionRef: It,
-    applyInteraction: _t,
-    isSpaceDown: ee,
-    setIsSpaceDown: yt,
-    guides: pt,
-    setGuides: Ct,
-    announcement: Nt,
-    setAnnouncement: dt,
+    setShapes: q,
+    camera: U,
+    setCamera: tt,
+    cameraRef: it,
+    selected: Yt,
+    selectedRef: ht,
+    editingId: Xt,
+    setEditingId: at,
+    editingIdRef: D,
+    interaction: V,
+    interactionRef: nt,
+    applyInteraction: pt,
+    isSpaceDown: _t,
+    setIsSpaceDown: kt,
+    guides: mt,
+    setGuides: It,
+    announcement: Dt,
+    setAnnouncement: st,
     showInspectorPalette: Ht,
-    setShowInspectorPalette: Vt,
-    eraserPos: ne,
-    setEraserPos: Ne,
-    isPenMode: Tt,
+    setShowInspectorPalette: Ut,
+    eraserPos: te,
+    setEraserPos: ye,
+    isPenMode: Ft,
     setIsPenMode: Gt,
-    penModeRef: ce,
-    setActiveColor: qt,
+    penModeRef: se,
+    setActiveColor: ce,
     activeColorRef: Pe,
-    drawColor: ye,
-    setDrawColor: be,
-    drawColorRef: we,
-    drawCustomColorRef: Sn,
+    drawColor: be,
+    setDrawColor: he,
+    drawColorRef: je,
+    drawCustomColorRef: we,
     drawCustomColor: ln,
     setDrawCustomColor: Ee,
     drawStrokeWidth: le,
-    setDrawStrokeWidth: je,
+    setDrawStrokeWidth: un,
     installedFontFamilies: Re,
-    pointers: fe,
-    past: E,
-    future: it,
-    selectNow: bt,
-    commit: Pt,
-    deleteSelection: pe,
-    beginHistory: Le,
-    endHistory: Ue,
-    cancelHistory: Mr,
-    toPage: Hn,
+    pointers: pe,
+    past: dn,
+    future: P,
+    selectNow: et,
+    commit: xt,
+    deleteSelection: ee,
+    beginHistory: ke,
+    endHistory: Te,
+    cancelHistory: Ue,
+    toPage: Kn,
     viewportCentre: Z,
-    expandToGroups: ct,
-    toolRef: mt,
+    expandToGroups: ut,
+    toolRef: gt,
     shapesRef: J,
     liveStrokeCanvasRef: jt,
-    activeDrawRef: Qt,
+    activeDrawRef: ne,
     pendingDrawsRef: me,
     queuedDrawIdsRef: Ge,
-    commitDrawBatch: $n,
-    applyRemoteChanges: Kn
-  } = wu({
+    commitDrawBatch: Xn,
+    applyRemoteChanges: Bn
+  } = Mu({
     boardIdentity: e,
     tool: r,
     activeColor: o,
@@ -6793,428 +6867,428 @@ const _d = Ps(function({
     onShapesChange: x,
     onDirty: c,
     defaultDrawStrokeWidth: s
-  }), Ve = tt.useRef(s);
-  tt.useEffect(() => {
-    s === void 0 || Ve.current === s || (Ve.current = s, je(s));
-  }, [s, je]);
-  const qe = tt.useRef(p);
-  qe.current = p, tt.useEffect(() => {
-    var P;
-    (P = qe.current) == null || P.call(qe, le);
+  }), Ve = Q.useRef(s);
+  Q.useEffect(() => {
+    s === void 0 || Ve.current === s || (Ve.current = s, un(s));
+  }, [s, un]);
+  const qe = Q.useRef(d);
+  qe.current = d, Q.useEffect(() => {
+    var E;
+    (E = qe.current) == null || E.call(qe, le);
   }, [le]);
-  const Cn = tt.useRef(null), [In, ke] = tt.useState(null);
-  tt.useEffect(() => {
-    r !== "draw" && r !== "highlighter" && r !== "eraser" && r !== "lasso" && ke(null);
+  const zn = Q.useRef(null), [Nn, Me] = Q.useState(null);
+  Q.useEffect(() => {
+    r !== "draw" && r !== "highlighter" && r !== "eraser" && r !== "lasso" && Me(null);
   }, [r]);
-  const [un, Yt] = tt.useState(!1), [Rt, dn] = tt.useState(""), [hn, Sr] = tt.useState(-1), bo = tt.useRef(null), Xn = tt.useMemo(() => Ou(Y, Rt), [Y, Rt]);
-  tt.useEffect(() => {
-    var P;
-    un && ((P = bo.current) == null || P.focus());
-  }, [un]);
-  const Te = () => {
-    var G;
-    const P = (G = B.current) == null ? void 0 : G.getBoundingClientRect();
-    return { width: (P == null ? void 0 : P.width) ?? 0, height: (P == null ? void 0 : P.height) ?? 0 };
-  }, wo = tt.useCallback((P, G) => {
-    if (G.length === 0) return;
-    const W = (P % G.length + G.length) % G.length;
-    Sr(W);
-    const lt = G[W];
-    bt(/* @__PURE__ */ new Set([lt]));
-    const St = J.current.find((Yn) => Yn.id === lt);
-    if (!St) return;
-    const { width: Dt, height: At } = Te();
-    if (Dt <= 0 || At <= 0) return;
-    const Xt = Et(St), Kt = Math.min(
+  const [fn, Pt] = Q.useState(!1), [Rt, hn] = Q.useState(""), [pn, Sr] = Q.useState(-1), ko = Q.useRef(null), Yn = Q.useMemo(() => Au(Y, Rt), [Y, Rt]);
+  Q.useEffect(() => {
+    var E;
+    fn && ((E = ko.current) == null || E.focus());
+  }, [fn]);
+  const Le = () => {
+    var R;
+    const E = (R = K.current) == null ? void 0 : R.getBoundingClientRect();
+    return { width: (E == null ? void 0 : E.width) ?? 0, height: (E == null ? void 0 : E.height) ?? 0 };
+  }, Mo = Q.useCallback((E, R) => {
+    if (R.length === 0) return;
+    const A = (E % R.length + R.length) % R.length;
+    Sr(A);
+    const ft = R[A];
+    et(/* @__PURE__ */ new Set([ft]));
+    const $t = J.current.find((Tn) => Tn.id === ft);
+    if (!$t) return;
+    const { width: Lt, height: At } = Le();
+    if (Lt <= 0 || At <= 0) return;
+    const zt = Tt($t), Kt = Math.min(
       1,
-      rt.current.z,
-      Math.max(Oe, Math.min(Dt / (Xt.maxX - Xt.minX + 160), At / (Xt.maxY - Xt.minY + 160)))
+      it.current.z,
+      Math.max(Oe, Math.min(Lt / (zt.maxX - zt.minX + 160), At / (zt.maxY - zt.minY + 160)))
     );
-    nt(Br(
-      { x: (Xt.minX + Xt.maxX) / 2, y: (Xt.minY + Xt.maxY) / 2 },
-      Dt,
+    tt(Br(
+      { x: (zt.minX + zt.maxX) / 2, y: (zt.minY + zt.maxY) / 2 },
+      Lt,
       At,
       Kt
-    )), dt(`${lt}로 이동`);
-  }, [rt, bt, dt, nt, J]), ja = tt.useCallback((P) => {
-    wo(hn + P, Xn);
-  }, [hn, Xn, wo]), ko = tt.useCallback(() => {
-    var P;
-    Yt(!1), (P = B.current) == null || P.focus();
-  }, [B]), $r = tt.useCallback(() => {
-    const P = Ln(J.current), { width: G, height: W } = Te();
-    !P || G <= 0 || W <= 0 || nt(yn(P, G, W, Oe, Se));
-  }, [nt, J]), Cr = tt.useCallback(() => {
-    const P = ft.current, G = Ln(J.current.filter((St) => P.has(St.id))), { width: W, height: lt } = Te();
-    !G || W <= 0 || lt <= 0 || nt(yn(G, W, lt, Oe, Se));
-  }, [ft, nt, J]), Ir = tt.useCallback(() => {
-    const { width: P, height: G } = Te(), W = rt.current, lt = W.x + P / 2 / W.z, St = W.y + G / 2 / W.z;
-    nt({ x: lt - P / 2 / Se, y: St - G / 2 / Se, z: Se });
-  }, [rt, nt]), Ra = tt.useCallback((P) => {
-    const G = ft.current, W = J.current, { width: lt, height: St } = Te();
-    if (W.length === 0 || lt <= 0 || St <= 0) return;
-    const Dt = yn(Ln(W), lt, St, Oe, Se).z, At = Ln(W.filter((Yn) => G.has(Yn.id))), Xt = At ? yn(At, lt, St, Oe, Se).z : null, Kt = Sc(rt.current.z, Dt, Xt, P);
+    )), st(`${ft}로 이동`);
+  }, [it, et, st, tt, J]), Ra = Q.useCallback((E) => {
+    Mo(pn + E, Yn);
+  }, [pn, Yn, Mo]), So = Q.useCallback(() => {
+    var E;
+    Pt(!1), (E = K.current) == null || E.focus();
+  }, [K]), $r = Q.useCallback(() => {
+    const E = Fn(J.current), { width: R, height: A } = Le();
+    !E || R <= 0 || A <= 0 || tt(wn(E, R, A, Oe, $e));
+  }, [tt, J]), Cr = Q.useCallback(() => {
+    const E = ht.current, R = Fn(J.current.filter(($t) => E.has($t.id))), { width: A, height: ft } = Le();
+    !R || A <= 0 || ft <= 0 || tt(wn(R, A, ft, Oe, $e));
+  }, [ht, tt, J]), Ir = Q.useCallback(() => {
+    const { width: E, height: R } = Le(), A = it.current, ft = A.x + E / 2 / A.z, $t = A.y + R / 2 / A.z;
+    tt({ x: ft - E / 2 / $e, y: $t - R / 2 / $e, z: $e });
+  }, [it, tt]), Ua = Q.useCallback((E) => {
+    const R = ht.current, A = J.current, { width: ft, height: $t } = Le();
+    if (A.length === 0 || ft <= 0 || $t <= 0) return;
+    const Lt = wn(Fn(A), ft, $t, Oe, $e).z, At = Fn(A.filter((Tn) => R.has(Tn.id))), zt = At ? wn(At, ft, $t, Oe, $e).z : null, Kt = Sc(it.current.z, Lt, zt, E);
     Kt && (Kt === "all" ? $r() : Kt === "selection" ? Cr() : Ir());
-  }, [rt, $r, Cr, ft, J, Ir]), Ua = tt.useCallback((P) => {
-    const G = J.current.find((Dt) => Dt.id === P), { width: W, height: lt } = Te();
-    if (!G || W <= 0 || lt <= 0) return;
-    const St = Et(G);
-    Fu(St, rt.current, W, lt) || nt(Br(
-      { x: (St.minX + St.maxX) / 2, y: (St.minY + St.maxY) / 2 },
-      W,
-      lt,
-      rt.current.z
+  }, [it, $r, Cr, ht, J, Ir]), Ga = Q.useCallback((E) => {
+    const R = J.current.find((Lt) => Lt.id === E), { width: A, height: ft } = Le();
+    if (!R || A <= 0 || ft <= 0) return;
+    const $t = Tt(R);
+    _u($t, it.current, A, ft) || tt(Br(
+      { x: ($t.minX + $t.maxX) / 2, y: ($t.minY + $t.maxY) / 2 },
+      A,
+      ft,
+      it.current.z
     ));
-  }, [rt, nt, J]), Ga = tt.useCallback((P) => {
-    const { width: G, height: W } = Te();
-    G <= 0 || W <= 0 || nt(Br(P, G, W, rt.current.z));
-  }, [rt, nt]), Mo = tt.useRef(void 0);
-  Mo.current = {
+  }, [it, tt, J]), Va = Q.useCallback((E) => {
+    const { width: R, height: A } = Le();
+    R <= 0 || A <= 0 || tt(Br(E, R, A, it.current.z));
+  }, [it, tt]), $o = Q.useRef(void 0);
+  $o.current = {
     openFind: () => {
-      Sr(-1), Yt(!0);
+      Sr(-1), Pt(!0);
     },
     fitAll: $r,
     fitSelection: Cr,
     zoomMax: Ir,
-    smartZoom: Ra,
-    revealShape: Ua
+    smartZoom: Ua,
+    revealShape: Ga
   };
-  const [Zt, So] = tt.useState(!1), [Bn, $o] = tt.useState(0), Ye = tt.useRef(!1), fn = tt.useRef(0), Ze = tt.useRef(null), re = tt.useRef({
+  const [qt, Co] = Q.useState(!1), [jn, Io] = Q.useState(0), Ye = Q.useRef(!1), mn = Q.useRef(0), Ze = Q.useRef(null), re = Q.useRef({
     frames: [],
     restoreCamera: { x: -400, y: -300, z: 1 }
-  }), Me = tt.useRef(d);
-  Me.current = d;
-  const Co = 72, pn = tt.useCallback((P) => {
-    var lt;
-    const G = J.current.find((St) => St.id === P), W = (lt = B.current) == null ? void 0 : lt.getBoundingClientRect();
-    !G || !W || W.width <= 0 || W.height <= Co || nt(_a(Et(G), W.width, W.height - Co, Oe, Se, 24));
-  }, [B, nt, J]), Je = tt.useCallback((P) => {
-    const G = re.current.frames;
-    if (G.length === 0) return;
-    const W = Math.max(0, Math.min(G.length - 1, P));
-    fn.current = W, $o(W), pn(G[W].id), dt(`${W + 1} / ${G.length} ${G[W].name}`.trim());
-  }, [pn, dt]), mn = tt.useCallback((P) => {
-    Je(fn.current + P);
-  }, [Je]), Va = tt.useCallback((P) => {
-    var lt, St;
-    const G = so(J.current);
-    if (G.length === 0) {
-      dt("발표할 프레임이 없습니다");
+  }), Se = Q.useRef(b);
+  Se.current = b;
+  const Xo = 72, xn = Q.useCallback((E) => {
+    var ft;
+    const R = J.current.find(($t) => $t.id === E), A = (ft = K.current) == null ? void 0 : ft.getBoundingClientRect();
+    !R || !A || A.width <= 0 || A.height <= Xo || tt(Aa(Tt(R), A.width, A.height - Xo, Oe, $e, 24));
+  }, [K, tt, J]), Je = Q.useCallback((E) => {
+    const R = re.current.frames;
+    if (R.length === 0) return;
+    const A = Math.max(0, Math.min(R.length - 1, E));
+    mn.current = A, Io(A), xn(R[A].id), st(`${A + 1} / ${R.length} ${R[A].name}`.trim());
+  }, [xn, st]), gn = Q.useCallback((E) => {
+    Je(mn.current + E);
+  }, [Je]), qa = Q.useCallback((E) => {
+    var ft, $t;
+    const R = so(J.current);
+    if (R.length === 0) {
+      st("발표할 프레임이 없습니다");
       return;
     }
-    let W = 0;
-    if (P) {
-      const Dt = G.findIndex((At) => At.id === P);
-      Dt >= 0 && (W = Dt);
+    let A = 0;
+    if (E) {
+      const Lt = R.findIndex((At) => At.id === E);
+      Lt >= 0 && (A = Lt);
     }
     if (Ye.current) {
-      re.current.frames = G, Je(W);
+      re.current.frames = R, Je(A);
       return;
     }
-    re.current.frames = G, re.current.restoreCamera = { ...rt.current }, bt(/* @__PURE__ */ new Set()), T(null), Yt(!1), Ye.current = !0, So(!0), (lt = Me.current) == null || lt.call(Me, !0), Je(W), (St = B.current) == null || St.focus();
-  }, [rt, B, Je, bt, dt, T, J]), zn = tt.useCallback(() => {
-    var P, G;
-    Ye.current && (Ze.current = null, Ye.current = !1, So(!1), nt(re.current.restoreCamera), (P = Me.current) == null || P.call(Me, !1), dt("발표를 끝냈습니다"), (G = B.current) == null || G.focus());
-  }, [B, dt, nt]);
-  tt.useEffect(() => {
-    var St;
+    re.current.frames = R, re.current.restoreCamera = { ...it.current }, et(/* @__PURE__ */ new Set()), at(null), Pt(!1), Ye.current = !0, Co(!0), (ft = Se.current) == null || ft.call(Se, !0), Je(A), ($t = K.current) == null || $t.focus();
+  }, [it, K, Je, et, st, at, J]), Pn = Q.useCallback(() => {
+    var E, R;
+    Ye.current && (Ze.current = null, Ye.current = !1, Co(!1), tt(re.current.restoreCamera), (E = Se.current) == null || E.call(Se, !1), st("발표를 끝냈습니다"), (R = K.current) == null || R.focus());
+  }, [K, st, tt]);
+  Q.useEffect(() => {
+    var $t;
     if (!Ye.current) return;
-    const P = so(Y);
-    if (P.length === 0) {
-      zn();
+    const E = so(Y);
+    if (E.length === 0) {
+      Pn();
       return;
     }
-    const G = (St = re.current.frames[fn.current]) == null ? void 0 : St.id;
-    re.current.frames = P;
-    const W = P.findIndex((Dt) => Dt.id === G), lt = W >= 0 ? W : Math.min(fn.current, P.length - 1);
-    fn.current = lt, $o(lt), pn(P[lt].id);
-  }, [pn, Y, zn]), tt.useEffect(() => () => {
-    var P;
-    Ye.current && (Ye.current = !1, (P = Me.current) == null || P.call(Me, !1));
+    const R = ($t = re.current.frames[mn.current]) == null ? void 0 : $t.id;
+    re.current.frames = E;
+    const A = E.findIndex((Lt) => Lt.id === R), ft = A >= 0 ? A : Math.min(mn.current, E.length - 1);
+    mn.current = ft, Io(ft), xn(E[ft].id);
+  }, [xn, Y, Pn]), Q.useEffect(() => () => {
+    var E;
+    Ye.current && (Ye.current = !1, (E = Se.current) == null || E.call(Se, !1));
   }, []);
-  const qa = tt.useCallback(() => Ye.current, []), Io = tt.useRef(void 0);
-  Io.current = {
-    next: () => mn(1),
-    previous: () => mn(-1),
+  const Za = Q.useCallback(() => Ye.current, []), zo = Q.useRef(void 0);
+  zo.current = {
+    next: () => gn(1),
+    previous: () => gn(-1),
     first: () => Je(0),
     last: () => Je(re.current.frames.length - 1),
-    end: zn
-  }, tt.useEffect(() => {
-    if (!Zt) return;
-    const P = () => {
-      const lt = re.current.frames[fn.current];
-      lt && pn(lt.id);
-    }, G = B.current, W = typeof ResizeObserver < "u" && G ? new ResizeObserver(P) : null;
-    return W && G && W.observe(G), window.addEventListener("resize", P), document.addEventListener("fullscreenchange", P), () => {
-      W == null || W.disconnect(), window.removeEventListener("resize", P), document.removeEventListener("fullscreenchange", P);
+    end: Pn
+  }, Q.useEffect(() => {
+    if (!qt) return;
+    const E = () => {
+      const ft = re.current.frames[mn.current];
+      ft && xn(ft.id);
+    }, R = K.current, A = typeof ResizeObserver < "u" && R ? new ResizeObserver(E) : null;
+    return A && R && A.observe(R), window.addEventListener("resize", E), document.addEventListener("fullscreenchange", E), () => {
+      A == null || A.disconnect(), window.removeEventListener("resize", E), document.removeEventListener("fullscreenchange", E);
     };
-  }, [B, pn, Zt]);
-  const jn = tt.useRef(/* @__PURE__ */ new Set()), Za = tt.useCallback((P) => {
-    if (P.pointerType === "touch") {
-      if (jn.current.add(P.pointerId), jn.current.size > 1) {
+  }, [K, xn, qt]);
+  const Rn = Q.useRef(/* @__PURE__ */ new Set()), Ja = Q.useCallback((E) => {
+    if (E.pointerType === "touch") {
+      if (Rn.current.add(E.pointerId), Rn.current.size > 1) {
         Ze.current = null;
         return;
       }
-      Ze.current = { pointerId: P.pointerId, startX: P.clientX, startY: P.clientY };
+      Ze.current = { pointerId: E.pointerId, startX: E.clientX, startY: E.clientY };
       try {
-        P.currentTarget.setPointerCapture(P.pointerId);
+        E.currentTarget.setPointerCapture(E.pointerId);
       } catch {
       }
     }
-  }, []), Ja = tt.useCallback((P) => {
-    jn.current.delete(P.pointerId);
-    const G = Ze.current;
-    if (!G || G.pointerId !== P.pointerId) return;
+  }, []), Qa = Q.useCallback((E) => {
+    Rn.current.delete(E.pointerId);
+    const R = Ze.current;
+    if (!R || R.pointerId !== E.pointerId) return;
     Ze.current = null;
-    const W = P.clientX - G.startX, lt = P.clientY - G.startY;
-    Math.abs(W) > 60 && Math.abs(W) > Math.abs(lt) && mn(W < 0 ? 1 : -1);
-  }, [mn]), Qa = tt.useCallback((P) => {
-    var G;
-    jn.current.delete(P.pointerId), ((G = Ze.current) == null ? void 0 : G.pointerId) === P.pointerId && (Ze.current = null);
+    const A = E.clientX - R.startX, ft = E.clientY - R.startY;
+    Math.abs(A) > 60 && Math.abs(A) > Math.abs(ft) && gn(A < 0 ? 1 : -1);
+  }, [gn]), ts = Q.useCallback((E) => {
+    var R;
+    Rn.current.delete(E.pointerId), ((R = Ze.current) == null ? void 0 : R.pointerId) === E.pointerId && (Ze.current = null);
   }, []);
   ge(() => {
-    const P = jt.current, G = B.current;
-    if (!P || !G) return;
-    const W = () => {
-      const St = rd(P, G.clientWidth, G.clientHeight, window.devicePixelRatio || 1), Dt = new Set(Y.map((At) => At.id));
-      me.current = me.current.filter((At) => !Dt.has(At.id));
-      for (const At of Dt) Ge.current.delete(At);
-      pr(P, me.current, Qt.current, rt.current, St, null, ht);
+    const E = jt.current, R = K.current;
+    if (!E || !R) return;
+    const A = () => {
+      const $t = id(E, R.clientWidth, R.clientHeight, window.devicePixelRatio || 1), Lt = new Set(Y.map((At) => At.id));
+      me.current = me.current.filter((At) => !Lt.has(At.id));
+      for (const At of Lt) Ge.current.delete(At);
+      mr(E, me.current, ne.current, it.current, $t, null, dt);
     };
-    if (W(), typeof ResizeObserver > "u")
-      return window.addEventListener("resize", W), () => window.removeEventListener("resize", W);
-    const lt = new ResizeObserver(W);
-    return lt.observe(G), window.addEventListener("resize", W), () => {
-      lt.disconnect(), window.removeEventListener("resize", W);
+    if (A(), typeof ResizeObserver > "u")
+      return window.addEventListener("resize", A), () => window.removeEventListener("resize", A);
+    const ft = new ResizeObserver(A);
+    return ft.observe(R), window.addEventListener("resize", A), () => {
+      ft.disconnect(), window.removeEventListener("resize", A);
     };
-  }, [Qt, q, rt, B, jt, me, Ge, Y, ht]);
-  const Xr = Hu({
-    containerRef: B,
+  }, [ne, U, it, K, jt, me, Ge, Y, dt]);
+  const Xr = Bu({
+    containerRef: K,
     shapesRef: J,
-    clipboardRef: Cn,
-    selectedRef: ft,
-    commit: Pt,
-    deleteSelection: pe,
-    selectNow: bt,
-    setAnnouncement: dt,
-    createId: rr,
+    clipboardRef: zn,
+    selectedRef: ht,
+    commit: xt,
+    deleteSelection: ee,
+    selectNow: et,
+    setAnnouncement: st,
+    createId: or,
     viewportCentre: Z
   }), {
-    inspectorSelection: Rn,
-    inspectorShape: Nn,
-    hoveredShapeId: ts,
-    onContainerPointerMove: es,
-    onContainerPointerLeave: ns
-  } = ku({
-    containerRef: B,
-    camera: q,
-    interactionRef: It,
-    toolRef: mt,
-    pointers: fe,
+    inspectorSelection: Un,
+    inspectorShape: En,
+    hoveredShapeId: es,
+    onContainerPointerMove: ns,
+    onContainerPointerLeave: rs
+  } = Su({
+    containerRef: K,
+    camera: U,
+    interactionRef: nt,
+    toolRef: gt,
+    pointers: pe,
     shapesRef: J,
-    setCamera: nt,
+    setCamera: tt,
     minZoom: Oe,
-    maxZoom: Se,
+    maxZoom: $e,
     shapes: Y,
-    selected: zt,
-    editingId: L,
-    textualTypes: Fi,
+    selected: Yt,
+    editingId: Xt,
+    textualTypes: Ai,
     onZoomChange: y,
     onSelectionChange: u,
-    onLocalCursor: f,
-    toPage: Hn
-  }), [Xo, zr] = tt.useState(!1);
-  tt.useEffect(() => {
-    Nn || zr(!1);
-  }, [Nn]);
-  const Nr = tt.useCallback((P) => {
-    const G = new Set(ft.current);
-    G.size !== 0 && Pt((W) => Oi(W, G, P));
-  }, [Pt, ft]), rs = tt.useCallback((P) => {
-    je(P), Nr(P);
-  }, [Nr]), os = tt.useCallback((P) => {
-    be(P);
-    const G = new Set(
-      J.current.filter((W) => W.type === "draw" && ft.current.has(W.id)).map((W) => W.id)
+    onLocalCursor: h,
+    toPage: Kn
+  }), [No, zr] = Q.useState(!1);
+  Q.useEffect(() => {
+    En || zr(!1);
+  }, [En]);
+  const Nr = Q.useCallback((E) => {
+    const R = new Set(ht.current);
+    R.size !== 0 && xt((A) => Wi(A, R, E));
+  }, [xt, ht]), os = Q.useCallback((E) => {
+    un(E), Nr(E);
+  }, [Nr]), is = Q.useCallback((E) => {
+    he(E);
+    const R = new Set(
+      J.current.filter((A) => A.type === "draw" && ht.current.has(A.id)).map((A) => A.id)
     );
-    G.size > 0 && Pt((W) => Vr(W, G, { color: P, strokeColor: void 0 }));
-  }, [Pt, ft, be, J]), is = tt.useCallback((P) => {
-    Ee(P);
-    const G = new Set(
-      J.current.filter((W) => W.type === "draw" && ft.current.has(W.id)).map((W) => W.id)
+    R.size > 0 && xt((A) => Vr(A, R, { color: E, strokeColor: void 0 }));
+  }, [xt, ht, he, J]), as = Q.useCallback((E) => {
+    Ee(E);
+    const R = new Set(
+      J.current.filter((A) => A.type === "draw" && ht.current.has(A.id)).map((A) => A.id)
     );
-    G.size > 0 && Pt((W) => Vr(W, G, { strokeColor: P }));
-  }, [Pt, ft, Ee, J]), [Yr, zo] = tt.useState(!1), as = tt.useCallback(async () => {
+    R.size > 0 && xt((A) => Vr(A, R, { strokeColor: E }));
+  }, [xt, ht, Ee, J]), [Yr, Yo] = Q.useState(!1), ss = Q.useCallback(async () => {
     if (!l || Yr) return;
-    const P = new Set(J.current.filter((W) => W.type === "draw" && !W.locked && ft.current.has(W.id)).map((W) => W.id));
-    if (P.size === 0) return;
-    const G = J.current.filter((W) => P.has(W.id));
-    zo(!0), dt("손글씨 인식 중…");
+    const E = new Set(J.current.filter((A) => A.type === "draw" && !A.locked && ht.current.has(A.id)).map((A) => A.id));
+    if (E.size === 0) return;
+    const R = J.current.filter((A) => E.has(A.id));
+    Yo(!0), st("손글씨 인식 중…");
     try {
-      const W = await Dn(() => cr(J.current, P, !1));
-      if (!W) {
-        dt("손글씨 이미지를 만들지 못했습니다");
+      const A = await On(() => lr(J.current, E, !1));
+      if (!A) {
+        st("손글씨 이미지를 만들지 못했습니다");
         return;
       }
-      const lt = (await l(W)).trim();
-      if (!lt) {
-        dt("인식된 글자가 없습니다");
+      const ft = (await l(A)).trim();
+      if (!ft) {
+        st("인식된 글자가 없습니다");
         return;
       }
-      const St = { id: rr(), type: "text", ...zd(G, lt), text: lt };
-      Pt((Dt) => [...Dt.filter((At) => !P.has(At.id)), St]), bt(/* @__PURE__ */ new Set([St.id])), dt("글자로 변환됨");
+      const $t = { id: or(), type: "text", ...Yd(R, ft), text: ft };
+      xt((Lt) => [...Lt.filter((At) => !E.has(At.id)), $t]), et(/* @__PURE__ */ new Set([$t.id])), st("글자로 변환됨");
     } catch {
-      dt("손글씨를 인식하지 못했습니다");
+      st("손글씨를 인식하지 못했습니다");
     } finally {
-      zo(!1);
+      Yo(!1);
     }
-  }, [Pt, l, Yr, bt, ft, dt, J]), [Pr, No] = tt.useState(!1), ss = tt.useCallback(async () => {
-    if (!g || Pr) return;
-    const P = new Set(ft.current);
-    if (P.size !== 0) {
-      No(!0), dt("이미지 만드는 중…");
+  }, [xt, l, Yr, et, ht, st, J]), [Pr, Po] = Q.useState(!1), cs = Q.useCallback(async () => {
+    if (!p || Pr) return;
+    const E = new Set(ht.current);
+    if (E.size !== 0) {
+      Po(!0), st("이미지 만드는 중…");
       try {
-        const G = await Dn(() => cr(J.current, P, !1));
-        if (!G) {
-          dt("이미지를 만들지 못했습니다");
+        const R = await On(() => lr(J.current, E, !1));
+        if (!R) {
+          st("이미지를 만들지 못했습니다");
           return;
         }
-        await g(G), dt("이미지로 저장했습니다");
+        await p(R), st("이미지로 저장했습니다");
       } catch {
-        dt("이미지를 저장하지 못했습니다");
+        st("이미지를 저장하지 못했습니다");
       } finally {
-        No(!1);
+        Po(!1);
       }
     }
-  }, [g, Pr, ft, dt, J]), cs = typeof navigator < "u" && typeof ((To = navigator.clipboard) == null ? void 0 : To.write) == "function" && typeof ClipboardItem < "u", ls = tt.useCallback(() => {
-    const P = new Set(ft.current);
-    if (P.size === 0) return;
-    const G = Dn(() => cr(J.current, P, !1)).then((W) => {
-      if (!W) throw new Error("No image");
-      return W;
+  }, [p, Pr, ht, st, J]), ls = typeof navigator < "u" && typeof ((_o = navigator.clipboard) == null ? void 0 : _o.write) == "function" && typeof ClipboardItem < "u", us = Q.useCallback(() => {
+    const E = new Set(ht.current);
+    if (E.size === 0) return;
+    const R = On(() => lr(J.current, E, !1)).then((A) => {
+      if (!A) throw new Error("No image");
+      return A;
     });
-    dt("이미지 복사 중…"), navigator.clipboard.write([new ClipboardItem({ "image/png": G })]).then(() => dt("이미지를 클립보드에 복사했습니다")).catch(() => dt("이미지를 복사하지 못했습니다"));
-  }, [ft, dt, J]), Un = tt.useCallback((P, G) => {
-    const W = ft.current;
-    if (W.size !== 1) return !1;
-    const lt = [...W][0], St = J.current.find((Xt) => Xt.id === lt);
-    if (!St || St.locked || !br(St.type)) return !1;
-    const Dt = P(J.current, St, rr);
-    return Pt((Xt) => [...Xt, ...Dt.additions]), bt(/* @__PURE__ */ new Set([Dt.nodeId])), (typeof requestAnimationFrame == "function" ? requestAnimationFrame : (Xt) => {
-      Xt();
-    })(() => T(Dt.nodeId)), dt(G), !0;
-  }, [Pt, bt, ft, dt, T, J]), Yo = tt.useCallback(() => Un(Jl, "하위 가지 추가됨"), [Un]), Po = tt.useCallback(() => Un(Ql, "같은 단계 추가됨"), [Un]), {
-    onPointerDown: us,
-    onResizeHandleDown: ds,
+    st("이미지 복사 중…"), navigator.clipboard.write([new ClipboardItem({ "image/png": R })]).then(() => st("이미지를 클립보드에 복사했습니다")).catch(() => st("이미지를 복사하지 못했습니다"));
+  }, [ht, st, J]), Gn = Q.useCallback((E, R) => {
+    const A = ht.current;
+    if (A.size !== 1) return !1;
+    const ft = [...A][0], $t = J.current.find((zt) => zt.id === ft);
+    if (!$t || $t.locked || !wr($t.type)) return !1;
+    const Lt = E(J.current, $t, or);
+    return xt((zt) => [...zt, ...Lt.additions]), et(/* @__PURE__ */ new Set([Lt.nodeId])), (typeof requestAnimationFrame == "function" ? requestAnimationFrame : (zt) => {
+      zt();
+    })(() => at(Lt.nodeId)), st(R), !0;
+  }, [xt, et, ht, st, at, J]), Eo = Q.useCallback(() => Gn(eu, "하위 가지 추가됨"), [Gn]), To = Q.useCallback(() => Gn(nu, "같은 단계 추가됨"), [Gn]), {
+    onPointerDown: ds,
+    onResizeHandleDown: fs,
     onRotateHandleDown: hs,
-    onSelectionRotateHandleDown: fs,
-    onConnectHandleDown: ps,
-    onBendHandleDown: ms,
-    onOrthogonalSegmentHandleDown: xs,
-    onArrowEndpointDown: gs
-  } = yd({
-    ref: _,
-    containerRef: B,
-    viewActionsRef: Mo,
-    editorRef: A,
-    pointers: fe,
-    interactionRef: It,
-    cameraRef: rt,
+    onSelectionRotateHandleDown: ps,
+    onConnectHandleDown: ms,
+    onBendHandleDown: xs,
+    onOrthogonalSegmentHandleDown: gs,
+    onArrowEndpointDown: vs
+  } = wd({
+    ref: O,
+    containerRef: K,
+    viewActionsRef: $o,
+    editorRef: _,
+    pointers: pe,
+    interactionRef: nt,
+    cameraRef: it,
     shapesRef: J,
-    toolRef: mt,
-    penModeRef: ce,
+    toolRef: gt,
+    penModeRef: se,
     activeColorRef: Pe,
-    drawColorRef: we,
-    drawCustomColorRef: Sn,
-    setDrawColor: be,
-    setActiveColor: qt,
+    drawColorRef: je,
+    drawCustomColorRef: we,
+    setDrawColor: he,
+    setActiveColor: ce,
     drawStrokeWidth: le,
     drawInkStyle: z,
-    eraserSettings: vt,
-    holdToShape: at,
-    fastPenInput: ht,
-    objectSnapEnabled: et,
+    eraserSettings: wt,
+    holdToShape: lt,
+    fastPenInput: dt,
+    objectSnapEnabled: rt,
     setSelectedStrokeWidth: Nr,
-    camera: q,
+    camera: U,
     shapes: Y,
-    selected: zt,
-    isSpaceDown: ee,
-    setCamera: nt,
-    setShapes: R,
-    setEditingId: T,
-    setEraserPos: Ne,
-    setGuides: Ct,
-    setAnnouncement: dt,
-    applyInteraction: _t,
-    selectNow: bt,
+    selected: Yt,
+    isSpaceDown: _t,
+    setCamera: tt,
+    setShapes: q,
+    setEditingId: at,
+    setEraserPos: ye,
+    setGuides: It,
+    setAnnouncement: st,
+    applyInteraction: pt,
+    selectNow: et,
     selectionActions: Xr,
-    past: E,
-    future: it,
-    beginHistory: Le,
-    endHistory: Ue,
-    cancelHistory: Mr,
-    commit: Pt,
-    deleteSelection: pe,
+    past: dn,
+    future: P,
+    beginHistory: ke,
+    endHistory: Te,
+    cancelHistory: Ue,
+    commit: xt,
+    deleteSelection: ee,
     onDirty: c,
     onToolChange: m,
-    controlled: Ft,
+    controlled: Nt,
     isDarkMode: n,
     minZoom: Oe,
-    maxZoom: Se,
-    textualTypes: Fi,
-    selectedRef: ft,
-    editingIdRef: ut,
-    setIsSpaceDown: yt,
+    maxZoom: $e,
+    textualTypes: Ai,
+    selectedRef: ht,
+    editingIdRef: D,
+    setIsSpaceDown: kt,
     viewportCentre: Z,
-    setLocalShapes: Q,
-    expandToGroups: ct,
-    toPage: Hn,
-    createId: rr,
-    addMindMapChild: Yo,
-    addMindMapSibling: Po,
-    setPenPanel: ke,
+    setLocalShapes: ot,
+    expandToGroups: ut,
+    toPage: Kn,
+    createId: or,
+    addMindMapChild: Eo,
+    addMindMapSibling: To,
+    setPenPanel: Me,
     liveStrokeCanvasRef: jt,
-    activeDrawRef: Qt,
+    activeDrawRef: ne,
     pendingDrawsRef: me,
     queuedDrawIdsRef: Ge,
-    commitDrawBatch: $n,
+    commitDrawBatch: Xn,
     setIsPenMode: Gt,
     presentingRef: Ye,
-    presentationActionsRef: Io,
-    startPresentation: Va,
-    stopPresentation: zn,
-    isPresenting: qa,
-    applyRemoteChanges: Kn
-  }), { cursor: vs, gridColor: ys, gridSize: Eo, strokeColorOf: bs } = bd({
+    presentationActionsRef: zo,
+    startPresentation: qa,
+    stopPresentation: Pn,
+    isPresenting: Za,
+    applyRemoteChanges: Bn
+  }), { cursor: ys, gridColor: bs, gridSize: Lo, strokeColorOf: ws } = kd({
     isDarkMode: n,
     tool: r === "highlighter" ? "draw" : r,
-    isSpaceDown: ee,
-    interaction: ot,
-    zoom: q.z
-  }), Er = (P) => {
-    const G = ft.current, W = ut.current, lt = new Set(G);
-    if (W && lt.add(W), lt.size === 0) return;
-    const St = "strokeWidth" in P, Dt = Object.keys(P).every((Xt) => Xt === "color" || Xt === "fillColor" || Xt === "strokeColor" || Xt === "strokeWidth");
-    if (Rn.length > 0 && Rn.every((Xt) => Xt.type === "draw") && Dt) {
-      const Xt = "color" in P ? P.color : void 0, Kt = "strokeWidth" in P ? P.strokeWidth : void 0;
-      Pt((Yn) => Vr(Yn, lt, {
-        ...Xt !== void 0 ? { color: Xt } : {},
+    isSpaceDown: _t,
+    interaction: V,
+    zoom: U.z
+  }), Er = (E) => {
+    const R = ht.current, A = D.current, ft = new Set(R);
+    if (A && ft.add(A), ft.size === 0) return;
+    const $t = "strokeWidth" in E, Lt = Object.keys(E).every((zt) => zt === "color" || zt === "fillColor" || zt === "strokeColor" || zt === "strokeWidth");
+    if (Un.length > 0 && Un.every((zt) => zt.type === "draw") && Lt) {
+      const zt = "color" in E ? E.color : void 0, Kt = "strokeWidth" in E ? E.strokeWidth : void 0;
+      xt((Tn) => Vr(Tn, ft, {
+        ...zt !== void 0 ? { color: zt } : {},
         ...Kt !== void 0 ? { strokeWidth: Kt } : {},
         // An explicit `strokeColor: undefined` clears the wheel colour.
-        ..."strokeColor" in P ? { strokeColor: P.strokeColor } : {}
+        ..."strokeColor" in E ? { strokeColor: E.strokeColor } : {}
       }));
       return;
     }
-    if (St) {
-      const Xt = P.strokeWidth;
-      if (Xt !== void 0 && Object.keys(P).length === 1) {
-        Pt((Kt) => Oi(Kt, lt, Xt));
+    if ($t) {
+      const zt = E.strokeWidth;
+      if (zt !== void 0 && Object.keys(E).length === 1) {
+        xt((Kt) => Wi(Kt, ft, zt));
         return;
       }
     }
-    Pt((Xt) => Xt.map((Kt) => {
-      if (!lt.has(Kt.id) || Kt.locked) return Kt;
-      if (!St) return { ...Kt, ...P };
+    xt((zt) => zt.map((Kt) => {
+      if (!ft.has(Kt.id) || Kt.locked) return Kt;
+      if (!$t) return { ...Kt, ...E };
       switch (Kt.type) {
         case "arrow":
         case "frame":
@@ -7224,89 +7298,89 @@ const _d = Ps(function({
         case "diamond":
         case "hexagon":
         case "star":
-          return { ...Kt, ...P };
+          return { ...Kt, ...E };
         case "note":
         case "card":
         case "text":
         case "image":
           return Kt;
         case "draw":
-          return { ...Kt, ...P };
+          return { ...Kt, ...E };
         default:
-          return Ba(Kt);
+          return ja(Kt);
       }
     }));
   }, {
-    commitEditorHtml: ws,
-    applyFormat: ks,
-    applyList: Ms,
-    onEditorKeyDown: Ss,
-    applyCustomFontFamily: $s
-  } = du({
-    editorRef: A,
-    editingId: L,
-    setShapes: R,
-    setAnnouncement: dt,
+    commitEditorHtml: ks,
+    applyFormat: Ms,
+    applyList: Ss,
+    onEditorKeyDown: $s,
+    applyCustomFontFamily: Cs
+  } = hu({
+    editorRef: _,
+    editingId: Xt,
+    setShapes: q,
+    setAnnouncement: st,
     onDirty: c,
     patchSelected: Er
-  }), { renderEditor: Cs, renderShapeBody: Is } = lu({
-    camera: q,
-    editingId: L,
+  }), { renderEditor: Is, renderShapeBody: Xs } = du({
+    camera: U,
+    editingId: Xt,
     isDarkMode: n,
-    editorRef: A,
-    commitEditorHtml: ws,
-    onEditorKeyDown: Ss,
-    setShapes: R,
+    editorRef: _,
+    commitEditorHtml: ks,
+    onEditorKeyDown: $s,
+    setShapes: q,
     onDirty: c,
-    renderDiagram: h
-  }), Xs = ot.kind === "marquee" ? ot : null, zs = ot.kind === "lasso" ? ot : null, Ns = tt.useCallback(() => {
-    var P;
-    fe.current.clear(), Qt.current = null, _t({ kind: "none" }), pr(
+    renderDiagram: g
+  }), Do = V.kind === "marquee" ? V : null, Fo = V.kind === "lasso" ? V : null, zs = Q.useCallback(() => {
+    var E;
+    pe.current.clear(), ne.current = null, pt({ kind: "none" }), mr(
       jt.current,
       me.current,
       null,
-      rt.current,
+      it.current,
       window.devicePixelRatio || 1,
       null,
-      ht
-    ), Gt(!1), m("select"), (P = B.current) == null || P.focus();
+      dt
+    ), Gt(!1), m("select"), (E = K.current) == null || E.focus();
   }, [
-    Qt,
-    _t,
-    rt,
-    B,
-    ht,
+    ne,
+    pt,
+    it,
+    K,
+    dt,
     jt,
     m,
     me,
-    fe,
+    pe,
     Gt
-  ]), { shapeById: Lo, visiblePaintOrder: Lr } = uu({
-    containerRef: B,
+  ]), { shapeById: Oo, visiblePaintOrder: Tr } = fu({
+    containerRef: K,
     shapesRef: J,
     shapes: Y,
-    camera: q,
-    selected: zt,
-    editingId: L,
+    camera: U,
+    selected: Yt,
+    editingId: Xt,
     boardIdentity: e
   });
-  return /* @__PURE__ */ H(
+  return /* @__PURE__ */ W(
     "div",
     {
-      ref: B,
-      onPointerDown: Zt ? Za : us,
-      onPointerUp: Zt ? Ja : void 0,
-      onPointerCancel: Zt ? Qa : void 0,
-      "data-canvas-presenting": Zt ? "true" : void 0,
-      onPointerMove: Zt ? void 0 : es,
-      onPointerLeave: Zt ? void 0 : ns,
+      ref: K,
+      onPointerDown: qt ? Ja : ds,
+      onPointerUp: qt ? Qa : void 0,
+      onPointerCancel: qt ? ts : void 0,
+      "data-canvas-presenting": qt ? "true" : void 0,
+      onPointerMove: qt ? void 0 : ns,
+      onPointerLeave: qt ? void 0 : rs,
       role: "application",
       "data-canvas-board-id": e,
       "data-canvas-active-tool": r,
-      "data-canvas-pen-mode": Tt ? "true" : "false",
-      "data-canvas-camera-x": q.x,
-      "data-canvas-camera-y": q.y,
-      "data-canvas-camera-z": q.z,
+      "data-canvas-pen-mode": Ft ? "true" : "false",
+      "data-canvas-camera-x": U.x,
+      "data-canvas-camera-y": U.y,
+      "data-canvas-camera-z": U.z,
       "aria-label": "무한 캔버스. Tab으로 개체 이동, Enter로 편집, 방향키로 위치 조정.",
       tabIndex: 0,
       className: "invoicex-canvas absolute inset-0 overflow-hidden touch-none select-none focus:outline-none",
@@ -7314,11 +7388,11 @@ const _d = Ps(function({
         userSelect: "none",
         WebkitUserSelect: "none",
         WebkitTouchCallout: "none",
-        cursor: vs,
-        background: n ? st.canvasDark : st.canvasLight,
-        backgroundImage: wt ? `radial-gradient(${ys} 1px, transparent 1px)` : "none",
-        backgroundSize: `${Eo}px ${Eo}px`,
-        backgroundPosition: `${-q.x * q.z}px ${-q.y * q.z}px`
+        cursor: ys,
+        background: n ? ct.canvasDark : ct.canvasLight,
+        backgroundImage: bt ? `radial-gradient(${bs} 1px, transparent 1px)` : "none",
+        backgroundSize: `${Lo}px ${Lo}px`,
+        backgroundPosition: `${-U.x * U.z}px ${-U.y * U.z}px`
       },
       children: [
         /* @__PURE__ */ M("style", { children: '.invoicex-canvas .canvas-rich-text ul,.invoicex-canvas .canvas-rich-text ol{margin:0;padding-left:0;list-style:none}.invoicex-canvas .canvas-rich-text ul>li::before{content:"• "}.invoicex-canvas .canvas-rich-text ul[data-list-style="dash"]>li::before{content:"– "}.invoicex-canvas .canvas-rich-text ol{counter-reset:canvas-list-item}.invoicex-canvas .canvas-rich-text ol>li{counter-increment:canvas-list-item}.invoicex-canvas .canvas-rich-text ol>li::before{content:counter(canvas-list-item) ". "}' }),
@@ -7329,156 +7403,157 @@ const _d = Ps(function({
             role: "status",
             className: "absolute w-px h-px overflow-hidden whitespace-nowrap",
             style: { clip: "rect(0 0 0 0)", clipPath: "inset(50%)" },
-            children: Nt
+            children: Dt
           }
         ),
-        /* @__PURE__ */ H("div", { className: "absolute inset-0", style: { isolation: "isolate", zIndex: 0 }, children: [
+        /* @__PURE__ */ W("div", { className: "absolute inset-0", style: { isolation: "isolate", zIndex: 0 }, children: [
           /* @__PURE__ */ M(
-            ul,
+            dl,
             {
-              visiblePaintOrder: Lr,
-              selected: zt,
-              shapeById: Lo,
+              visiblePaintOrder: Tr,
+              selected: Yt,
+              shapeById: Oo,
               allShapes: J.current,
-              camera: q,
-              interaction: ot,
-              eraserPos: ne,
-              eraserRadius: mo[vt.size],
-              guides: et ? pt : [],
-              marquee: Xs,
-              lasso: zs,
-              strokeColorOf: bs
+              camera: U,
+              interaction: V,
+              eraserPos: te,
+              eraserRadius: go[wt.size],
+              guides: rt ? mt : [],
+              marquee: Do,
+              lasso: Fo,
+              strokeColorOf: ws
             }
           ),
-          /* @__PURE__ */ M("canvas", { style: { zIndex: Lr.length + 1 }, ref: jt, "aria-hidden": "true", "data-canvas-live-strokes": "true", className: "absolute inset-0 w-full h-full pointer-events-none" }, ht ? "desync" : "sync"),
+          /* @__PURE__ */ M("canvas", { style: { zIndex: Tr.length + 1 }, ref: jt, "aria-hidden": "true", "data-canvas-live-strokes": "true", className: "absolute inset-0 w-full h-full pointer-events-none" }, dt ? "desync" : "sync"),
           /* @__PURE__ */ M(
-            Yl,
+            El,
             {
-              visiblePaintOrder: Lr,
-              selected: zt,
-              editingId: L,
-              camera: q,
-              shapeById: Lo,
+              visiblePaintOrder: Tr,
+              selected: Yt,
+              editingId: Xt,
+              camera: U,
+              shapeById: Oo,
               allShapes: J.current,
-              peerCursors: b,
-              hoveredShapeId: ts,
-              dotsEnabled: r === "select" && ot.kind === "none",
+              peerCursors: w,
+              hoveredShapeId: es,
+              selectingArea: !!(Do || Fo),
+              dotsEnabled: r === "select" && V.kind === "none",
               isDarkMode: n,
-              renderEditor: Cs,
-              renderShapeBody: Is,
-              setEditingId: T,
-              onBendHandleDown: ms,
-              onOrthogonalSegmentHandleDown: xs,
-              onResizeHandleDown: ds,
+              renderEditor: Is,
+              renderShapeBody: Xs,
+              setEditingId: at,
+              onBendHandleDown: xs,
+              onOrthogonalSegmentHandleDown: gs,
+              onResizeHandleDown: fs,
               onRotateHandleDown: hs,
-              onSelectionRotateHandleDown: fs,
-              onConnectHandleDown: ps,
-              onArrowEndpointDown: gs
+              onSelectionRotateHandleDown: ps,
+              onConnectHandleDown: ms,
+              onArrowEndpointDown: vs
             }
           )
         ] }),
-        !Zt && Nn && (Xo || !!L) && r !== "draw" && r !== "highlighter" && r !== "eraser" && /* @__PURE__ */ M(
-          Al,
+        !qt && En && (No || !!Xt) && (r === "select" || r === "lasso") && /* @__PURE__ */ M(
+          Hl,
           {
-            shape: Nn,
-            selection: Rn,
+            shape: En,
+            selection: Un,
             selectionActions: Xr,
             shapes: Y,
-            camera: q,
-            canvasSize: { width: ((Do = B.current) == null ? void 0 : Do.clientWidth) ?? 380, height: ((Fo = B.current) == null ? void 0 : Fo.clientHeight) ?? 190 },
+            camera: U,
+            canvasSize: { width: ((Ao = K.current) == null ? void 0 : Ao.clientWidth) ?? 380, height: ((Wo = K.current) == null ? void 0 : Wo.clientHeight) ?? 190 },
             isDarkMode: n,
-            editing: !!L,
+            editing: !!Xt,
             showPalette: Ht,
             installedFontFamilies: Re,
-            setShowPalette: Vt,
-            setActiveColor: qt,
+            setShowPalette: Ut,
+            setActiveColor: ce,
             patchSelected: Er,
-            applyFormat: ks,
-            applyList: Ms,
-            applyCustomFontFamily: $s,
+            applyFormat: Ms,
+            applyList: Ss,
+            applyCustomFontFamily: Cs,
             onClose: () => zr(!1)
           }
         ),
-        !Zt && Nn && !Xo && !L && ot.kind === "none" && r !== "draw" && r !== "highlighter" && r !== "eraser" && /* @__PURE__ */ M(
-          au,
+        !qt && En && !No && !Xt && V.kind === "none" && (r === "select" || r === "lasso") && /* @__PURE__ */ M(
+          cu,
           {
-            selection: Rn,
+            selection: Un,
             selectionActions: Xr,
-            onConvertInk: l ? as : void 0,
+            onConvertInk: l ? ss : void 0,
             convertingInk: Yr,
-            onSaveImage: g ? ss : void 0,
+            onSaveImage: p ? cs : void 0,
             savingImage: Pr,
-            onCopyImage: cs ? ls : void 0,
-            addMindMapChild: Yo,
-            addMindMapSibling: Po,
+            onCopyImage: ls ? us : void 0,
+            addMindMapChild: Eo,
+            addMindMapSibling: To,
             currentUserName: F,
-            camera: q,
-            canvasSize: { width: ((Oo = B.current) == null ? void 0 : Oo.clientWidth) ?? 380, height: ((_o = B.current) == null ? void 0 : _o.clientHeight) ?? 190 },
+            camera: U,
+            canvasSize: { width: ((Ho = K.current) == null ? void 0 : Ho.clientWidth) ?? 380, height: ((Ko = K.current) == null ? void 0 : Ko.clientHeight) ?? 190 },
             isDarkMode: n,
-            setActiveColor: qt,
+            setActiveColor: ce,
             patchSelected: Er,
             onOpenInspector: () => zr(!0)
           }
         ),
-        !Zt && Tt && /* @__PURE__ */ M(su, { isDarkMode: n, onExit: Ns }),
-        !Zt && /* @__PURE__ */ M(
-          Rl,
+        !qt && Ft && /* @__PURE__ */ M(lu, { isDarkMode: n, onExit: zs }),
+        !qt && /* @__PURE__ */ M(
+          Vl,
           {
             tool: r,
-            activeColor: ye,
+            activeColor: be,
             customColor: ln,
-            onSelectCustomColor: is,
+            onSelectCustomColor: as,
             drawStrokeWidth: le,
             drawInkStyle: z,
-            objectSnapEnabled: et,
-            onSelectInkStyle: kt,
-            onSelectObjectSnap: $t,
-            openPanel: In,
-            onOpenPanelChange: ke,
+            objectSnapEnabled: rt,
+            onSelectInkStyle: Mt,
+            onSelectObjectSnap: St,
+            openPanel: Nn,
+            onOpenPanelChange: Me,
             isDarkMode: n,
-            onSelectColor: os,
-            onSelectStrokeWidth: rs,
+            onSelectColor: is,
+            onSelectStrokeWidth: os,
             onSelectTool: m,
-            eraserSettings: vt,
-            onSelectEraserSettings: U,
-            holdToShape: at,
+            eraserSettings: wt,
+            onSelectEraserSettings: B,
+            holdToShape: lt,
             onSelectHoldToShape: j,
-            fastPenInput: ht,
-            onSelectFastPenInput: V
+            fastPenInput: dt,
+            onSelectFastPenInput: G
           }
         ),
-        un && !Zt && /* @__PURE__ */ H(
+        fn && !qt && /* @__PURE__ */ W(
           "div",
           {
             "data-canvas-find": "true",
             className: `absolute z-40 top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-xl border shadow-lg backdrop-blur-sm ${n ? "bg-slate-900/95 border-slate-700 text-slate-200" : "bg-white/95 border-slate-300 text-slate-800"}`,
-            onPointerDown: (P) => P.stopPropagation(),
-            onClick: (P) => P.stopPropagation(),
+            onPointerDown: (E) => E.stopPropagation(),
+            onClick: (E) => E.stopPropagation(),
             children: [
               /* @__PURE__ */ M(
                 "input",
                 {
-                  ref: bo,
+                  ref: ko,
                   "data-canvas-find-input": "true",
                   type: "text",
                   value: Rt,
-                  onChange: (P) => {
-                    dn(P.target.value), Sr(-1);
+                  onChange: (E) => {
+                    hn(E.target.value), Sr(-1);
                   },
-                  onKeyDown: (P) => {
-                    P.key === "Enter" ? (P.preventDefault(), ja(P.shiftKey ? -1 : 1)) : P.key === "Escape" && (P.preventDefault(), ko());
+                  onKeyDown: (E) => {
+                    E.key === "Enter" ? (E.preventDefault(), Ra(E.shiftKey ? -1 : 1)) : E.key === "Escape" && (E.preventDefault(), So());
                   },
                   placeholder: "찾기",
                   "aria-label": "캔버스에서 찾기",
                   className: `w-56 bg-transparent outline-none text-sm ${n ? "placeholder-slate-500" : "placeholder-slate-400"}`
                 }
               ),
-              /* @__PURE__ */ M("span", { "data-canvas-find-count": "true", className: "text-xs opacity-60 tabular-nums min-w-8 text-center", children: Xn.length === 0 ? "0/0" : `${Math.min(hn + 1, Xn.length)}/${Xn.length}` }),
+              /* @__PURE__ */ M("span", { "data-canvas-find-count": "true", className: "text-xs opacity-60 tabular-nums min-w-8 text-center", children: Yn.length === 0 ? "0/0" : `${Math.min(pn + 1, Yn.length)}/${Yn.length}` }),
               /* @__PURE__ */ M(
                 "button",
                 {
                   type: "button",
-                  onClick: ko,
+                  onClick: So,
                   "aria-label": "찾기 닫기",
                   className: "w-6 h-6 rounded text-sm opacity-60 hover:opacity-100",
                   children: "×"
@@ -7487,15 +7562,15 @@ const _d = Ps(function({
             ]
           }
         ),
-        !Zt && /* @__PURE__ */ H("div", { className: "absolute z-30 right-3 bottom-3 flex flex-col items-end gap-1.5", children: [
-          Mt && Y.length > 0 && /* @__PURE__ */ M(
-            wd,
+        !qt && /* @__PURE__ */ W("div", { className: "absolute z-30 right-3 bottom-3 flex flex-col items-end gap-1.5", children: [
+          Ct && Y.length > 0 && /* @__PURE__ */ M(
+            Md,
             {
               shapes: Y,
-              camera: q,
+              camera: U,
               isDarkMode: n,
-              onCenter: Ga,
-              viewSize: Te()
+              onCenter: Va,
+              viewSize: Le()
             }
           ),
           /* @__PURE__ */ M(
@@ -7503,15 +7578,15 @@ const _d = Ps(function({
             {
               type: "button",
               "data-canvas-minimap-toggle": "true",
-              onClick: () => K(!Mt),
-              "aria-pressed": Mt,
+              onClick: () => H(!Ct),
+              "aria-pressed": Ct,
               title: "미니맵 켜기/끄기",
-              className: `h-6 px-2 rounded-md text-[10px] font-semibold border shadow-sm ${n ? "bg-slate-900/90 border-slate-700 text-slate-300 hover:bg-slate-800" : "bg-white/90 border-slate-300 text-slate-600 hover:bg-slate-50"} ${Mt ? "" : "opacity-60"}`,
+              className: `h-6 px-2 rounded-md text-[10px] font-semibold border shadow-sm ${n ? "bg-slate-900/90 border-slate-700 text-slate-300 hover:bg-slate-800" : "bg-white/90 border-slate-300 text-slate-600 hover:bg-slate-50"} ${Ct ? "" : "opacity-60"}`,
               children: "미니맵"
             }
           )
         ] }),
-        Zt && re.current.frames.length > 0 && /* @__PURE__ */ H(
+        qt && re.current.frames.length > 0 && /* @__PURE__ */ W(
           "div",
           {
             role: "toolbar",
@@ -7519,40 +7594,40 @@ const _d = Ps(function({
             "data-canvas-presentation-controls": "true",
             className: `absolute z-50 bottom-4 flex items-center gap-1 px-2 py-1.5 rounded-xl border shadow-xl backdrop-blur-md ${n ? "bg-slate-900/95 border-slate-700 text-slate-200" : "bg-white/95 border-slate-300 text-slate-800"}`,
             style: { left: "50%", transform: "translateX(-50%)", maxWidth: "calc(100% - 24px)" },
-            onPointerDown: (P) => P.stopPropagation(),
-            onClick: (P) => P.stopPropagation(),
+            onPointerDown: (E) => E.stopPropagation(),
+            onClick: (E) => E.stopPropagation(),
             children: [
               [
-                { label: "이전 프레임", title: "이전 (← · PageUp · Shift+Space)", Icon: pc, off: Bn === 0, run: () => mn(-1) },
-                { label: "다음 프레임", title: "다음 (→ · Space · PageDown)", Icon: mc, off: Bn === re.current.frames.length - 1, run: () => mn(1) }
-              ].map(({ label: P, title: G, Icon: W, off: lt, run: St }, Dt) => {
+                { label: "이전 프레임", title: "이전 (← · PageUp · Shift+Space)", Icon: pc, off: jn === 0, run: () => gn(-1) },
+                { label: "다음 프레임", title: "다음 (→ · Space · PageDown)", Icon: mc, off: jn === re.current.frames.length - 1, run: () => gn(1) }
+              ].map(({ label: E, title: R, Icon: A, off: ft, run: $t }, Lt) => {
                 var At;
-                return /* @__PURE__ */ H(tt.Fragment, { children: [
-                  Dt === 1 && /* @__PURE__ */ H("span", { className: "px-1 text-sm font-semibold tabular-nums whitespace-nowrap", style: { overflow: "hidden", textOverflow: "ellipsis", maxWidth: "40vw" }, children: [
-                    Bn + 1,
+                return /* @__PURE__ */ W(Q.Fragment, { children: [
+                  Lt === 1 && /* @__PURE__ */ W("span", { className: "px-1 text-sm font-semibold tabular-nums whitespace-nowrap", style: { overflow: "hidden", textOverflow: "ellipsis", maxWidth: "40vw" }, children: [
+                    jn + 1,
                     " / ",
                     re.current.frames.length,
-                    /* @__PURE__ */ H("span", { className: "opacity-70", children: [
+                    /* @__PURE__ */ W("span", { className: "opacity-70", children: [
                       " ",
-                      ((At = re.current.frames[Bn]) == null ? void 0 : At.name) ?? ""
+                      ((At = re.current.frames[jn]) == null ? void 0 : At.name) ?? ""
                     ] })
                   ] }),
                   /* @__PURE__ */ M(
                     "button",
                     {
                       type: "button",
-                      "aria-label": P,
-                      title: G,
-                      "aria-disabled": lt,
+                      "aria-label": E,
+                      title: R,
+                      "aria-disabled": ft,
                       className: `w-10 h-10 rounded-lg flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${n ? "hover:bg-slate-800" : "hover:bg-slate-100"}`,
-                      style: lt ? { opacity: 0.35 } : void 0,
+                      style: ft ? { opacity: 0.35 } : void 0,
                       onClick: () => {
-                        lt || St();
+                        ft || $t();
                       },
-                      children: /* @__PURE__ */ M(W, { className: "w-4 h-4" })
+                      children: /* @__PURE__ */ M(A, { className: "w-4 h-4" })
                     }
                   )
-                ] }, P);
+                ] }, E);
               }),
               /* @__PURE__ */ M(
                 "button",
@@ -7561,8 +7636,8 @@ const _d = Ps(function({
                   "aria-label": "발표 끝내기",
                   title: "끝내기 (Esc)",
                   className: `w-10 h-10 rounded-lg flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${n ? "hover:bg-slate-800" : "hover:bg-slate-100"}`,
-                  onClick: zn,
-                  children: /* @__PURE__ */ M(Qi, { className: "w-4 h-4" })
+                  onClick: Pn,
+                  children: /* @__PURE__ */ M(uo, { className: "w-4 h-4" })
                 }
               )
             ]
@@ -7573,23 +7648,23 @@ const _d = Ps(function({
   );
 });
 export {
-  Lt as CANVAS_COLORS,
-  xr as CANVAS_COLOR_KEYS,
-  Ce as CANVAS_FONTS,
-  Dd as CANVAS_TEMPLATES,
-  _d as InfiniteCanvas,
-  Xd as MAX_NOTES_FROM_LINES,
+  Et as CANVAS_COLORS,
+  gr as CANVAS_COLOR_KEYS,
+  Ie as CANVAS_FONTS,
+  Od as CANVAS_TEMPLATES,
+  Wd as InfiniteCanvas,
+  Nd as MAX_NOTES_FROM_LINES,
   kc as SHAPE_TOOLS,
-  nr as TABLE_LIMITS,
-  sr as applyCanvasChanges,
+  rr as TABLE_LIMITS,
+  cr as applyCanvasChanges,
   Vr as applySelectedDrawStyle,
-  Oi as applySelectedStrokeWidth,
-  Ld as diagramTemplate,
-  Td as diffCanvasShapes,
-  El as getInspectorGroups,
-  zd as inkTextBox,
-  xo as isDiagramShape,
-  vu as isEmptyCanvasChanges,
-  Fd as notesFromLines,
-  Od as tableShapes
+  Wi as applySelectedStrokeWidth,
+  Dd as diagramTemplate,
+  Fd as diffCanvasShapes,
+  Ll as getInspectorGroups,
+  Yd as inkTextBox,
+  vo as isDiagramShape,
+  bu as isEmptyCanvasChanges,
+  _d as notesFromLines,
+  Ad as tableShapes
 };
