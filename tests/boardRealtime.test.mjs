@@ -78,7 +78,7 @@ function fakeCanvas(initial) {
   return canvas;
 }
 
-function connect({ status = 426, canvas = fakeCanvas([note('a')]), onRevision, onRemoteApplied } = {}) {
+function connect({ status = 426, canvas = fakeCanvas([note('a')]), onRevision, onRemoteApplied, statuses } = {}) {
   FakeSocket.all = [];
   const clock = fakeClock();
   const states = [];
@@ -91,7 +91,7 @@ function connect({ status = 426, canvas = fakeCanvas([note('a')]), onRevision, o
     onRemoteApplied,
     origin: 'https://choi01.com',
     createSocket: url => new FakeSocket(url),
-    fetchImpl: async () => ({ status }),
+    fetchImpl: async () => ({ status: statuses ? statuses.shift() ?? status : status }),
     clock,
   });
   return { connection, canvas, states, clock, last: () => states.at(-1) };
@@ -220,6 +220,45 @@ describe('connectBoardRealtime', () => {
     connection.close();
   });
 
+  it('retries after a 502 probe instead of giving up', async () => {
+    const { last, connection, clock } = connect({ statuses: [502] });
+    await flushPromises();
+    assert.equal(last().status, 'connecting');
+    assert.equal(FakeSocket.all.length, 0);
+    clock.tick(realtime.RECONNECT_DELAYS_MS[0]);
+    await flushPromises();
+    assert.equal(FakeSocket.all.length, 1, 'the second probe said 426');
+    connection.close();
+  });
+
+  it('a socket that is accepted and closed at once keeps backing off', async () => {
+    const { last, connection, clock } = connect();
+    await flushPromises();
+    for (const delay of realtime.RECONNECT_DELAYS_MS) {
+      const socket = FakeSocket.all.at(-1);
+      socket.open();
+      socket.drop();
+      clock.tick(delay);
+      await flushPromises();
+    }
+    FakeSocket.all.at(-1).open();
+    FakeSocket.all.at(-1).drop();
+    assert.equal(last().status, 'off', 'no reconnect loop every second');
+    connection.close();
+  });
+
+  it('flushes pending edits when closed', async () => {
+    const { connection, canvas } = connect();
+    await flushPromises();
+    const socket = FakeSocket.all[0];
+    socket.open();
+    canvas.shapes = [note('a', 77)];
+    connection.notifyLocalChange();
+    connection.close();
+    assert.equal(socket.sent.length, 1);
+    assert.equal(socket.sent[0].upserts[0].x, 77);
+  });
+
   it('retries a failing connection with backoff and then gives up without throwing', async () => {
       const { last, connection, clock } = connect();
       await flushPromises();
@@ -227,12 +266,17 @@ describe('connectBoardRealtime', () => {
         FakeSocket.all.at(-1).drop();
         assert.equal(last().status, 'connecting');
         clock.tick(delay);
+        await flushPromises();
       }
       const sockets = FakeSocket.all.length;
       FakeSocket.all.at(-1).drop();
       assert.equal(last().status, 'off');
       clock.tick(60_000);
+      await flushPromises();
       assert.equal(FakeSocket.all.length, sockets, 'no more attempts');
+      connection.revive();
+      await flushPromises();
+      assert.equal(FakeSocket.all.length, sockets + 1, 'revive tries again when the page comes back');
       connection.close();
   });
 });

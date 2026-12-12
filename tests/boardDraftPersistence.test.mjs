@@ -128,35 +128,123 @@ describe('board persistence with drafts', () => {
 });
 
 describe('board persistence with live sync', () => {
-  it('exposes the board id once loaded, reports saves, and continues from an adopted revision', async () => {
-    const client = fakeClient({ id: 'b1', owner_id: 'u1', revision: 3, snapshot: snapshot([note('server')]), created_at: '' });
-    let loaded = null;
-    const canvas = {
-      getSnapshot: () => loaded ?? snapshot([]),
-      loadSnapshot: value => { loaded = value; },
-      isInteracting: () => false,
+  /** A server the test can advance, as if another device saved. */
+  function serverClient(initialShapes) {
+    const server = { revision: 3, snapshot: snapshot(initialShapes) };
+    const updates = [];
+    return {
+      server,
+      updates,
+      selectOwnBoard: async () => ({ id: 'b1', owner_id: 'u1', revision: server.revision, snapshot: server.snapshot, created_at: '' }),
+      insertBoard: async () => { throw new Error('unused'); },
+      updateBoard: async (id, expectedRevision, saved) => {
+        updates.push({ id, expectedRevision, saved });
+        if (expectedRevision !== server.revision) return null;
+        server.revision += 1;
+        server.snapshot = saved;
+        return { id, revision: server.revision };
+      },
     };
-    const saved = [];
+  }
+
+  /** A canvas stand-in whose applyRemoteChanges applies upserts/removes. */
+  function liveCanvas(initialShapes) {
+    let shapes = initialShapes;
+    return {
+      get shapes() { return shapes; },
+      set shapes(next) { shapes = next; },
+      getSnapshot: () => snapshot(shapes),
+      loadSnapshot: value => { shapes = value.shapes; },
+      isInteracting: () => false,
+      applyRemoteChanges(changes) {
+        const removed = new Set(changes.removes);
+        const upserts = new Map(changes.upserts.map(shape => [shape.id, shape]));
+        shapes = [...shapes.filter(shape => !removed.has(shape.id)).map(shape => upserts.get(shape.id) ?? shape),
+          ...changes.upserts.filter(shape => !shapes.some(item => item.id === shape.id))];
+        return { applied: upserts.size + removed.size, skipped: [], rejected: [] };
+      },
+    };
+  }
+
+  async function mountLive(client, canvas, events) {
     const container = document.createElement('div');
     const root = createRoot(container);
-    let persistence;
     const canvasRef = { current: canvas };
+    let persistence;
     function Host() {
       // An inline confirmReplace, as a careless caller would pass: it must not reload the board each render.
-      persistence = useBoardPersistence({ client, userId: 'u1', canvasRef, confirmReplace: () => true, draftStore: null, onSaved: revision => saved.push(revision) });
+      persistence = useBoardPersistence({
+        client, userId: 'u1', canvasRef, confirmReplace: () => true, draftStore: null,
+        onSaved: revision => events.push(['saved', revision]),
+        onReconciled: () => events.push(['reconciled']),
+      });
       return null;
     }
     await act(async () => { root.render(React.createElement(Host)); });
     await wait(20);
-    assert.equal(persistence.boardId, 'b1');
+    return { get persistence() { return persistence; }, unmount: () => act(async () => root.unmount()) };
+  }
 
-    // Another device saved revision 9 and this device already holds its content.
-    persistence.adoptRevision(9);
-    persistence.adoptRevision(2);
-    await act(async () => { persistence.markDirty(); });
-    await act(async () => { await persistence.flush(); });
-    assert.equal(client.updates.at(-1).expectedRevision, 9, 'the save continues from the adopted revision, never backwards');
-    assert.deepEqual(saved, [4]);
-    await act(async () => root.unmount());
+  it('exposes the board id once loaded and reports saves', async () => {
+    const client = serverClient([note('a')]);
+    const canvas = liveCanvas([]);
+    const events = [];
+    const view = await mountLive(client, canvas, events);
+    assert.equal(view.persistence.boardId, 'b1');
+    canvas.shapes = [note('a'), note('b')];
+    await act(async () => { view.persistence.markDirty(); });
+    await act(async () => { await view.persistence.flush(); });
+    assert.deepEqual(events, [['saved', 4]]);
+    await view.unmount();
+  });
+
+  it('with nothing unsaved, takes over the announced revision and its content', async () => {
+    const client = serverClient([note('a')]);
+    const canvas = liveCanvas([]);
+    const events = [];
+    const view = await mountLive(client, canvas, events);
+    // Another device saved revision 4 with a note this device never received live.
+    client.server.revision = 4;
+    client.server.snapshot = snapshot([note('a'), note('missed')]);
+    let outcome;
+    await act(async () => { outcome = await view.persistence.reconcileWithServer(4); });
+    assert.equal(outcome, 'reloaded');
+    assert.deepEqual(canvas.shapes.map(shape => shape.id), ['a', 'missed']);
+    assert.deepEqual(events, [['reconciled']]);
+    canvas.shapes = [...canvas.shapes, note('next')];
+    await act(async () => { view.persistence.markDirty(); });
+    await act(async () => { await view.persistence.flush(); });
+    assert.equal(client.updates.at(-1).expectedRevision, 4, 'the next save continues from it: no conflict');
+    await view.unmount();
+  });
+
+  it('with unsaved edits, adopts only when the canvas already holds the saved content', async () => {
+    const client = serverClient([note('a')]);
+    const canvas = liveCanvas([]);
+    const view = await mountLive(client, canvas, []);
+    canvas.shapes = [note('a'), note('mine')];
+    await act(async () => { view.persistence.markDirty(); });
+    client.server.revision = 4;
+    client.server.snapshot = snapshot([note('a'), note('theirs')]);
+    let outcome;
+    await act(async () => { outcome = await view.persistence.reconcileWithServer(4); });
+    assert.equal(outcome, 'kept', 'their note is missing here: a later save must meet the conflict check');
+
+    canvas.shapes = [note('a'), note('theirs'), note('mine')];
+    await act(async () => { outcome = await view.persistence.reconcileWithServer(4); });
+    assert.equal(outcome, 'adopted');
+    await act(async () => { await view.persistence.flush(); });
+    assert.equal(client.updates.at(-1).expectedRevision, 4);
+    assert.deepEqual(client.server.snapshot.shapes.map(shape => shape.id), ['a', 'theirs', 'mine'], 'nothing of theirs was dropped');
+    await view.unmount();
+  });
+
+  it('ignores an announcement that is not newer', async () => {
+    const client = serverClient([note('a')]);
+    const view = await mountLive(client, liveCanvas([]), []);
+    let outcome;
+    await act(async () => { outcome = await view.persistence.reconcileWithServer(2); });
+    assert.equal(outcome, 'kept');
+    await view.unmount();
   });
 });

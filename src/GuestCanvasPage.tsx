@@ -259,17 +259,20 @@ export const GuestCanvasPage: React.FC = () => {
   // After each save the other open devices learn the new revision (see boardRealtime.ts).
   const announceSavedRef = useRef<(revision: number) => void>(() => {});
   const onBoardSaved = useCallback((revision: number) => announceSavedRef.current(revision), []);
-  const persistence = useBoardPersistence({ client: boardClient, userId: auth.user?.id ?? null, canvasRef, confirmReplace, draftStore, onSaved: onBoardSaved });
+  const resyncRef = useRef<() => void>(() => {});
+  const onBoardReconciled = useCallback(() => { resyncRef.current(); refreshFrames(); }, [refreshFrames]);
+  const persistence = useBoardPersistence({ client: boardClient, userId: auth.user?.id ?? null, canvasRef, confirmReplace, draftStore, onSaved: onBoardSaved, onReconciled: onBoardReconciled });
   const isPersisted = persistence.status !== 'off';
   const { markDirty: markBoardDirty } = persistence;
   const realtime = useBoardRealtime({
     boardId: persistence.boardId,
     canvasRef,
-    onRevision: persistence.adoptRevision,
+    onRevision: revision => { void persistence.reconcileWithServer(revision); },
     // Remote edits skip onDirty, so refresh what is derived from the shapes here.
     onRemoteApplied: () => refreshFrames(),
   });
   announceSavedRef.current = realtime.announceSaved;
+  resyncRef.current = realtime.resync;
   const { notifyLocalChange } = realtime;
   const reloadFromServer = useCallback(async () => {
     await persistence.resolveConflict('reload');

@@ -14,7 +14,7 @@ interface Options {
   /** The loaded board (from useBoardPersistence); null keeps realtime off. */
   readonly boardId: string | null;
   readonly canvasRef: RefObject<InfiniteCanvasHandle | null>;
-  /** Another device saved this revision (pass to `adoptRevision`). */
+  /** Another device announced a save of this revision (pass to `reconcileWithServer`). */
   readonly onRevision?: (revision: number) => void;
   /** Remote edits were applied (refresh UI derived from the shapes). */
   readonly onRemoteApplied?: () => void;
@@ -63,7 +63,14 @@ export function useBoardRealtime({ boardId, canvasRef, onRevision, onRemoteAppli
       ...transportRef.current,
     });
     connectionRef.current = connection;
+    // After giving up (an iPad asleep, a network outage), try again when the
+    // page comes back or the network returns.
+    const revive = () => { if (document.visibilityState !== 'hidden') connection.revive(); };
+    window.addEventListener('online', revive);
+    document.addEventListener('visibilitychange', revive);
     return () => {
+      window.removeEventListener('online', revive);
+      document.removeEventListener('visibilitychange', revive);
       connection.close();
       if (connectionRef.current === connection) connectionRef.current = null;
       setState(OFF);

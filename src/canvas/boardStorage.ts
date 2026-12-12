@@ -67,3 +67,29 @@ export async function saveBoard(client: BoardClient, board: BoardRef, snapshot: 
   if (!updated) throw new BoardConflictError(board);
   return { id: updated.id, revision: updated.revision };
 }
+
+/** JSON with object keys sorted, so two equal shapes compare equal whatever their key order. */
+function stableJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .filter(([, item]) => item !== undefined)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return `{${entries.map(([key, item]) => `${JSON.stringify(key)}:${stableJson(item)}`).join(',')}}`;
+  }
+  return JSON.stringify(value) ?? 'null';
+}
+
+/**
+ * True when every shape of `saved` is on the canvas with the same content
+ * (extra local shapes are allowed). Both sides go through the same snapshot
+ * parser first, so differences in key order or normalisation do not count.
+ * Used before taking over another device's revision: a later save from this
+ * device then cannot drop anything that revision contained.
+ */
+export function canvasHoldsSnapshot(local: unknown, saved: BoardSnapshot): boolean {
+  let parsed: BoardSnapshot;
+  try { parsed = parseCanvasSnapshot(local); } catch { return false; }
+  const mine = new Map(parsed.shapes.map(shape => [shape.id, stableJson(shape)] as const));
+  return saved.shapes.every(shape => mine.get(shape.id) === stableJson(shape));
+}

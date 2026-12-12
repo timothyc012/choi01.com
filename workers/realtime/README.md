@@ -35,15 +35,19 @@ stores nothing durable.
 ## Client
 
 `src/canvas/boardRealtime.ts` (wrapped by `useBoardRealtime`) connects once a
-signed-in board is on the canvas. It first sends one plain GET: the Function
-answers 503 while the binding is missing (checked before anything else) and
-426 once it exists, because a browser cannot read the status of a failed
-WebSocket handshake. Only on 426 does it open the socket, and it retries a
-dropped connection after 1, 2, 5, 10 and 30 s before giving up quietly. It
-sends local edits as diffs (150 ms debounce, frames under 240 KB and 2000
-items), cursor positions (at most every 50 ms), and after each save the
-saved revision, so the other devices adopt it instead of hitting the save
-conflict. The comment at the top of that file has the details.
+signed-in board is on the canvas. Each attempt starts with one plain GET: the
+Function answers 503 while the binding is missing (checked before anything
+else) and 426 once it exists, because a browser cannot read the status of a
+failed WebSocket handshake. On 426 it opens the socket; on 401/403/404/503 it
+stays off; other failures retry after 1, 2, 5, 10 and 30 s, then it waits
+until the page is visible again or the network returns. It sends local edits
+as diffs (150 ms debounce, frames under 240 KB and 2000 items), cursor
+positions (at most every 50 ms), and after each save the saved revision. A
+device receiving that announcement fetches the saved board and continues
+from that revision only if it already holds the content (or takes it over
+when it has nothing unsaved), so alternating edits on two devices do not end
+in the save-conflict choice and a dropped frame can never let a save erase
+work. The comment at the top of that file has the details.
 
 ## Free plan
 

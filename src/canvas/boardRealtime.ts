@@ -12,11 +12,13 @@ import { applyCanvasChanges, diffCanvasShapes, type CanvasShape, type CanvasShap
  * - Remote edits: applied with `applyRemoteChanges` (no undo step, no
  *   `onDirty`), and folded into the diff base so they are never echoed.
  * - Saves: after a save, a device sends anything still unsent and then
- *   announces the new revision (`baseRevision`). Messages arrive in order, so
- *   by then every other device already holds everything that save contained
- *   and can adopt the revision; otherwise every alternate edit between two
- *   devices would end in the save-conflict dialog. Without a connection
- *   nothing is announced and the conflict dialog still decides.
+ *   announces the new revision (`baseRevision`). The others do not trust it
+ *   blindly (a device that was offline, or a frame the relay dropped, would
+ *   then let a later save erase work): useBoardPersistence.reconcileWithServer
+ *   fetches the saved board and continues from that revision only when the
+ *   canvas already holds it, or takes it over when nothing here is unsaved.
+ *   Otherwise the usual save-conflict choice still decides. This is what keeps
+ *   alternating edits between two devices from ending in that choice.
  * - Presence: cursor positions, throttled to one message per 50 ms.
  */
 
@@ -58,7 +60,7 @@ export interface BoardRealtimeOptions {
   /** Shown to the other devices next to this device's cursor. */
   readonly deviceName: string;
   readonly onState: (state: RealtimeState) => void;
-  /** Another device saved this revision, and this device already holds its content. */
+  /** Another device announced that it saved this revision (verify before using it). */
   readonly onRevision?: (revision: number) => void;
   /** Remote changes were applied (the host may refresh derived UI such as a frame list). */
   readonly onRemoteApplied?: () => void;
@@ -97,6 +99,11 @@ export interface BoardRealtimeConnection {
    * the whole difference.
    */
   resync(): void;
+  /**
+   * Try again after giving up on failures (the page became visible again or
+   * the network came back). Does nothing when realtime is not deployed.
+   */
+  revive(): void;
   close(): void;
 }
 
@@ -104,6 +111,8 @@ const OPEN = 1;
 export const CHANGE_DEBOUNCE_MS = 150;
 export const PRESENCE_INTERVAL_MS = 50;
 export const RECONNECT_DELAYS_MS = [1000, 2000, 5000, 10000, 30000] as const;
+/** A connection must hold this long before a drop resets the backoff. */
+export const STABLE_CONNECTION_MS = 10_000;
 /** Peer cursors without presence for this long are hidden. */
 export const CURSOR_STALE_MS = 30_000;
 /** Below the relay's 256 KB frame limit, with room for the envelope. */
@@ -276,28 +285,30 @@ export function connectBoardRealtime(options: BoardRealtimeOptions): BoardRealti
     }
   };
 
+  /** Gave up after failures (as opposed to "not deployed"): may be revived. */
+  let gaveUp = false;
+
   const scheduleReconnect = () => {
     if (closed) return;
-    if (failures >= RECONNECT_DELAYS_MS.length) { setStatus('off'); return; }
+    if (failures >= RECONNECT_DELAYS_MS.length) { gaveUp = true; setStatus('off'); return; }
     const delay = RECONNECT_DELAYS_MS[failures];
     failures += 1;
     setStatus('connecting');
-    reconnectTimer = clock.setTimeout(() => { reconnectTimer = null; open(); }, delay);
+    reconnectTimer = clock.setTimeout(() => { reconnectTimer = null; attempt(); }, delay);
   };
 
   const open = () => {
     if (closed) return;
-    let opened = false;
+    let openedAt: number | null = null;
     let next: SocketLike;
     try { next = createSocket(wsUrl); } catch { scheduleReconnect(); return; }
     socket = next;
     next.onopen = () => {
       if (closed || socket !== next) return;
-      opened = true;
-      failures = 0;
+      openedAt = clock.now();
       const canvas = options.canvas();
-      // First connection: the board on screen is the common starting point.
-      // A reconnect sends whatever changed while offline.
+      // First connection: the board on screen is the starting point. A
+      // reconnect sends whatever changed locally while offline.
       if (base === null) base = canvas?.getSnapshot().shapes ?? [];
       else flushChanges();
       setStatus('live');
@@ -308,21 +319,31 @@ export function connectBoardRealtime(options: BoardRealtimeOptions): BoardRealti
       if (socket !== next) return;
       socket = null;
       clearPeers();
-      if (opened) failures = 0;
+      // Only a connection that held for a while resets the backoff: a server
+      // that accepts and closes at once (an expired session, a rate-limit
+      // close) must not cause a reconnect every second.
+      if (openedAt !== null && clock.now() - openedAt >= STABLE_CONNECTION_MS) failures = 0;
       scheduleReconnect();
     };
   };
 
-  // One plain GET first: a browser cannot read the status of a failed
-  // WebSocket handshake, but this can. 426 means the relay is there and wants
-  // an upgrade; 503 (not deployed), 401/403 or 404 mean stay off for good.
-  void fetchImpl(httpUrl, { method: 'GET', credentials: 'same-origin' })
-    .then(response => {
-      if (closed) return;
-      if (response.status !== 426) { setStatus('off'); return; }
-      open();
-    })
-    .catch(() => { if (!closed) scheduleReconnect(); });
+  // Each attempt starts with one plain GET: a browser cannot read the status
+  // of a failed WebSocket handshake, but this can. 426 means the relay is
+  // there and wants an upgrade. 503 (not deployed), 401, 403 and 404 mean
+  // realtime is not for this page: stay off for good. Anything else (a
+  // network error, a 5xx during a deploy) is retried with backoff.
+  const attempt = () => {
+    if (closed) return;
+    void fetchImpl(httpUrl, { method: 'GET', credentials: 'same-origin' })
+      .then(response => {
+        if (closed) return;
+        if (response.status === 426) { open(); return; }
+        if ([401, 403, 404, 503].includes(response.status)) { setStatus('off'); return; }
+        scheduleReconnect();
+      })
+      .catch(() => { if (!closed) scheduleReconnect(); });
+  };
+  attempt();
   emit();
 
   return {
@@ -351,6 +372,13 @@ export function connectBoardRealtime(options: BoardRealtimeOptions): BoardRealti
       flushChanges();
       send(JSON.stringify({ type: 'changes', upserts: [], removes: [], baseRevision: revision }));
     },
+    revive() {
+      if (closed || !gaveUp || reconnectTimer || socket) return;
+      gaveUp = false;
+      failures = 0;
+      setStatus('connecting');
+      attempt();
+    },
     resync() {
       if (closed) return;
       if (changeTimer) { clock.clearTimeout(changeTimer); changeTimer = null; }
@@ -359,6 +387,8 @@ export function connectBoardRealtime(options: BoardRealtimeOptions): BoardRealti
     },
     close() {
       if (closed) return;
+      // Edits still in the debounce window go out before the socket closes.
+      flushChanges();
       closed = true;
       for (const timer of [changeTimer, reconnectTimer, presenceTimer]) if (timer) clock.clearTimeout(timer);
       clearPeers();
