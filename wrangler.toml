@@ -12,14 +12,13 @@ database_name = "choi01-canvas"
 database_id = "db5e1261-786f-44aa-9c96-9659b8de75fd"
 migrations_dir = "migrations"
 
-# Realtime relay (workers/realtime). The binding stays commented out until the
-# Worker exists: a binding to a script that was never deployed can break the
-# Pages deploy. Without it, functions/api/realtime/[id].ts answers 503 and the
-# site works without live updates. Enable it after `npm run deploy:realtime`.
-# [[durable_objects.bindings]]
-# name = "BOARD_ROOM"
-# class_name = "BoardRoom"
-# script_name = "choi01-realtime"
+# Realtime relay: the BoardRoom Durable Object lives in the separate Worker
+# choi01-realtime (workers/realtime), which must stay deployed for this binding
+# to resolve. See workers/realtime/README.md.
+[[durable_objects.bindings]]
+name = "BOARD_ROOM"
+class_name = "BoardRoom"
+script_name = "choi01-realtime"
 
 # Set these in the Cloudflare Pages production environment. Do not commit
 # actual personal email addresses or Access values here.

@@ -57,15 +57,18 @@ so `BoardRoom` is registered with `new_sqlite_classes` (SQLite backend) in
 
 ## Deploy order
 
-The Pages site reaches this Worker through a Durable Object binding that names
-it (`script_name = "choi01-realtime"`). A binding to a Worker that was never
-deployed can make the Pages deploy fail, so the binding in the root
-`wrangler.toml` stays commented out until the Worker exists:
+The Pages site reaches this Worker through a Durable Object binding in the
+root `wrangler.toml` (`script_name = "choi01-realtime"`). A binding to a
+Worker that does not exist can make the Pages deploy fail, so the Worker must
+be deployed first and must stay deployed.
 
-1. `npx wrangler login` (once per machine)
-2. `npm run deploy:realtime` (runs `wrangler deploy --config workers/realtime/wrangler.toml`)
-3. Uncomment the `[[durable_objects.bindings]]` block in the root `wrangler.toml` and push.
+The Worker is deployed by Cloudflare Workers Builds, connected to this GitHub
+repository (project `choi01-realtime`, root directory `workers/realtime`, no
+build command, deploy command `npx wrangler deploy`). Every push to `main`
+redeploys it. This needs no local login, so it can be set up from a tablet.
+To deploy by hand instead: `npx wrangler login` once, then
+`npm run deploy:realtime`.
 
-Until then, `functions/api/realtime/[id].ts` answers every request with 503
-`{ error: 'realtime not available' }`, clients stay offline after one probe,
-and the rest of the site keeps working.
+If the binding is removed, `functions/api/realtime/[id].ts` answers every
+request with 503 `{ error: 'realtime not available' }`, clients stay offline
+after one probe, and the rest of the site keeps working.
