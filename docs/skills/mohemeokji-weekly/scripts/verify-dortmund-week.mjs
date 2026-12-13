@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const { JSDOM } = createRequire(resolve('package.json'))('jsdom');
 const usdaCheck = fileURLToPath(new URL('./verify-meal-usda.py', import.meta.url));
 
-const [week, archive, output, pageRoot = 'public/mohemeokji'] = process.argv.slice(2);
+const [week, archive, output, pageRoot = 'public/mohemeokji', ...partialStores] = process.argv.slice(2);
 assert(week && archive && output, 'Usage: node scripts/verify-dortmund-week.mjs YYYY-MM-DD USDA.zip NEW_PRIVATE_DIR');
 const monday = new Date(week + 'T00:00:00Z');
 assert(monday.getUTCDay() === 1 && monday.toISOString().slice(0, 10) === week, 'Expected a Monday');
@@ -59,7 +59,7 @@ for (const [index, day] of all('#weekly .day').entries()) {
   assert.equal(day.querySelector('h2').textContent, label);
   assert.deepEqual([...day.querySelectorAll('.slot h3')].map(h => h.textContent), ['아침','점심','저녁']);
   for (const slot of day.querySelectorAll('.slot')) {
-    for (const cuisine of ['한식','양식']) {
+    if (!partialStores.length) for (const cuisine of ['한식','양식']) {
       assert([...slot.querySelectorAll('.cuisine')].some(group =>
         group.querySelector('h4').textContent === cuisine && group.querySelector('.dish')), label + ' ' + cuisine);
     }
@@ -133,8 +133,9 @@ function verifyAmounts(page, planned) {
 }
 
 const stores = ['Netto', 'Lidl', 'ALDI Nord', 'REWE', 'EDEKA'];
-const report = {week, pageHash:sha(html), studioHash:sha(studio), styleHash:sha(styles), sourceHash, dishes:dishes.length, estimates:estimates.length, stores:[]};
-for (const store of stores) {
+assert(partialStores.every(store=>stores.includes(store)));
+const report = {week, partial:partialStores.length>0, pageHash:sha(html), studioHash:sha(studio), styleHash:sha(styles), sourceHash, dishes:dishes.length, estimates:estimates.length, stores:[]};
+for (const store of partialStores.length ? partialStores : stores) {
   const page = openPage();
   const select = page.get('#shop-filter');
   select.value = store;

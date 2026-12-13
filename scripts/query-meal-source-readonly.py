@@ -118,13 +118,17 @@ def query(argv: list[str]) -> list[dict]:
     ]
     for key, value in variables.items():
         command.extend(['-v', key + '=' + value])
+    pins = Path(os.environ['MOHEMEOKJI_RECIPE_SOURCE_CONFIG']).resolve().with_name('known_hosts')
+    ssh = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', '-o', 'StrictHostKeyChecking=yes']
+    if pins.is_file():
+        ssh.extend(['-F','/dev/null','-o','UserKnownHostsFile='+str(pins)])
     result = subprocess.run(
-        ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
+        [*ssh,
          config['sshUser'] + '@' + config['host'], shlex.join(command)],
         input=sql, text=True, capture_output=True, timeout=60, check=False,
     )
     if result.returncode:
-        raise ValueError('Recipe source read failed: ' + result.stderr.strip())
+        raise ValueError('Personal recipe source read failed')
     lines = [line for line in result.stdout.splitlines() if line.strip()]
     if len(lines) > MAX_ROWS:
         raise ValueError('Recipe source read exceeded the 5000-row query bound.')

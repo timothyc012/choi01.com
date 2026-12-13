@@ -51,9 +51,11 @@ test('current release retains requested branches with truthful active or unavail
  assert.equal(manifest.snapshotId,current.snapshotId);
  assert.equal(manifest.weekStart,current.weekStart);
  t.diagnostic('actual current release: '+current.weekStart+' / '+current.snapshotId);
- // ALDI SÜD is also retained: it has real offers in September and is explicitly
- // uncollected in the October candidate, so the zero-coverage path is exercised.
- for(const [postcode,store] of [['44369','Netto Marken-Discount'],['40474','EDEKA'],['40489','Lidl'],['40474','ALDI SÜD']])await t.test(postcode+' '+store,async t=>{
+ // The Dortmund-only plan keeps unconfirmed stores visible, without borrowed offers.
+ const required=current.weekStart>='2026-12-14'
+   ? ['Netto','Lidl','EDEKA','ALDI Nord','REWE'].map(store=>['44369',store])
+   : [['44369','Netto Marken-Discount'],['40474','EDEKA'],['40489','Lidl'],['40474','ALDI SÜD']];
+ for(const [postcode,store] of required)await t.test(postcode+' '+store,async t=>{
   const {w,runtime,requests,reference}=await openSnapshotLocation(t,postcode,store);
   assert.equal(runtime.manifest.snapshotId,current.snapshotId);
   assert.equal(runtime.manifest.weekStart,current.weekStart);
