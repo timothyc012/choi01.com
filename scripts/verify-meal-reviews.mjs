@@ -20,7 +20,7 @@ const integer=(value)=>{
 
 // Only the current Recipe entity and its own labelled feedback section count.
 // Recommendation cards and the page's view count are never review evidence.
-export function extractReviewEvidence(html,{sourceRecipeId,sourceTitle,checkedAt=new Date().toISOString()}) {
+export function extractReviewEvidence(html,{sourceRecipeId,sourceTitle,checkedAt=new Date().toISOString()}, expectedSource) {
   const sourceUrl='https://www.10000recipe.com/recipe/'+sourceRecipeId;
   const result={sourceRecipeId,sourceUrl,checkedAt,htmlSha256:hash(html),status:'unverified',reviewCount:null,ratingValue:null,commentCount:null,method:'recipe-feedback-v1'};
   const dom=new JSDOM(html);
@@ -37,6 +37,19 @@ export function extractReviewEvidence(html,{sourceRecipeId,sourceTitle,checkedAt
     for(const node of d.querySelectorAll('script[type="application/ld+json"]')){try{walk(JSON.parse(node.textContent));}catch{/* Invalid markup provides no evidence. */}}
     const recipes=nodes.filter(n=>[n['@type']].flat().includes('Recipe')&&clean(n.name)===clean(sourceTitle));
     if(recipes.length!==1)return {...result,reason:'recipe-entity-missing'};
+    if (expectedSource) {
+      const current = recipes[0];
+      const sameLines = (actual, expected) => Array.isArray(actual) && actual.length === expected.length
+        && actual.every((line, index) => clean(line) && clean(line) === clean(expected[index]));
+      const servings = clean(current.recipeYield).match(/^(\d+)\s*(?:servings?|인분)$/i);
+      if (current.author?.name !== expectedSource.author ||
+          !servings || servings[1]+'인분' !== clean(expectedSource.sourceServingText) ||
+          !sameLines(current.recipeIngredient, expectedSource.ingredients.map(item=>item.label)) ||
+          !Array.isArray(current.recipeInstructions) ||
+          !sameLines(current.recipeInstructions.map(step=>step.text), expectedSource.steps.map(step=>step.instruction))) {
+        return {...result, reason:'source-content-changed'};
+      }
+    }
     const titles=[...d.querySelectorAll('.view_reply .reply_tit')].map(n=>clean(n.textContent));
     const counts=(pattern)=>titles.flatMap(t=>{const m=t.match(pattern);return m?[integer(m[1])]:[];});
     const reviewCounts=counts(/^요리\s*후기\s*([\d,]+)(?:\s|$)/);

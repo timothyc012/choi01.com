@@ -1,4 +1,4 @@
 interface:
-  display_name: "모해먹지 주간 갱신"
-  short_description: "할인 CSV와 recipe-full을 검증해 모해먹지 주간 데이터를 갱신"
-  default_prompt: "Use $mohemeokji-weekly to validate this week's supermarket CSV, update 모해먹지 recipes and offers, and verify the site."
+  display_name: "모해먹지 업데이트"
+  short_description: "도르트문트 전단과 02Ontology로 다음 주 21끼와 장보기 목록 준비"
+  default_prompt: "$mohemeokji-weekly 모해먹지 업데이트해줘. 다음 주 전단과 레시피 출처, 식단표와 장보기 PDF를 확인해줘."
