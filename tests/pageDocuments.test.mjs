@@ -45,6 +45,31 @@ test('attachment cleanup preserves old chunks referenced by page documents', asy
   assert.ok(d.sqlite.prepare('SELECT id FROM boards WHERE owner_id = ?').get(`oxide-asset:${owner}:${id}`));
 });
 
+test('delete requires the current revision and removes only the selected document', async () => {
+  const d = db();
+  const email = 'alice@example.com';
+  const { oxideOwnerId } = await server.ssrLoadModule('/functions/_lib/oxideBoardRepo.ts');
+  const item = await server.ssrLoadModule('/functions/api/page-documents/[id].ts');
+  const owner = await oxideOwnerId(email);
+  const selected = await createDocument(d, owner, doc('To delete'));
+  const other = await createDocument(d, owner, doc('To keep'));
+  await updateDocument(d, owner, selected.id, doc('Saved on another device'));
+  const remove = (revision) => item.onRequestDelete({
+    request: new Request(`https://choi01.com/api/page-documents/${selected.id}`, {
+      method: 'DELETE',
+      headers: { 'X-Oxide-Expected-Owner': email, 'If-Match': revision },
+    }),
+    env: { DB: d, DEV_USER_EMAIL: email, ALLOWED_EMAILS: email },
+    params: { id: selected.id },
+  });
+  assert.equal((await remove('invalid')).status, 400);
+  assert.equal((await remove('"1"')).status, 409);
+  assert.equal((await getDocument(d, owner, selected.id)).title, 'Saved on another device');
+  assert.equal((await remove('"2"')).status, 204);
+  assert.equal(await getDocument(d, owner, selected.id), null);
+  assert.deepEqual((await listDocuments(d, owner)).map(item => item.id), [other.id]);
+});
+
 test('guest and stale account requests cannot reach document storage', async () => {
   const collection = await server.ssrLoadModule('/functions/api/page-documents.ts');
   const item = await server.ssrLoadModule('/functions/api/page-documents/[id].ts');
@@ -56,4 +81,5 @@ test('guest and stale account requests cannot reach document storage', async () 
   assert.equal((await collection.onRequestPost({ request: request(), env })).status, 403);
   assert.equal((await item.onRequestGet({ request: request(), env, params: { id: 'x' } })).status, 403);
   assert.equal((await item.onRequestPut({ request: request(), env, params: { id: 'x' } })).status, 403);
+  assert.equal((await item.onRequestDelete({ request: request(), env, params: { id: 'x' } })).status, 403);
 });
