@@ -3,7 +3,7 @@ window.mealPackagePricesByArea = {
   "44369": {
     "Netto": {
       "닭안심": {
-        "offerId": "1879474694ab6759d119056d179a280ba32002c6ae7c79ee9493db62a730b049",
+        "offerId": "74e0f7bc13c4ae58207fcbd6a81269169e0a306d039f0f99261be8f2c15a389e",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -33,10 +33,10 @@ window.mealPackagePricesByArea = {
         "period": "17.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "1879474694ab6759d119056d179a280ba32002c6ae7c79ee9493db62a730b049"
+        "preferredPricingOfferId": "74e0f7bc13c4ae58207fcbd6a81269169e0a306d039f0f99261be8f2c15a389e"
       },
       "돼지목살": {
-        "offerId": "633f0ab23b2b99b83499000307c8a07c69ea7c125053c50ab682afdd817c4c30",
+        "offerId": "ead4831933d4df33455a6c695bf9789b4fe661f1213e2cb750e2d99f2574ac5d",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -66,10 +66,43 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "633f0ab23b2b99b83499000307c8a07c69ea7c125053c50ab682afdd817c4c30"
+        "preferredPricingOfferId": "ead4831933d4df33455a6c695bf9789b4fe661f1213e2cb750e2d99f2574ac5d"
+      },
+      "돼지등심": {
+        "offerId": "3f9b6920c46de1ed0ec27918b59372ad366bc500de798b5e01f942ea33d203c5",
+        "postcode": "44369",
+        "chain": "Netto",
+        "branchId": "branch-32b0ad1ae3caebe2",
+        "sourceRow": 200,
+        "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/62",
+        "validFrom": "2026-12-18",
+        "validThrough": "2026-12-19",
+        "productDe": "Schweine-Rücken",
+        "pack": "1 kg",
+        "priceCents": 399,
+        "normalPriceCents": null,
+        "conditions": "없음",
+        "autoPriceEligible": true,
+        "identity": {
+          "ingredientId": "돼지등심",
+          "species": "pork",
+          "cut": "loin",
+          "processingState": "raw",
+          "form": "whole-cut",
+          "composition": "pork"
+        },
+        "ingredient": "돼지등심",
+        "product": "Schweine-Rücken",
+        "appPriceCents": null,
+        "detail": "약 2kg 포장, 약 €7.98",
+        "category": "식재료",
+        "period": "18.12.2026-19.12.2026",
+        "branch": "Rahmer Str. 8, 44369 Dortmund",
+        "source": "/offers/supermarket_food_offers_2026-12-14.csv",
+        "preferredPricingOfferId": "3f9b6920c46de1ed0ec27918b59372ad366bc500de798b5e01f942ea33d203c5"
       },
       "돼지뒷다리살": {
-        "offerId": "18d5e938616bfdc3432127af9f743b67b49bb50c83bed9a0de9042e4ddef0593",
+        "offerId": "56a7951014aa5dee2916d984212a97558d62252bb002e2db00897482829c9cc7",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -99,10 +132,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "18d5e938616bfdc3432127af9f743b67b49bb50c83bed9a0de9042e4ddef0593"
+        "preferredPricingOfferId": "56a7951014aa5dee2916d984212a97558d62252bb002e2db00897482829c9cc7"
       },
       "다진고기": {
-        "offerId": "f39243d9af98db3cfae6594e43d95a83483492626f97370e8ff7d86a7f96ca00",
+        "offerId": "61b148abdd4a0deefcfd8c0361664a1c3f22779d74e09d8ee2489cecf74b6da5",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -132,10 +165,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "f39243d9af98db3cfae6594e43d95a83483492626f97370e8ff7d86a7f96ca00"
+        "preferredPricingOfferId": "61b148abdd4a0deefcfd8c0361664a1c3f22779d74e09d8ee2489cecf74b6da5"
       },
       "소고기": {
-        "offerId": "13f2eaa8e7be387ac6a30300f009c9599db0a630f9bf8029d08791882e7555a6",
+        "offerId": "96819e2a46a02b2fbec0984e18843ee4b13ea2863be8c3c3ae6b3f81e6c5b8aa",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -165,10 +198,43 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "13f2eaa8e7be387ac6a30300f009c9599db0a630f9bf8029d08791882e7555a6"
+        "preferredPricingOfferId": "96819e2a46a02b2fbec0984e18843ee4b13ea2863be8c3c3ae6b3f81e6c5b8aa"
+      },
+      "연어": {
+        "offerId": "2057aab394fd8482e26971a5cddc67b28478d8fdf05649793b58297c091dc6a2",
+        "postcode": "44369",
+        "chain": "Netto",
+        "branchId": "branch-32b0ad1ae3caebe2",
+        "sourceRow": 203,
+        "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/64",
+        "validFrom": "2026-12-18",
+        "validThrough": "2026-12-19",
+        "productDe": "Norwegisches Lachsfilet mit Haut",
+        "pack": "100 g",
+        "priceCents": 149,
+        "normalPriceCents": null,
+        "conditions": "없음",
+        "autoPriceEligible": true,
+        "identity": {
+          "ingredientId": "연어",
+          "species": "salmon",
+          "cut": "fillet",
+          "processingState": "raw",
+          "form": "fillet",
+          "composition": "salmon"
+        },
+        "ingredient": "연어",
+        "product": "Norwegisches Lachsfilet mit Haut",
+        "appPriceCents": null,
+        "detail": "껍질 있음, 약 1kg 포장, 약 €14.90",
+        "category": "식재료",
+        "period": "18.12.2026-19.12.2026",
+        "branch": "Rahmer Str. 8, 44369 Dortmund",
+        "source": "/offers/supermarket_food_offers_2026-12-14.csv",
+        "preferredPricingOfferId": "2057aab394fd8482e26971a5cddc67b28478d8fdf05649793b58297c091dc6a2"
       },
       "토마토": {
-        "offerId": "12011e769f72e9dd294787fe0010e1b575dc10e758cd8e4806be43077b04c9d4",
+        "offerId": "473ed1973aaf757bec7112336e1462d37aefbbc4c1b9b99a32b9260657500d40",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -198,10 +264,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "12011e769f72e9dd294787fe0010e1b575dc10e758cd8e4806be43077b04c9d4"
+        "preferredPricingOfferId": "473ed1973aaf757bec7112336e1462d37aefbbc4c1b9b99a32b9260657500d40"
       },
       "양파": {
-        "offerId": "32dfb59c78b354c977c876bf7fe2ad7cdafa1297eafc73e13315a109590fac81",
+        "offerId": "6135786552271aef66fe7305de04e3c494558ed4bcdab95762f46ab569e72951",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -231,10 +297,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "32dfb59c78b354c977c876bf7fe2ad7cdafa1297eafc73e13315a109590fac81"
+        "preferredPricingOfferId": "6135786552271aef66fe7305de04e3c494558ed4bcdab95762f46ab569e72951"
       },
       "버섯": {
-        "offerId": "07d4190cf2ee4510a57f0d3ecda4367e150b1c913c44ae28695f69f1c5324e83",
+        "offerId": "1bb4a7f1ac0e8f88e274a74fd022b8a2d54e06bf08eed2d50c33e1e83163493e",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -264,10 +330,43 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "07d4190cf2ee4510a57f0d3ecda4367e150b1c913c44ae28695f69f1c5324e83"
+        "preferredPricingOfferId": "1bb4a7f1ac0e8f88e274a74fd022b8a2d54e06bf08eed2d50c33e1e83163493e"
+      },
+      "감자": {
+        "offerId": "fff2d68ff6463bd2c2a9d229808f982a4af927f1bfd2e5a9ccf78ef4c02bd72c",
+        "postcode": "44369",
+        "chain": "Netto",
+        "branchId": "branch-32b0ad1ae3caebe2",
+        "sourceRow": 172,
+        "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/2",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-19",
+        "productDe": "Speisekartoffeln",
+        "pack": "10 kg",
+        "priceCents": 599,
+        "normalPriceCents": null,
+        "conditions": "없음",
+        "autoPriceEligible": true,
+        "identity": {
+          "ingredientId": "감자",
+          "species": "plant",
+          "cut": "potato",
+          "processingState": "fresh",
+          "form": "whole",
+          "composition": "potato"
+        },
+        "ingredient": "감자",
+        "product": "Speisekartoffeln",
+        "appPriceCents": null,
+        "detail": "포대당 가격",
+        "category": "식재료",
+        "period": "14.12.2026-19.12.2026",
+        "branch": "Rahmer Str. 8, 44369 Dortmund",
+        "source": "/offers/supermarket_food_offers_2026-12-14.csv",
+        "preferredPricingOfferId": "fff2d68ff6463bd2c2a9d229808f982a4af927f1bfd2e5a9ccf78ef4c02bd72c"
       },
       "당근": {
-        "offerId": "516667963595144b456b3faec24dde6d0a5042a9827b54c87b2c42264014cff0",
+        "offerId": "291cc24c0fd0976d4513e7edb963f4e11c04385f8492a22e25dd69bc0785d0dc",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -297,10 +396,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "516667963595144b456b3faec24dde6d0a5042a9827b54c87b2c42264014cff0"
+        "preferredPricingOfferId": "291cc24c0fd0976d4513e7edb963f4e11c04385f8492a22e25dd69bc0785d0dc"
       },
       "주키니": {
-        "offerId": "b85d6df9bae7f6088cc172941b78f45441a74d8baff970d456d39af504b31191",
+        "offerId": "02a6651ea76a37b6cb4f463fac0e8c0aaf11b5cd68f44ecfa52be9b3528cfede",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -330,10 +429,10 @@ window.mealPackagePricesByArea = {
         "period": "17.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "b85d6df9bae7f6088cc172941b78f45441a74d8baff970d456d39af504b31191"
+        "preferredPricingOfferId": "02a6651ea76a37b6cb4f463fac0e8c0aaf11b5cd68f44ecfa52be9b3528cfede"
       },
       "오이": {
-        "offerId": "f4a54c380bdf60904b749df90fd39f8ce301e8ced2f51bee43ecec8c4a05b49c",
+        "offerId": "a390d7aa8af70a9c2e061b74a9c5ebed16c5b87d12750cb5e5daa37a77954d70",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -363,10 +462,43 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "f4a54c380bdf60904b749df90fd39f8ce301e8ced2f51bee43ecec8c4a05b49c"
+        "preferredPricingOfferId": "a390d7aa8af70a9c2e061b74a9c5ebed16c5b87d12750cb5e5daa37a77954d70"
+      },
+      "양상추": {
+        "offerId": "8128e3f616dc829c95e5d3a59358af37006205767369b08b4a279ab6baaa15c6",
+        "postcode": "44369",
+        "chain": "Netto",
+        "branchId": "branch-32b0ad1ae3caebe2",
+        "sourceRow": 204,
+        "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/64",
+        "validFrom": "2026-12-18",
+        "validThrough": "2026-12-19",
+        "productDe": "Eisbergsalat",
+        "pack": "1 Stück",
+        "priceCents": 88,
+        "normalPriceCents": null,
+        "conditions": "없음",
+        "autoPriceEligible": true,
+        "identity": {
+          "ingredientId": "양상추",
+          "species": "plant",
+          "cut": "lettuce",
+          "processingState": "fresh",
+          "form": "whole",
+          "composition": "lettuce"
+        },
+        "ingredient": "양상추",
+        "product": "Eisbergsalat",
+        "appPriceCents": null,
+        "detail": "",
+        "category": "식재료",
+        "period": "18.12.2026-19.12.2026",
+        "branch": "Rahmer Str. 8, 44369 Dortmund",
+        "source": "/offers/supermarket_food_offers_2026-12-14.csv",
+        "preferredPricingOfferId": "8128e3f616dc829c95e5d3a59358af37006205767369b08b4a279ab6baaa15c6"
       },
       "레몬": {
-        "offerId": "4c90702944f80198fef142c35109e069f3dbbadf2ed9b6519fb7b2ff441542a5",
+        "offerId": "bbec7b133fabe132ffccc6f904246555c4429c79b7ea1d0c427c1df74d6ad4f8",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -396,10 +528,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "4c90702944f80198fef142c35109e069f3dbbadf2ed9b6519fb7b2ff441542a5"
+        "preferredPricingOfferId": "bbec7b133fabe132ffccc6f904246555c4429c79b7ea1d0c427c1df74d6ad4f8"
       },
       "아보카도": {
-        "offerId": "89a2b001fc4fa86cf8ab1910e5790f8ea4ebe2934a4fa7b44acbd21e7f2e25f0",
+        "offerId": "62698ad74609bbc50efc494bdcef9c4b9c453bd4ddb11c96d7f9f564c5e57fa5",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -429,10 +561,10 @@ window.mealPackagePricesByArea = {
         "period": "16.12.2026-16.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "89a2b001fc4fa86cf8ab1910e5790f8ea4ebe2934a4fa7b44acbd21e7f2e25f0"
+        "preferredPricingOfferId": "62698ad74609bbc50efc494bdcef9c4b9c453bd4ddb11c96d7f9f564c5e57fa5"
       },
       "블루베리": {
-        "offerId": "959a284499f490447918c1ba53bdf68a39b4d8852d7a0eb2ccab14581b383f6e",
+        "offerId": "5d5a58220cfb290418b6e7430aef314e868b7862d5c19f73156b5d31818df7f3",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -462,10 +594,10 @@ window.mealPackagePricesByArea = {
         "period": "17.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "959a284499f490447918c1ba53bdf68a39b4d8852d7a0eb2ccab14581b383f6e"
+        "preferredPricingOfferId": "5d5a58220cfb290418b6e7430aef314e868b7862d5c19f73156b5d31818df7f3"
       },
       "딸기": {
-        "offerId": "a6e89c7a00952d677243ab139f6282532313d0feef91f5d861a7e1ffc33db47d",
+        "offerId": "6d25f8556c16fd98103c4d9a17610d899671d6612e376660b165047147f4aa67",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -495,10 +627,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "a6e89c7a00952d677243ab139f6282532313d0feef91f5d861a7e1ffc33db47d"
+        "preferredPricingOfferId": "6d25f8556c16fd98103c4d9a17610d899671d6612e376660b165047147f4aa67"
       },
       "사과": {
-        "offerId": "6b829be09f71014b0832d42a8a5e1160105c607eb3cbb3883462f5a80d1cd8a1",
+        "offerId": "624069aa10cf5d518fc43e664b85b5fe549600249641d2c0d62f4a048b6ece6b",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -528,10 +660,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "6b829be09f71014b0832d42a8a5e1160105c607eb3cbb3883462f5a80d1cd8a1"
+        "preferredPricingOfferId": "624069aa10cf5d518fc43e664b85b5fe549600249641d2c0d62f4a048b6ece6b"
       },
       "포도": {
-        "offerId": "a78d4be4bef52b4ccd3687717b4d060a156d0f7598410e1f7e74f74f10a697e2",
+        "offerId": "f80e6d070f319a4e6dd6fd5af44ce03c6649282eeb19566482f0d7d3ae2f7f52",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -561,10 +693,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "a78d4be4bef52b4ccd3687717b4d060a156d0f7598410e1f7e74f74f10a697e2"
+        "preferredPricingOfferId": "f80e6d070f319a4e6dd6fd5af44ce03c6649282eeb19566482f0d7d3ae2f7f52"
       },
       "요거트": {
-        "offerId": "90f80e48ab3ecaa1d8afa86c417f7b1647f59493a8f9276cf0e8a5525ffa2c3c",
+        "offerId": "38381ef3f1ecf303fb8bb7fdea61d0f8e407ee3ebaa91b8be2a03bc397d98d7c",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -594,10 +726,10 @@ window.mealPackagePricesByArea = {
         "period": "17.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "90f80e48ab3ecaa1d8afa86c417f7b1647f59493a8f9276cf0e8a5525ffa2c3c"
+        "preferredPricingOfferId": "38381ef3f1ecf303fb8bb7fdea61d0f8e407ee3ebaa91b8be2a03bc397d98d7c"
       },
       "치즈": {
-        "offerId": "7a6dec570cefb19e46aa8afc5a37f5ab617a44ea2c65c0ce0274dd38d2644b14",
+        "offerId": "2a7370d7012c61db1aea9500ab6037cb55b3a934fadc83618e28797787c5acd9",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -627,10 +759,43 @@ window.mealPackagePricesByArea = {
         "period": "17.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "7a6dec570cefb19e46aa8afc5a37f5ab617a44ea2c65c0ce0274dd38d2644b14"
+        "preferredPricingOfferId": "2a7370d7012c61db1aea9500ab6037cb55b3a934fadc83618e28797787c5acd9"
+      },
+      "모짜렐라치즈": {
+        "offerId": "776dc54d8e740f7287e9d23dfd493de9492c093eaf9b6c833d2dfc809aee40ff",
+        "postcode": "44369",
+        "chain": "Netto",
+        "branchId": "branch-32b0ad1ae3caebe2",
+        "sourceRow": 184,
+        "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/21",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-19",
+        "productDe": "Mozzarella",
+        "pack": "125 g",
+        "priceCents": 99,
+        "normalPriceCents": null,
+        "conditions": "없음",
+        "autoPriceEligible": true,
+        "identity": {
+          "ingredientId": "모짜렐라치즈",
+          "species": "dairy",
+          "cut": "mozzarella",
+          "processingState": "fresh",
+          "form": "ball",
+          "composition": "milk"
+        },
+        "ingredient": "모짜렐라치즈",
+        "product": "Mozzarella",
+        "appPriceCents": null,
+        "detail": "",
+        "category": "식재료",
+        "period": "14.12.2026-19.12.2026",
+        "branch": "Rahmer Str. 8, 44369 Dortmund",
+        "source": "/offers/supermarket_food_offers_2026-12-14.csv",
+        "preferredPricingOfferId": "776dc54d8e740f7287e9d23dfd493de9492c093eaf9b6c833d2dfc809aee40ff"
       },
       "버터": {
-        "offerId": "dcd7161a24efc35b3ffc37867bd41224f44ee024740171ab320bedeed7e9dae3",
+        "offerId": "2edd3d4a08995da2ca385677a3ce260133e7576db41785dd85ca2eb67f0a9961",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -660,10 +825,10 @@ window.mealPackagePricesByArea = {
         "period": "17.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "dcd7161a24efc35b3ffc37867bd41224f44ee024740171ab320bedeed7e9dae3"
+        "preferredPricingOfferId": "2edd3d4a08995da2ca385677a3ce260133e7576db41785dd85ca2eb67f0a9961"
       },
       "쌀": {
-        "offerId": "8ea7a895c3e810f428aae6dd1e357290724735f56704fc2987b5fa9905b63508",
+        "offerId": "54cd56c9d97b6657c36c7394427c6c9a0807ba4c9b96d863981d990dd6c09c6b",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -693,10 +858,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "8ea7a895c3e810f428aae6dd1e357290724735f56704fc2987b5fa9905b63508"
+        "preferredPricingOfferId": "54cd56c9d97b6657c36c7394427c6c9a0807ba4c9b96d863981d990dd6c09c6b"
       },
       "대파": {
-        "offerId": "b72c1065f4c1d15d07555662473fe9465ad77fdd9447b4da97d572c902d92a80",
+        "offerId": "9e35d8cdf779f93a793d345af818eb90e0399980e98cb417dba1b1bad7aeecbb",
         "postcode": "44369",
         "chain": "Netto",
         "branchId": "branch-32b0ad1ae3caebe2",
@@ -726,12 +891,12 @@ window.mealPackagePricesByArea = {
         "period": "17.12.2026-19.12.2026",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "b72c1065f4c1d15d07555662473fe9465ad77fdd9447b4da97d572c902d92a80"
+        "preferredPricingOfferId": "9e35d8cdf779f93a793d345af818eb90e0399980e98cb417dba1b1bad7aeecbb"
       }
     },
     "EDEKA": {
       "연어": {
-        "offerId": "481c8aee8eb06e21cbe41205040deba96456bfcd4e224f441b549795a0207ae6",
+        "offerId": "b896c37cc84ff9dc36159fdaf0932d70e791c17fd421c4037264889c5d220cea",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -761,10 +926,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "481c8aee8eb06e21cbe41205040deba96456bfcd4e224f441b549795a0207ae6"
+        "preferredPricingOfferId": "b896c37cc84ff9dc36159fdaf0932d70e791c17fd421c4037264889c5d220cea"
       },
       "토마토": {
-        "offerId": "2740479d57c481a323a4fd5a6a6b4029a6a2b31751909de1eaa0e9690cc28ba7",
+        "offerId": "a844e937496bb707f064671d3c950880f2f24f2cd77e12a42e536f8507890bfd",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -794,10 +959,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "2740479d57c481a323a4fd5a6a6b4029a6a2b31751909de1eaa0e9690cc28ba7"
+        "preferredPricingOfferId": "a844e937496bb707f064671d3c950880f2f24f2cd77e12a42e536f8507890bfd"
       },
       "감자": {
-        "offerId": "da358182bb2bbea1545ddfc79a1c9a62d893e8832ca610d323fd0f590035e4da",
+        "offerId": "49b8ded0e1e2e52ff724003a6ea8af25040d8e1d405be949cd36a7b705d2585e",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -827,10 +992,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "da358182bb2bbea1545ddfc79a1c9a62d893e8832ca610d323fd0f590035e4da"
+        "preferredPricingOfferId": "49b8ded0e1e2e52ff724003a6ea8af25040d8e1d405be949cd36a7b705d2585e"
       },
       "당근": {
-        "offerId": "4a4a05aa3541f91076a69d1422e89577cfc367d2534bce94f12c277066ad4570",
+        "offerId": "8c19cf95de211e308fa4457b695c62ffecd01a2a3fafda0025e67e894ebc3c85",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -860,10 +1025,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "4a4a05aa3541f91076a69d1422e89577cfc367d2534bce94f12c277066ad4570"
+        "preferredPricingOfferId": "8c19cf95de211e308fa4457b695c62ffecd01a2a3fafda0025e67e894ebc3c85"
       },
       "양상추": {
-        "offerId": "57f37ec54a7a8c068bc570a49d3640b9f6446e419ff23ed36871093839d6ac1c",
+        "offerId": "4d6e4686811c46bd1db93572f3ae67073147849561830bb777652b1c6251a971",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -893,10 +1058,10 @@ window.mealPackagePricesByArea = {
         "period": "17.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "57f37ec54a7a8c068bc570a49d3640b9f6446e419ff23ed36871093839d6ac1c"
+        "preferredPricingOfferId": "4d6e4686811c46bd1db93572f3ae67073147849561830bb777652b1c6251a971"
       },
       "아보카도": {
-        "offerId": "bbb08200c5c4172078e454378157ce7a1715ecd7822054978ae9977146af0fca",
+        "offerId": "0badfedc36b6b5a9692b8fc0d97b01faa08881120de71d351c4112f87292ed89",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -926,10 +1091,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "bbb08200c5c4172078e454378157ce7a1715ecd7822054978ae9977146af0fca"
+        "preferredPricingOfferId": "0badfedc36b6b5a9692b8fc0d97b01faa08881120de71d351c4112f87292ed89"
       },
       "바나나": {
-        "offerId": "ccb81f7d8d8a51b80d0212f294ffcf1aa2aa935fc53d129d1860fbe10faa0b13",
+        "offerId": "cb0265096ed5fa738da2f354f868fc743dfd241b67157d516abf4e646ece3f95",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -959,10 +1124,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "ccb81f7d8d8a51b80d0212f294ffcf1aa2aa935fc53d129d1860fbe10faa0b13"
+        "preferredPricingOfferId": "cb0265096ed5fa738da2f354f868fc743dfd241b67157d516abf4e646ece3f95"
       },
       "사과": {
-        "offerId": "c7824fa1c678d89df64b4aaceaefd63291798f253f59cdf8e739fb98ef94c598",
+        "offerId": "99f7d2fea074f14f3ac3362f571d15a36602599e83a9c2d63c9ac2af3322003c",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -992,10 +1157,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "c7824fa1c678d89df64b4aaceaefd63291798f253f59cdf8e739fb98ef94c598"
+        "preferredPricingOfferId": "99f7d2fea074f14f3ac3362f571d15a36602599e83a9c2d63c9ac2af3322003c"
       },
       "포도": {
-        "offerId": "904933683a327f4dcb2cbf51bb66e2c1e7a5b6f2342d4cf51ed6250e5451902e",
+        "offerId": "999c3e452e293f847e6f0303dd00122f9f44a6a9f7b7fa8f3b939ca71e4f252a",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -1025,10 +1190,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "904933683a327f4dcb2cbf51bb66e2c1e7a5b6f2342d4cf51ed6250e5451902e"
+        "preferredPricingOfferId": "999c3e452e293f847e6f0303dd00122f9f44a6a9f7b7fa8f3b939ca71e4f252a"
       },
       "치즈": {
-        "offerId": "4abe4a23d299b044820116d7dc7b7b4e7cb8c1893036e9f13914e56ee1634714",
+        "offerId": "692cd0e89f0c0670a0e5967f4d64e02382f3ff8edca86bd606b297dbc5aaff27",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -1058,10 +1223,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "4abe4a23d299b044820116d7dc7b7b4e7cb8c1893036e9f13914e56ee1634714"
+        "preferredPricingOfferId": "692cd0e89f0c0670a0e5967f4d64e02382f3ff8edca86bd606b297dbc5aaff27"
       },
       "버터": {
-        "offerId": "a26b0db2b62817bace528464a8e99ec69c863db2d42d765329711a632769b6ce",
+        "offerId": "d68a40375d7c18928bf1758dda311db705688de7cc2836895a59c2b8c90f5e82",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -1091,10 +1256,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "a26b0db2b62817bace528464a8e99ec69c863db2d42d765329711a632769b6ce"
+        "preferredPricingOfferId": "d68a40375d7c18928bf1758dda311db705688de7cc2836895a59c2b8c90f5e82"
       },
       "토스트": {
-        "offerId": "c9a64ee3984f559d30edc4b7c0aed66d50d096cc0733de27cadf2bc407cb5914",
+        "offerId": "b20aa8afb358aa3f03d182a9b91b0a88a1078bbbe4640e03dd6a46f0f1136849",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -1124,10 +1289,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "c9a64ee3984f559d30edc4b7c0aed66d50d096cc0733de27cadf2bc407cb5914"
+        "preferredPricingOfferId": "b20aa8afb358aa3f03d182a9b91b0a88a1078bbbe4640e03dd6a46f0f1136849"
       },
       "올리브유": {
-        "offerId": "263225687f9b37606ce5caec60ac3e9df94b13ef2366dcaf4f579590a0f8e36a",
+        "offerId": "759730e6b94018fe36d520cdca7102669d3585e1fd142fe4514ad5ac1b364cbf",
         "postcode": "44369",
         "chain": "EDEKA",
         "branchId": "branch-cc626001925b8e05",
@@ -1157,12 +1322,12 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "EDEKA Nüsken, Rossbachstraße 21-23, 44369 Dortmund - Huckarde",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "263225687f9b37606ce5caec60ac3e9df94b13ef2366dcaf4f579590a0f8e36a"
+        "preferredPricingOfferId": "759730e6b94018fe36d520cdca7102669d3585e1fd142fe4514ad5ac1b364cbf"
       }
     },
     "Lidl": {
       "토마토": {
-        "offerId": "a11e59a575e9b7a773b59ad9d28f44a4943edd183d3ad43aeb4b0a16e1f9eb9b",
+        "offerId": "41b5384ee62c63b0704019a13258ee79c89e265c86b864d3c0a8ccefa5c6dd99",
         "postcode": "44369",
         "chain": "Lidl",
         "branchId": "branch-d8f31999c14be277",
@@ -1192,10 +1357,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Huckarder Allee 27, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "a11e59a575e9b7a773b59ad9d28f44a4943edd183d3ad43aeb4b0a16e1f9eb9b"
+        "preferredPricingOfferId": "41b5384ee62c63b0704019a13258ee79c89e265c86b864d3c0a8ccefa5c6dd99"
       },
       "양상추": {
-        "offerId": "4b5a46b74449d3d5c67c8ea1456ae206de01a7cfdc827fe43443d5e8b47d8949",
+        "offerId": "45af4850919e69280600a247dcaff1b8ba217ad9a494596cb3fe9ca988a4cc67",
         "postcode": "44369",
         "chain": "Lidl",
         "branchId": "branch-d8f31999c14be277",
@@ -1225,10 +1390,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Huckarder Allee 27, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "4b5a46b74449d3d5c67c8ea1456ae206de01a7cfdc827fe43443d5e8b47d8949"
+        "preferredPricingOfferId": "45af4850919e69280600a247dcaff1b8ba217ad9a494596cb3fe9ca988a4cc67"
       },
       "파스타": {
-        "offerId": "f2fba00080585b1c7a4fb530e23a6d0f92b07bfc8b0493a35c1a4f8a7f1d109d",
+        "offerId": "403554fac7cf5ad2c851a454cdffe82a9dff496bf91f7e7fdff4c263941d7802",
         "postcode": "44369",
         "chain": "Lidl",
         "branchId": "branch-d8f31999c14be277",
@@ -1258,12 +1423,12 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "Huckarder Allee 27, 44369 Dortmund",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "f2fba00080585b1c7a4fb530e23a6d0f92b07bfc8b0493a35c1a4f8a7f1d109d"
+        "preferredPricingOfferId": "403554fac7cf5ad2c851a454cdffe82a9dff496bf91f7e7fdff4c263941d7802"
       }
     },
     "REWE": {
       "토마토": {
-        "offerId": "c61fdb1f2f24849461fa13fba8db54e3b4428a51f22c374d9d507ddd0f89fddf",
+        "offerId": "f8f16e7647d14cc15b367cda41f1093b122b484f26fecddf56a05bc612b55120",
         "postcode": "44369",
         "chain": "REWE",
         "branchId": "branch-82e5910b0fa3b417",
@@ -1293,10 +1458,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "REWE H. Amshove, Varziner Str. 7–17",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "c61fdb1f2f24849461fa13fba8db54e3b4428a51f22c374d9d507ddd0f89fddf"
+        "preferredPricingOfferId": "f8f16e7647d14cc15b367cda41f1093b122b484f26fecddf56a05bc612b55120"
       },
       "양파": {
-        "offerId": "08aaa15c53d8c1cc947be06425a72c5d7c364f980d7289b8f548e337870bace6",
+        "offerId": "c7c3abc5078047fce17ca82562ea3346b6e2915b9c9e8ea403fc6b8f979b30ec",
         "postcode": "44369",
         "chain": "REWE",
         "branchId": "branch-82e5910b0fa3b417",
@@ -1326,10 +1491,10 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "REWE H. Amshove, Varziner Str. 7–17",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "08aaa15c53d8c1cc947be06425a72c5d7c364f980d7289b8f548e337870bace6"
+        "preferredPricingOfferId": "c7c3abc5078047fce17ca82562ea3346b6e2915b9c9e8ea403fc6b8f979b30ec"
       },
       "버터": {
-        "offerId": "91a3faeae7a4538a6f0954f18647ee2f7c79dab3f378bc7151273f1aae39d932",
+        "offerId": "5576700633c197da47ce3b2a136776d7442d95af857c5f93d1dfed5c14b01afb",
         "postcode": "44369",
         "chain": "REWE",
         "branchId": "branch-82e5910b0fa3b417",
@@ -1359,7 +1524,7 @@ window.mealPackagePricesByArea = {
         "period": "14.12.2026-19.12.2026",
         "branch": "REWE H. Amshove, Varziner Str. 7–17",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-        "preferredPricingOfferId": "91a3faeae7a4538a6f0954f18647ee2f7c79dab3f378bc7151273f1aae39d932"
+        "preferredPricingOfferId": "5576700633c197da47ce3b2a136776d7442d95af857c5f93d1dfed5c14b01afb"
       }
     }
   }
@@ -1367,7 +1532,7 @@ window.mealPackagePricesByArea = {
 window.mealPackagePrices = window.mealPackagePricesByArea["44369"];
 window.mealOffersByIdentity = [
   {
-    "offerId": "1879474694ab6759d119056d179a280ba32002c6ae7c79ee9493db62a730b049",
+    "offerId": "74e0f7bc13c4ae58207fcbd6a81269169e0a306d039f0f99261be8f2c15a389e",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1399,7 +1564,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "633f0ab23b2b99b83499000307c8a07c69ea7c125053c50ab682afdd817c4c30",
+    "offerId": "ead4831933d4df33455a6c695bf9789b4fe661f1213e2cb750e2d99f2574ac5d",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1431,7 +1596,39 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "18d5e938616bfdc3432127af9f743b67b49bb50c83bed9a0de9042e4ddef0593",
+    "offerId": "3f9b6920c46de1ed0ec27918b59372ad366bc500de798b5e01f942ea33d203c5",
+    "postcode": "44369",
+    "chain": "Netto",
+    "branchId": "branch-32b0ad1ae3caebe2",
+    "sourceRow": 200,
+    "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/62",
+    "validFrom": "2026-12-18",
+    "validThrough": "2026-12-19",
+    "productDe": "Schweine-Rücken",
+    "pack": "1 kg",
+    "priceCents": 399,
+    "normalPriceCents": null,
+    "conditions": "없음",
+    "autoPriceEligible": true,
+    "identity": {
+      "ingredientId": "돼지등심",
+      "species": "pork",
+      "cut": "loin",
+      "processingState": "raw",
+      "form": "whole-cut",
+      "composition": "pork"
+    },
+    "ingredient": "돼지등심",
+    "product": "Schweine-Rücken",
+    "appPriceCents": null,
+    "detail": "약 2kg 포장, 약 €7.98",
+    "category": "식재료",
+    "period": "18.12.2026-19.12.2026",
+    "branch": "Rahmer Str. 8, 44369 Dortmund",
+    "source": "/offers/supermarket_food_offers_2026-12-14.csv"
+  },
+  {
+    "offerId": "56a7951014aa5dee2916d984212a97558d62252bb002e2db00897482829c9cc7",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1463,7 +1660,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "f39243d9af98db3cfae6594e43d95a83483492626f97370e8ff7d86a7f96ca00",
+    "offerId": "61b148abdd4a0deefcfd8c0361664a1c3f22779d74e09d8ee2489cecf74b6da5",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1495,7 +1692,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "13f2eaa8e7be387ac6a30300f009c9599db0a630f9bf8029d08791882e7555a6",
+    "offerId": "96819e2a46a02b2fbec0984e18843ee4b13ea2863be8c3c3ae6b3f81e6c5b8aa",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1527,7 +1724,39 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "12011e769f72e9dd294787fe0010e1b575dc10e758cd8e4806be43077b04c9d4",
+    "offerId": "2057aab394fd8482e26971a5cddc67b28478d8fdf05649793b58297c091dc6a2",
+    "postcode": "44369",
+    "chain": "Netto",
+    "branchId": "branch-32b0ad1ae3caebe2",
+    "sourceRow": 203,
+    "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/64",
+    "validFrom": "2026-12-18",
+    "validThrough": "2026-12-19",
+    "productDe": "Norwegisches Lachsfilet mit Haut",
+    "pack": "100 g",
+    "priceCents": 149,
+    "normalPriceCents": null,
+    "conditions": "없음",
+    "autoPriceEligible": true,
+    "identity": {
+      "ingredientId": "연어",
+      "species": "salmon",
+      "cut": "fillet",
+      "processingState": "raw",
+      "form": "fillet",
+      "composition": "salmon"
+    },
+    "ingredient": "연어",
+    "product": "Norwegisches Lachsfilet mit Haut",
+    "appPriceCents": null,
+    "detail": "껍질 있음, 약 1kg 포장, 약 €14.90",
+    "category": "식재료",
+    "period": "18.12.2026-19.12.2026",
+    "branch": "Rahmer Str. 8, 44369 Dortmund",
+    "source": "/offers/supermarket_food_offers_2026-12-14.csv"
+  },
+  {
+    "offerId": "473ed1973aaf757bec7112336e1462d37aefbbc4c1b9b99a32b9260657500d40",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1559,7 +1788,39 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "32dfb59c78b354c977c876bf7fe2ad7cdafa1297eafc73e13315a109590fac81",
+    "offerId": "7c09124fb4a0174979ebebe3b28c60d0eb1c417f5e1e0f4158ec2ecf4425a1a4",
+    "postcode": "44369",
+    "chain": "Netto",
+    "branchId": "branch-32b0ad1ae3caebe2",
+    "sourceRow": 183,
+    "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/21",
+    "validFrom": "2026-12-14",
+    "validThrough": "2026-12-19",
+    "productDe": "Rispentomaten",
+    "pack": "1 kg",
+    "priceCents": 229,
+    "normalPriceCents": null,
+    "conditions": "없음",
+    "autoPriceEligible": true,
+    "identity": {
+      "ingredientId": "토마토",
+      "species": "plant",
+      "cut": "tomato",
+      "processingState": "fresh",
+      "form": "whole",
+      "composition": "tomato"
+    },
+    "ingredient": "토마토",
+    "product": "Rispentomaten",
+    "appPriceCents": null,
+    "detail": "낱개 중량 판매",
+    "category": "식재료",
+    "period": "14.12.2026-19.12.2026",
+    "branch": "Rahmer Str. 8, 44369 Dortmund",
+    "source": "/offers/supermarket_food_offers_2026-12-14.csv"
+  },
+  {
+    "offerId": "6135786552271aef66fe7305de04e3c494558ed4bcdab95762f46ab569e72951",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1591,7 +1852,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "07d4190cf2ee4510a57f0d3ecda4367e150b1c913c44ae28695f69f1c5324e83",
+    "offerId": "1bb4a7f1ac0e8f88e274a74fd022b8a2d54e06bf08eed2d50c33e1e83163493e",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1623,7 +1884,39 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "516667963595144b456b3faec24dde6d0a5042a9827b54c87b2c42264014cff0",
+    "offerId": "fff2d68ff6463bd2c2a9d229808f982a4af927f1bfd2e5a9ccf78ef4c02bd72c",
+    "postcode": "44369",
+    "chain": "Netto",
+    "branchId": "branch-32b0ad1ae3caebe2",
+    "sourceRow": 172,
+    "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/2",
+    "validFrom": "2026-12-14",
+    "validThrough": "2026-12-19",
+    "productDe": "Speisekartoffeln",
+    "pack": "10 kg",
+    "priceCents": 599,
+    "normalPriceCents": null,
+    "conditions": "없음",
+    "autoPriceEligible": true,
+    "identity": {
+      "ingredientId": "감자",
+      "species": "plant",
+      "cut": "potato",
+      "processingState": "fresh",
+      "form": "whole",
+      "composition": "potato"
+    },
+    "ingredient": "감자",
+    "product": "Speisekartoffeln",
+    "appPriceCents": null,
+    "detail": "포대당 가격",
+    "category": "식재료",
+    "period": "14.12.2026-19.12.2026",
+    "branch": "Rahmer Str. 8, 44369 Dortmund",
+    "source": "/offers/supermarket_food_offers_2026-12-14.csv"
+  },
+  {
+    "offerId": "291cc24c0fd0976d4513e7edb963f4e11c04385f8492a22e25dd69bc0785d0dc",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1655,7 +1948,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "b85d6df9bae7f6088cc172941b78f45441a74d8baff970d456d39af504b31191",
+    "offerId": "02a6651ea76a37b6cb4f463fac0e8c0aaf11b5cd68f44ecfa52be9b3528cfede",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1687,7 +1980,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "f4a54c380bdf60904b749df90fd39f8ce301e8ced2f51bee43ecec8c4a05b49c",
+    "offerId": "a390d7aa8af70a9c2e061b74a9c5ebed16c5b87d12750cb5e5daa37a77954d70",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1719,7 +2012,39 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "4c90702944f80198fef142c35109e069f3dbbadf2ed9b6519fb7b2ff441542a5",
+    "offerId": "8128e3f616dc829c95e5d3a59358af37006205767369b08b4a279ab6baaa15c6",
+    "postcode": "44369",
+    "chain": "Netto",
+    "branchId": "branch-32b0ad1ae3caebe2",
+    "sourceRow": 204,
+    "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/64",
+    "validFrom": "2026-12-18",
+    "validThrough": "2026-12-19",
+    "productDe": "Eisbergsalat",
+    "pack": "1 Stück",
+    "priceCents": 88,
+    "normalPriceCents": null,
+    "conditions": "없음",
+    "autoPriceEligible": true,
+    "identity": {
+      "ingredientId": "양상추",
+      "species": "plant",
+      "cut": "lettuce",
+      "processingState": "fresh",
+      "form": "whole",
+      "composition": "lettuce"
+    },
+    "ingredient": "양상추",
+    "product": "Eisbergsalat",
+    "appPriceCents": null,
+    "detail": "",
+    "category": "식재료",
+    "period": "18.12.2026-19.12.2026",
+    "branch": "Rahmer Str. 8, 44369 Dortmund",
+    "source": "/offers/supermarket_food_offers_2026-12-14.csv"
+  },
+  {
+    "offerId": "bbec7b133fabe132ffccc6f904246555c4429c79b7ea1d0c427c1df74d6ad4f8",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1751,7 +2076,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "89a2b001fc4fa86cf8ab1910e5790f8ea4ebe2934a4fa7b44acbd21e7f2e25f0",
+    "offerId": "62698ad74609bbc50efc494bdcef9c4b9c453bd4ddb11c96d7f9f564c5e57fa5",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1783,7 +2108,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "959a284499f490447918c1ba53bdf68a39b4d8852d7a0eb2ccab14581b383f6e",
+    "offerId": "5d5a58220cfb290418b6e7430aef314e868b7862d5c19f73156b5d31818df7f3",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1815,7 +2140,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "a6e89c7a00952d677243ab139f6282532313d0feef91f5d861a7e1ffc33db47d",
+    "offerId": "6d25f8556c16fd98103c4d9a17610d899671d6612e376660b165047147f4aa67",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1847,7 +2172,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "6b829be09f71014b0832d42a8a5e1160105c607eb3cbb3883462f5a80d1cd8a1",
+    "offerId": "624069aa10cf5d518fc43e664b85b5fe549600249641d2c0d62f4a048b6ece6b",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1879,7 +2204,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "6b7c1e183e3345c1b8cae6b737f78dd003ad4ee0ca65cce663158f187f6682ac",
+    "offerId": "aadfebe0dad5793d37643f99e93e8b9daf34e9883e0f6f253acd0dff534b1e1c",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1911,7 +2236,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "a78d4be4bef52b4ccd3687717b4d060a156d0f7598410e1f7e74f74f10a697e2",
+    "offerId": "f80e6d070f319a4e6dd6fd5af44ce03c6649282eeb19566482f0d7d3ae2f7f52",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1943,7 +2268,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "90f80e48ab3ecaa1d8afa86c417f7b1647f59493a8f9276cf0e8a5525ffa2c3c",
+    "offerId": "38381ef3f1ecf303fb8bb7fdea61d0f8e407ee3ebaa91b8be2a03bc397d98d7c",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -1975,7 +2300,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "7a6dec570cefb19e46aa8afc5a37f5ab617a44ea2c65c0ce0274dd38d2644b14",
+    "offerId": "2a7370d7012c61db1aea9500ab6037cb55b3a934fadc83618e28797787c5acd9",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -2007,7 +2332,39 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "dcd7161a24efc35b3ffc37867bd41224f44ee024740171ab320bedeed7e9dae3",
+    "offerId": "776dc54d8e740f7287e9d23dfd493de9492c093eaf9b6c833d2dfc809aee40ff",
+    "postcode": "44369",
+    "chain": "Netto",
+    "branchId": "branch-32b0ad1ae3caebe2",
+    "sourceRow": 184,
+    "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/21",
+    "validFrom": "2026-12-14",
+    "validThrough": "2026-12-19",
+    "productDe": "Mozzarella",
+    "pack": "125 g",
+    "priceCents": 99,
+    "normalPriceCents": null,
+    "conditions": "없음",
+    "autoPriceEligible": true,
+    "identity": {
+      "ingredientId": "모짜렐라치즈",
+      "species": "dairy",
+      "cut": "mozzarella",
+      "processingState": "fresh",
+      "form": "ball",
+      "composition": "milk"
+    },
+    "ingredient": "모짜렐라치즈",
+    "product": "Mozzarella",
+    "appPriceCents": null,
+    "detail": "",
+    "category": "식재료",
+    "period": "14.12.2026-19.12.2026",
+    "branch": "Rahmer Str. 8, 44369 Dortmund",
+    "source": "/offers/supermarket_food_offers_2026-12-14.csv"
+  },
+  {
+    "offerId": "2edd3d4a08995da2ca385677a3ce260133e7576db41785dd85ca2eb67f0a9961",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -2039,7 +2396,39 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "8ea7a895c3e810f428aae6dd1e357290724735f56704fc2987b5fa9905b63508",
+    "offerId": "cf57416cee31386ed8395f4af5e56f040a424395f7c076079da36ceeddecdc69",
+    "postcode": "44369",
+    "chain": "Netto",
+    "branchId": "branch-32b0ad1ae3caebe2",
+    "sourceRow": 182,
+    "evidenceUrl": "https://wochenprospekt.netto-online.de/hz51_hasb/page/21",
+    "validFrom": "2026-12-14",
+    "validThrough": "2026-12-19",
+    "productDe": "Président Meersalz Butter",
+    "pack": "250 g",
+    "priceCents": 279,
+    "normalPriceCents": null,
+    "conditions": "없음",
+    "autoPriceEligible": true,
+    "identity": {
+      "ingredientId": "버터",
+      "species": "dairy",
+      "cut": "butter",
+      "processingState": "processed",
+      "form": "block",
+      "composition": "milk"
+    },
+    "ingredient": "버터",
+    "product": "Président Meersalz Butter",
+    "appPriceCents": null,
+    "detail": "무염버터와 구분",
+    "category": "식재료",
+    "period": "14.12.2026-19.12.2026",
+    "branch": "Rahmer Str. 8, 44369 Dortmund",
+    "source": "/offers/supermarket_food_offers_2026-12-14.csv"
+  },
+  {
+    "offerId": "54cd56c9d97b6657c36c7394427c6c9a0807ba4c9b96d863981d990dd6c09c6b",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -2071,7 +2460,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "b72c1065f4c1d15d07555662473fe9465ad77fdd9447b4da97d572c902d92a80",
+    "offerId": "9e35d8cdf779f93a793d345af818eb90e0399980e98cb417dba1b1bad7aeecbb",
     "postcode": "44369",
     "chain": "Netto",
     "branchId": "branch-32b0ad1ae3caebe2",
@@ -2103,7 +2492,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "481c8aee8eb06e21cbe41205040deba96456bfcd4e224f441b549795a0207ae6",
+    "offerId": "b896c37cc84ff9dc36159fdaf0932d70e791c17fd421c4037264889c5d220cea",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2135,7 +2524,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "2740479d57c481a323a4fd5a6a6b4029a6a2b31751909de1eaa0e9690cc28ba7",
+    "offerId": "a844e937496bb707f064671d3c950880f2f24f2cd77e12a42e536f8507890bfd",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2167,7 +2556,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "679bdfda4a8f1ec6a8322029ea5bae6f3f7e9dbb51eba7f2bd8a626f36f79467",
+    "offerId": "2844d742836f7e098d00ce13fb6be1f5e393bf5b114b1c65c3e997d4c3b7043c",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2199,7 +2588,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "da358182bb2bbea1545ddfc79a1c9a62d893e8832ca610d323fd0f590035e4da",
+    "offerId": "49b8ded0e1e2e52ff724003a6ea8af25040d8e1d405be949cd36a7b705d2585e",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2231,7 +2620,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "4a4a05aa3541f91076a69d1422e89577cfc367d2534bce94f12c277066ad4570",
+    "offerId": "8c19cf95de211e308fa4457b695c62ffecd01a2a3fafda0025e67e894ebc3c85",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2263,7 +2652,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "57f37ec54a7a8c068bc570a49d3640b9f6446e419ff23ed36871093839d6ac1c",
+    "offerId": "4d6e4686811c46bd1db93572f3ae67073147849561830bb777652b1c6251a971",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2295,7 +2684,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "bbb08200c5c4172078e454378157ce7a1715ecd7822054978ae9977146af0fca",
+    "offerId": "0badfedc36b6b5a9692b8fc0d97b01faa08881120de71d351c4112f87292ed89",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2327,7 +2716,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "ccb81f7d8d8a51b80d0212f294ffcf1aa2aa935fc53d129d1860fbe10faa0b13",
+    "offerId": "cb0265096ed5fa738da2f354f868fc743dfd241b67157d516abf4e646ece3f95",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2359,7 +2748,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "c7824fa1c678d89df64b4aaceaefd63291798f253f59cdf8e739fb98ef94c598",
+    "offerId": "99f7d2fea074f14f3ac3362f571d15a36602599e83a9c2d63c9ac2af3322003c",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2391,7 +2780,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "904933683a327f4dcb2cbf51bb66e2c1e7a5b6f2342d4cf51ed6250e5451902e",
+    "offerId": "999c3e452e293f847e6f0303dd00122f9f44a6a9f7b7fa8f3b939ca71e4f252a",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2423,7 +2812,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "4abe4a23d299b044820116d7dc7b7b4e7cb8c1893036e9f13914e56ee1634714",
+    "offerId": "692cd0e89f0c0670a0e5967f4d64e02382f3ff8edca86bd606b297dbc5aaff27",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2455,7 +2844,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "a26b0db2b62817bace528464a8e99ec69c863db2d42d765329711a632769b6ce",
+    "offerId": "d68a40375d7c18928bf1758dda311db705688de7cc2836895a59c2b8c90f5e82",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2487,7 +2876,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "c9a64ee3984f559d30edc4b7c0aed66d50d096cc0733de27cadf2bc407cb5914",
+    "offerId": "b20aa8afb358aa3f03d182a9b91b0a88a1078bbbe4640e03dd6a46f0f1136849",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2519,7 +2908,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "263225687f9b37606ce5caec60ac3e9df94b13ef2366dcaf4f579590a0f8e36a",
+    "offerId": "759730e6b94018fe36d520cdca7102669d3585e1fd142fe4514ad5ac1b364cbf",
     "postcode": "44369",
     "chain": "EDEKA",
     "branchId": "branch-cc626001925b8e05",
@@ -2551,7 +2940,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "a11e59a575e9b7a773b59ad9d28f44a4943edd183d3ad43aeb4b0a16e1f9eb9b",
+    "offerId": "41b5384ee62c63b0704019a13258ee79c89e265c86b864d3c0a8ccefa5c6dd99",
     "postcode": "44369",
     "chain": "Lidl",
     "branchId": "branch-d8f31999c14be277",
@@ -2583,7 +2972,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "4b5a46b74449d3d5c67c8ea1456ae206de01a7cfdc827fe43443d5e8b47d8949",
+    "offerId": "45af4850919e69280600a247dcaff1b8ba217ad9a494596cb3fe9ca988a4cc67",
     "postcode": "44369",
     "chain": "Lidl",
     "branchId": "branch-d8f31999c14be277",
@@ -2615,7 +3004,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "f2fba00080585b1c7a4fb530e23a6d0f92b07bfc8b0493a35c1a4f8a7f1d109d",
+    "offerId": "403554fac7cf5ad2c851a454cdffe82a9dff496bf91f7e7fdff4c263941d7802",
     "postcode": "44369",
     "chain": "Lidl",
     "branchId": "branch-d8f31999c14be277",
@@ -2647,7 +3036,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "c61fdb1f2f24849461fa13fba8db54e3b4428a51f22c374d9d507ddd0f89fddf",
+    "offerId": "f8f16e7647d14cc15b367cda41f1093b122b484f26fecddf56a05bc612b55120",
     "postcode": "44369",
     "chain": "REWE",
     "branchId": "branch-82e5910b0fa3b417",
@@ -2679,7 +3068,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "08aaa15c53d8c1cc947be06425a72c5d7c364f980d7289b8f548e337870bace6",
+    "offerId": "c7c3abc5078047fce17ca82562ea3346b6e2915b9c9e8ea403fc6b8f979b30ec",
     "postcode": "44369",
     "chain": "REWE",
     "branchId": "branch-82e5910b0fa3b417",
@@ -2711,7 +3100,7 @@ window.mealOffersByIdentity = [
     "source": "/offers/supermarket_food_offers_2026-12-14.csv"
   },
   {
-    "offerId": "91a3faeae7a4538a6f0954f18647ee2f7c79dab3f378bc7151273f1aae39d932",
+    "offerId": "5576700633c197da47ce3b2a136776d7442d95af857c5f93d1dfed5c14b01afb",
     "postcode": "44369",
     "chain": "REWE",
     "branchId": "branch-82e5910b0fa3b417",
@@ -2745,8 +3134,8 @@ window.mealOffersByIdentity = [
 ];
 window.mealOfferMeta = {
   "source": "/offers/supermarket_food_offers_2026-12-14.csv",
-  "snapshotId": "737003c15927b7685208aa7f51d1aa93e0ca56a633130264c1e9451c4150e7ca",
-  "collectedAt": "2026-12-13T21:26:05+01:00",
+  "snapshotId": "cf0e36bc62b68c10e03cdb8b14d3b414007668ea5a433bfc8b43e49a1610e083",
+  "collectedAt": "2026-12-13T22:08:27+01:00",
   "profiles": {
     "44369": {
       "Netto": {
@@ -2754,9 +3143,9 @@ window.mealOfferMeta = {
         "label": "Netto · 44369 · Dortmund",
         "branch": "Rahmer Str. 8, 44369 Dortmund",
         "branchId": "branch-32b0ad1ae3caebe2",
-        "offerCount": "64행",
-        "offerSummary": "닭안심 · 돼지목살 · 돼지뒷다리살 · 다진고기 · 소고기 · 14.12.2026-19.12.2026",
-        "period": "14.12.2026-19.12.2026 / 17.12.2026-19.12.2026 / 15.12.2026-15.12.2026 / 16.12.2026-16.12.2026",
+        "offerCount": "103행",
+        "offerSummary": "닭안심 · 돼지목살 · 돼지등심 · 돼지뒷다리살 · 다진고기 · 14.12.2026-19.12.2026",
+        "period": "14.12.2026-19.12.2026 / 17.12.2026-19.12.2026 / 15.12.2026-15.12.2026 / 16.12.2026-16.12.2026 / 18.12.2026-19.12.2026",
         "source": "/offers/supermarket_food_offers_2026-12-14.csv"
       },
       "EDEKA": {

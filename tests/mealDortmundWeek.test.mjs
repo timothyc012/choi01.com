@@ -29,7 +29,7 @@ function openWeek(t, saved = {}) {
   return { window, get, all, change };
 }
 
-for (const store of ['REWE', 'EDEKA', 'Netto', 'Lidl', 'ALDI Nord']) {
+for (const store of ['REWE', 'EDEKA', 'Netto', 'Lidl']) {
   test(store + ' fills all 21 meals with branch-specific offers and restores the list', t => {
     const { get, all, change, window } = openWeek(t);
     change('#shop-filter', store);
@@ -50,7 +50,7 @@ for (const store of ['REWE', 'EDEKA', 'Netto', 'Lidl', 'ALDI Nord']) {
     assert.equal(get('#shopping-items h3').textContent, store);
     assert.match(get('#shopping-status').textContent, /21끼/);
     const first = get('.grocery-row strong').textContent;
-    get('.grocery-row input').click();
+    get('.grocery-row input[type=checkbox]').click();
     assert.equal(get('.handled strong').textContent, first);
     const restored = openWeek(t, {...window.localStorage});
     restored.get('#shopping-button').click();
@@ -120,14 +120,17 @@ test('weekly recipes have complete measures and are readable from a scheduled me
       for (const text of amounts) assert.ok(window.readIngredient(text).quantity?.amount > 0, text);
     }
   }
-  change('#shop-filter', 'ALDI Nord');
+  const aldi=get('#shop-filter option:disabled');
+  assert.match(aldi.textContent,/ALDI Nord.*지점 행사 미확인/);
+  assert.equal(all('#weekly .dish').some(d=>d.querySelector('summary small').textContent.startsWith('ALDI Nord')),false);
+  change('#shop-filter', 'Netto');
   get('#fill-week').click();
   get('[data-slot="0-0"]').click();
   assert.ok(get('#selected-recipe').open);
   assert.ok(get('#selected-recipe .recipe-steps'));
   get('#cancel-meal').click();
   get('#shopping-button').click();
-  assert.match(get('#shopping-items').textContent, /지점 적용 미확인/);
+  assert.doesNotMatch(get('#shopping-items').textContent, /ALDI Nord/);
   assert.doesNotMatch(get('#shopping-items').textContent, /수량 확인/);
 });
 
@@ -175,8 +178,8 @@ test('scaling preserves fractional quantities, per-person nutrients and cook ste
   window.place({title:'목살 김치 두루치기'}, '0-1');
   const summary = get('#weekly-nutrients').textContent;
   assert.match(summary, /1\/2끼.*kcal/);
-  assert.equal(all('#weekly [data-cook]').length, 225);
-  assert.equal(all('#weekly .meal-photo').length, 10);
+  assert.equal(all('#weekly [data-cook]').length, 205);
+  assert.equal(all('#weekly .meal-photo').length, 205);
   change('#portion-count', '1');
   assert.ok(get('#weekly').textContent.includes('양파 0.125개'));
   assert.equal(get('#weekly-nutrients').textContent, summary);
@@ -259,8 +262,9 @@ test('studio routes preserve the plan, scaled portions, pantry and saved recipes
   assert.match(get('.recipe-side').textContent,/450g/);
   get('[aria-label="목살 주간 필요량 보유"]').click();
   get('.recipe-side .bookmark').click();
+  const destination = get('#place-day').value+'-'+get('#place-time').value;
   get('#place-action').click();
-  assert.equal(get('[data-slot="1-1"]').textContent,'목살 김치 두루치기');
+  assert.equal(get('[data-slot="'+destination+'"]').textContent,'목살 김치 두루치기');
   tab('shop');
   assert.match(get('.handled').textContent,/목살 · 450g/);
   tab('recipes');
@@ -275,7 +279,7 @@ test('studio routes preserve the plan, scaled portions, pantry and saved recipes
   get('#cancel-meal').click();
   tab('week');
   assert.equal(get('#portion-count').value,'3');
-  assert.equal(get('[data-slot="1-1"]').textContent,'목살 김치 두루치기');
+  assert.equal(get('[data-slot="'+destination+'"]').textContent,'목살 김치 두루치기');
 });
 
 test('changing or cancelling a recipe does not apply stale pantry edits', t => {
@@ -288,4 +292,16 @@ test('changing or cancelling a recipe does not apply stale pantry edits', t => {
   change('#place-name','닭가슴살 배추죽');
   assert.match(get('#place-heading').textContent,/닭가슴살 배추죽/);
   assert.equal(get('[aria-label="목살 주간 필요량 보유"]'),null);
+});
+
+test('Netto weekend loin uses the estimated pack price, not the kilo quote', t=>{
+  const {get,window}=openWeek(t);
+  const loin=get('#item-228');
+  assert.equal(loin.dataset.pack,'2000');
+  assert.equal(loin.dataset.start,'4');
+  assert.equal( get('#item-218').dataset.pack,'1000');
+  window.place({title:'등심 생강구이 덮밥'},'4-1');
+  get('#shopping-button').click();
+  assert.match(get('#shopping-items').textContent,/€7\.98.*실중량/);
+  assert.match(get('#shopping-items').textContent,/1700g/);
 });

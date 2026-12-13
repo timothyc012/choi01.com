@@ -106,7 +106,7 @@ function normalizeSession(raw,inputs) {
   for (const name of [file,'coverage.csv']) {
     if (!lstatSync(join(raw,name)).isFile()) throw new Error('Invalid raw CSV');
   }
-  execFileSync(process.env.MEAL_PYTHON || 'python3',[join(skill,'scripts/quarantine.py'),raw,inputs,file],{stdio:'inherit'});
+  execFileSync(process.env.MEAL_PYTHON || 'python3',[join(skill,'scripts/quarantine.py'),raw,inputs,file,join(repo,'.omo/mohemeokji/flyer-cache')],{stdio:'inherit'});
 }
 
 const output = createOutput();
@@ -147,6 +147,11 @@ let {html,report} = compileDortmundWeek(csv,coverage,week,ontology.recipes);
 const twin = compileDortmundWeek(csv,coverage,week,ontology.recipes);
 if (twin.html !== html || JSON.stringify(twin.report) !== JSON.stringify(report)) {
   throw new Error('Weekly compilation produced inconsistent output');
+}
+const pageAudit=join(output,'flyer-pages.json');
+if (existsSync(pageAudit)) {
+  const data=read(pageAudit);
+  report.flyerAudit={...JSON.parse(data).summary,sha256:sha(data)};
 }
 report.collector = values.backup ? 'deepseek-backup' : values.aside ? 'aside' : 'input';
 report.ontology = {mode:ontology.report.mode,live:ontology.report.live,status:ontology.report.status, candidates:ontology.report.candidates,
