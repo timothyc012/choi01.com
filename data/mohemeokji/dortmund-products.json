@@ -346,5 +346,29 @@
   "419": {
     "store": "Lidl",
     "product": "METZGERFRISCH Frische Hähnchen-Oberkeulen"
+  },
+  "228": {
+    "store": "Netto",
+    "product": "Schweine-Rücken"
+  },
+  "229": {
+    "store": "Netto",
+    "product": "Lauch"
+  },
+  "230": {
+    "store": "Netto",
+    "product": "Eisbergsalat"
+  },
+  "231": {
+    "store": "Netto",
+    "product": "Rispentomaten"
+  },
+  "232": {
+    "store": "Netto",
+    "product": "Wiener Würstchen"
+  },
+  "233": {
+    "store": "Netto",
+    "product": "Kochhinterschinken"
   }
 }

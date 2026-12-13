@@ -515,7 +515,7 @@
     const offer = item.offer;
     if (item.slots.some(slot => Number(slot.split('-')[0]) < Number(offer.dataset.start || 0))) return null;
     const [unit, needed] = [...item.amounts][0];
-    const price = offer.textContent.match(/· ([\d.]+) *(kg|g|ml|l|개|Stück)당 €(\d+\.\d+)/);
+    const price = offer.textContent.replace(/(\d),(\d)/g,'$1.$2').replace(/Liter당/gi,'l당').match(/· ([\d.]+) *(kg|g|ml|l|개|Stück)당 €(\d+\.\d+)/);
     if (!price) return null;
     const base = Number(price[1]) * (['kg','l'].includes(price[2]) ? 1000 : 1);
     const measure = {kg:'g',g:'g',l:'ml',ml:'ml',개:'개',Stück:'개'}[price[2]];
@@ -814,8 +814,14 @@
   });
   try {
     const saved = JSON.parse(localStorage.getItem(weekKey) || '{}');
+    const unavailable = [];
     for (const key of cells.keys()) {
       if (recipes.has(saved?.[key])) meals[key] = saved[key];
+      else if (typeof saved?.[key] === 'string' && saved[key]) unavailable.push(saved[key]);
+    }
+    if (unavailable.length) {
+      storageWarning = '행사 확인이 안 된 메뉴 ' + unavailable.length + '끼는 비웠어요. 이전 메뉴: ' + unavailable.join(', ');
+      localStorage.setItem(weekKey + ':before-offer-change', JSON.stringify(saved));
     }
   } catch {
     storageWarning = '저장한 식단을 불러올 수 없어요';
@@ -1167,6 +1173,7 @@
           const purchase = price.packs ? price.packs + '팩' : pretty(price.purchase) + price.unit;
           note.textContent = '구매 예상 ' + purchase + ' · ' + euro(price.cents)
             + (price.left ? ' · 약 ' + pretty(price.left) + price.unit + ' 남음' : '');
+          if (item.offer?.dataset.approx) note.textContent += ' · 약 ' + pretty(price.purchase) + price.unit + ' 기준, 실중량에 따라 달라요';
           description.append(note);
         }
       }

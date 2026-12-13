@@ -41,6 +41,10 @@ def report_result(week,result,backup_used):
         issues.append('사진 생성 실패')
     if result.get('photos',{}).get('pending'):
         issues.append('사진 대기 '+str(result['photos']['pending'])+'건')
+    audit=result.get('flyerAudit',{})
+    if audit.get('missing'):issues.append('Netto 전단 페이지 누락')
+    if audit.get('reviewPages'):issues.append('Netto 추가 검토 '+str(audit['reviewPages'])+'쪽')
+    if audit.get('failedReviews'):issues.append('전단 이미지 재검토 실패')
     if backup_used:
         issues.insert(0,'기본 수집 실패, 백업 결과 확인 필요')
     if result.get('status')!='review-required':

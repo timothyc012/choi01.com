@@ -6,6 +6,8 @@ import json
 from urllib.parse import urlsplit
 from pathlib import Path
 import sys
+import subprocess
+import flyer_pages
 
 
 def load(path):
@@ -80,7 +82,41 @@ def verified_prices(raw,branches,offers):
             branch['수집상품수']=int(branch['수집상품수'])+1
 
 
-def prepare(raw,inputs,name):
+
+def inspect_netto(raw,inputs,branches,offers,cache):
+    """The PDF audit is independent of collection. Never promote inferred rows."""
+    folder=raw/'netto_evidence'
+    stores=[b for b in branches if b['체인']=='Netto' and b['실제우편번호']=='44369']
+    if not stores:return
+    checks=[]
+    files=sorted(folder.glob('*.pdf'))
+    for pdf in files:
+        if pdf.is_symlink() or not pdf.resolve().is_relative_to(raw.resolve()):continue
+        try:
+            rows=[r for r in offers if r['체인']=='Netto' and r['우편번호']=='44369'
+                  and ('/'+pdf.stem+'/' in r['출처'] or len(files)==1)]
+            check=flyer_pages.audit(pdf,rows,cache)
+            checks.append(check)
+        except (ValueError,OSError,subprocess.SubprocessError,TypeError) as err:
+            checks.append({'error':type(err).__name__})
+    pages=sum(c.get('processed',0) for c in checks)
+    gaps=sum(len(c.get('failed',[])) for c in checks)
+    review=sum(len(c.get('reviewPages',[])) for c in checks)
+    unavailable=not checks or any(c.get('error') for c in checks)
+    failedReviews=sum(bool(v.get('error')) for c in checks for v in c.get('visualChecks',[]))
+    expected=max([int(b['원문페이지수'] or 0) for b in stores])
+    missing=unavailable or gaps>0 or pages<expected
+    summary=dict(processed=pages,missing=missing,failedPages=gaps,reviewPages=review,
+                 failedReviews=failedReviews,needsReview=bool(missing or review or failedReviews))
+    flyer_pages.atomic(inputs.parent/'flyer-pages.json',dict(summary=summary,files=checks))
+    if summary['needsReview']:
+        for b in stores:
+            if b['상태']=='수집완료':b['상태']='일부수집'
+            b['누락이유']+=' '+('전단 원문 또는 페이지 누락. ' if missing else '')+f'자동 대조 후 검토 대상 {review}쪽.'
+    print('Netto PDF audit:',summary,flush=True)
+
+
+def prepare(raw,inputs,name,cache=None):
     offers=load(raw/name)
     branches=load(raw/'coverage.csv')
     key=lambda row: (row['체인'],row['지점ID'],row['지점'],row.get('우편번호',row.get('실제우편번호')))
@@ -93,7 +129,10 @@ def prepare(raw,inputs,name):
     blocked=[r for r in offers if not r['행사기간'].strip()]
     if blocked:
         save(inputs.parent/'missing-period.csv',blocked)
-    kept=[r for r in offers if r['행사기간'].strip()]
+    conflicts=[r for r in offers if r['행사기간'].strip() and flyer_pages.unit_conflict(r)]
+    if conflicts:
+        save(inputs.parent/'unit-conflicts.csv',conflicts)
+    kept=[r for r in offers if r['행사기간'].strip() and r not in conflicts]
     if not kept:
         raise ValueError('No dated offers')
     counts=Counter(map(key,kept))
@@ -101,13 +140,17 @@ def prepare(raw,inputs,name):
         missing=totals[key(row)]-counts[key(row)]
         if missing:
             row['수집상품수']=counts[key(row)]
-            row['누락이유']+=f' 행사기간 누락 {missing}건 별도 보류.'
+            mismatches=sum(key(item)==key(row) for item in conflicts)
+            if missing>mismatches:row['누락이유']+=f' 행사기간 누락 {missing-mismatches}건 별도 보류.'
+            if mismatches:row['누락이유']+=f' 단가 불일치 {mismatches}건 별도 보류.'
             if row['상태']=='수집완료':
                 row['상태']='일부수집'
+    if cache is not None:
+        inspect_netto(raw,inputs,branches,kept,cache)
     save(inputs/name,kept)
     save(inputs/'coverage.csv',branches)
     print('Dated offers:',len(kept),'Missing period:',len(blocked))
 
 
 if __name__=='__main__':
-    prepare(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3])
+    prepare(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3],Path(sys.argv[4]) if len(sys.argv)>4 else None)

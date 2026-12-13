@@ -70,6 +70,11 @@ function matchOffers(rows, branches, report) {
     if (row.우편번호 !== '44369' || !stores.includes(row.체인)) continue;
     const branch = branchKey(row);
     let id = known.get(productKey(row.체인,row.상품명));
+    if (!id && row.체인==='Netto') {
+      if (row.상품명==='Schweine-Nacken' && /^ohne Knochen, vakuumverpackt/.test(row.상품정보)) id='226';
+      if (row.상품명==='Schweine-Schnitzel' && row.상품정보==='aus der Oberschale') id='202';
+      if (row.상품명==='Hähnchen-Schenkel' && row.상품정보==='mit Rückenstück, natur') id='203';
+    }
     // Some official flyers put the cut and thawing state on the second line.
     if (!id && row.체인==='Lidl' && row.상품명==='Norwegische Lachsseite' &&
         row.상품상태==='해동' && /^Mit Haut; aufgetaut;/.test(row.상품정보)) id='417';
@@ -108,11 +113,11 @@ function matchOffers(rows, branches, report) {
 }
 
 function packInfo(row) {
-  const match = row.총포장량?.trim().match(/^(\d+(?:[.,]\d+)?)\s*(kg|g|l|ml|Stück|개)$/i);
+  const match = row.총포장량?.trim().replace(/^ca\.\s*/i,'').match(/^(\d+(?:[.,]\d+)?)\s*(kg|g|l|ml|Stück|개)$/i);
   if (!match) return null;
   const unit = match[2].toLowerCase();
   const amount = Number(match[1].replace(',','.')) * (['kg','l'].includes(unit) ? 1000 : 1);
-  const basis = row.가격적용단위.trim().match(/^[\d.]+\s*(kg|g|l|ml|Stück|개)$/i);
+  const basis = row.가격적용단위.trim().replace(',','.').match(/^[\d.]+\s*(kg|g|l|ml|Stück|개)$/i);
   const kind = u => ['kg','g'].includes(u) ? 'mass' : ['l','ml'].includes(u) ? 'volume' : 'piece';
   return basis && kind(basis[1].toLowerCase()) === kind(unit) && amount>0 ? amount : null;
 }
@@ -281,14 +286,14 @@ function render(offers, branches, report, {slots,needed}) {
     if (!relevant.length) {
       const option = [...find('shop-filter').options].find(option=>option.value===store);
       option.disabled = true;
-      option.textContent = store+' · 이번 주 확인 메뉴 없음';
+      option.textContent = store+' · 지점 행사 미확인';
       continue;
     }
     const branch = branches.get(report.stores[store].selected);
     const target = find('offers');
     add(target,'h3',store).id = store.toLowerCase().replaceAll(' ','-');
     const info = add(target,'p');
-    add(info,'a',branch.지점).href = branch.확인한URL;
+    add(info,'a',branch.지점).href = branch.확인한URL.split(/\s/)[0];
     info.append(' · '+branch.상태);
     const list = add(target,'ul');
     for (const [id,row] of relevant) {
@@ -296,6 +301,7 @@ function render(offers, branches, report, {slots,needed}) {
       item.id = 'item-'+id;
       const pack = packInfo(row);
       if (pack) item.dataset.pack = pack;
+      if (pack && /^ca\./i.test(row.총포장량.trim())) item.dataset.approx = 'true';
       if (row.판매방식==='중량판매') item.dataset.sale = 'weight';
       item.dataset.start = Math.max(0,(Date.parse(row.validFrom)-Date.parse(report.week))/86400000);
       item.dataset.end = Math.min(6,(Date.parse(row.validThrough)-Date.parse(report.week))/86400000);
@@ -306,7 +312,10 @@ function render(offers, branches, report, {slots,needed}) {
       } else item.dataset.notice = row.상품명+' '+period+' 행사';
       add(item,'span',row.상품명).lang = 'de';
       item.append(' · '+row.가격적용단위+'당 €'+(cents(row.행사가격)/100).toFixed(2)+' · '+period+' · ');
-      add(item,'a','전단 '+row.근거페이지).href = row.출처;
+      if (item.dataset.approx) item.append('한 팩 약 '+row.총포장량.replace(/^ca\.\s*/i,'')+' · 실중량 기준 · ');
+      if (cents(row.앱가격)) item.append('앱 €'+(cents(row.앱가격)/100).toFixed(2)+' (조건 확인) · ');
+      const page = row.근거페이지.match(/(?:^|S\.\s*|뷰어\s*)(\d+)(?:쪽|\)|$)/)?.[1];
+      add(item,'a',page ? '전단 '+page+'쪽' : '가격 근거').href = row.출처.split(/\s+;\s+/)[0];
     }
   }
   return '<!doctype html>\n'+doc.documentElement.outerHTML+'\n';

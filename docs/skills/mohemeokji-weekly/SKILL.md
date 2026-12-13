@@ -57,3 +57,9 @@ CUA 연결에 실패하면 [게시 절차](references/snapshot-release.md)에 �
 - 앱 조건만 미확인인 경우 전단에서 일반 가격·단위·적용 기간을 직접 확인하고 references/verified-prices.json에 확인한 주차·원본 이미지 해시·쪽·가격·단위를 기록한다. 다른 주에 이 가격을 복사하지 않는다. 원문 이미지가 바뀌면 재검토한다.
 
 공개 MCP 후보를 준비할 때는 `python3 scripts/snapshot_input.py CANDIDATE NEW_PRIVATE_FOLDER`로 식단에 선택한 지점과 같은 지점만 체인별로 남긴다. 이때 두 CSV의 해시와 지점별 개수를 확인하고 게시 규격의 지점 키를 적용한다. 이후 [게시 절차](references/snapshot-release.md)를 따른다. 개인 영역에 직접 저장하는 사진과 레시피는 별도 요청이 있는 경우에만 처리하며, 원문 테넌트의 레시피나 평점을 바꾸지 않는다.
+
+## 전단 누락 검사
+
+- Aside가 보존한 Netto PDF마다 pdfinfo의 전체 쪽수와 지점 보고를 대조한다. pdftoppm과 pdftotext, 독일어 Tesseract가 필요하다. 첫 번째 추출 실패 시 실패한 쪽만 더 크게 변환해 다시 읽는다. 원본 SHA-256과 페이지 번호별로 결과가 남으며 이미지가 바뀌면 재검사한다.
+- 지면의 재료명과 CSV의 같은 쪽 상품을 비교해 누락 의심 쪽을 Codex 이미지 판독으로 다시 대조한다. flyer-pages.json에 처리 수·실패 쪽·추가 검토 쪽과 제안 상품을 별도로 남긴다. 이미지 판독이 실패하면 해당 쪽만 재시도한다. 후보는 지점·날짜·가격 기준을 대조하기 전에는 할인표에 직접 넣지 않는다. 처리한 쪽수를 완전 검증 수로 광고하지 않는다.
+- 수동 재시도 명령은 `python3 scripts/flyer_pages.py PDF INPUT.csv PRIVATE_CACHE REPORT.json`이다. 검토가 끝나면 전단·상품표와 차이가 없는지 확인한다. 가격 기준과 인쇄 단가가 충돌하는 행은 unit-conflicts.csv, 기간이 없는 행은 missing-period.csv로 보류한다. 앱 할인은 주간 구매 예상액에 자동으로 넣지 않는다.

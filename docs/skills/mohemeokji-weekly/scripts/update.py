@@ -164,7 +164,7 @@ def main():
                 return 0
             if args.input and receipt.exists():
                 prior = json.loads((args.input.parent/'report.json').read_text())
-                if now.hour == 14 and not prior['complete']:
+                if now.hour == 14 and (not prior['complete'] or prior.get('flyerAudit',{}).get('needsReview')):
                     # Repeat the official collection only once after a partial morning.
                     args.input = None
                 elif now.hour == 18 and (prior['ontology'].get('mode')!='live'

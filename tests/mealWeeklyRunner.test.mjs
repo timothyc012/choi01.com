@@ -87,3 +87,37 @@ with tempfile.TemporaryDirectory() as work, patch.object(notice.sys,'platform','
     assert sent.call_count==3
 `]);
 });
+
+test('flyer audit distinguishes missing pages, unmatched products and inconsistent unit prices',()=>{
+  execFileSync('python3',['-B','-c',`
+import tempfile,sys,json
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,'docs/skills/mohemeokji-weekly/scripts')
+import flyer_pages as f
+assert f.unit_conflict(dict(가격적용단위='500 g',행사가격='1.99',원문근거='Paprika (3.38 / kg)'))
+assert not f.unit_conflict(dict(가격적용단위='500 g',행사가격='1.99',원문근거='Paprika (3,98 / kg)'))
+rows=[dict(상품명='Lauch',근거페이지='62')]
+assert 'Lauch' in f.compare(dict(page=2,text='Lauch',attempts=1),rows)['unmatched']
+assert not f.compare(dict(page=62,text='Lauch',attempts=1),rows)['unmatched']
+with tempfile.TemporaryDirectory() as work:
+    cache=Path(work)
+    doc=cache/'test.pdf'
+    doc.write_bytes(b'flyer')
+    attempts=[]
+    def extract(argv,**kwargs):
+        if argv[0]=='pdfinfo':return 'Pages: 3'
+        if argv[0]=='pdftoppm':
+            n=int(argv[2]);attempts.append(n)
+            if n==2 and attempts.count(n)==1 or n==3:raise OSError()
+            Path(argv[-1]+'.jpg').write_bytes(b'image')
+        return 'Lauch and Mozzarella'
+    with patch.object(f,'command',side_effect=extract):
+        audit=f.audit(doc,rows,cache,False)
+        assert audit['total']==3 and audit['processed']==2 and audit['failed']==[3]
+        assert sorted(attempts)==[1,2,2,3,3]
+        attempts.clear()
+        f.audit(doc,rows,cache,False)
+        assert attempts==[3,3]
+`]);
+});
