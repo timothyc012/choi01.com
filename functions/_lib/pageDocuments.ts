@@ -38,3 +38,12 @@ export async function updateDocument(db: D1Like, owner: string, id: string, data
   if (result.meta.changes) return 'updated';
   return await db.prepare('SELECT id FROM page_documents WHERE owner_id = ? AND id = ?').bind(owner, id).first() ? 'conflict' : 'missing';
 }
+
+export async function deleteDocument(db: D1Like, owner: string, id: string, expectedRevision: number) {
+  const result = await db.prepare(
+    'DELETE FROM page_documents WHERE owner_id = ? AND id = ? AND revision = ?',
+  ).bind(owner, id, expectedRevision).run();
+  if (result.meta.changes) return 'deleted';
+  return await db.prepare('SELECT id FROM page_documents WHERE owner_id = ? AND id = ?')
+    .bind(owner, id).first() ? 'conflict' : 'missing';
+}

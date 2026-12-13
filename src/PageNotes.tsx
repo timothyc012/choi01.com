@@ -174,6 +174,37 @@ export function PageNotes() {
     const response = await checked(await call('/api/page-documents', {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:'제목 없음',body:'',snapshot:emptyOxideSnapshot()})}));
     const row = await response.json() as Document; await load(row, expected, token); await refresh(expected); setListOpen(false);
   });
+  const remove = () => {
+    const selected = current.current;
+    if (!selected || !window.confirm(`“${selected.title.trim() || '제목 없음'}” 문서를 삭제할까요? 본문과 Edgeless 캔버스가 함께 삭제되며 되돌릴 수 없습니다.`)) return;
+    void navigate(async () => {
+      const record = current.current;
+      const expected = ownerRef.current;
+      if (record?.id !== selected.id || currentOwner.current !== expected) return;
+      const response = await operation(expected)(`/api/page-documents/${encodeURIComponent(record.id)}`, {
+        method: 'DELETE',
+        headers: {'If-Match': `"${record.revision}"`},
+      });
+      if (response.status === 409) {
+        setStatus('conflict');
+        setMessage('다른 기기에서 먼저 저장했습니다. 최신 내용을 불러온 후 문서를 다시 확인해 주세요.');
+        return;
+      }
+      await checked(response);
+      clearTimer();
+      current.current = null;
+      currentOwner.current = null;
+      dirty.current = false;
+      setDoc(null);
+      setDocs(items => items.filter(item => item.id !== record.id));
+      setListOpen(true);
+      setStatus('saved');
+      setMessage('');
+      const url = new URL(window.location.href);
+      url.searchParams.delete('doc');
+      window.history.replaceState(null, '', url);
+    });
+  };
   const update = (field: 'title' | 'body', value: string) => { if (!current.current || currentOwner.current !== ownerRef.current) return; current.current = {...current.current, [field]:value}; setDoc(current.current); changed(); };
   const recovery = () => { if (current.current) download({...current.current, snapshot:canvas.current?.read() ?? current.current.snapshot}); };
   const locked = busy || status === 'loading' || status === 'conflict';
@@ -183,7 +214,7 @@ export function PageNotes() {
     {!owner && <section className="notes-signin"><h1>Page 노트</h1><p>로그인하면 문서별 텍스트와 캔버스를 함께 저장합니다.</p>{auth.notice && <p role="alert">{auth.notice}</p>}{!auth.loading && !auth.configured && <p>로그인 서비스를 사용할 수 없습니다. 기존 캔버스에서 게스트로 작업할 수 있습니다.</p>}</section>}
     <div className="notes-workspace" hidden={!owner}>
       <aside className={`notes-sidebar ${listOpen ? 'is-open' : ''}`}><div className="notes-sidebar-head"><strong>내 문서</strong><button onClick={create} disabled={!ready || locked}>＋ 새 문서</button></div><div className="notes-list">{docs.map(item => <button key={item.id} className={doc?.id === item.id ? 'is-selected' : ''} onClick={() => open(item.id)} disabled={locked}>{item.title || '제목 없음'}</button>)}{docs.length === 0 && <p>새 문서를 만들어 시작하세요.</p>}</div></aside>
-      <section className="notes-content"><div className="notes-toolbar"><button onClick={() => setListOpen(!listOpen)} aria-expanded={listOpen}>문서 목록</button>{doc && <><div className="notes-modes" role="group" aria-label="문서 보기"><button aria-pressed={mode === 'page'} onClick={() => void navigate(async () => {setMode('page'); const url = new URL(window.location.href); url.searchParams.set('mode', 'page'); window.history.replaceState(null, '', url);})} disabled={locked}>Page</button><button aria-pressed={mode === 'edgeless'} onClick={() => void navigate(async () => {setMode('edgeless'); const url = new URL(window.location.href); url.searchParams.set('mode', 'edgeless'); window.history.replaceState(null, '', url);})} disabled={locked}>Edgeless</button></div><button onClick={() => void navigate(async () => {})} disabled={locked || status === 'saving'}>저장</button><button onClick={recovery}>작업 파일 저장</button></>}</div>
+      <section className="notes-content"><div className="notes-toolbar"><button onClick={() => setListOpen(!listOpen)} aria-expanded={listOpen}>문서 목록</button>{doc && <><div className="notes-modes" role="group" aria-label="문서 보기"><button aria-pressed={mode === 'page'} onClick={() => void navigate(async () => {setMode('page'); const url = new URL(window.location.href); url.searchParams.set('mode', 'page'); window.history.replaceState(null, '', url);})} disabled={locked}>Page</button><button aria-pressed={mode === 'edgeless'} onClick={() => void navigate(async () => {setMode('edgeless'); const url = new URL(window.location.href); url.searchParams.set('mode', 'edgeless'); window.history.replaceState(null, '', url);})} disabled={locked}>Edgeless</button></div><button onClick={() => void navigate(async () => {})} disabled={locked || status === 'saving'}>저장</button><button onClick={recovery}>작업 파일 저장</button><button onClick={remove} disabled={locked}>문서 삭제</button></>}</div>
         {message && <div className="notes-error" role="alert">{message} {doc && <button onClick={recovery}>현재 작업 파일 저장</button>}{status === 'error' && <button onClick={() => doc ? void navigate(async () => {}) : void refresh().then(() => {setStatus('saved'); setMessage('');}).catch(error => setMessage(String(error)))}>{doc ? '다시 저장' : '다시 불러오기'}</button>}{status === 'conflict' && <button onClick={() => { if (window.confirm('현재 작업을 파일로 저장했나요? 최신 서버 내용으로 바꿉니다.')) {const expected = ownerRef.current, token = generation.current; setBusy(true); void getDoc(doc!.id, expected).then(row => load(row, expected, token)).catch(error => { setMessage(String(error)); setStatus('conflict'); }).finally(() => setBusy(false));} }}>최신 내용 불러오기</button>}</div>}
         {!doc && <div className="notes-empty"><h1>문서를 선택하세요</h1><p>Page에서 텍스트를 쓰고 Edgeless에서 같은 문서의 캔버스를 사용할 수 있습니다.</p></div>}
         <div className="notes-editor" hidden={!doc || mode !== 'page'}><label>제목<input aria-label="문서 제목" value={doc?.title ?? ''} onChange={event => update('title',event.target.value)} disabled={locked} /></label>{doc && <PageBlockEditor key={doc.id} value={doc.body} onChange={value => update('body', value)} disabled={locked} />}</div>
