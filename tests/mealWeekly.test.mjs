@@ -115,9 +115,10 @@ test('latest weekly source retains priority branches and does not promote unrevi
   assert.ok(latest);
   const rows=parseCsv(fs.readFileSync(new URL('../public/offers/'+latest,import.meta.url),'utf8'));
   const catalog=generateCatalog(rows,'/offers/'+latest).packageCatalog;
-  for(const [postcode,store] of [
-    ['44369','Netto Marken-Discount'],['40474','EDEKA'],['40489','Lidl'],
-  ]) {
+  const priorities=latest>='supermarket_food_offers_2026-12-14'
+    ? [['44369','Netto'],['44369','EDEKA'],['44369','Lidl']]
+    : [['44369','Netto Marken-Discount'],['40474','EDEKA'],['40489','Lidl']];
+  for(const [postcode,store] of priorities) {
     const source=rows.filter(row=>row['우편번호']===postcode&&row['체인']===store);
     assert.ok(source.length>0,`${postcode} ${store} source coverage is missing`);
     assert.ok(catalog[postcode]&&Object.hasOwn(catalog[postcode],store));

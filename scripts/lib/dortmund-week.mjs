@@ -5,6 +5,7 @@ import {cents, parseCsv, parseCsvTable, parsePeriod} from '../generate-meal-offe
 import {inspectWeek} from '../prepare-meal-week.mjs';
 import {inspectCoverage} from '../mohemeokji-weekly-release.mjs';
 import products from '../../data/mohemeokji/dortmund-products.json' with {type:'json'};
+import legacy from '../../data/mohemeokji/legacy-photo-keys.json' with {type:'json'};
 import recipes from '../../data/mohemeokji/dortmund-recipes.json' with {type:'json'};
 
 export const stores = ['Netto', 'Lidl', 'ALDI Nord', 'REWE', 'EDEKA'];
@@ -68,7 +69,14 @@ function matchOffers(rows, branches, report) {
   for (const row of rows) {
     if (row.우편번호 !== '44369' || !stores.includes(row.체인)) continue;
     const branch = branchKey(row);
-    const id = known.get(productKey(row.체인,row.상품명));
+    let id = known.get(productKey(row.체인,row.상품명));
+    // Some official flyers put the cut and thawing state on the second line.
+    if (!id && row.체인==='Lidl' && row.상품명==='Norwegische Lachsseite' &&
+        row.상품상태==='해동' && /^Mit Haut; aufgetaut;/.test(row.상품정보)) id='417';
+    if (!id && row.체인==='EDEKA' && row.상품명==='Frische Hähnchenschenkel' &&
+        row.상품정보==='mit Rückenstück, Handelsklasse A') id='322';
+    if (!id && row.체인==='EDEKA' && row.상품명==='Weiß- oder Rotkohl' &&
+        row.가격적용단위==='1 kg' && row.원문근거.includes('Weiß- oder Rotkohl;')) id='323';
     const reason = reviewReason(row, branches.get(branch), id);
     if (reason) {
       report.review.push({branch, product:row.상품명, reason});
@@ -224,6 +232,8 @@ function render(offers, branches, report, {slots,needed}) {
         card.className = 'dish';
         card.dataset.main = dish.main;
         card.dataset.recipeKey = dish.evidence.digest;
+        const picture = legacy.indexOf(dish.evidence.digest);
+        if (!dish.source && picture >= 0) card.dataset.legacyPhoto = picture;
         card.dataset.kind = dish.kind;
         if (dish.cooking) card.dataset.cooking = dish.cooking;
         if (dish.evidence.status === 'tested') card.dataset.cooked = dish.evidence.date;
@@ -304,7 +314,9 @@ function render(offers, branches, report, {slots,needed}) {
 
 export function prepareDortmundInputs(csv, coverage, week) {
   const {rows,branches,warnings} = checkInputs(csv,coverage,week);
-  const report = {week,stores:{},missingCuisine:[],review:[],recipeAudit:[],sourceMenus:0,skippedSources:[],warnings};
+  const collection = [...branches.values()].map(row=>({store:row.체인,branch:row.지점,status:row.상태,
+    offers:Number(row.수집상품수),reason:row.누락이유,checked:row.확인페이지수,total:row.원문페이지수}));
+  const report = {week,collection,stores:{},missingCuisine:[],review:[],recipeAudit:[],sourceMenus:0,skippedSources:[],warnings};
   for (const row of branches.values()) {
     const url = new URL(row.확인한URL);
     if (url.protocol!=='https:' || url.username || url.password) throw new Error('Invalid store link');

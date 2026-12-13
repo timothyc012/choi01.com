@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Run the weekly compiler from a checkout, with a resumable private workspace."""
 import argparse
+import backup
+import notice
 import datetime as dt
 import fcntl
 import hashlib
@@ -68,6 +70,16 @@ def reusable_input(directory, today):
                 continue
             result = json.loads(report.read_text())
             inputs = candidate / "input"
+            page = candidate/"public/mohemeokji"/f"menu-{directory.name}.html"
+            if digest(page) != result["hashes"]["page"]:
+                continue
+            if "photos" in result:
+                graph = candidate/"recipe-images.jsonld"
+                if digest(graph) != result["photos"]["graphSha256"]:
+                    continue
+                for item in json.loads(graph.read_text())["@graph"]:
+                    if digest(page.parent/"photos"/(item["recipeKey"]+".jpg")) != item["sha256"]:
+                        raise ValueError("Photo changed")
             if result["week"] != directory.name:
                 continue
             if (digest(inputs / f"supermarket_food_offers_{directory.name}.csv") != result["hashes"]["csv"]
@@ -76,6 +88,8 @@ def reusable_input(directory, today):
             same_day = receipt.stem == f"last-{today}"
             if same_day and last["code"] == 0:
                 return report, None
+            if result.get("collector")=="deepseek-backup":
+                continue
             if same_day or result["complete"]:
                 return None, inputs
             break
@@ -87,6 +101,10 @@ def reusable_input(directory, today):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo")
+    parser.add_argument("--archive",type=Path)
+    parser.add_argument("--aside-session",help="Recover an already collected local session")
+    parser.add_argument("--watchdog", action="store_true", help="Recover a missed Sunday only")
+    parser.add_argument("--photo-limit", type=int, choices=range(11), default=2)
     parser.add_argument("--week-start", type=dt.date.fromisoformat)
     parser.add_argument("--input", type=Path)
     parser.add_argument("--source-export", type=Path)
@@ -94,7 +112,10 @@ def main():
     parser.add_argument("--check", action="store_true", help="Resolve inputs without starting collection")
     parser.add_argument("--refresh", action="store_true", help="Recollect after a completed same-day run")
     args = parser.parse_args()
-    today = dt.datetime.now(BERLIN).date()
+    now = dt.datetime.now(BERLIN)
+    today = now.date()
+    if args.watchdog and (today.weekday()!=6 or now.hour<10):
+        return 0
     monday = args.week_start or today + dt.timedelta(days=7-today.weekday())
     if monday.weekday() != 0:
         parser.error("--week-start must be a Monday")
@@ -125,10 +146,11 @@ def main():
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise SystemExit("An update for this week is already running")
+            print("An update for this week is already running",flush=True)
+            return 0
         receipt = directory / f"last-{today}.json"
         automatic = not (args.input or args.source_export)
-        if not args.refresh and not args.input:
+        if not args.refresh and not args.input and not args.aside_session and not args.archive:
             previous, retry = reusable_input(directory, today)
             if previous and not args.source_export:
                 print("Same-day result:", previous, flush=True)
@@ -136,22 +158,50 @@ def main():
             args.input = retry or (previous.parent / "input" if previous else None)
             if args.input:
                 print("Retrying with verified CSVs:", args.input, flush=True)
+        if args.watchdog:
+            marker = directory/f"watchdog-{today}-{now.hour}"
+            if marker.exists():
+                return 0
+            if args.input and receipt.exists():
+                prior = json.loads((args.input.parent/'report.json').read_text())
+                if now.hour == 14 and not prior['complete']:
+                    # Repeat the official collection only once after a partial morning.
+                    args.input = None
+                elif now.hour == 18 and (prior['ontology'].get('mode')!='live'
+                        or prior['ontology'].get('status')=='source-unavailable' or prior['photos']['failed']):
+                    print("Retrying unavailable sources",flush=True)
+                else:
+                    return 0
+            marker.touch(exist_ok=False)
+            print("Missed run recovery", monday, flush=True)
+        if automatic and __name__=='__main__':
+            notice.emit(monday,'started','주간 갱신 시작')
         name = Path(tempfile.mkdtemp(dir=directory, prefix="update-")).name
         output = directory/name/"candidate"
         command = ["node", "scripts/dortmund-week.mjs", "--week-start", str(monday), "--output", str(output)]
         command.extend(["--input", str(args.input.resolve(strict=True))] if args.input else ["--aside"])
+        if automatic and '--photo-limit' not in sys.argv and not any(a.startswith('--photo-limit=') for a in sys.argv):
+            command.append('--batch-photos')
+        if args.archive:
+            if args.input or args.aside_session:
+                parser.error('Choose one collection source')
+            command.extend(['--archive',str(args.archive.resolve(strict=True))])
+        if args.aside_session:
+            if args.input:
+                parser.error("Use --aside-session or --input, not both")
+            command.extend(["--session",args.aside_session])
         if args.source_export:
             command.extend(["--source-export", str(args.source_export.resolve(strict=True))])
         if not args.source_export:
             # Only the owner's locally preserved, hash-checked recipe-full export is eligible.
-            backup = canonical.parent / "02ontology/.omc/artifacts"
-            for summary in sorted(backup.glob("mohemeokji-weekly-*/discovery-summary.json"), reverse=True):
+            artifacts = canonical.parent / "02ontology/.omc/artifacts"
+            for summary in sorted(artifacts.glob("mohemeokji-weekly-*/discovery-summary.json"), reverse=True):
                 try:
                     record = json.loads(summary.read_text())
                     source = summary.parent / "recipe-candidates.json"
                     if (record.get("database") == "onto_personal" and record.get("tenant") == "recipe-full"
                             and record.get("readOnly") is True and not source.is_symlink()
-                            and source.resolve().is_relative_to(backup.resolve())
+                            and source.resolve().is_relative_to(artifacts.resolve())
                             and digest(source) == record.get("reportSha256")):
                         command.extend(["--fallback-export", str(source)])
                         break
@@ -160,17 +210,55 @@ def main():
         if archive:
             command.extend(["--usda", str(archive)])
         env = os.environ.copy()
+        profile = Path.home()/'.config/mohemeokji/meal-source.json'
+        if profile.is_file() and not profile.is_symlink() and profile.stat().st_uid == os.getuid() and not profile.stat().st_mode & 0o077:
+            if not profile.with_name('known_hosts').is_file():
+                raise SystemExit('Missing personal host pins')
+            env.setdefault('MOHEMEOKJI_RECIPE_SOURCE_CONFIG',str(profile))
         if Path("/opt/homebrew/lib/libpango-1.0.dylib").exists():
             env.setdefault("DYLD_FALLBACK_LIBRARY_PATH", "/opt/homebrew/lib")
+        env['MEAL_PYTHON'] = sys.executable
+        command.extend(['--photo-limit',str(args.photo_limit)])
         result = subprocess.run(command, cwd=repo, env=env)
+        if result.returncode not in (0,2) and automatic and not args.input and not args.aside_session and not args.archive and not (output/'ontology.json').exists():
+            print('Recovering flyer collection with', backup.MODEL, flush=True)
+            rescue = directory/name/'backup-input'
+            backup.recover(rescue,monday)
+            output = directory/name/'backup-candidate'
+            command[command.index('--output')+1] = str(output)
+            pos = command.index('--aside')
+            command[pos:pos+1] = ['--input',str(rescue),'--backup']
+            result = subprocess.run(command,cwd=repo,env=env)
         report = output/"report.json"
+        if automatic and report.is_file() and (args.watchdog or result.returncode==2):
+            summary = json.loads(report.read_text())
+            counts = {k:[v['menus'],len(v['gaps'])] for k,v in summary['stores'].items()}
+            try:
+                note = backup.ask("No tools. In Korean, summarize the missing meal slots per store "
+                                  "and suggest a recovery order. Report only known counts. "
+                                  f"Week {monday}. [menus, missing slots]: {json.dumps(counts)}")
+                if not note:
+                    raise ValueError("Empty backup review")
+                (output/'backup-review.txt').write_text(backup.MODEL+'\n'+note)
+            except (OSError,ValueError,subprocess.SubprocessError):
+                print("Independent backup review unavailable",flush=True)
         if automatic and result.returncode in (0, 2) and report.is_file():
             temp = receipt.with_suffix(".tmp")
             temp.write_text(json.dumps({"run":str(output.relative_to(directory)), "hash":digest(report),
                                         "code":result.returncode}))
             temp.replace(receipt)
+        if automatic and report.is_file() and __name__=='__main__':
+            notice.report_result(monday,json.loads(report.read_text()),output.name=='backup-candidate')
         return result.returncode
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    code = 1
+    try:
+        code = main()
+    finally:
+        if code not in (0,2) and '--check' not in sys.argv and '--input' not in sys.argv:
+            today=dt.datetime.now(BERLIN).date()
+            notice.emit(today+dt.timedelta(days=7-today.weekday()),'failed',
+                        '주간 실행 실패 · 공개 페이지 유지 · 갱신 로그 확인 필요')
+    sys.exit(code)

@@ -21,3 +21,8 @@ telegram_bridge/config.json
 
 # Local TTS toolchain for zebra audio generation (scripts/gen-zebra-audio.mjs)
 /tools/
+
+# Local model runtime state
+.memdb/
+
+__pycache__/

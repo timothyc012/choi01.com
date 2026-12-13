@@ -371,11 +371,6 @@
       showPlan();
     }
   });
-  const pictures = [
-    '목살 김치 두루치기','목살 스테이크와 사과 버터소스','매운 목살 대파볶음','목살 데리야끼 덮밥',
-    '목살 감자 간장조림','레몬 허브 목살 꼬치','목살 애호박 고추장찌개',
-    '통목살 묵은지찜','목살 바비큐 샌드위치','된장 목살 수육과 부추무침'
-  ];
   for (const [title, dish] of recipes) {
     const ingredients = [...dish.querySelectorAll('a[href^="#item-"]')].map(link => link.textContent);
     const extra = [...dish.querySelectorAll('p b')].find(label => label.textContent === '별도 준비');
@@ -396,19 +391,24 @@
     dish.querySelector('summary').after(cookButton);
     if (!dish.dataset.sourceId) cookButton.before(source);
     addFeedback(dish);
-    const picture = dish.dataset.sourceId ? -1 : pictures.indexOf(title);
-    if (picture >= 0) {
+    const picture = Number(dish.dataset.legacyPhoto ?? -1);
+    const photo = dish.dataset.photo;
+    const custom = photo === dish.dataset.recipeKey && /^[a-f0-9]{64}$/.test(photo);
+    if (custom || picture >= 0) {
       const figure = document.createElement('figure');
       figure.className = 'meal-photo';
       const image = document.createElement('div');
       image.role = 'img';
       image.setAttribute('aria-label', title + ' AI 조리 예시');
-      if (picture === 0) image.className = 'duruchigi';
+      if (custom) {
+        image.style.backgroundImage = 'url("photos/' + photo + '.jpg")';
+        image.style.backgroundSize = 'cover';
+      } else if (picture === 0) image.className = 'duruchigi';
       else image.style.backgroundPosition = ((picture - 1) % 3 * 50) + '% ' + (Math.floor((picture - 1) / 3) * 50) + '%';
       const caption = document.createElement('figcaption');
       caption.textContent = 'AI 조리 예시';
       figure.append(image, caption);
-      source.before(figure);
+      cookButton.before(figure);
     }
   }
 
