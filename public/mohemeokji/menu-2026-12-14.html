@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>도르트문트 12월 14~20일 식단 · 모해먹지?</title>
   <style>
+    @media print { .topbar, .studio-only, #dismiss-recipe { display: none !important; } }
     * { box-sizing: border-box; }
     body { margin: 0; color: #202b23; background: #fafaf6; font: 1rem/1.6 system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
     main { max-width: 62rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
@@ -102,17 +103,54 @@
     .nutrition a { margin-right: .4rem; }
     .picker { margin-top: .85rem; }
     #store-alert { color: #725217; }
+    .meal-photo { position: relative; margin: .8rem 0; }
+    .meal-photo > div { background: url("photos/pork-neck-grid.jpg") no-repeat; background-size: 300% 300%; aspect-ratio: 1; border-radius: .8rem; }
+    .meal-photo > .duruchigi { background-image: url("photos/pork-kimchi.jpg"); background-size: cover; background-position: center; }
+    .meal-photo figcaption { position: absolute; bottom: .5rem; right: .6rem; padding: .15rem .5rem; color: white; background: #18251abc; border-radius: .4rem; font-size: .75rem; }
+    .recipe-credit { margin: .6rem 0; }
+    #weekly-summary { background: #eaf1e6; border-radius: .8rem; padding: 1rem; margin-top: .75rem; }
+    #weekly-summary summary { margin-top: .55rem; }
+    .stock-row { padding-block: .6rem; border-top: 1px solid #c7d7c6; }
+    .stock-row strong { display: block; margin-bottom: .35rem; }
+    .stock-row button { font-size: .9rem; margin: .2rem .4rem .2rem 0; }
+    #cook-mode { width: min(94vw, 36rem); max-height: 90dvh; overflow-y: auto; }
+    #cook-text { font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.55; margin: 1rem 0; }
+    #cook-progress { color: #135c40; font-weight: 700; }
+    #duration { font: inherit; width: 4.5rem; padding: .35rem; }
+    #countdown { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+    #cook-mode .actions { align-items: center; }
+    #portion-count { padding-block: .6rem; }
+    .budget-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    .budget-controls input:not([type=checkbox]), .price-edit input {
+      font: inherit; border: 1px solid #9ab5a5; background: white; border-radius: .45rem;
+      width: 6rem; padding: .5rem; color: inherit;
+    }
+    .budget-controls input[type=checkbox] { width: 1.15rem; height: 1.15rem; vertical-align: middle; }
+    .budget-message { font-weight: 650; color: #15583b; }
+    .budget-message.over { color: #993e1c; }
+    .grocery-row .price-edit { font-size: .9rem; }
+    @media print { .grocery-row .price-edit { display: none !important; } }
   </style>
+  <link rel="stylesheet" href="meal-studio.css" media="screen">
+  <script defer src="meal-studio.js"></script>
 </head>
-<body><main>
-<header><a href="/">Choi01</a> · 모해먹지?
+<body><div class="topbar"><div class="top-inner">
+  <button type="button" class="brand" data-view="week"><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-hidden="true"><path d="M2 12h20"></path><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="m4 8 16-4"></path><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"></path></svg></span>모해먹지?</button>
+  <nav aria-label="주요 메뉴" class="top-tabs"><button type="button" data-view="week"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>주간 식단</button><button type="button" data-view="browse"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>할인 메뉴</button><button type="button" data-view="shop"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>장보기</button><button type="button" data-view="recipes"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg>레시피</button></nav>
+  <span class="location"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Dortmund · 44369</span>
+</div></div>
+<main>
+<header>
 <h1>이번 주, 뭐 해 먹지?</h1>
-<p><strong>식단 2026년 12월 14일(월)~20일(일)</strong> · 44369 Dortmund · 2인분</p>
+<p><strong>식단 2026년 12월 14일(월)~20일(일)</strong> · 44369 Dortmund · <span id="header-count">2인분</span></p>
 <p>전단 확인일 12월 12일 · 전단 주간 12월 14~19일 · REWE 품목별 종료일은 매장에서 확인하세요. 토요일까지 장보고 일요일 메뉴를 만들어요.</p>
-<p>조리 시간은 밥을 지어둔 경우 기준이에요. 양념은 2인분 권장량으로, 기호에 맞게 조절하세요.</p></header>
+<p>AI가 구성한 레시피예요. 조리 시간은 밥을 지어둔 경우의 예상치예요. 재료량은 선택 인원에 맞춰 환산해요. 양념과 가열 시간은 조리량에 맞춰 조절하세요.</p></header>
 <section id="shopping-panel" hidden>
   <h2>주간 장보기</h2>
   <p id="shopping-status" role="status" tabindex="-1"></p>
+  <p id="cart-price"></p>
+  <p class="budget-message" id="cart-budget" hidden></p>
+  <small>가격이 없는 품목은 일주일에 구매할 전체 금액을 입력하세요. 필요량이 달라지면 다시 계산합니다.</small>
   <p id="list-reminders" class="note"></p>
   <div class="actions">
     <button id="back-to-plan">식단으로 돌아가기</button>
@@ -124,19 +162,51 @@
 </section>
 <div id="plan-view">
 <div class="actions" id="plan-actions" hidden>
+  <label>주간 인원 <select id="portion-count">
+    <option value="1">1인분</option><option value="2" selected>2인분</option><option value="3">3인분</option><option value="4">4인분</option>
+    <option value="5">5인분</option><option value="6">6인분</option><option value="7">7인분</option><option value="8">8인분</option>
+  </select></label>
   <button id="fill-week">빈칸 자동 채우기</button>
   <button id="undo-fill" hidden>자동 채우기 되돌리기</button>
   <button class="primary" id="shopping-button">주간 장보기</button>
 </div>
+<div class="budget-controls">
+  <label>주간 장보기 예산 € <input id="weekly-budget" inputmode="decimal" placeholder="예: 80"></label>
+  <label><input id="priced-only" type="checkbox"> 가격 확인된 메뉴만</label>
+  <button id="rebudget" class="primary" type="button">예산에 맞춰 짜기</button>
+</div>
+<small>직접 고른 끼니는 유지하고 자동으로 채운 칸과 빈칸을 다시 짜요. 집에 있는 재료는 제외하고 카트 금액은 포함해요.</small>
+<p role="status" id="budget-status" class="budget-message" hidden></p>
 <details id="meal-board" data-week="2026-12-14" hidden>
   <summary>내 주간 식단표　<span id="board-status" role="status"></span></summary>
   <small>메뉴를 끌어 놓거나 ‘담기’를 누르세요. 채운 칸을 누르면 조리법을 보거나 메뉴를 바꿀 수 있어요.</small>
   <div class="plan-scroll"><div class="plan-grid"></div></div>
   <small id="buy-notes" class="note"></small>
 </details>
+<section id="weekly-summary" hidden>
+  <strong id="weekly-price" aria-live="polite"></strong>
+  <p id="weekly-nutrients"></p>
+  <small>일반 전단가 기준 · 보유품과 카트에 담은 품목 제외 · 미산정 재료는 소계에서 빠져요. 지점 및 행사일을 확인하세요.</small>
+  <details><summary id="stock-title"></summary>
+    <small>예상 잔량으로 만들 수 있는 메뉴예요. 해당 재료의 추가 구매비는 €0이며 다른 재료는 필요할 수 있어요.</small>
+    <div id="leftovers"></div>
+  </details>
+</section>
+<dialog id="cook-mode" aria-labelledby="cook-title">
+  <h3 id="cook-title"></h3>
+  <p id="cook-progress"></p><p id="cook-text" aria-live="polite"></p>
+  <details><summary>전체 재료와 분량</summary><p id="cook-measures"></p></details>
+  <div class="actions">
+    <label>타이머 <input id="duration" type="number" min="1" max="180" value="1"> 분</label>
+    <strong id="countdown" role="timer"></strong>
+    <button id="toggle-clock">시작</button><button id="reset-clock">초기화</button>
+  </div>
+  <small>단계를 바꾸면 타이머가 초기화돼요.</small>
+  <div class="actions"><button id="previous-step">이전</button><button id="next-step" class="primary">다음 단계</button><button id="end-cooking">닫기</button></div>
+</dialog>
 <dialog id="place-dialog" aria-labelledby="place-heading">
   <form>
-    <h3 id="place-heading">식단표에 담기</h3>
+    <div class="dialog-top"><h3 id="place-heading">식단표에 담기</h3><button type="button" id="dismiss-recipe" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
     <label>메뉴<select id="place-name" required><option value="">메뉴 선택</option></select></label>
     <details id="selected-recipe" hidden><summary>재료 및 조리법 보기</summary><div></div></details>
     <label>요일<select id="place-day"></select></label>
@@ -1273,101 +1343,101 @@
 </div>
 <section id="offers"><h2>도르트문트 전단 가격</h2><p>선택한 메뉴의 판매 단위와 일반 행사가예요. 기간이 따로 적힌 품목 외에는 12월 14~19일에 적용돼요.</p>
 <h3 id="netto">Netto</h3><p><a href="https://wochenprospekt.netto-online.de/hz51_hasb/?storeid=6039">Netto, Rahmer Str. 8</a> · <a href="https://wochenprospekt.netto-online.de/hz51_hasb/?storeid=3777">Netto, Rahmer Straße 312</a></p><ul>
-<li id="item-226"><span lang="de">Schweine-Nacken ohne Knochen</span> · 1 kg당 €5.49 · 약 2.4 kg 진공포장 · 전단 14쪽</li>
-<li id="item-227" data-start="3" data-end="5" data-notice="닭안심 17~19일 행사"><span lang="de">Hähnchen-Innenfilet</span> · 400 g당 €3.69 · 12월 17~19일 · 전단 50쪽</li>
-<li id="item-85"><span lang="de">Orangen</span> · 2 kg당 €1.99</li>
-<li id="item-86"><span lang="de">Grünländer Scheiben</span> · 156 g당 €1.69</li>
-<li id="item-87"><span lang="de">Rouladen vom Rind</span> · 100 g당 €1.49</li>
-<li id="item-88"><span lang="de">Erdbeeren</span> · 250 g당 €2.99</li>
-<li id="item-89"><span lang="de">Chiquita Bananen</span> · 1 kg당 €1.99</li>
-<li id="item-90"><span lang="de">Trauben hell</span> · 500 g당 €2.22</li>
-<li id="item-91"><span lang="de">Bio Zitronen</span> · 500 g당 €1.11</li>
-<li id="item-92"><span lang="de">Minipflaumentomaten</span> · 500 g당 €1.79</li>
-<li id="item-93"><span lang="de">Bio Gurken</span> · 1 Stück당 €0.88</li>
-<li id="item-94"><span lang="de">Champignons weiß</span> · 400 g당 €1.69</li>
-<li id="item-95"><span lang="de">Brokkoli</span> · 500 g당 €1.29</li>
-<li id="item-96"><span lang="de">Möhren</span> · 2 kg당 €1.19</li>
-<li id="item-97"><span lang="de">Zwiebeln</span> · 5 kg당 €3.99</li>
-<li id="item-98"><span lang="de">Äpfel rot</span> · 2 kg당 €2.49</li>
-<li id="item-99" data-start="1" data-end="1" data-notice="단호박 15일만 행사"><span lang="de">Speisekürbis Hokkaido</span> · 1 kg당 €0.88 · 12월 15일만</li>
-<li id="item-100"><span lang="de">Speisekartoffeln</span> · 10 kg당 €5.99</li>
+<li data-pack="2400" id="item-226"><span lang="de">Schweine-Nacken ohne Knochen</span> · 1 kg당 €5.49 · 약 2.4 kg 진공포장 · 전단 14쪽</li>
+<li data-pack="400" id="item-227" data-start="3" data-end="5" data-notice="닭안심 17~19일 행사"><span lang="de">Hähnchen-Innenfilet</span> · 400 g당 €3.69 · 12월 17~19일 · 전단 50쪽</li>
+<li data-pack="2000" id="item-85"><span lang="de">Orangen</span> · 2 kg당 €1.99</li>
+<li data-pack="156" id="item-86"><span lang="de">Grünländer Scheiben</span> · 156 g당 €1.69</li>
+<li data-sale="weight" id="item-87"><span lang="de">Rouladen vom Rind</span> · 100 g당 €1.49</li>
+<li data-pack="250" id="item-88"><span lang="de">Erdbeeren</span> · 250 g당 €2.99</li>
+<li data-sale="weight" id="item-89"><span lang="de">Chiquita Bananen</span> · 1 kg당 €1.99</li>
+<li data-pack="500" id="item-90"><span lang="de">Trauben hell</span> · 500 g당 €2.22</li>
+<li data-pack="500" id="item-91"><span lang="de">Bio Zitronen</span> · 500 g당 €1.11</li>
+<li data-pack="500" id="item-92"><span lang="de">Minipflaumentomaten</span> · 500 g당 €1.79</li>
+<li data-pack="1" id="item-93"><span lang="de">Bio Gurken</span> · 1 Stück당 €0.88</li>
+<li data-pack="400" id="item-94"><span lang="de">Champignons weiß</span> · 400 g당 €1.69</li>
+<li data-pack="500" id="item-95"><span lang="de">Brokkoli</span> · 500 g당 €1.29</li>
+<li data-pack="2000" id="item-96"><span lang="de">Möhren</span> · 2 kg당 €1.19</li>
+<li data-pack="5000" id="item-97"><span lang="de">Zwiebeln</span> · 5 kg당 €3.99</li>
+<li data-pack="2000" id="item-98"><span lang="de">Äpfel rot</span> · 2 kg당 €2.49</li>
+<li data-sale="weight" id="item-99" data-start="1" data-end="1" data-notice="단호박 15일만 행사"><span lang="de">Speisekürbis Hokkaido</span> · 1 kg당 €0.88 · 12월 15일만</li>
+<li data-pack="10000" id="item-100"><span lang="de">Speisekartoffeln</span> · 10 kg당 €5.99</li>
 <li id="item-200"><span lang="de">Baguettebrötchen 4er</span> · 300 g당 €0.59 · 전단 11쪽</li>
-<li id="item-201"><span lang="de">Puten-Geschnetzeltes</span> · 400 g당 €3.79 · 전단 14쪽</li>
-<li id="item-202"><span lang="de">Schweine-Schnitzel aus der Oberschale</span> · 800 g당 €4.99 · 전단 14쪽</li>
-<li id="item-203"><span lang="de">Hähnchen-Schenkel mit Rückenstück, natur</span> · 1.1 kg당 €3.99 · 전단 14쪽</li>
-<li id="item-204"><span lang="de">Hackfleisch gemischt</span> · 800 g당 €5.29 · 전단 14쪽</li>
-<li id="item-205"><span lang="de">Entenbrustfilet</span> · 100 g당 €1.29 · 약 250 g씩 · 표시가는 100 g 기준 · 전단 14쪽</li>
-<li id="item-206"><span lang="de">Gulasch vom Rind</span> · 750 g당 €10.90 · 전단 14쪽</li>
-<li id="item-207"><span lang="de">Prosciutto Cotto</span> · 200 g당 €1.99 · 전단 15쪽</li>
-<li id="item-208"><span lang="de">GAZI Schafskäse</span> · 150 g당 €1.99 · 전단 17쪽</li>
-<li id="item-209"><span lang="de">Bresso Frischkäsezubereitungen</span> · 150 g당 €1.29 · 앱 €1.19 · 전단 17쪽</li>
-<li id="item-210"><span lang="de">Ehrmann Quark Creme</span> · 500 g당 €1.11 · 전단 17쪽</li>
-<li id="item-211"><span lang="de">Giovanni Rana Pasta Limited Edition</span> · 250 g당 €3.49 · 앱 €2.99 · 전단 16쪽</li>
-<li id="item-212"><span lang="de">Mozzarella</span> · 125 g당 €0.99 · 전단 21쪽</li>
-<li id="item-213"><span lang="de">Kloßteig halb &amp; halb</span> · 750 g당 €1.39 · 전단 22쪽</li>
-<li id="item-214"><span lang="de">Kühne Rotkohl</span> · 650 g당 €1.49 · 앱 €1.29 · 전단 22쪽</li>
+<li data-pack="400" id="item-201"><span lang="de">Puten-Geschnetzeltes</span> · 400 g당 €3.79 · 전단 14쪽</li>
+<li data-pack="800" id="item-202"><span lang="de">Schweine-Schnitzel aus der Oberschale</span> · 800 g당 €4.99 · 전단 14쪽</li>
+<li data-pack="1100" id="item-203"><span lang="de">Hähnchen-Schenkel mit Rückenstück, natur</span> · 1.1 kg당 €3.99 · 전단 14쪽</li>
+<li data-pack="800" id="item-204"><span lang="de">Hackfleisch gemischt</span> · 800 g당 €5.29 · 전단 14쪽</li>
+<li data-pack="250" id="item-205"><span lang="de">Entenbrustfilet</span> · 100 g당 €1.29 · 약 250 g씩 · 표시가는 100 g 기준 · 전단 14쪽</li>
+<li data-pack="750" id="item-206"><span lang="de">Gulasch vom Rind</span> · 750 g당 €10.90 · 전단 14쪽</li>
+<li data-pack="200" id="item-207"><span lang="de">Prosciutto Cotto</span> · 200 g당 €1.99 · 전단 15쪽</li>
+<li data-pack="150" id="item-208"><span lang="de">GAZI Schafskäse</span> · 150 g당 €1.99 · 전단 17쪽</li>
+<li data-pack="150" id="item-209"><span lang="de">Bresso Frischkäsezubereitungen</span> · 150 g당 €1.29 · 앱 €1.19 · 전단 17쪽</li>
+<li data-pack="500" id="item-210"><span lang="de">Ehrmann Quark Creme</span> · 500 g당 €1.11 · 전단 17쪽</li>
+<li data-pack="250" id="item-211"><span lang="de">Giovanni Rana Pasta Limited Edition</span> · 250 g당 €3.49 · 앱 €2.99 · 전단 16쪽</li>
+<li data-pack="125" id="item-212"><span lang="de">Mozzarella</span> · 125 g당 €0.99 · 전단 21쪽</li>
+<li data-pack="750" id="item-213"><span lang="de">Kloßteig halb &amp; halb</span> · 750 g당 €1.39 · 전단 22쪽</li>
+<li data-pack="650" id="item-214"><span lang="de">Kühne Rotkohl</span> · 650 g당 €1.49 · 앱 €1.29 · 전단 22쪽</li>
 <li id="item-215" data-start="3" data-end="5" data-notice="참치 17~19일 행사"><span lang="de">Thunfischfilets oder -stücke</span> · 150–195 g당 €1.11 · 12월 17~19일 · 전단 51쪽</li>
-<li id="item-216" data-start="3" data-end="5" data-notice="우유 17~19일 행사"><span lang="de">Weihenstephan Frische Milch</span> · 1 l당 €1.11 · 12월 17~19일 · 전단 54쪽</li>
-<li id="item-217" data-start="3" data-end="5" data-notice="페이스트리 17~19일 행사"><span lang="de">Blätterteig</span> · 275 g당 €0.79 · 12월 17~19일 · 전단 54쪽</li>
-<li id="item-218" data-start="4" data-end="5" data-notice="생연어 18~19일 행사"><span lang="de">Norwegisches Lachsfilet mit Haut</span> · 100 g당 €1.49 · 약 1 kg 포장 · 표시가는 100 g 기준 · 12월 18~19일 · 전단 64쪽</li>
-<li id="item-219"><span lang="de">Président Meersalz Butter</span> · 250 g당 €2.79 · 전단 21쪽</li>
-<li id="item-220"><span lang="de">Bauer Fruchtjoghurt</span> · 250 g당 €0.44 · 전단 16쪽</li>
+<li data-pack="1000" id="item-216" data-start="3" data-end="5" data-notice="우유 17~19일 행사"><span lang="de">Weihenstephan Frische Milch</span> · 1 l당 €1.11 · 12월 17~19일 · 전단 54쪽</li>
+<li data-pack="275" id="item-217" data-start="3" data-end="5" data-notice="페이스트리 17~19일 행사"><span lang="de">Blätterteig</span> · 275 g당 €0.79 · 12월 17~19일 · 전단 54쪽</li>
+<li data-pack="1000" id="item-218" data-start="4" data-end="5" data-notice="생연어 18~19일 행사"><span lang="de">Norwegisches Lachsfilet mit Haut</span> · 100 g당 €1.49 · 약 1 kg 포장 · 표시가는 100 g 기준 · 12월 18~19일 · 전단 64쪽</li>
+<li data-pack="250" id="item-219"><span lang="de">Président Meersalz Butter</span> · 250 g당 €2.79 · 전단 21쪽</li>
+<li data-pack="250" id="item-220"><span lang="de">Bauer Fruchtjoghurt</span> · 250 g당 €0.44 · 전단 16쪽</li>
 <li id="item-221"><span lang="de">Suppenhuhn</span> · 1.1 kg당 €3.49 · 전단 17쪽</li>
-<li id="item-222"><span lang="de">Müller Milchreis</span> · 200 g당 €0.49 · 전단 16쪽</li>
-<li id="item-223"><span lang="de">Basmatireis</span> · 500 g당 €1.79 · 전단 23쪽</li>
-<li id="item-224"><span lang="de">Barilla italienische Pasta</span> · 1 kg당 €1.79 · 앱 €1.69 · 전단 23쪽</li>
-<li id="item-225"><span lang="de">iglo Schlemmer Filet</span> · 380 g당 €2.99 · 전단 17쪽</li>
+<li data-pack="200" id="item-222"><span lang="de">Müller Milchreis</span> · 200 g당 €0.49 · 전단 16쪽</li>
+<li data-pack="500" id="item-223"><span lang="de">Basmatireis</span> · 500 g당 €1.79 · 전단 23쪽</li>
+<li data-pack="1000" id="item-224"><span lang="de">Barilla italienische Pasta</span> · 1 kg당 €1.79 · 앱 €1.69 · 전단 23쪽</li>
+<li data-pack="380" id="item-225"><span lang="de">iglo Schlemmer Filet</span> · 380 g당 €2.99 · 전단 17쪽</li>
 </ul>
 <h3 id="aldi-nord">ALDI Nord</h3><p><a href="https://www.aldi-nord.de/filialen-und-oeffnungszeiten/dortmund/aspeystrasse-75/3182834.html">Aspeystraße 75</a> · <a href="https://www.aldi-nord.de/prospekte/aldi-vorschau.html">공식 전단</a> · 일부 수집, 지점 적용 미확인</p><ul>
-<li id="item-400"><span lang="de">Brokkoli</span> · 500 g당 €0.99 · 전단 2쪽</li>
-<li id="item-401"><span lang="de">Romatomaten</span> · 500 g당 €0.99 · 전단 2쪽</li>
-<li id="item-402"><span lang="de">Speisemöhren</span> · 2 kg당 €1.11 · 전단 2쪽</li>
-<li id="item-403"><span lang="de">Speisekartoffeln</span> · 5 kg당 €2.99 · 전단 2쪽</li>
-<li id="item-404"><span lang="de">Tafeltrauben hell</span> · 500 g당 €1.99 · 전단 2쪽</li>
-<li id="item-405"><span lang="de">Putenhackfleisch XXL</span> · 750 g당 €4.49 · 전단 6쪽</li>
+<li data-pack="500" id="item-400"><span lang="de">Brokkoli</span> · 500 g당 €0.99 · 전단 2쪽</li>
+<li data-pack="500" id="item-401"><span lang="de">Romatomaten</span> · 500 g당 €0.99 · 전단 2쪽</li>
+<li data-pack="2000" id="item-402"><span lang="de">Speisemöhren</span> · 2 kg당 €1.11 · 전단 2쪽</li>
+<li data-pack="5000" id="item-403"><span lang="de">Speisekartoffeln</span> · 5 kg당 €2.99 · 전단 2쪽</li>
+<li data-pack="500" id="item-404"><span lang="de">Tafeltrauben hell</span> · 500 g당 €1.99 · 전단 2쪽</li>
+<li data-pack="750" id="item-405"><span lang="de">Putenhackfleisch XXL</span> · 750 g당 €4.49 · 전단 6쪽</li>
 <li id="item-406"><span lang="de">Rinderfilet am Stück</span> · 1 kg당 €29.99 · 전단 6쪽</li>
-<li id="item-407"><span lang="de">Gemischtes Hackfleisch XXL (70% Schwein, 30% Rind)</span> · 1 kg당 €4.99 · 전단 6쪽</li>
-<li id="item-408"><span lang="de">iglo Schlemmerfilet</span> · 380 g당 €2.49 · 전단 9쪽</li>
+<li data-pack="1000" id="item-407"><span lang="de">Gemischtes Hackfleisch XXL (70% Schwein, 30% Rind)</span> · 1 kg당 €4.99 · 전단 6쪽</li>
+<li data-pack="380" id="item-408"><span lang="de">iglo Schlemmerfilet</span> · 380 g당 €2.49 · 전단 9쪽</li>
 </ul>
 <h3 id="lidl">Lidl</h3><p><a href="https://www.lidl.de/l/prospekte/aktionsprospekt-14-12-2026-19-12-2026-952766/view/flyer/page/1?_ab=1&amp;lf=HHZ">Lidl, Huckarder Allee 27</a> · 일부 수집, 지점 적용 미확인</p><ul>
-<li id="item-410"><span lang="de">ZESPRI Kiwi Gold</span> · 4개당 €1.99 · 전단 6쪽</li>
-<li id="item-411"><span lang="de">Granatapfel</span> · 1개당 €0.89 · 전단 6쪽</li>
-<li id="item-412"><span lang="de">Eisbergsalat</span> · 1개당 €0.89 · 전단 7쪽</li>
-<li id="item-413"><span lang="de">Rote Spitzpaprika</span> · 500 g당 €1.99 · Lidl Plus €1.79 · 전단 7쪽</li>
-<li id="item-414"><span lang="de">Tomaten Mix</span> · 500 g당 €2.49 · Lidl Plus €1.99 · 전단 7쪽</li>
-<li id="item-415"><span lang="de">METZGERFRISCH Frische Hähnchen Brustfilets</span> · 2 kg당 €16.49 · 전단 9쪽</li>
-<li id="item-416"><span lang="de">METZGERFRISCH Frisches Rinder-Hackfleisch</span> · 1 kg당 €8.99 · 전단 9쪽</li>
-<li id="item-417"><span lang="de">Norwegische Lachsseite mit Haut, aufgetaut</span> · 1 kg당 €13.29 · 전단 9쪽</li>
-<li id="item-418"><span lang="de">Orangen</span> · 2 kg당 €2.22 · 전단 6쪽</li>
-<li id="item-419"><span lang="de">METZGERFRISCH Frische Hähnchen-Oberkeulen</span> · 2 kg당 €6.99 · 전단 9쪽</li>
-<li id="item-150"><span lang="de">BARILLA Pasta</span> · 1 kg당 €1.69 · 앱 €1.35</li>
+<li data-pack="4" id="item-410"><span lang="de">ZESPRI Kiwi Gold</span> · 4개당 €1.99 · 전단 6쪽</li>
+<li data-pack="1" id="item-411"><span lang="de">Granatapfel</span> · 1개당 €0.89 · 전단 6쪽</li>
+<li data-pack="1" id="item-412"><span lang="de">Eisbergsalat</span> · 1개당 €0.89 · 전단 7쪽</li>
+<li data-pack="500" id="item-413"><span lang="de">Rote Spitzpaprika</span> · 500 g당 €1.99 · Lidl Plus €1.79 · 전단 7쪽</li>
+<li data-pack="500" id="item-414"><span lang="de">Tomaten Mix</span> · 500 g당 €2.49 · Lidl Plus €1.99 · 전단 7쪽</li>
+<li data-pack="2000" id="item-415"><span lang="de">METZGERFRISCH Frische Hähnchen Brustfilets</span> · 2 kg당 €16.49 · 전단 9쪽</li>
+<li data-pack="1000" id="item-416"><span lang="de">METZGERFRISCH Frisches Rinder-Hackfleisch</span> · 1 kg당 €8.99 · 전단 9쪽</li>
+<li data-pack="1000" id="item-417"><span lang="de">Norwegische Lachsseite mit Haut, aufgetaut</span> · 1 kg당 €13.29 · 전단 9쪽</li>
+<li data-pack="2000" id="item-418"><span lang="de">Orangen</span> · 2 kg당 €2.22 · 전단 6쪽</li>
+<li data-pack="2000" id="item-419"><span lang="de">METZGERFRISCH Frische Hähnchen-Oberkeulen</span> · 2 kg당 €6.99 · 전단 9쪽</li>
+<li data-pack="1000" id="item-150"><span lang="de">BARILLA Pasta</span> · 1 kg당 €1.69 · 앱 €1.35</li>
 <li id="item-154"><span lang="de">BARILLA Pesto</span> · 190 g당 €1.99 · 맛에 따라 한 병 190~200 g</li>
 </ul>
 <h3 id="rewe">REWE</h3><p><a href="https://www.rewe.de/marktseite/dortmund/1762800/rewe-markt-varziner-str-7-17/">REWE H. Amshove · Varziner Str. 7–17, 44369 Dortmund</a> · <a href="https://view.publitas.com/89773/3598608/pdfs/b230a635-9665-4f41-9879-5a19ce5a93e1.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27REWE%2520Markt%2520GmbH%2520-%2520rewe_2026_wk51_1762800.pdf">전단 원문</a> · 일부 수집</p><ul>
-<li id="item-300"><span lang="de">Frisches Hähnchenbrustfilet natur</span> · 100 g당 €0.88 · 전단 7쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-301"><span lang="de">Frisches Rindergehacktes</span> · 100 g당 €1.22 · 전단 6쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-302"><span lang="de">Chinakohl</span> · 1 kg당 €1.29 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-303"><span lang="de">Rote Bio Spitzpaprika</span> · 180 g당 €2.22 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-304"><span lang="de">Gelbe Speisezwiebeln</span> · 1.5 kg당 €1.49 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-305"><span lang="de">Zitronen</span> · 500 g당 €0.88 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-306"><span lang="de">Barilla Pasta Sauce Basilico</span> · 400 g당 €1.59 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-307"><span lang="de">Leerdammer Original</span> · 100 g당 €1.11 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-308"><span lang="de">Meggle Feine Butter</span> · 250 g당 €0.99 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-309"><span lang="de">Wildkräuter Salat</span> · 125 g당 €1.11 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
-<li id="item-310"><span lang="de">Mini Cherry Rispentomaten</span> · 200 g당 €2.59 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-sale="weight" id="item-300"><span lang="de">Frisches Hähnchenbrustfilet natur</span> · 100 g당 €0.88 · 전단 7쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-sale="weight" id="item-301"><span lang="de">Frisches Rindergehacktes</span> · 100 g당 €1.22 · 전단 6쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-sale="weight" id="item-302"><span lang="de">Chinakohl</span> · 1 kg당 €1.29 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-pack="180" id="item-303"><span lang="de">Rote Bio Spitzpaprika</span> · 180 g당 €2.22 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-pack="1500" id="item-304"><span lang="de">Gelbe Speisezwiebeln</span> · 1.5 kg당 €1.49 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-pack="500" id="item-305"><span lang="de">Zitronen</span> · 500 g당 €0.88 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-pack="400" id="item-306"><span lang="de">Barilla Pasta Sauce Basilico</span> · 400 g당 €1.59 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-sale="weight" id="item-307"><span lang="de">Leerdammer Original</span> · 100 g당 €1.11 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-pack="250" id="item-308"><span lang="de">Meggle Feine Butter</span> · 250 g당 €0.99 · 전단 1쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-pack="125" id="item-309"><span lang="de">Wildkräuter Salat</span> · 125 g당 €1.11 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
+<li data-pack="200" id="item-310"><span lang="de">Mini Cherry Rispentomaten</span> · 200 g당 €2.59 · 전단 3쪽 · 12월 14일 시작, 종료일 매장 확인</li>
 </ul>
 <h3 id="edeka">EDEKA</h3><p><a href="https://www.edeka.de/maerkte/072249/">EDEKA Nüsken Dortmund-Huckarde · Roßbachstraße 21–23, 44369 Dortmund</a> · <a href="https://www.edeka-nuesken.de/angebot/images/HandzettelSeite.pdf">전단 원문</a> · 일부 수집</p><ul>
-<li id="item-320"><span lang="de">Deutsches Schweinefilet</span> · 100 g당 €0.89 · 전단 1쪽 · 냉동 또는 해동</li>
-<li id="item-321"><span lang="de">Gemischtes Hackfleisch</span> · 100 g당 €0.88 · 전단 1쪽</li>
-<li id="item-322"><span lang="de">Frische Hähnchenschenkel mit Rückenstück</span> · 100 g당 €0.33 · 전단 6쪽</li>
-<li id="item-323"><span lang="de">Weißkohl</span> · 1 kg당 €0.77 · 전단 3쪽</li>
-<li id="item-324"><span lang="de">Möhren</span> · 1 kg당 €0.88 · 전단 3쪽</li>
-<li id="item-325"><span lang="de">Broccoli</span> · 500 g당 €1.29 · 전단 3쪽</li>
-<li id="item-326"><span lang="de">Barilla Italienische Pasta</span> · 500 g당 €0.79 · 전단 1쪽 · 앱 €0.69</li>
-<li id="item-327"><span lang="de">Meggle Feine Butter</span> · 250 g당 €0.99 · 전단 1쪽</li>
-<li id="item-328"><span lang="de">Riesenorangen</span> · 2 kg당 €3.33 · 전단 1쪽 · 앱 €2.99</li>
-<li id="item-329"><span lang="de">Avocados Hass</span> · 1개당 €1.99 · 전단 3쪽</li>
-<li id="item-330"><span lang="de">Bio-Zitronen</span> · 500 g당 €1.11 · 전단 3쪽</li>
+<li data-sale="weight" id="item-320"><span lang="de">Deutsches Schweinefilet</span> · 100 g당 €0.89 · 전단 1쪽 · 냉동 또는 해동</li>
+<li data-sale="weight" id="item-321"><span lang="de">Gemischtes Hackfleisch</span> · 100 g당 €0.88 · 전단 1쪽</li>
+<li data-sale="weight" id="item-322"><span lang="de">Frische Hähnchenschenkel mit Rückenstück</span> · 100 g당 €0.33 · 전단 6쪽</li>
+<li data-sale="weight" id="item-323"><span lang="de">Weißkohl</span> · 1 kg당 €0.77 · 전단 3쪽</li>
+<li data-pack="1000" id="item-324"><span lang="de">Möhren</span> · 1 kg당 €0.88 · 전단 3쪽</li>
+<li data-pack="500" id="item-325"><span lang="de">Broccoli</span> · 500 g당 €1.29 · 전단 3쪽</li>
+<li data-pack="500" id="item-326"><span lang="de">Barilla Italienische Pasta</span> · 500 g당 €0.79 · 전단 1쪽 · 앱 €0.69</li>
+<li data-pack="250" id="item-327"><span lang="de">Meggle Feine Butter</span> · 250 g당 €0.99 · 전단 1쪽</li>
+<li data-pack="2000" id="item-328"><span lang="de">Riesenorangen</span> · 2 kg당 €3.33 · 전단 1쪽 · 앱 €2.99</li>
+<li data-pack="1" id="item-329"><span lang="de">Avocados Hass</span> · 1개당 €1.99 · 전단 3쪽</li>
+<li data-pack="500" id="item-330"><span lang="de">Bio-Zitronen</span> · 500 g당 €1.11 · 전단 3쪽</li>
 </ul>
 </section><footer><a href="/mohemeokji/?view=planner">이전 식단표와 장보기 열기</a></footer></div></main>
 <script>
@@ -1428,7 +1498,252 @@
     return goal.value === 'variety' || dish.dataset.cooking === 'steam-boil-roast';
   }
 
+  const servingSelect = document.querySelector('#portion-count');
+  try {
+    const savedCount = localStorage.getItem(weekKey + ':portions');
+    if ([...servingSelect.options].some(option => option.value === savedCount)) servingSelect.value = savedCount;
+  } catch { storageWarning = '인원 설정을 불러올 수 없어요'; }
+  const portions = () => Number(servingSelect.value);
+  const pretty = value => String(Number(value.toFixed(3)));
+  const euro = cents => '€' + (cents / 100).toFixed(2);
+  const nutrientTotals = new Map();
+  const recipeBase = new Map();
+  const pictures = [
+    '목살 김치 두루치기','목살 스테이크와 사과 버터소스','매운 목살 대파볶음','목살 데리야끼 덮밥',
+    '목살 감자 간장조림','레몬 허브 목살 꼬치','목살 애호박 고추장찌개',
+    '통목살 묵은지찜','목살 바비큐 샌드위치','된장 목살 수육과 부추무침'
+  ];
+  for (const [title, dish] of recipes) {
+    const ingredients = [...dish.querySelectorAll('a[href^="#item-"]')].map(link => link.textContent);
+    const extra = [...dish.querySelectorAll('p b')].find(label => label.textContent === '별도 준비');
+    const pantry = extra ? extra.parentElement.textContent.slice(6).split(', ') : [];
+    const steps = [...dish.querySelectorAll('.recipe-steps li')].map(li => li.textContent);
+    const metadata = dish.querySelector('summary small').textContent;
+    recipeBase.set(title, {ingredients, pantry, steps, extra, metadata});
+    const cookButton = document.createElement('button');
+    cookButton.type = 'button';
+    cookButton.dataset.cook = title;
+    cookButton.className = 'primary';
+    cookButton.textContent = '단계별 요리 시작';
+    const source = document.createElement('small');
+    source.className = 'recipe-credit';
+    source.textContent = dish.dataset.cooked
+      ? 'AI 작성 · 직접 조리 기록 ' + dish.dataset.cooked
+      : 'AI 작성 · 실제 조리 미검증 · 전단 링크는 상품 가격의 출처예요.';
+    dish.querySelector('summary').after(source, cookButton);
+    const picture = pictures.indexOf(title);
+    if (picture >= 0) {
+      const figure = document.createElement('figure');
+      figure.className = 'meal-photo';
+      const image = document.createElement('div');
+      image.role = 'img';
+      image.setAttribute('aria-label', title + ' AI 조리 예시');
+      if (picture === 0) image.className = 'duruchigi';
+      else image.style.backgroundPosition = ((picture - 1) % 3 * 50) + '% ' + (Math.floor((picture - 1) / 3) * 50) + '%';
+      const caption = document.createElement('figcaption');
+      caption.textContent = 'AI 조리 예시';
+      figure.append(image, caption);
+      source.before(figure);
+    }
+  }
+
+  function adjustMeasure(text) {
+    if (portions() === 2) return text;
+    return text.replace(/(\d+(?:\.\d+)?)?([½¼⅓]?) *(ml|mL|L|g|큰술|작은술|공기|개|캔|장|팩|컵|대|마리|숟갈)/g,
+      (match, whole, fraction, unit) => {
+        if (!whole && !fraction) return match;
+        const amount = Number(whole || 0) + ({'½':0.5,'¼':0.25,'⅓':1/3}[fraction] || 0);
+        return pretty(amount * portions() / 2) + unit;
+      });
+  }
+  function scaleRecipes() {
+    for (const [title, dish] of recipes) {
+      const base = recipeBase.get(title);
+      dish.querySelector('summary small').textContent = adjustMeasure(base.metadata);
+      dish.querySelectorAll('a[href^="#item-"]').forEach((link,i) => {
+        link.textContent = adjustMeasure(base.ingredients[i]);
+      });
+      if (base.extra) base.extra.parentElement.replaceChildren(base.extra, '　' + base.pantry.map(adjustMeasure).join(', '));
+      dish.querySelectorAll('.recipe-steps li').forEach((li,i) => {
+        li.textContent = adjustMeasure(base.steps[i]);
+      });
+      dish.querySelector('h5').textContent = '만드는 순서 · ' + portions() + '인분';
+    }
+    document.querySelector('#header-count').textContent = portions() + '인분';
+  }
+  servingSelect.onchange = () => {
+    try { localStorage.setItem(weekKey + ':portions', servingSelect.value); }
+    catch { storageWarning = '인원을 이 화면에서만 유지해요'; }
+    scaleRecipes();
+    showIngredient();
+    showPlan('주간 인원 변경 · 필요한 양을 다시 확인하세요');
+  };
+
+  const cookDialog = document.querySelector('#cook-mode');
+  const duration = document.querySelector('#duration');
+  const clock = document.querySelector('#countdown');
+  const toggleClock = document.querySelector('#toggle-clock');
+  let activeDish;
+  let stepIndex = 0;
+  let countdown;
+  let deadline = 0;
+  let seconds = 0;
+  function paintTime() {
+    clock.textContent = seconds ? Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0') : '시간 종료';
+    toggleClock.textContent = deadline ? '일시정지' : seconds ? '시작' : '다시 시작';
+  }
+  function pauseClock() {
+    clearInterval(countdown);
+    deadline = 0;
+    paintTime();
+  }
+  function resetClock() {
+    duration.value = Math.max(1, Math.min(180, Math.round(Number(duration.value) || 1)));
+    seconds = Number(duration.value) * 60;
+    pauseClock();
+  }
+  toggleClock.onclick = () => {
+    if (deadline) return pauseClock();
+    if (!seconds) resetClock();
+    deadline = Date.now() + seconds * 1000;
+    paintTime();
+    countdown = setInterval(() => {
+      seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      if (!seconds) pauseClock();
+      else paintTime();
+    }, 250);
+  };
+  duration.onchange = resetClock;
+  document.querySelector('#reset-clock').onclick = resetClock;
+  function showStep() {
+    const base = recipeBase.get(activeDish);
+    const text = adjustMeasure(base.steps[stepIndex]);
+    document.querySelector('#cook-title').textContent = activeDish + ' · ' + portions() + '인분';
+    document.querySelector('#cook-progress').textContent = (stepIndex + 1) + ' / ' + base.steps.length + '단계';
+    document.querySelector('#cook-text').textContent = text;
+    document.querySelector('#cook-measures').textContent = [...base.ingredients,...base.pantry].map(adjustMeasure).join(' · ');
+    document.querySelector('#previous-step').disabled = stepIndex === 0;
+    document.querySelector('#next-step').textContent = stepIndex + 1 === base.steps.length ? '요리 완료' : '다음 단계';
+    duration.value = text.match(/(\d+)분/)?.[1] || 1;
+    resetClock();
+    cookDialog.scrollTop = 0;
+  }
+  document.addEventListener('click', event => {
+    const start = event.target.closest('[data-cook]');
+    if (!start) return;
+    activeDish = start.dataset.cook;
+    stepIndex = 0;
+    showStep();
+    cookDialog.showModal();
+  });
+  document.querySelector('#previous-step').onclick = () => { if (stepIndex) { stepIndex--; showStep(); } };
+  document.querySelector('#next-step').onclick = () => {
+    if (stepIndex + 1 === recipeBase.get(activeDish).steps.length) cookDialog.close();
+    else { stepIndex++; showStep(); }
+  };
+  document.querySelector('#end-cooking').onclick = () => cookDialog.close();
+  cookDialog.addEventListener('close', pauseClock);
+
+  // The sale denominator may differ from the actual package weight.
+  function quote(item) {
+    if (!item.offer || item.unknown || item.amounts.size !== 1 || item.name.includes('뼈 제거 후')) return null;
+    const offer = item.offer;
+    if (item.slots.some(slot => Number(slot.split('-')[0]) < Number(offer.dataset.start || 0))) return null;
+    const [unit, needed] = [...item.amounts][0];
+    const price = offer.textContent.match(/· ([\d.]+) *(kg|g|ml|l|개|Stück)당 €(\d+\.\d+)/);
+    if (!price) return null;
+    const base = Number(price[1]) * (['kg','l'].includes(price[2]) ? 1000 : 1);
+    const measure = {kg:'g',g:'g',l:'ml',ml:'ml',개:'개',Stück:'개'}[price[2]];
+    if (measure !== unit) return null;
+    const cents = Math.round(Number(price[3]) * 100);
+    const size = Number(offer.dataset.pack || base);
+    const loose = offer.dataset.sale === 'weight';
+    if (!loose && !offer.dataset.pack) return null;
+    const packs = loose ? 0 : Math.ceil(needed/size);
+    const purchase = loose ? needed : packs * size;
+    return {cents: Math.round(purchase * cents / base), left:purchase-needed, unit, packs, purchase};
+  }
+  function quantityLabel(item) {
+    const parts = [...item.amounts].map(([unit,amount]) => pretty(amount) + unit);
+    if (item.unknown) parts.push('수량 확인');
+    return parts.join(' + ');
+  }
+  function itemCheck(item) {
+    const signature = JSON.stringify([quantityLabel(item),item.slots.length]);
+    const state = checks[item.key];
+    const checked = state?.signature === signature && ['home','cart'].includes(state.value) ? state.value : '';
+    return {signature, checked};
+  }
+  function updateWeekSummary() {
+    const items = weeklyItems();
+    showBudget(items);
+    const leftovers = new Map();
+    let cents = 0, quoted = 0, missing = 0;
+    for (const item of items) {
+      const {checked} = itemCheck(item);
+      if (checked === 'home') continue;
+      const price = quote(item);
+      const cost = manualPrices.get(priceKey(item)) ?? price?.cents;
+      if (cost == null) { if (!checked) missing++; continue; }
+      if (!checked) { cents += cost; quoted++; }
+      if (price?.left > 0) leftovers.set(item.offer.id, {item, ...price});
+    }
+    const selectedTitles = Object.values(meals);
+    const totals = [0,0,0,0];
+    let covered = 0;
+    for (const title of selectedTitles) {
+      if (!nutrientTotals.has(title)) continue;
+      covered++;
+      nutrientTotals.get(title).forEach((value,i) => totals[i] += value);
+    }
+    const cost = quoted || !missing ? euro(cents) : '산출 대기';
+    const info = '추가 구매 예상 소계 ' + cost + ' · 미산정 ' + missing + '품목';
+    document.querySelector('#weekly-price').textContent = info;
+    document.querySelector('#cart-price').textContent = info;
+    document.querySelector('#weekly-nutrients').textContent = covered
+      ? '계산 가능 ' + covered + '/' + selectedTitles.length + '끼 · 1인 1끼 평균 ' + Math.round(totals[0]/covered)
+        + ' kcal · 단백질 ' + pretty(totals[1]/covered) + 'g · 식이섬유 ' + pretty(totals[2]/covered)
+        + 'g · 나트륨 ' + Math.round(totals[3]/covered) + 'mg'
+      : '선택한 메뉴 중 영양 추정 가능 0/' + selectedTitles.length + '끼';
+    const list = document.querySelector('#leftovers');
+    list.replaceChildren();
+    for (const [id, stock] of leftovers) {
+      const row = document.createElement('div');
+      row.className = 'stock-row';
+      const label = document.createElement('strong');
+      label.textContent = stock.item.name + ' 약 ' + pretty(stock.left) + stock.unit + ' 남음 · ' + stock.item.store;
+      row.append(label);
+      const candidates = [];
+      for (const dish of dishes) {
+        if (selectedTitles.includes(dish.dataset.recipe) || !fitsGoal(dish)) continue;
+        const link = dish.querySelector('a[href="#' + id + '"]');
+        if (!link || link.textContent.includes('뼈 제거 후')) continue;
+        const {name, quantity} = readIngredient(link.textContent);
+        if (id === 'item-224' && name !== stock.item.name) continue;
+        if (quantity?.unit === stock.unit && quantity.amount <= stock.left) {
+          candidates.push({dish,amount:quantity.amount});
+        }
+      }
+      candidates.sort((a,b) => b.amount - a.amount);
+      for (const {dish,amount} of candidates.slice(0,3)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = dish.dataset.recipe + ' · ' + pretty(amount) + stock.unit;
+        button.onclick = () => {
+          const firstDay = Math.max(...[...dish.querySelectorAll('a[href^="#item-"]')].map(a => Number(document.querySelector(a.hash).dataset.start || 0)));
+          const empty = [...cells.keys()].find(slot => !meals[slot] && Number(slot[0]) >= firstDay);
+          choose({title:dish.dataset.recipe}, empty || firstDay + '-0');
+        };
+        row.append(button);
+      }
+      list.append(row);
+    }
+    document.querySelector('#stock-title').textContent = '남을 재료와 추천 메뉴 · ' + leftovers.size + '품목';
+    document.querySelector('#weekly-summary').hidden = !selectedTitles.length;
+  }
+
   function showPlan(message = '') {
+    updateWeekSummary();
     let count = 0;
     let matchingCount = 0;
     const reminders = new Set();
@@ -1457,17 +1772,26 @@
     document.querySelector('#fill-week').disabled = count === cells.size;
     const match = (goal.value !== 'all' || shopFilter.value) && count ? '조건 일치 ' + matchingCount + '/' + count + '끼' : '';
     statusLine.textContent = [count + '/21끼', match, message, storageWarning].filter(Boolean).join(' · ');
+    document.dispatchEvent(new Event('meal:plan'));
+  }
+
+  function proposedPlacement(source, target) {
+    const plan = {...meals};
+    if (source.from && source.from !== target) {
+      if (plan[target]) plan[source.from] = plan[target];
+      else delete plan[source.from];
+    }
+    if (source.title) plan[target] = source.title;
+    else delete plan[target];
+    return plan;
   }
 
   function place(source, target) {
     if (source.from === target) return;
-    if (source.from) {
-      if (meals[target]) meals[source.from] = meals[target];
-      else delete meals[source.from];
-    }
+    meals = proposedPlacement(source, target);
     undoFill.hidden = true;
-    if (source.title) meals[target] = source.title;
-    else delete meals[target];
+    automatic.delete(target);
+    if (source.from) automatic.delete(source.from);
     if (source.title) planner.open = true;
     savePlan(cells.get(target).dataset.label + (source.title ? '에 담았어요' : ' 비웠어요'));
   }
@@ -1476,6 +1800,7 @@
     try {
       localStorage.setItem(weekKey, JSON.stringify(meals));
       storageWarning = '';
+      storeBudget();
     } catch {
       storageWarning = '저장 불가 · 이 화면에서만 유지';
     }
@@ -1504,6 +1829,7 @@
     titlePicker.disabled = false;
     document.querySelector('#remove-meal').hidden = !source.from;
     document.querySelector('#place-heading').textContent = source.from ? '메뉴 교체 또는 이동' : '식단표에 담기';
+    dialog.classList.toggle('empty-slot', !source.title);
     updateDestination();
     showSelectedRecipe();
     dialog.showModal();
@@ -1544,7 +1870,11 @@
     preview.open = Boolean(recipe);
     const body = preview.querySelector('div');
     body.replaceChildren();
-    if (!recipe) return;
+    dialog.classList.toggle('empty-slot', !recipe);
+    if (!recipe) {
+      document.querySelector('#place-heading').textContent = '식단표에 담기';
+      return;
+    }
     for (const element of recipe.children) {
       if (element.tagName !== 'SUMMARY') body.append(element.cloneNode(true));
     }
@@ -1555,6 +1885,7 @@
       text.title = offer.textContent;
       link.replaceWith(text);
     }
+    document.dispatchEvent(new CustomEvent('meal:detail', {detail:recipe}));
   }
   document.querySelector('#place-name').onchange = () => {
     updateDestination();
@@ -1567,6 +1898,7 @@
     if (!recipes.has(title)) return;
     const target = dayChoice.value + '-' + timeChoice.value;
     place({title, from:title === selected.title ? selected.from : null}, target);
+    document.dispatchEvent(new Event('meal:placed'));
     dialog.close();
   };
   document.querySelector('#remove-meal').onclick = () => {
@@ -1633,8 +1965,8 @@
   // Quantities refer to the recipe, while the flyer describes sale units.
   function readIngredient(text) {
     const clean = text.replace('삶은 달걀', '달걀').replace(' 약 ', ' ')
-      .replace(/ \(지어둔 밥.*\)/, '').replace(/\d+장[ (]+(\d+)g\)?$/, '$1g');
-    if (clean.includes('뼈 제거 후')) return {name: clean.split(' ')[0] + ' (뼈 제거 후)', quantity: {amount:parseInt(clean.split(' ')[1]), unit:'g'}};
+      .replace(/ \(지어둔 밥.*\)/, '').replace(/\d+(?:\.\d+)?장[ (]+(\d+(?:\.\d+)?)g\)?$/, '$1g');
+    if (clean.includes('뼈 제거 후')) return {name: clean.split(' ')[0] + ' (뼈 제거 후)', quantity: {amount:parseFloat(clean.split(' ')[1]), unit:'g'}};
     const parts = clean.match(/^(.+?) (\d*(?:\.\d+)?)([½¼⅓]?)(g|ml|공기|큰술|작은술|개|캔|장|컵|팩|대|마리)$/);
     if (!parts) return {name: clean, quantity: null};
     const [, name, whole, fraction, unit] = parts;
@@ -1746,12 +2078,14 @@
       line.append(link);
       basis.append(line);
     }
+    nutrientTotals.set(dish.dataset.recipe, values);
     panel.append(stats,basis);
     dish.append(panel);
   }
   for (const dish of dishes) showNutrition(dish);
+  scaleRecipes();
 
-  function weeklyItems() {
+  function weeklyItems(plan = meals) {
     const items = new Map();
     function include(text, offer, slot) {
       const {name, quantity} = readIngredient(text);
@@ -1771,8 +2105,9 @@
         item.unknown = true;
       }
     }
-    for (const [slot, title] of Object.entries(meals)) {
-      const recipe = recipes.get(title);
+    // A restored plan and a newly filled plan can have different insertion orders.
+    for (const slot of cells.keys()) {
+      const recipe = recipes.get(plan[slot]);
       if (!recipe) continue;
       for (const link of recipe.querySelectorAll('a[href^="#item-"]')) {
         include(link.textContent, document.querySelector(link.hash), slot);
@@ -1798,18 +2133,145 @@
     storageWarning = '장보기 기록을 불러올 수 없어요';
   }
 
+  // Track the full grocery budget separately from the remaining checkout list.
+  const budgetInput = document.querySelector('#weekly-budget');
+  const budgetKey = weekKey + ':budget-v1';
+  const strictBudget = document.querySelector('#priced-only');
+  let automatic = new Set();
+  const manualPrices = new Map();
+  function moneyInput(value) {
+    const text = value.trim().replace(',', '.');
+    if (!/^\d{1,6}(?:\.\d{1,2})?$/.test(text)) return null;
+    return Math.round(Number(text) * 100);
+  }
+  try {
+    const stored = JSON.parse(localStorage.getItem(budgetKey) || '{}');
+    if (Number.isSafeInteger(stored.limit) && stored.limit > 0) budgetInput.value = String(stored.limit / 100);
+    strictBudget.checked = stored.strict === true;
+    for (const [slot, title] of Object.entries(stored.automatic || {})) {
+      if (meals[slot] === title && cells.has(slot)) automatic.add(slot);
+    }
+    for (const [key, value] of Object.entries(stored.prices || {})) {
+      if (Number.isSafeInteger(value) && value >= 0) manualPrices.set(key, value);
+    }
+  } catch { storageWarning = '예산 설정을 불러올 수 없어요'; }
+
+  function storeBudget() {
+    try {
+      localStorage.setItem(budgetKey, JSON.stringify({
+        limit:moneyInput(budgetInput.value), strict:strictBudget.checked,
+        automatic:Object.fromEntries([...automatic].map(slot => [slot, meals[slot]])),
+        prices:Object.fromEntries(manualPrices)
+      }));
+    } catch { storageWarning = '예산 설정을 이 화면에서만 유지해요'; }
+  }
+  const priceKey = item => JSON.stringify([item.key, quantityLabel(item)]);
+  function weeklyCost(items) {
+    let cents = 0, missing = 0, confirmed = 0;
+    for (const item of items) {
+      if (itemCheck(item).checked === 'home') continue;
+      const price = manualPrices.get(priceKey(item)) ?? quote(item)?.cents;
+      if (price == null) missing++;
+      else { cents += price; confirmed++; }
+    }
+    return {cents, missing, confirmed};
+  }
+  function showBudget(items) {
+    const limit = moneyInput(budgetInput.value);
+    const cost = weeklyCost(items);
+    const count = Object.keys(meals).length;
+    const valid = limit !== null && limit > 0;
+    const invalid = budgetInput.value.trim() && !valid;
+    const message = [];
+    if (invalid) message.push('예산은 0보다 큰 금액으로 소수 둘째 자리까지 입력하세요.');
+    if (valid) {
+      message.push('예산 ' + euro(limit), '카트 포함 예상 소계 ' + euro(cost.cents));
+      if (cost.cents > limit) message.push(euro(cost.cents-limit) + ' 초과');
+      if (cost.missing) message.push('가격 미입력 ' + cost.missing + '품목 · 예산 충족 미확인');
+      if (count < 21) message.push('빈칸 ' + (21-count) + '끼');
+      if (count === 21 && !cost.missing && cost.cents <= limit) message.push('예상 잔액 ' + euro(limit-cost.cents));
+    }
+    for (const id of ['budget-status','cart-budget']) {
+      const field = document.getElementById(id);
+      field.hidden = !message.length;
+      field.textContent = message.join(' · ');
+      field.classList.toggle('over', Boolean(invalid || (valid && cost.cents > limit)));
+    }
+    budgetInput.setAttribute('aria-invalid', String(Boolean(invalid)));
+    document.querySelector('#rebudget').disabled = !valid;
+    strictBudget.disabled = !valid;
+  }
+  function priceEditor(item) {
+    const label = document.createElement('label');
+    label.className = 'price-edit';
+    const input = document.createElement('input');
+    const key = priceKey(item);
+    input.inputMode = 'decimal';
+    input.placeholder = '금액';
+    input.setAttribute('aria-label', item.name + ' 주간 구매 총액 유로');
+    if (manualPrices.has(key)) input.value = (manualPrices.get(key)/100).toFixed(2);
+    input.oninput = () => input.setCustomValidity('');
+    input.onchange = () => {
+      const cents = moneyInput(input.value);
+      if (!input.value.trim()) manualPrices.delete(key);
+      else if (cents !== null) manualPrices.set(key, cents);
+      else {
+        input.setCustomValidity('0 이상의 금액을 소수 둘째 자리까지 입력하세요.');
+        input.reportValidity();
+        return;
+      }
+      storeBudget();
+      updateWeekSummary();
+    };
+    label.append('구매 총액 € ',input);
+    return label;
+  }
+  budgetInput.oninput = () => showBudget(weeklyItems());
+  budgetInput.onchange = strictBudget.onchange = () => {
+    storeBudget();
+    showPlan();
+  };
+
+  function budgetChoice(options, key, score, limit) {
+    const current = weeklyCost(weeklyItems());
+    const perMeal = (limit-current.cents) / Math.max(1,21-Object.keys(meals).length);
+    const choices = [];
+    for (const dish of options) {
+      const trial = {...meals,[key]:dish.dataset.recipe};
+      const items = weeklyItems(trial);
+      const cost = weeklyCost(items);
+      if (cost.cents > limit || (strictBudget.checked && cost.missing)) continue;
+      // Do not reward a recipe for a wholly unknown basket.
+      const hasPrice = items.some(item => item.slots.includes(key) &&
+        (itemCheck(item).checked === 'home' || manualPrices.has(priceKey(item)) || quote(item)));
+      if (!hasPrice) continue;
+      const increase = cost.cents - current.cents;
+      const excess = Math.max(0, increase - perMeal);
+      choices.push({dish, missing:cost.missing, increase, excess, preference:score(dish)});
+    }
+    choices.sort((a,b) => a.excess-b.excess || a.missing-b.missing ||
+      b.preference-a.preference || a.increase-b.increase);
+    return choices[0]?.dish;
+  }
+
+  function saveChecks() {
+    try {
+      localStorage.setItem(listKey, JSON.stringify(checks));
+    } catch {
+      storageWarning = '장보기 체크를 이 화면에서만 유지해요.';
+      document.querySelector('#shopping-warning').textContent = storageWarning;
+    }
+  }
+
   function drawList() {
+    updateWeekSummary();
     const items = weeklyItems();
     const groups = new Map();
     checklist.replaceChildren();
     let remaining = 0;
     for (const item of items) {
-      const quantities = [...item.amounts].map(([unit, amount]) => Number(amount.toFixed(2)) + unit);
-      if (item.unknown) quantities.push('수량 확인');
-      const amount = quantities.join(' + ');
-      const signature = JSON.stringify([amount, item.slots.length]);
-      const state = checks[item.key];
-      const checked = state?.signature === signature && ['home','cart'].includes(state.value) ? state.value : '';
+      const amount = quantityLabel(item);
+      const {signature, checked} = itemCheck(item);
       if (!checked) remaining++;
       const group = checked === 'home' ? '집에 있음' : checked === 'cart' ? '담은 품목' : item.store;
       if (!groups.has(group)) {
@@ -1832,7 +2294,16 @@
         const offer = document.createElement('small');
         offer.textContent = item.offer.textContent;
         description.append(offer);
+        const price = quote(item);
+        if (price && !checked) {
+          const note = document.createElement('small');
+          const purchase = price.packs ? price.packs + '팩' : pretty(price.purchase) + price.unit;
+          note.textContent = '구매 예상 ' + purchase + ' · ' + euro(price.cents)
+            + (price.left ? ' · 약 ' + pretty(price.left) + price.unit + ' 남음' : '');
+          description.append(note);
+        }
       }
+      if (checked !== 'home' && !quote(item)) description.append(priceEditor(item));
       const uses = document.createElement('details');
       const summary = document.createElement('summary');
       summary.textContent = item.slots.length + '끼에 사용';
@@ -1854,11 +2325,7 @@
         box.onchange = () => {
           if (box.checked) checks[item.key] = {value, signature};
           else delete checks[item.key];
-          try {
-            localStorage.setItem(listKey, JSON.stringify(checks));
-          } catch {
-            document.querySelector('#shopping-warning').textContent = '장보기 체크를 저장할 수 없어 이 화면에서만 유지돼요.';
-          }
+          saveChecks();
           const next = row.nextElementSibling?.querySelector('input')?.getAttribute('aria-label');
           drawList();
           const focus = [...checklist.querySelectorAll('input')].find(input => input.getAttribute('aria-label') === next);
@@ -1888,6 +2355,7 @@
     panel.hidden = !open;
     planView.hidden = open;
     if (open) drawList();
+    document.dispatchEvent(new CustomEvent('meal:shopping', {detail:open}));
     const target = open ? listStatus : document.querySelector('#shopping-button');
     target.focus();
     target.scrollIntoView?.({block:'start'});
@@ -1898,8 +2366,19 @@
 
   let beforeFill;
   const undoFill = document.querySelector('#undo-fill');
-  document.querySelector('#fill-week').onclick = () => {
-    const previous = {...meals};
+  document.querySelector('#fill-week').onclick = () => fillWeek(false);
+  document.querySelector('#rebudget').onclick = () => fillWeek(true);
+  function fillWeek(replan) {
+    const limit = moneyInput(budgetInput.value);
+    if (budgetInput.value.trim() && !limit) {
+      budgetInput.focus();
+      return;
+    }
+    const previous = {meals:{...meals}, automatic:new Set(automatic)};
+    if (replan) {
+      for (const key of automatic) delete meals[key];
+      automatic.clear();
+    }
     const used = new Set(Object.values(meals));
     let added = 0;
     for (const [day, section] of [...weekly.querySelectorAll('.day')].entries()) {
@@ -1913,9 +2392,11 @@
           const cuisine = dish.closest('.cuisine').querySelector('h4').textContent;
           return (usedToday.has(dish.dataset.main) ? 0 : 4) + (cuisine === preferred ? 2 : 0) + (dish.dataset.kind === 'more' ? 0 : 1);
         }
-        const best = options.sort((a,b) => score(b) - score(a))[0];
+        const best = limit ? budgetChoice(options, key, score, limit)
+          : options.sort((a,b) => score(b) - score(a))[0];
         if (!best) continue;
         meals[key] = best.dataset.recipe;
+        automatic.add(key);
         usedToday.add(best.dataset.main);
         used.add(best.dataset.recipe);
         added++;
@@ -1926,10 +2407,15 @@
       beforeFill = previous;
       undoFill.hidden = false;
     }
-    savePlan(added ? added + '끼 추가' : '조건에 맞는 빈칸이 없어요');
-  };
+    if (!added && replan) {
+      meals = previous.meals;
+      automatic = previous.automatic;
+    }
+    savePlan(added ? added + '끼 추가' : '선택한 조건으로 더 채울 수 없어요');
+  }
   undoFill.onclick = () => {
-    meals = beforeFill;
+    meals = beforeFill.meals;
+    automatic = beforeFill.automatic;
     undoFill.hidden = true;
     savePlan('자동 채우기를 되돌렸어요');
   };
@@ -1995,6 +2481,7 @@
       }
       groups.get(cuisine).append(copy);
     }
+    document.dispatchEvent(new Event('meal:choices'));
   }
 
   for (const button of document.querySelectorAll('#quick button')) {

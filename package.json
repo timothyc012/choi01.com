@@ -9,6 +9,7 @@
     "build": "npm run verify:canvas-vendor && npm run build:oxide-geometry && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "meal:week": "node scripts/dortmund-week.mjs",
     "meal:release": "node scripts/mohemeokji-weekly-release.mjs",
     "meal:pipeline": "node scripts/mohemeokji-weekly-pipeline.mjs",
     "meal:flyer-evidence": "node scripts/collect-meal-flyer-evidence.mjs",

@@ -1,0 +1,84 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {JSDOM} from 'jsdom';
+import {compileDortmundWeek, cookingEvidence, nextMonday} from '../scripts/lib/dortmund-week.mjs';
+import recipes from '../data/mohemeokji/dortmund-recipes.json' with {type:'json'};
+import products from '../data/mohemeokji/dortmund-products.json' with {type:'json'};
+
+const week = '2026-12-28';
+const period = week+'/2027-01-02';
+function csv(rows) {
+  const keys = Object.keys(rows[0]);
+  return [keys.join(','), ...rows.map(row=>keys.map(key=>'"'+String(row[key]).replaceAll('"','""')+'"').join(','))].join('\n');
+}
+function offer(product, options={}) {
+  return {수집시각:'2026-12-27T09:05:00+01:00', 체인:product.store, 지점:'TEST', 지점ID:'A',
+    우편번호:'44369', 카테고리:'test', 행사기간:period, 상품명:product.product, 상품정보:'', 행사가격:'2.49',
+    앱가격:'', 할인율:'', 기준가격:'', 출처:'https://example.invalid/flyer', 출처등급:'공식', 확인상태:'공식확인',
+    할인조건:'없음', 가격적용단위:'500 g', 총포장량:'500 g', 원문근거:'fixture', 근거페이지:'1', ...options};
+}
+function compile(rows) {
+  const branches = new Map();
+  for (const row of rows) {
+    const key = row.체인 + row.지점ID;
+    if (!branches.has(key)) branches.set(key,{대상주간:week, 실제우편번호:row.우편번호, 지점ID:row.지점ID,
+      체인:row.체인,지점:row.지점,확인한URL:row.출처,상태:'일부수집',수집상품수:0,원문페이지수:2,확인페이지수:1});
+    branches.get(key).수집상품수++;
+  }
+  return compileDortmundWeek(csv(rows),csv([...branches.values()]),week);
+}
+
+test('Berlin week rolls over at local midnight and generated pages cross calendar years', () => {
+  assert.equal(nextMonday(new Date('2026-12-27T22:59Z')), week);
+  assert.equal(nextMonday(new Date('2026-12-27T23:00Z')), '2027-01-04');
+  const rows = Object.values(products).map(p=>offer(p));
+  const {html,report} = compile(rows);
+  assert.equal(report.complete,true);
+  assert.equal(report.recipeAudit.length,recipes.length);
+  assert.equal(report.cookTested,0);
+  assert.match(html,/1월 3일 일요일/);
+  assert.doesNotMatch(html,/2026-12-14|12월 14일|€5\.49/);
+  assert.equal(compile(rows).html,html);
+});
+
+test('one store cannot borrow a second branch price or carry old discounts into a new week', () => {
+  const {html,report}=compile([
+    offer(products[226],{지점:'<img src=x onerror=alert(1)>'}),
+    offer(products[97],{지점:'B',지점ID:'B'}),
+    offer(products[201],{지점:'<img src=x onerror=alert(1)>',행사가격:'',앱가격:'0.49',할인조건:'쿠폰'}),
+    offer(products[218],{지점:'<img src=x onerror=alert(1)>',상품명:'Unreviewed smoked salmon'}),
+  ]);
+  const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.invalid/'});
+  const doc=dom.window.document;
+  assert.equal(report.complete,false);
+  assert.equal(report.review.length,2);
+  assert.equal(doc.querySelectorAll('#offers img').length,0);
+  assert.equal(doc.querySelectorAll('#weekly .dish').length,10);
+  assert.equal(doc.querySelector('#item-97'),null);
+  assert.match(doc.querySelector('[data-recipe="목살 김치 두루치기"]').textContent,/별도 준비.*양파/);
+  assert.equal(doc.querySelector('#item-226').dataset.pack,'500');
+  assert.match(doc.querySelector('#chosen-price').textContent,/€2.49/);
+  dom.window.close();
+  assert.throws(()=>compile([offer(products[226],{행사기간:'2026-12-14/2026-12-19'})]),/outside target week/);
+});
+
+test('limited offers stay on the correct day and ambiguous variants are withheld', () => {
+  const {html}=compile([
+    offer(products[99],{행사기간:'2026-12-29/2026-12-29'}),
+    offer(products[226]),offer(products[226],{가격적용단위:'1 kg'}),
+  ]);
+  const doc=new JSDOM(html).window.document;
+  assert.equal(doc.querySelector('#item-226'),null);
+  const hits=[...doc.querySelectorAll('[data-main="99"]')];
+  assert.ok(hits.length>0);
+  assert.ok(hits.every(d=>d.closest('.day').id==='day-2026-12-29'));
+});
+
+test('a cook record is invalidated when recipe contents change', () => {
+  const recipe=structuredClone(recipes[0]);
+  const {digest}=cookingEvidence(recipe);
+  recipe.cookTest={digest,date:'2026-12-01',reference:'fixture',notes:'test',result:'passed'};
+  assert.equal(cookingEvidence(recipe).status,'tested');
+  recipe.steps[0]+=' 변경';
+  assert.equal(cookingEvidence(recipe).status,'changed');
+});
