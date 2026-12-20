@@ -15,6 +15,7 @@ import {
   shouldEnterPenMode,
 } from './canvasPenMode';
 import { paintLiveStrokes } from './liveStrokeCanvas';
+import { shapesBounds } from './canvasView';
 import { rotationPivot } from './canvasLayerActions';
 import type { CanvasDrawingHandlers } from './useCanvasDrawing';
 import {
@@ -208,6 +209,19 @@ export function useCanvasPointerDown({
     // example in a mind-map node, which opens straight into its editor). A
     // mouse or finger may still drag the box from inside the editor.
     if (isPenPointer(e) && editingIdRef.current !== null && target.closest('[data-canvas-editor]')) return;
+    const p = toPage(e.clientX, e.clientY);
+    const currentSelected = selectedRef.current;
+    // The blue ink selection is a drag target even in the spaces between
+    // letters. Shift still starts an additive selection.
+    let inkGrab: CanvasShape | undefined;
+    if ((activeTool === 'select' || activeTool === 'lasso') && currentSelected.size && !e.shiftKey) {
+      const picked = shapes.filter(shape => currentSelected.has(shape.id));
+      const ink = picked.find(shape => shape.type === 'draw' && !shape.locked);
+      const box = ink && shapesBounds(picked);
+      const pad = 8 / camera.z;
+      if (box && p.x >= box.minX - pad && p.x <= box.maxX + pad
+          && p.y >= box.minY - pad && p.y <= box.maxY + pad) inkGrab = ink;
+    }
     const hadImplicitCaptureBeforeExplicitCapture = e.currentTarget.hasPointerCapture(e.pointerId)
       || target.hasPointerCapture(e.pointerId);
     if (!penModeRef.current && shouldEnterPenMode(e, hadImplicitCaptureBeforeExplicitCapture || hasDirectTouchInput())) {
@@ -224,7 +238,7 @@ export function useCanvasPointerDown({
         fastPenInput,
       );
       applyInteraction({ kind: 'none' });
-      if (activeTool !== 'draw' && activeTool !== 'highlighter' && activeTool !== 'eraser') {
+      if (!inkGrab && activeTool !== 'lasso' && activeTool !== 'draw' && activeTool !== 'highlighter' && activeTool !== 'eraser') {
         activeTool = 'draw';
         toolRef.current = 'draw';
         onToolChange('draw');
@@ -295,8 +309,6 @@ export function useCanvasPointerDown({
     }
     if (e.button !== 0) return;
 
-    const p = toPage(e.clientX, e.clientY);
-    const currentSelected = selectedRef.current;
     if (!isEditorPointer) {
       setEditingId(null);
       editorRef.current?.blur();
@@ -366,9 +378,7 @@ export function useCanvasPointerDown({
       return;
     }
 
-    // Lasso deliberately owns its own gesture: use Select for ordinary
-    // click-and-drag movement, and Lasso when you want to encircle a group.
-    if (activeTool === 'lasso') {
+    if (activeTool === 'lasso' && !inkGrab) {
       lastClickRef.current = null;
       applyInteraction({
         kind: 'lasso',
@@ -386,7 +396,7 @@ export function useCanvasPointerDown({
     const editingShape = editingIdRef.current ? shapes.find(s => s.id === editingIdRef.current) : undefined;
     const hit = isEditorPointer && editingShape
       ? editingShape
-      : [...shapes].reverse().find(s => hitTest(s, p.x, p.y, camera.z, byId, shapes));
+      : inkGrab ?? [...shapes].reverse().find(s => hitTest(s, p.x, p.y, camera.z, byId, shapes));
 
     if (!hit) {
       lastClickRef.current = null;
