@@ -189,12 +189,13 @@ export function measureTextBoxContent(el: HTMLElement, shape: CanvasShape) {
   probe.removeAttribute('aria-multiline');
   probe.removeAttribute('contenteditable');
   probe.removeAttribute('data-seeded');
+  probe.removeAttribute('data-canvas-editor');
   // Never append a clone of the live editor before sanitising it. Pasted
   // event-handler attributes or active URLs must not execute during layout
   // measurement, even though the value is sanitized before persistence.
   probe.innerHTML = sanitizeCanvasHtml(el.innerHTML);
 
-  if ((probe.textContent || '').length === 0) {
+  if (!probe.hasChildNodes()) {
     probe.innerHTML = '&nbsp;';
   }
 
@@ -223,10 +224,16 @@ export function measureTextBoxContent(el: HTMLElement, shape: CanvasShape) {
     fontFamily: fontStackForShape(shape),
   });
 
-  document.body.appendChild(probe);
-  const rect = probe.getBoundingClientRect();
-  probe.remove();
-  return fittedTextBoxSizeFromMeasurement(rect.width, rect.height);
+  // Keep the editor's scoped font weight and list markers, but stay outside
+  // the camera transform so zoom doesn't change the stored dimensions.
+  const root = el.closest('.invoicex-canvas') ?? document.body;
+  root.appendChild(probe);
+  try {
+    const rect = probe.getBoundingClientRect();
+    return fittedTextBoxSizeFromMeasurement(rect.width, rect.height);
+  } finally {
+    probe.remove();
+  }
 }
 
 /** Smallest font a note shrinks to before it clips instead of shrinking further. */
