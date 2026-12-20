@@ -62,16 +62,19 @@ test('one store cannot borrow a second branch price or carry old discounts into 
   assert.throws(()=>compile([offer(products[226],{행사기간:'2026-12-14/2026-12-19'})]),/outside target week/);
 });
 
-test('limited offers stay on the correct day and ambiguous variants are withheld', () => {
+test('limited offers remain usable after their day with purchase deadlines and ambiguous variants are withheld', () => {
+  const offerStart='2026-12-29';
   const {html}=compile([
-    offer(products[99],{행사기간:'2026-12-29/2026-12-29'}),
+    offer(products[99],{행사기간:`${offerStart}/${offerStart}`}),
     offer(products[226]),offer(products[226],{가격적용단위:'1 kg'}),
   ]);
   const doc=new JSDOM(html).window.document;
   assert.equal(doc.querySelector('#item-226'),null);
   const hits=[...doc.querySelectorAll('[data-main="99"]')];
   assert.ok(hits.length>0);
-  assert.ok(hits.every(d=>d.closest('.day').id==='day-2026-12-29'));
+  assert.ok(hits.every(d=>d.closest('.day').id>=`day-${offerStart}`));
+  assert.ok(hits.some(d=>d.closest('.day').id>`day-${offerStart}`));
+  assert.ok(hits.every(d=>d.dataset.purchaseDeadline===offerStart));
 });
 
 test('a cook record is invalidated when recipe contents change', () => {

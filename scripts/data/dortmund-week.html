@@ -282,6 +282,14 @@
   let dragged = null;
   let meals = {};
   let storageWarning = '';
+  const shortDate = date => Number(date.slice(5, 7)) + '월 ' + Number(date.slice(8)) + '일';
+  const dayDate = day => new Date(Date.parse(planner.dataset.week) + day * 86400000).toISOString().slice(0, 10);
+  function purchaseWindow(offer, day) {
+    const start = Number(offer.dataset.start || 0);
+    const end = Number(offer.dataset.end ?? 6);
+    const last = Math.min(day, end, 5);
+    return start <= last ? {start, end, last} : null;
+  }
 
   for (const dish of dishes) {
     const title = dish.querySelector('summary').firstChild.textContent.trim();
@@ -513,7 +521,7 @@
   function quote(item) {
     if (!item.offer || item.unknown || item.amounts.size !== 1 || item.name.includes('뼈 제거 후')) return null;
     const offer = item.offer;
-    if (item.slots.some(slot => Number(slot.split('-')[0]) < Number(offer.dataset.start || 0))) return null;
+    if (!offer || item.slots.some(slot => !purchaseWindow(offer, Number(slot.split('-')[0])))) return null;
     const [unit, needed] = [...item.amounts][0];
     const price = offer.textContent.replace(/(\d),(\d)/g,'$1.$2').replace(/Liter당/gi,'l당').match(/· ([\d.]+) *(kg|g|ml|l|개|Stück)당 €(\d+\.\d+)/);
     if (!price) return null;
@@ -622,12 +630,20 @@
         const day = Number(key.split('-')[0]);
         for (const link of recipe.querySelectorAll('a[href^="#item-"]')) {
           const offer = document.querySelector(link.hash);
-          if (!offer.dataset.start) continue;
-          if (day < Number(offer.dataset.start) || day > Number(offer.dataset.end)) {
-            reminders.add(offer.dataset.notice);
+          if (!offer) continue;
+          const window = purchaseWindow(offer, day);
+          if (!window) {
+            if (offer.dataset.notice) reminders.add(offer.dataset.notice);
+          } else if (offer.dataset.purchaseDeadline && dayDate(day) > offer.dataset.purchaseDeadline) {
+            const deadline = '구매 마감 ' + shortDate(offer.dataset.purchaseDeadline);
+            if (![...reminders].some(r => r === deadline || r.startsWith(deadline + ' ·'))) {
+              reminders.add(deadline + ' · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요');
+            }
           }
         }
-        if (day === 6) reminders.add('일요일 재료는 토요일까지 구매');
+        if (day === 6 && ![...reminders].some(r => r.startsWith('구매 마감 '))) {
+          reminders.add('일요일 재료는 토요일까지 구매');
+        }
       }
       cell.textContent = filled ? title : '+';
       cell.draggable = filled;

@@ -1,7 +1,8 @@
 {
   "85": {
     "store": "Netto",
-    "product": "Orangen"
+    "product": "Orangen",
+    "fresh": true
   },
   "86": {
     "store": "Netto",
@@ -13,55 +14,74 @@
   },
   "88": {
     "store": "Netto",
-    "product": "Erdbeeren"
+    "product": "Erdbeeren",
+    "fresh": true
   },
   "89": {
     "store": "Netto",
-    "product": "Chiquita Bananen"
+    "product": "Chiquita Bananen",
+    "fresh": true
   },
   "90": {
     "store": "Netto",
-    "product": "Trauben hell"
+    "product": "Trauben hell",
+    "fresh": true
   },
   "91": {
     "store": "Netto",
-    "product": "Bio Zitronen"
+    "product": "Bio Zitronen",
+    "fresh": true
   },
   "92": {
     "store": "Netto",
-    "product": "Minipflaumentomaten"
+    "product": "Minipflaumentomaten",
+    "fresh": true
   },
   "93": {
     "store": "Netto",
-    "product": "Bio Gurken"
+    "product": "Bio Gurken",
+    "fresh": true
   },
   "94": {
     "store": "Netto",
-    "product": "Champignons weiß"
+    "product": "Champignons weiß",
+    "fresh": true
   },
   "95": {
     "store": "Netto",
-    "product": "Brokkoli"
+    "product": "Brokkoli",
+    "fresh": true
   },
   "96": {
     "store": "Netto",
-    "product": "Möhren"
+    "product": "Möhren",
+    "fresh": true,
+    "aliases": [
+      "Bio Möhren"
+    ]
   },
   "97": {
     "store": "Netto",
-    "product": "Zwiebeln"
+    "product": "Zwiebeln",
+    "fresh": true
   },
   "98": {
     "store": "Netto",
-    "product": "Äpfel rot"
+    "product": "Äpfel rot",
+    "fresh": true,
+    "aliases": [
+      "Apfel rot"
+    ]
   },
   "99": {
     "store": "Netto",
-    "product": "Speisekürbis Hokkaido"
+    "product": "Speisekürbis Hokkaido",
+    "fresh": true
   },
   "100": {
     "store": "Netto",
-    "product": "Speisekartoffeln"
+    "product": "Speisekartoffeln",
+    "fresh": true
   },
   "150": {
     "store": "Lidl",
@@ -73,7 +93,8 @@
   },
   "200": {
     "store": "Netto",
-    "product": "Baguettebrötchen 4er"
+    "product": "Baguettebrötchen 4er",
+    "fresh": true
   },
   "201": {
     "store": "Netto",
@@ -81,11 +102,23 @@
   },
   "202": {
     "store": "Netto",
-    "product": "Schweine-Schnitzel aus der Oberschale"
+    "product": "Schweine-Schnitzel aus der Oberschale",
+    "conditionalAliases": [
+      {
+        "name": "Schweine-Schnitzel",
+        "detailsEquals": "aus der Oberschale"
+      }
+    ]
   },
   "203": {
     "store": "Netto",
-    "product": "Hähnchen-Schenkel mit Rückenstück, natur"
+    "product": "Hähnchen-Schenkel mit Rückenstück, natur",
+    "conditionalAliases": [
+      {
+        "name": "Hähnchen-Schenkel",
+        "detailsEquals": "mit Rückenstück, natur"
+      }
+    ]
   },
   "204": {
     "store": "Netto",
@@ -105,15 +138,18 @@
   },
   "208": {
     "store": "Netto",
-    "product": "GAZI Schafskäse"
+    "product": "GAZI Schafskäse",
+    "fresh": true
   },
   "209": {
     "store": "Netto",
-    "product": "Bresso Frischkäsezubereitungen"
+    "product": "Bresso Frischkäsezubereitungen",
+    "fresh": true
   },
   "210": {
     "store": "Netto",
-    "product": "Ehrmann Quark Creme"
+    "product": "Ehrmann Quark Creme",
+    "fresh": true
   },
   "211": {
     "store": "Netto",
@@ -121,7 +157,8 @@
   },
   "212": {
     "store": "Netto",
-    "product": "Mozzarella"
+    "product": "Mozzarella",
+    "fresh": true
   },
   "213": {
     "store": "Netto",
@@ -137,7 +174,8 @@
   },
   "216": {
     "store": "Netto",
-    "product": "Weihenstephan Frische Milch"
+    "product": "Weihenstephan Frische Milch",
+    "fresh": true
   },
   "217": {
     "store": "Netto",
@@ -145,15 +183,39 @@
   },
   "218": {
     "store": "Netto",
-    "product": "Norwegisches Lachsfilet mit Haut"
+    "product": "Norwegisches Lachsfilet mit Haut",
+    "fresh": true,
+    "conditionalAliases": [
+      {
+        "name": "Lachsfilet",
+        "detailsAll": [
+          "mit Haut"
+        ],
+        "detailsAny": [
+          "fangfrisch",
+          "nie eingefroren"
+        ],
+        "detailsNone": [
+          "geräuchert",
+          "tiefgekühlt",
+          "aufgetaut",
+          "mariniert",
+          "gekocht",
+          "gebraten",
+          "paniert"
+        ]
+      }
+    ]
   },
   "219": {
     "store": "Netto",
-    "product": "Président Meersalz Butter"
+    "product": "Président Meersalz Butter",
+    "fresh": true
   },
   "220": {
     "store": "Netto",
-    "product": "Bauer Fruchtjoghurt"
+    "product": "Bauer Fruchtjoghurt",
+    "fresh": true
   },
   "221": {
     "store": "Netto",
@@ -177,7 +239,13 @@
   },
   "226": {
     "store": "Netto",
-    "product": "Schweine-Nacken ohne Knochen"
+    "product": "Schweine-Nacken ohne Knochen",
+    "conditionalAliases": [
+      {
+        "name": "Schweine-Nacken",
+        "detailPrefix": "ohne Knochen, vakuumverpackt"
+      }
+    ]
   },
   "227": {
     "store": "Netto",
@@ -185,27 +253,36 @@
   },
   "300": {
     "store": "REWE",
-    "product": "Frisches Hähnchenbrustfilet natur"
+    "product": "Frisches Hähnchenbrustfilet natur",
+    "fresh": true
   },
   "301": {
     "store": "REWE",
-    "product": "Frisches Rindergehacktes"
+    "product": "Frisches Rindergehacktes",
+    "fresh": true
   },
   "302": {
     "store": "REWE",
-    "product": "Chinakohl"
+    "product": "Chinakohl",
+    "fresh": true
   },
   "303": {
     "store": "REWE",
-    "product": "Rote Bio Spitzpaprika"
+    "product": "Rote Bio Spitzpaprika",
+    "fresh": true
   },
   "304": {
     "store": "REWE",
-    "product": "Gelbe Speisezwiebeln"
+    "product": "Gelbe Speisezwiebeln",
+    "fresh": true
   },
   "305": {
     "store": "REWE",
-    "product": "Zitronen"
+    "product": "Zitronen",
+    "fresh": true,
+    "aliases": [
+      "Bio Zitronen"
+    ]
   },
   "306": {
     "store": "REWE",
@@ -213,19 +290,23 @@
   },
   "307": {
     "store": "REWE",
-    "product": "Leerdammer Original"
+    "product": "Leerdammer Original",
+    "fresh": true
   },
   "308": {
     "store": "REWE",
-    "product": "Meggle Feine Butter"
+    "product": "Meggle Feine Butter",
+    "fresh": true
   },
   "309": {
     "store": "REWE",
-    "product": "Wildkräuter Salat"
+    "product": "Wildkräuter Salat",
+    "fresh": true
   },
   "310": {
     "store": "REWE",
-    "product": "Mini Cherry Rispentomaten"
+    "product": "Mini Cherry Rispentomaten",
+    "fresh": true
   },
   "320": {
     "store": "EDEKA",
@@ -233,23 +314,44 @@
   },
   "321": {
     "store": "EDEKA",
-    "product": "Gemischtes Hackfleisch"
+    "product": "Gemischtes Hackfleisch",
+    "fresh": true
   },
   "322": {
     "store": "EDEKA",
-    "product": "Frische Hähnchenschenkel mit Rückenstück"
+    "product": "Frische Hähnchenschenkel mit Rückenstück",
+    "fresh": true,
+    "conditionalAliases": [
+      {
+        "name": "Frische Hähnchenschenkel",
+        "detailsEquals": "mit Rückenstück, Handelsklasse A"
+      }
+    ]
   },
   "323": {
     "store": "EDEKA",
-    "product": "Weißkohl"
+    "product": "Weißkohl",
+    "fresh": true,
+    "conditionalAliases": [
+      {
+        "name": "Weiß- oder Rotkohl",
+        "unitEquals": "1 kg",
+        "evidenceIncludes": "Weiß- oder Rotkohl;"
+      }
+    ]
   },
   "324": {
     "store": "EDEKA",
-    "product": "Möhren"
+    "product": "Möhren",
+    "fresh": true,
+    "aliases": [
+      "Bio Möhren"
+    ]
   },
   "325": {
     "store": "EDEKA",
-    "product": "Broccoli"
+    "product": "Broccoli",
+    "fresh": true
   },
   "326": {
     "store": "EDEKA",
@@ -257,39 +359,48 @@
   },
   "327": {
     "store": "EDEKA",
-    "product": "Meggle Feine Butter"
+    "product": "Meggle Feine Butter",
+    "fresh": true
   },
   "328": {
     "store": "EDEKA",
-    "product": "Riesenorangen"
+    "product": "Riesenorangen",
+    "fresh": true
   },
   "329": {
     "store": "EDEKA",
-    "product": "Avocados Hass"
+    "product": "Avocados Hass",
+    "fresh": true
   },
   "330": {
     "store": "EDEKA",
-    "product": "Bio-Zitronen"
+    "product": "Bio-Zitronen",
+    "fresh": true
   },
   "400": {
     "store": "ALDI Nord",
-    "product": "Brokkoli"
+    "product": "Brokkoli",
+    "fresh": true
   },
   "401": {
     "store": "ALDI Nord",
-    "product": "Romatomaten"
+    "product": "Romatomaten",
+    "fresh": true
   },
   "402": {
     "store": "ALDI Nord",
-    "product": "Speisemöhren"
+    "product": "Speisemöhren",
+    "fresh": true
   },
   "403": {
     "store": "ALDI Nord",
-    "product": "Speisekartoffeln"
+    "product": "Speisekartoffeln",
+    "fresh": true
   },
   "404": {
     "store": "ALDI Nord",
-    "product": "Tafeltrauben hell"
+    "product": "Tafeltrauben hell",
+    "fresh": true
   },
   "405": {
     "store": "ALDI Nord",
@@ -309,43 +420,65 @@
   },
   "410": {
     "store": "Lidl",
-    "product": "ZESPRI Kiwi Gold"
+    "product": "ZESPRI Kiwi Gold",
+    "fresh": true
   },
   "411": {
     "store": "Lidl",
-    "product": "Granatapfel"
+    "product": "Granatapfel",
+    "fresh": true
   },
   "412": {
     "store": "Lidl",
-    "product": "Eisbergsalat"
+    "product": "Eisbergsalat",
+    "fresh": true
   },
   "413": {
     "store": "Lidl",
-    "product": "Rote Spitzpaprika"
+    "product": "Rote Spitzpaprika",
+    "fresh": true
   },
   "414": {
     "store": "Lidl",
-    "product": "Tomaten Mix"
+    "product": "Tomaten Mix",
+    "fresh": true
   },
   "415": {
     "store": "Lidl",
-    "product": "METZGERFRISCH Frische Hähnchen Brustfilets"
+    "product": "METZGERFRISCH Frische Hähnchen Brustfilets",
+    "fresh": true
   },
   "416": {
     "store": "Lidl",
-    "product": "METZGERFRISCH Frisches Rinder-Hackfleisch"
+    "product": "METZGERFRISCH Frisches Rinder-Hackfleisch",
+    "fresh": true
   },
   "417": {
     "store": "Lidl",
-    "product": "Norwegische Lachsseite mit Haut, aufgetaut"
+    "product": "Norwegische Lachsseite mit Haut, aufgetaut",
+    "conditionalAliases": [
+      {
+        "name": "Norwegische Lachsseite",
+        "statusAny": [
+          "해동",
+          "aufgetaut"
+        ],
+        "detailPrefixAny": [
+          "Mit Haut; aufgetaut;",
+          "껍질 포함, 해동"
+        ]
+      }
+    ]
   },
   "418": {
     "store": "Lidl",
-    "product": "Orangen"
+    "product": "Orangen",
+    "fresh": true
   },
   "419": {
     "store": "Lidl",
-    "product": "METZGERFRISCH Frische Hähnchen-Oberkeulen"
+    "product": "METZGERFRISCH Frische Hähnchen-Oberkeulen",
+    "fresh": true
   },
   "228": {
     "store": "Netto",
@@ -353,15 +486,18 @@
   },
   "229": {
     "store": "Netto",
-    "product": "Lauch"
+    "product": "Lauch",
+    "fresh": true
   },
   "230": {
     "store": "Netto",
-    "product": "Eisbergsalat"
+    "product": "Eisbergsalat",
+    "fresh": true
   },
   "231": {
     "store": "Netto",
-    "product": "Rispentomaten"
+    "product": "Rispentomaten",
+    "fresh": true
   },
   "232": {
     "store": "Netto",
@@ -370,5 +506,82 @@
   "233": {
     "store": "Netto",
     "product": "Kochhinterschinken"
+  },
+  "500": {
+    "store": "EDEKA",
+    "product": "Champignons weiß",
+    "fresh": true
+  },
+  "501": {
+    "store": "EDEKA",
+    "product": "Kartoffeln Drillinge",
+    "fresh": true
+  },
+  "502": {
+    "store": "EDEKA",
+    "product": "Tafeläpfel Pink Lady „Cripps Pink“",
+    "fresh": true
+  },
+  "503": {
+    "store": "EDEKA",
+    "product": "Mini-Pflaumentomaten",
+    "fresh": true
+  },
+  "504": {
+    "store": "EDEKA",
+    "product": "Sauerländer Weidestolz Rindergehacktes",
+    "fresh": true
+  },
+  "505": {
+    "store": "Netto",
+    "product": "Schweinefilet",
+    "fresh": true
+  },
+  "506": {
+    "store": "Netto",
+    "product": "Hähnchen-Brustfilet",
+    "fresh": true
+  },
+  "507": {
+    "store": "Netto",
+    "product": "Rinder-Hackfleisch",
+    "fresh": true
+  },
+  "508": {
+    "store": "Lidl",
+    "product": "METZGERFRISCH Frisches Puten-Brustfilet",
+    "fresh": true
+  },
+  "509": {
+    "store": "REWE",
+    "product": "Deutsche See Lachsfilet",
+    "fresh": true,
+    "conditionalAliases": [
+      {
+        "name": "Deutsche See Lachsfilet",
+        "detailsAll": [
+          "mit Haut"
+        ]
+      }
+    ]
+  },
+  "510": {
+    "store": "REWE",
+    "product": "3 Glocken Genuss Pur Pasta"
+  },
+  "511": {
+    "store": "REWE",
+    "product": "Mini Roma Rispentomaten",
+    "fresh": true
+  },
+  "512": {
+    "store": "Lidl",
+    "product": "Dattelcherrytomaten",
+    "fresh": true
+  },
+  "513": {
+    "store": "Netto",
+    "product": "Bio Bananen",
+    "fresh": true
   }
 }
