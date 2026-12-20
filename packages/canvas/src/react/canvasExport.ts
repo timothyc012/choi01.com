@@ -21,7 +21,7 @@ import {
 } from './canvasGeometry';
 import { orthogonalEndAngle, pathMidpoint, segmentAngle, toPath } from './canvasRouting';
 import { shapeOutlinePath } from './canvasShapeStyle';
-import { fontStackForShape } from './canvasText';
+import { fontSizeForShape, fontStackForShape } from './canvasText';
 import { CANVAS_UI_COLORS } from './theme';
 import { effectiveStroke, shapeStrokeRendering } from './canvasShapeStyle';
 
@@ -84,8 +84,11 @@ function buildCanvasSvgForShapes(
     if (lines.length === 0) return '';
     const b = rawBounds(s);
     const textAnchor = s.textAlign === 'right' ? 'end' : s.textAlign === 'center' ? 'middle' : s.textAlign === 'left' ? 'start' : align;
-    const anchorX = textAnchor === 'end' ? b.maxX - 12 : textAnchor === 'middle' ? (b.minX + b.maxX) / 2 : b.minX + 12;
-    const startY = b.minY + size + 12;
+    const inset = s.type === 'text' ? 0 : 12;
+    const anchorX = textAnchor === 'end' ? b.maxX - inset : textAnchor === 'middle' ? (b.minX + b.maxX) / 2 : b.minX + inset;
+    const freeHeight = Math.max(0, b.maxY - b.minY - lines.length * size * 1.4);
+    const offset = s.type !== 'text' ? inset : s.verticalAlign === 'bottom' ? freeHeight : s.verticalAlign === 'middle' ? freeHeight / 2 : 0;
+    const startY = b.minY + size + offset;
     return lines.map((line, i) => {
       const spans = line.map(run => {
         const styles = [
@@ -169,6 +172,9 @@ function buildCanvasSvgForShapes(
     if (s.type === 'frame') {
       return `<g${rot}><rect x="${b.minX}" y="${b.minY}" width="${b.maxX - b.minX}" height="${b.maxY - b.minY}" fill="none" stroke="${CANVAS_UI_COLORS.slate400}" stroke-width="${s.strokeWidth ?? 2}" rx="4"/>`
         + `<text x="${b.minX}" y="${b.minY - 8}" font-family="Inter, system-ui, sans-serif" font-size="13" fill="${CANVAS_UI_COLORS.muted}">${escapeHtml(s.text ?? '프레임')}</text></g>`;
+    }
+    if (s.type === 'text') {
+      return `<g${rot}>${textBlock(s, effectiveText(s), fontSizeForShape(s), '500', 'start')}</g>`;
     }
     if (s.type === 'note') {
       return `<g${rot}><rect x="${b.minX}" y="${b.minY}" width="${b.maxX - b.minX}" height="${b.maxY - b.minY}" fill="${effectiveFill(s)}"/>`

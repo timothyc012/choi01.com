@@ -21,14 +21,14 @@ const h = {
   commentLength: 1e3,
   commentAuthorLength: 60,
   commentIdLength: 64
-}, zt = [
+}, Rt = [
   "rect",
   "ellipse",
   "triangle",
   "diamond",
   "hexagon",
   "star"
-], Rt = {
+], Ht = {
   sans: { label: "고딕", stack: 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif' },
   serif: { label: "명조", stack: 'ui-serif, "AppleMyungjo", "Noto Serif KR", "Noto Serif", "Batang", "Times New Roman", serif' },
   mono: { label: "모노", stack: 'ui-monospace, "SFMono-Regular", "JetBrains Mono", "D2Coding", "Consolas", "Courier New", monospace' },
@@ -48,7 +48,7 @@ const h = {
   brand: { bg: "#e6f0ff", border: "#003087", text: "#003087", label: "브랜드" },
   red: { bg: "#fecaca", border: "#ef4444", text: "#991b1b", label: "빨강" },
   ink: { bg: "#1e293b", border: "#0f172a", text: "#f8fafc", label: "먹" }
-}, Ht = Object.keys($);
+}, Ut = Object.keys($);
 function T(t) {
   var e, o;
   const n = t ?? ((o = (e = globalThis.crypto) == null ? void 0 : e.randomUUID) == null ? void 0 : o.call(e));
@@ -218,14 +218,14 @@ function X(t) {
 function k(t) {
   return t.replace(/[&<>\"]/g, (n) => n === "&" ? "&amp;" : n === "<" ? "&lt;" : n === ">" ? "&gt;" : "&quot;");
 }
-function Ut(t = {}) {
+function Ft(t = {}) {
   return {
     id: t.id ?? "local-document",
     version: 1,
     shapes: [...t.shapes ?? []]
   };
 }
-function Ft(t, n) {
+function Wt(t, n) {
   switch (n.type) {
     case "createShapes":
       return { ...t, shapes: [...t.shapes, ...n.shapes] };
@@ -255,21 +255,21 @@ function Ft(t, n) {
       };
     }
     default:
-      return _t(n);
+      return $t(n);
   }
 }
-function Wt(t, n) {
+function jt(t, n) {
   return {
     version: "canvas-v1",
     shapes: [...t.shapes],
     camera: { ...n }
   };
 }
-function jt(t) {
+function Gt(t) {
   if (!p(t)) throw new r("Canvas shape must be an object.");
   return I(t);
 }
-function Gt(t) {
+function Vt(t) {
   if (!p(t))
     throw new r("Canvas snapshot must be an object.");
   if (t.version !== "canvas-v1")
@@ -300,7 +300,7 @@ function I(t) {
     throw new r("Canvas shape ID must be a non-empty string.");
   if (n.length > h.maxShortStringLength)
     throw new r("Canvas shape ID is too long.");
-  if (typeof e != "string" || !Ot.has(e))
+  if (typeof e != "string" || !Lt.has(e))
     throw new r(`Unsupported canvas shape type: ${String(e)}.`);
   const o = u(t, "x", "shape", h.coordinate), a = u(t, "y", "shape", h.coordinate), s = u(t, "w", "shape", h.coordinate), i = u(t, "h", "shape", h.coordinate), c = Z(t, n, o, a, s, i);
   if (e !== "draw" && m(t, "inkStyle", e), e === "draw") {
@@ -312,12 +312,12 @@ function I(t) {
       type: "draw",
       points: l,
       strokeWidth: S(t),
-      drawMode: bt(t),
-      inkStyle: St(t),
-      pressures: yt(t, l.length)
+      drawMode: St(t),
+      inkStyle: yt(t),
+      pressures: Ct(t, l.length)
     };
   }
-  if (Ct(t, e), e === "arrow")
+  if (xt(t, e), e === "arrow")
     return m(t, "drawMode", e), g(t), {
       ...c,
       type: "arrow",
@@ -325,17 +325,17 @@ function I(t) {
       fromId: M(t, "fromId"),
       toId: M(t, "toId"),
       bend: C(t, "bend", h.coordinate),
-      routing: xt(t, "routing"),
-      orthogonalVariant: At(t, "orthogonalVariant"),
-      orthogonalWaypoints: Mt(t, "orthogonalWaypoints"),
+      routing: At(t, "routing"),
+      orthogonalVariant: Mt(t, "orthogonalVariant"),
+      orthogonalWaypoints: Ot(t, "orthogonalWaypoints"),
       arrowStart: O(t, "arrowStart"),
       arrowEnd: O(t, "arrowEnd")
     };
   if (e === "image")
     return m(t, "strokeWidth", e), m(t, "drawMode", e), g(t), { ...c, type: "image" };
-  if (!Et(e))
+  if (!kt(e))
     throw new r(`Unsupported canvas shape type: ${e}.`);
-  return m(t, "drawMode", e), g(t), kt(e) ? { ...c, type: e, strokeWidth: S(t) } : (m(t, "strokeWidth", e), { ...c, type: e });
+  return m(t, "drawMode", e), g(t), It(e) ? { ...c, type: e, strokeWidth: S(t) } : (m(t, "strokeWidth", e), { ...c, type: e });
 }
 function Z(t, n, e, o, a, s) {
   return {
@@ -355,16 +355,17 @@ function Z(t, n, e, o, a, s) {
     src: B(t, "src"),
     fileName: f(t, "fileName"),
     category: f(t, "category"),
-    cardStyle: wt(t, "cardStyle"),
+    cardStyle: vt(t, "cardStyle"),
     fontSize: ft(t, "fontSize"),
     fontFamily: pt(t, "fontFamily"),
     customFontFamily: ut(t, "customFontFamily"),
-    textAlign: gt(t, "textAlign"),
+    textAlign: wt(t, "textAlign"),
+    verticalAlign: gt(t.verticalAlign),
     manualSize: A(t, "manualSize"),
     fillColor: b(t, "fillColor"),
     strokeColor: b(t, "strokeColor"),
     textColor: b(t, "textColor"),
-    strokeStyle: vt(t, "strokeStyle"),
+    strokeStyle: bt(t, "strokeStyle"),
     // Shape metadata is decoration: a bad value drops that field, never the
     // whole shape, mirroring the `pressures` rule for ink.
     link: st(t),
@@ -498,7 +499,7 @@ function M(t, n) {
 function mt(t, n) {
   const e = t[n];
   if (e !== void 0) {
-    if (typeof e != "string" || !It(e))
+    if (typeof e != "string" || !_t(e))
       throw new r(`Canvas shape ${n} is not a supported color.`);
     return e;
   }
@@ -511,7 +512,11 @@ function pt(t, n) {
     return e;
   }
 }
-function gt(t, n) {
+function gt(t) {
+  if (t === void 0 || t === "top" || t === "middle" || t === "bottom") return t;
+  throw new r("Canvas shape verticalAlign is invalid.");
+}
+function wt(t, n) {
   const e = t[n];
   if (e !== void 0) {
     if (e !== "left" && e !== "center" && e !== "right")
@@ -519,14 +524,14 @@ function gt(t, n) {
     return e;
   }
 }
-function wt(t, n) {
+function vt(t, n) {
   const e = t[n];
   if (e !== void 0) {
     if (e !== "solid" && e !== "glass") throw new r(`Canvas shape ${n} is invalid.`);
     return e;
   }
 }
-function vt(t, n) {
+function bt(t, n) {
   const e = t[n];
   if (e !== void 0) {
     if (e !== "solid" && e !== "dashed" && e !== "dotted")
@@ -542,7 +547,7 @@ function S(t) {
     return n;
   }
 }
-function bt(t) {
+function St(t) {
   const n = t.drawMode;
   if (n !== void 0) {
     if (n !== "pen" && n !== "highlighter")
@@ -550,7 +555,7 @@ function bt(t) {
     return n;
   }
 }
-function St(t) {
+function yt(t) {
   const n = t.inkStyle;
   if (n !== void 0) {
     if (n !== "raw" && n !== "smoothed")
@@ -562,11 +567,11 @@ function m(t, n, e) {
   if (Object.prototype.hasOwnProperty.call(t, n))
     throw new r(`Canvas shape ${n} is not supported on ${e}.`);
 }
-function yt(t, n) {
+function Ct(t, n) {
   const e = t.pressures;
   return !Array.isArray(e) || e.length !== n ? void 0 : e.every((a) => typeof a == "number" && Number.isFinite(a) && a >= 0 && a <= 1) ? e.slice() : void 0;
 }
-function Ct(t, n) {
+function xt(t, n) {
   if (Object.prototype.hasOwnProperty.call(t, "pressures"))
     throw new r(`Canvas shape pressures is not supported on ${n}.`);
 }
@@ -574,7 +579,7 @@ function g(t) {
   if (Object.prototype.hasOwnProperty.call(t, "pressure"))
     throw new r("Canvas shapes do not support pressure data.");
 }
-function xt(t, n) {
+function At(t, n) {
   const e = t[n];
   if (e !== void 0) {
     if (e !== "straight" && e !== "curved" && e !== "orthogonal")
@@ -582,7 +587,7 @@ function xt(t, n) {
     return e;
   }
 }
-function At(t, n) {
+function Mt(t, n) {
   const e = t[n];
   if (e !== void 0) {
     if (e !== "elbow" && e !== "reverse" && e !== "u" && e !== "zigzag")
@@ -590,7 +595,7 @@ function At(t, n) {
     return e;
   }
 }
-function Mt(t, n) {
+function Ot(t, n) {
   const e = t[n];
   if (e !== void 0) {
     if (!Array.isArray(e) || e.length > 100)
@@ -613,7 +618,7 @@ function O(t, n) {
 function p(t) {
   return typeof t == "object" && t !== null;
 }
-const Ot = /* @__PURE__ */ new Set([
+const Lt = /* @__PURE__ */ new Set([
   "note",
   "card",
   "text",
@@ -627,7 +632,7 @@ const Ot = /* @__PURE__ */ new Set([
   "diamond",
   "hexagon",
   "star"
-]), Lt = /* @__PURE__ */ new Set([
+]), Nt = /* @__PURE__ */ new Set([
   "note",
   "card",
   "text",
@@ -638,7 +643,7 @@ const Ot = /* @__PURE__ */ new Set([
   "diamond",
   "hexagon",
   "star"
-]), Nt = /* @__PURE__ */ new Set([
+]), Tt = /* @__PURE__ */ new Set([
   "frame",
   "rect",
   "ellipse",
@@ -646,10 +651,7 @@ const Ot = /* @__PURE__ */ new Set([
   "diamond",
   "hexagon",
   "star"
-]), Tt = /* @__PURE__ */ new Set(["yellow", "pink", "purple", "blue", "green", "peach", "grey", "brand", "ink", "red"]);
-function Et(t) {
-  return Lt.has(t);
-}
+]), Et = /* @__PURE__ */ new Set(["yellow", "pink", "purple", "blue", "green", "peach", "grey", "brand", "ink", "red"]);
 function kt(t) {
   return Nt.has(t);
 }
@@ -657,15 +659,18 @@ function It(t) {
   return Tt.has(t);
 }
 function _t(t) {
-  throw new r(`Unhandled canvas command: ${String(t)}.`);
+  return Et.has(t);
 }
 function $t(t) {
+  throw new r(`Unhandled canvas command: ${String(t)}.`);
+}
+function Dt(t) {
   return t.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ");
 }
 function L(t) {
   return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
-function Vt(t, n) {
+function Xt(t, n) {
   const e = L(n.trim());
   if (e.length === 0) return [];
   const o = [];
@@ -673,7 +678,7 @@ function Vt(t, n) {
     const s = a.type !== "draw" && a.type !== "arrow";
     [
       a.text,
-      a.html ? $t(a.html) : void 0,
+      a.html ? Dt(a.html) : void 0,
       a.fileName,
       a.category,
       ...s ? a.tags ?? [] : [],
@@ -682,12 +687,12 @@ function Vt(t, n) {
   }
   return o;
 }
-function Dt(t) {
+function Pt(t) {
   const n = Math.min(t.x, t.x + t.w), e = Math.max(t.x, t.x + t.w), o = Math.min(t.y, t.y + t.h), a = Math.max(t.y, t.y + t.h);
   return { row: Math.floor((o + a) / 2 / 24), col: (n + e) / 2 };
 }
-function Xt(t, n, e) {
-  const o = t.shapes.filter((a) => a.type !== "arrow").map((a) => ({ shape: a, rank: Dt(a) })).sort((a, s) => a.rank.row - s.rank.row || a.rank.col - s.rank.col || String(a.shape.id).localeCompare(String(s.shape.id)));
+function Kt(t, n, e) {
+  const o = t.shapes.filter((a) => a.type !== "arrow").map((a) => ({ shape: a, rank: Pt(a) })).sort((a, s) => a.rank.row - s.rank.row || a.rank.col - s.rank.col || String(a.shape.id).localeCompare(String(s.shape.id)));
   if (o.length === 0) return null;
   if (n !== null) {
     const a = o.findIndex((s) => s.shape.id === n);
@@ -699,7 +704,7 @@ function Xt(t, n, e) {
   return e < 0 ? o[o.length - 1].shape.id : o[0].shape.id;
 }
 const w = 1e-4;
-function Kt(t, n, e, o) {
+function Zt(t, n, e, o) {
   var c;
   const a = [{ zoom: n, target: "all" }];
   e !== null && a.push({ zoom: e, target: "selection" }), a.push({ zoom: 1, target: "actual" });
@@ -717,7 +722,7 @@ function Kt(t, n, e, o) {
   }
   return null;
 }
-function Pt(t, n) {
+function zt(t, n) {
   const e = Math.min(t.x, n.x), o = Math.min(t.y, n.y);
   return {
     x: e,
@@ -726,8 +731,8 @@ function Pt(t, n) {
     height: Math.max(t.y + t.height, n.y + n.height) - o
   };
 }
-function Zt(t, n, e) {
-  const o = Pt(t, n), a = {
+function Bt(t, n, e) {
+  const o = zt(t, n), a = {
     x: o.x - o.width * 0.1,
     y: o.y - o.height * 0.1,
     width: o.width * 1.2,
@@ -754,24 +759,24 @@ function Zt(t, n, e) {
 }
 export {
   r as C,
-  zt as S,
+  Rt as S,
   $ as a,
-  Ht as b,
+  Ut as b,
   T as c,
-  Rt as d,
+  Ht as d,
   h as e,
   N as f,
-  Ft as g,
-  Ut as h,
+  Wt as g,
+  Ft as h,
   p as i,
-  Vt as j,
-  jt as k,
+  Xt as j,
+  Gt as k,
   R as l,
-  Zt as m,
-  Xt as n,
-  Wt as o,
-  Gt as p,
-  Kt as q,
+  Bt as m,
+  Kt as n,
+  jt as o,
+  Vt as p,
+  Zt as q,
   j as r,
   G as s,
   W as t,
