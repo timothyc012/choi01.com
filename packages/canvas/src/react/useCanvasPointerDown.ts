@@ -20,6 +20,7 @@ import { shapesBounds } from './canvasView';
 import { rotationPivot } from './canvasLayerActions';
 import type { CanvasDrawingHandlers } from './useCanvasDrawing';
 import {
+  arrowGeometry,
   bounds,
   centreOf,
   eraseAt,
@@ -522,10 +523,18 @@ export function useCanvasPointerDown({
 
   const onOrthogonalSegmentHandleDown = (e: ReactPointerEvent, shape: CanvasShape, segmentIndex: number) => {
     e.stopPropagation();
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (shape.locked) return;
+    const all = shapesRef.current;
+    const path = arrowGeometry(shape, new Map(all.map(s => [s.id, s])), all).pathPoints;
+    if (!path || !path[segmentIndex] || !path[segmentIndex + 1]) return;
+    // Moving an outer leg inserts a new bend. Keep the original route and
+    // grab offset for the whole drag, even if a segment collapses mid-way.
+    const a = path[segmentIndex], b = path[segmentIndex + 1];
+    const p = toPage(e.clientX, e.clientY);
+    const offset = a.x === b.x ? a.x - p.x : a.y - p.y;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     beginHistory();
-    applyInteraction({ kind: 'orthogonal-segment', id: shape.id, segmentIndex });
+    applyInteraction({ kind: 'orthogonal-segment', id: shape.id, segmentIndex, path, offset });
   };
 
   /** Drag an arrow endpoint to move it, or drop it on a node to (re)attach. */
