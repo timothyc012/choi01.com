@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
+import { homedir } from 'node:os';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -176,7 +177,17 @@ for (const store of partialStores.length ? partialStores : stores) {
   restored.dom.window.print = () => writeFileSync(prefix + '.html', restored.dom.serialize());
   restored.get('#print-list').click();
   restored.dom.window.close();
-  execFileSync('uvx', ['--offline','--from','weasyprint==70.0','weasyprint','-q',prefix+'.html',prefix+'.pdf']);
+  const isolatedWeasyprint = join(homedir(), '.local/share/mohemeokji/print/bin/weasyprint');
+  let weasyprint = 'uvx';
+  let weasyprintArgs = ['--offline','--from','weasyprint==70.0','weasyprint'];
+  try {
+    const version = execFileSync(isolatedWeasyprint, ['--version'], {encoding:'utf8', stdio:['ignore','pipe','ignore']});
+    if (version.trim() === 'WeasyPrint version 70.0') {
+      weasyprint = isolatedWeasyprint;
+      weasyprintArgs = [];
+    }
+  } catch {}
+  execFileSync(weasyprint, [...weasyprintArgs,'-q',prefix+'.html',prefix+'.pdf']);
   const pdf = execFileSync('pdftotext',['-raw',prefix+'.pdf','-'],{encoding:'utf8'});
   const compact = text => text.replace(/\s/g,'').normalize('NFC');
   const rowsPrinted = pdf.split('□').slice(1).map(compact);

@@ -114,23 +114,27 @@ const rules = {
 const excluded = {
   '토마토': [/sauce|ketchup|getrocknet|passiert|mark\b|konserve/i],
   '오이': [/gewürz|gewuerz|eingelegt|essig|cornichon/i],
-  '양파': [/lauchzwiebel|frühlingszwiebel|fruehlingszwiebel/i],
+  '양파': [/lauchzwiebel|frühlingszwiebel|fruehlingszwiebel/i, /silberzwiebel|mixed pickles/i],
+  '파마산치즈': [/Parmesan\s+Dressing/i],
+  '연어': [/(?:TK|tiefgekühlt|gefroren).*Lachsfilet|Lachsfilet.*(?:TK|tiefgekühlt|gefroren)/i, /Costa Lachsfilets?/i],
+  '버섯': [/Champignon.*Käseplatte/i],
+  '달걀': [/Leberwurst|Probsteier/i],
+  '닭가슴살': [/^Gegrilltes Hähnchenbrustfilet/i],
   '참치': [/dose|konserve|abtropfgewicht/i],
   '파스타': [/sauce/i, /pesto/i, /instant/i],
   '바나나': [/schoko/i],
   '양상추': [/fleischsalat/i, /salatkrönung/i],
   '레몬': [/limonade/i, /eistee/i],
   '요거트': [/pudding|dessert|frucht|alternative|soja|mit der ecke|quarkbällchen/i],
-  '빵': [/Brotaufstrich/i, /Brotzeit/i, /Frikadellenbrötchen/i, /Käsebrötchen/i],
+  '빵': [/Brotaufstrich/i, /Brotzeit/i, /Frikadellenbrötchen/i, /Käsebrötchen/i, /Fertig(?:teig)?.*Brötchen/i, /Sonntags-Brötchen/i],
   '토스트': [/brötchen|broetchen/i, /\bToasty\b/i],
-  '버터': [/Butternut|Kürbis|Kuerbis/i, /Buttermilch/i, /Buttercroissant/i, /Butterkäse|Butterkaese/i],
+  '버터': [/Butternut|Kürbis|Kuerbis/i, /Buttermilch/i, /Buttercroissant/i, /Butterkäse|Butterkaese/i, /Kräuter-?Butter/i, /Irische Butter oder Extra/i],
   '모짜렐라치즈': [/piccolini|pizza|tomate-mozzarella/i, /\bsticks?\b|\bnuggets?\b|paniert/i],
   '쌀': [/milchreis|milch-reis|pudding|express|vorgegart|gekocht/i],
   '또띠아': [/nacho|chips|110[ -]?g|\bchio\b/i],
   '사과': [/Apfeltasche/i],
   '치즈': [/pizza-fleischkäse/i, /Leberkäse/i, /Pizza/i, /Ofenfrische/i]
 };
-
 function chainName(value) { return value.toLowerCase() === 'edeka' ? 'EDEKA' : value; }
 export function cents(value) {
   const text = String(value || '').trim().replace(',', '.');

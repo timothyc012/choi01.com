@@ -155,3 +155,19 @@ test('generator output publishes all identity-resolved offers', () => {
     fs.rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test('rejects misleading food names in the December holiday flyers', () => {
+  const negatives = [
+    ['Leberwurst nach Probsteier Art', '달걀'],
+    ['Champignon Käseplatte Lust auf Käse', '버섯'],
+    ['Gegrilltes Hähnchenbrustfilet', '닭가슴살'],
+    ['Silberzwiebeln/Mixed Pickles', '양파'],
+    ['Parmesan Dressing', '파마산치즈'],
+    ['Meggle Kräuter-Butter', '버터'],
+    ['Fertigteig Sonntags-Brötchen', '빵'],
+    ['Costa Lachsfilets', '연어']
+  ];
+  const {offersByIdentity}=generateCatalog([...negatives.map(([상품명])=>row({상품명})),row({상품명:'Champignons weiß'})],'/offers/fixture.csv');
+  for(const [name,id] of negatives)assert.ok(!offersByIdentity.some(o=>o.productDe===name && o.identity.ingredientId===id),name);
+  assert.ok(offersByIdentity.some(o=>o.productDe==='Champignons weiß' && o.identity.ingredientId==='버섯'));
+});
