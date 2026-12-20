@@ -60,6 +60,8 @@ export function useCanvasTextEditing({
       if (s.type === 'text') {
         // A focus/blur alone must not undo an intentional resize.
         if (s.manualSize && html === shapeHtml(s)) return next;
+        // Explicit vertical placement relies on the space the user created.
+        if (s.manualSize && s.verticalAlign) return { ...next, h: Math.max(s.h, scrollH) };
         const size = measureTextBoxContent(el, s);
         // A browser's empty-line sentinel must not hide the placeholder.
         const content = html === '<br>' ? '' : html;

@@ -248,7 +248,11 @@ export function createCanvasShapeRenderer({
       const tone = isDarkMode ? 'text-slate-100' : 'text-slate-900';
       const textViewProps = {
         className: `canvas-rich-text w-full h-full font-medium whitespace-pre-wrap break-words ${tone}`,
-        style: { color: s.textColor, fontSize: fontSizeForShape(s), fontFamily: fontStackForShape(s), textAlign: textAlignForShape(s) },
+        style: {
+          color: s.textColor, fontSize: fontSizeForShape(s), fontFamily: fontStackForShape(s),
+          textAlign: textAlignForShape(s),
+          alignContent: s.verticalAlign === 'bottom' ? 'safe end' : s.verticalAlign === 'middle' ? 'safe center' : 'start',
+        },
       } satisfies Pick<HTMLAttributes<HTMLDivElement>, 'className' | 'style'>;
       if (isEditing) return renderEditor(`font-medium ${tone}`, textViewProps.style);
       if (html) return (

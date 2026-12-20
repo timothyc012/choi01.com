@@ -79,6 +79,7 @@ export interface CanvasShapeBase {
     readonly fontFamily?: CanvasFontKey;
     readonly customFontFamily?: string;
     readonly textAlign?: CanvasTextAlign;
+    readonly verticalAlign?: 'top' | 'middle' | 'bottom';
     readonly manualSize?: boolean;
     readonly fillColor?: string;
     readonly strokeColor?: string;

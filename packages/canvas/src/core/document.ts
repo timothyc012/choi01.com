@@ -252,6 +252,7 @@ function parseCommonShape(
     fontFamily: readOptionalFont(input, 'fontFamily'),
     customFontFamily: readOptionalFontFamily(input, 'customFontFamily'),
     textAlign: readOptionalTextAlign(input, 'textAlign'),
+    verticalAlign: readVerticalAlign(input.verticalAlign),
     manualSize: readOptionalBoolean(input, 'manualSize'),
     fillColor: readOptionalCssColor(input, 'fillColor'),
     strokeColor: readOptionalCssColor(input, 'strokeColor'),
@@ -453,6 +454,11 @@ function readOptionalFont(input: Record<string, unknown>, key: string): CanvasSh
     throw new CanvasValidationError(`Canvas shape ${key} is not a supported font.`);
   }
   return value;
+}
+
+function readVerticalAlign(value: unknown) {
+  if (value === undefined || value === 'top' || value === 'middle' || value === 'bottom') return value;
+  throw new CanvasValidationError('Canvas shape verticalAlign is invalid.');
 }
 
 function readOptionalTextAlign(input: Record<string, unknown>, key: string): CanvasTextAlign | undefined {

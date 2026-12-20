@@ -1,3 +1,4 @@
+import { TextVerticalAlignment } from './TextVerticalAlignment';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowUp, Copy, Group, Link, Lock, LockOpen, MessageSquare, Minus, MoreHorizontal, Plus,
@@ -659,6 +660,7 @@ export function CanvasFloatingBar({
                   className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${textAlignForShape(single) === align ? 'bg-blue-600 text-white' : btn}`}
                 ><Icon className="w-4 h-4" /></button>
               ))}
+              <TextVerticalAlignment shape={single} patchSelected={patchSelected} btn={btn} />
             </>
           )}
           {mindMapNode && (
