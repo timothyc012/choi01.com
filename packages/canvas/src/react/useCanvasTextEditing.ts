@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import type { RefObject } from 'react';
 import type { CanvasShape } from './InfiniteCanvas';
 import { sanitizeCanvasHtml } from '../core/index.ts';
-import { shapePlainText } from './canvasGeometry';
+import { shapeHtml, shapePlainText } from './canvasGeometry';
 import { isDiagramShape } from './canvasDiagram';
 import {
   NOTE_FONT_MIN,
@@ -58,7 +58,9 @@ export function useCanvasTextEditing({
         ? { ...s, text: shapePlainText({ ...s, html, text: undefined }), html: undefined }
         : { ...s, html, text: undefined };
       if (s.type === 'text') {
-        return s.manualSize ? next : { ...next, ...measureTextBoxContent(el, s) };
+        // A focus/blur alone must not undo an intentional resize.
+        if (s.manualSize && html === shapeHtml(s)) return next;
+        return { ...next, manualSize: undefined, ...measureTextBoxContent(el, s) };
       }
       // An arrow's x/y/w/h describe its endpoints, not a text container.
       // Letting the generic auto-height path write `h` would bend a free
