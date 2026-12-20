@@ -92,6 +92,7 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, menu, 
  const ShapeIcon = SHAPE_ICON[shapeGroupTool];
  return (
         <div
+          data-canvas-tools
           className="gc-toolbar"
           ref={position.ref}
           style={position.style}
@@ -186,7 +187,7 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, menu, 
               type="button"
               onClick={() => chooseGroup('shapes', shapeGroupTool)}
               className={`gc-tool${shapeGroupActive ? ' is-active' : ''}`}
-              title="도형 — 사각형·원·삼각형·마름모·육각형·별·Mermaid 다이어그램"
+              title="도형 — 사각형 (R)·원·삼각형·마름모·육각형·별·Mermaid 다이어그램"
               aria-label="도형"
               aria-haspopup="menu"
               aria-expanded={showShapesMenu}
@@ -248,7 +249,7 @@ export function GuestCanvasToolbar({canvasRef, activeTool, setActiveTool, menu, 
           </button>
 
           {/* 지우개 — 어느 도구에서든 한 번에 */}
-          <button type="button" onClick={() => { setActiveTool('eraser'); setMenu(null); }} className={toolButtonClass('eraser', true)} title="지우개 — 크기 · 손글씨만 · 획 전체는 위쪽 막대에서" aria-label="지우개">
+          <button type="button" onClick={() => { setActiveTool('eraser'); setMenu(null); }} className={toolButtonClass('eraser', true)} title="지우개 (E) — 크기 · 손글씨만 · 획 전체는 위쪽 막대에서" aria-label="지우개">
             <Eraser className="gc-icon" />
           </button>
 

@@ -6,7 +6,7 @@ import {
   Layers, ChevronDown, Save, CircleHelp, Search, Columns2, Presentation,
 } from 'lucide-react';
 import {
-  InfiniteCanvas,
+  InfiniteCanvas, canvasKeyCode,
   type InfiniteCanvasHandle, type CanvasSelectionInfo, type CanvasShape,
 } from 'chois-canvas/react';
 import { parseCanvasSnapshot } from 'chois-canvas/core';
@@ -235,6 +235,8 @@ export const GuestCanvasPage: React.FC = () => {
 
   const chooseTool = useCallback((tool: GuestCanvasTool) => {
     setActiveTool(tool);
+    setShowHelp(false);
+    setChromeMenu(null);
     setToolMenu(null);
   }, []);
 
@@ -404,12 +406,12 @@ export const GuestCanvasPage: React.FC = () => {
   // "save". Ctrl/Cmd+O opens the file picker for a previous download.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (!(e.metaKey || e.ctrlKey)) return;
-      const key = e.key.toLowerCase();
-      if (key === 's') {
+      if (e.defaultPrevented || e.isComposing || e.altKey || e.shiftKey || !(e.metaKey || e.ctrlKey)) return;
+      const key = canvasKeyCode(e);
+      if (key === 'KeyS') {
         e.preventDefault();
         handleSaveToFile();
-      } else if (key === 'o') {
+      } else if (key === 'KeyO') {
         e.preventDefault();
         importInputRef.current?.click();
       }
@@ -437,7 +439,7 @@ export const GuestCanvasPage: React.FC = () => {
   const saveStatus = isPersisted ? saveStatusLabel(persistence) : null;
 
   return (
-    <div className={`gc-root${isDarkMode ? ' dark' : ''}${presenting ? ' is-presenting' : ''}`}>
+    <div data-canvas-page-shortcuts={presenting || showDiagramComposer || openDiagramId || persistence.status === 'conflict' ? undefined : true} className={`gc-root${isDarkMode ? ' dark' : ''}${presenting ? ' is-presenting' : ''}`}>
       {auth.notice && <div className="gc-auth-notice" role="alert">{auth.notice}</div>}
       {pendingImage && (
         <div className="gc-auth-notice" role="status">
@@ -511,7 +513,7 @@ export const GuestCanvasPage: React.FC = () => {
         </div>
 
         {/* Floating chrome: board identity (top-left) */}
-        <div className="gc-chrome gc-chrome-left">
+        <div data-canvas-tools className="gc-chrome gc-chrome-left">
           <a className="gc-home-link" href="/" title="Choi01 Lab 홈으로">
             <ArrowLeft className="gc-icon" />
           </a>
@@ -536,6 +538,7 @@ export const GuestCanvasPage: React.FC = () => {
 
         {/* Floating chrome: board actions (top-right) */}
         <div
+          data-canvas-tools
           className="gc-chrome gc-chrome-right"
           ref={chromeToolbarPosition.ref}
           style={chromeToolbarPosition.style}
@@ -680,6 +683,7 @@ export const GuestCanvasPage: React.FC = () => {
             </button>
             {showHelp && (
               <div className="gc-hint" role="note">
+                V 선택 · H 손 도구 · P 펜 · E 지우개 · L 올가미 · T 텍스트 · R 사각형 · F 프레임<br />
                 더블클릭 편집 · Space/두 손가락 드래그로 이동 · Ctrl/⌘+F 찾기 · Ctrl/⌘+Z 되돌리기 · Ctrl/⌘+Shift+Z 다시 실행 · Ctrl+S 파일 저장
               </div>
             )}

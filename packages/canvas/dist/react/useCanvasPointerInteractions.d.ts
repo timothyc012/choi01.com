@@ -15,6 +15,7 @@ interface PointerInteractionOptions {
     shapesRef: RefObject<CanvasShape[]>;
     selectedRef: RefObject<Set<string>>;
     toolRef: RefObject<CanvasTool>;
+    keyboardSelectRef: RefObject<boolean>;
     penModeRef: RefObject<boolean>;
     activeColorRef: RefObject<CanvasColorKey>;
     drawColorRef: RefObject<CanvasColorKey>;
@@ -65,5 +66,5 @@ export interface PointerInteractionHandlers extends PointerDownHandlers {
     onPointerDown: (event: ReactPointerEvent) => void;
 }
 /** Composes pointer-start and global drag lifecycle handlers. */
-export declare function useCanvasPointerInteractions({ containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, eraserSettings, holdToShape, fastPenInput, objectSnapEnabled, camera, shapes, selected, isSpaceDown, textualTypes, setCamera, setShapes, setEditingId, setEraserPos, setGuides, setAnnouncement, applyInteraction, selectNow, beginHistory, endHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch, setIsPenMode, }: PointerInteractionOptions): PointerInteractionHandlers;
+export declare function useCanvasPointerInteractions({ containerRef, editorRef, pointers, interactionRef, editingIdRef, cameraRef, shapesRef, selectedRef, toolRef, keyboardSelectRef, penModeRef, activeColorRef, drawColorRef, drawCustomColorRef, drawStrokeWidth, drawInkStyle, eraserSettings, holdToShape, fastPenInput, objectSnapEnabled, camera, shapes, selected, isSpaceDown, textualTypes, setCamera, setShapes, setEditingId, setEraserPos, setGuides, setAnnouncement, applyInteraction, selectNow, beginHistory, endHistory, cancelHistory, commit, onToolChange, expandToGroups, toPage, createId, liveStrokeCanvasRef, activeDrawRef, pendingDrawsRef, queuedDrawIdsRef, commitDrawBatch, setIsPenMode, }: PointerInteractionOptions): PointerInteractionHandlers;
 //# sourceMappingURL=useCanvasPointerInteractions.d.ts.map

@@ -1,3 +1,4 @@
+import { DEFAULT_TEXT_BOX } from './canvasText';
 import { useCallback, useImperativeHandle } from 'react';
 import type { Dispatch, ForwardedRef, RefObject, SetStateAction } from 'react';
 import type { CanvasColorKey, CanvasStrokeWidth, CanvasTool } from '../core/index.ts';
@@ -144,7 +145,7 @@ export function useCanvasImperativeHandle({
       addAtCentre({ type: 'card', w: 260, h: 150, text: label, category, cardStyle, color });
     },
     addText: () => {
-      const created = addAtCentre({ type: 'text', w: 220, h: 44, text: '' });
+      const created = addAtCentre({ type: 'text', ...DEFAULT_TEXT_BOX, text: '' });
       setEditingId(created.id);
     },
     addShape: (type, color, text) => {

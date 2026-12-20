@@ -4,6 +4,10 @@ export declare const CANVAS_FONT_KEYS: readonly CanvasFontKey[];
 export declare function normalizeCustomFontFamily(value: string): string;
 export declare const CANVAS_FONT_FAMILY_CANDIDATES: string[];
 export declare function collectInstalledFontFamilies(): string[];
+export declare const DEFAULT_TEXT_BOX: {
+    readonly w: 220;
+    readonly h: 44;
+};
 export declare const TEXT_BOX_MAX_WIDTH = 720;
 export declare function fontSizeForShape(s: CanvasShape): number;
 export declare function fontStackForShape(s: CanvasShape): string;

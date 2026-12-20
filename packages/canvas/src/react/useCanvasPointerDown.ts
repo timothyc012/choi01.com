@@ -1,3 +1,4 @@
+import { DEFAULT_TEXT_BOX } from './canvasText';
 import { useEffect, useRef } from 'react';
 import type {
   Dispatch,
@@ -52,6 +53,7 @@ interface PointerDownOptions {
   shapesRef: RefObject<CanvasShape[]>;
   selectedRef: RefObject<Set<string>>;
   toolRef: RefObject<CanvasTool>;
+  keyboardSelectRef: RefObject<boolean>;
   penModeRef: RefObject<boolean>;
   activeColorRef: RefObject<CanvasColorKey>;
   drawColorRef: RefObject<CanvasColorKey>;
@@ -106,6 +108,7 @@ export function useCanvasPointerDown({
   shapesRef,
   selectedRef,
   toolRef,
+  keyboardSelectRef,
   penModeRef,
   activeColorRef,
   drawColorRef,
@@ -157,7 +160,7 @@ export function useCanvasPointerDown({
     }
     const created: CanvasShape = activeTool === 'note'
       ? { id: uid(), type: 'note', x: p.x - 90, y: p.y - 90, w: 180, h: 180, color: 'yellow', text: '' }
-      : { id: uid(), type: 'text', x: p.x, y: p.y - 22, w: 220, h: 44, text: '' };
+      : { id: uid(), type: 'text', x: p.x, y: p.y - DEFAULT_TEXT_BOX.h / 2, ...DEFAULT_TEXT_BOX, text: '' };
     commit(prev => [...prev, created]);
     selectNow(new Set([created.id]));
     setEditingId(created.id);
@@ -224,7 +227,7 @@ export function useCanvasPointerDown({
     }
     const hadImplicitCaptureBeforeExplicitCapture = e.currentTarget.hasPointerCapture(e.pointerId)
       || target.hasPointerCapture(e.pointerId);
-    if (!penModeRef.current && shouldEnterPenMode(e, hadImplicitCaptureBeforeExplicitCapture || hasDirectTouchInput())) {
+    if (activeTool !== 'text' && !penModeRef.current && shouldEnterPenMode(e, hadImplicitCaptureBeforeExplicitCapture || hasDirectTouchInput())) {
       cancelHistory();
       pointers.current.clear();
       activeDrawRef.current = null;
@@ -238,7 +241,8 @@ export function useCanvasPointerDown({
         fastPenInput,
       );
       applyInteraction({ kind: 'none' });
-      if (!inkGrab && activeTool !== 'lasso' && activeTool !== 'draw' && activeTool !== 'highlighter' && activeTool !== 'eraser') {
+      if (!keyboardSelectRef.current && !inkGrab && activeTool !== 'lasso' && activeTool !== 'draw' && activeTool !== 'highlighter' && activeTool !== 'eraser'
+          && activeTool !== 'rect' && activeTool !== 'frame' && activeTool !== 'hand') {
         activeTool = 'draw';
         toolRef.current = 'draw';
         onToolChange('draw');
