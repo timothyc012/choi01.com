@@ -145,17 +145,9 @@ export function useCanvasPointerMove({
       }
 
       if (interaction.kind === 'orthogonal-segment') {
-        const all = shapesRef.current;
-        const arrow = all.find(s => s.id === interaction.id);
-        if (!arrow) return;
-        const geometry = arrowGeometry(arrow, new Map(all.map(s => [s.id, s])), all);
-        const pathPoints = geometry.routing === 'orthogonal' ? geometry.pathPoints : undefined;
-        if (!pathPoints || pathPoints.length < 2) return;
-        const segmentStart = pathPoints[interaction.segmentIndex];
-        const segmentEnd = pathPoints[interaction.segmentIndex + 1];
-        if (!segmentStart || !segmentEnd) return;
-        const coordinate = segmentStart.x === segmentEnd.x ? p.x : p.y;
-        const moved = moveOrthogonalSegment(pathPoints, interaction.segmentIndex, coordinate);
+        const { path, segmentIndex, offset } = interaction;
+        const vertical = path[segmentIndex].x === path[segmentIndex + 1].x;
+        const moved = moveOrthogonalSegment(path, segmentIndex, (vertical ? p.x : p.y) + offset);
         setShapes(prev => prev.map(s => s.id === interaction.id
           ? { ...s, routing: 'orthogonal', orthogonalVariant: undefined, orthogonalWaypoints: moved.slice(1, -1).map(point => ({ x: point.x, y: point.y })) }
           : s));

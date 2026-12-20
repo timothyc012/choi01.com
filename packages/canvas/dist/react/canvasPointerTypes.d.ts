@@ -1,3 +1,4 @@
+import type { OrthogonalPoint } from './canvasRouting';
 import type { RefObject } from 'react';
 import type { CanvasShapeType } from '../core/index.js';
 import type { CanvasShape } from './InfiniteCanvas';
@@ -84,6 +85,8 @@ export type Interaction = {
     kind: 'orthogonal-segment';
     id: string;
     segmentIndex: number;
+    path: readonly OrthogonalPoint[];
+    offset: number;
 } | {
     kind: 'arrow-endpoint';
     id: string;

@@ -229,7 +229,7 @@ export function CanvasObjectLayer({
         });
         return (
           <React.Fragment key={`arrow-handles-${shape.id}`}>
-            {geometry.routing === 'orthogonal' && geometry.pathPoints && geometry.pathPoints.length > 2
+            {geometry.routing === 'orthogonal' && geometry.pathPoints && geometry.pathPoints.length >= 2
               ? geometry.pathPoints.slice(0, -1).map((point, index) => {
                 const next = geometry.pathPoints?.[index + 1];
                 if (!next) return null;

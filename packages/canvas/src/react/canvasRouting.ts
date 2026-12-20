@@ -257,13 +257,11 @@ export function orthogonalPathPoints(
     paths.push([start, { x: end.x, y: start.y }, end]);
     for (const y of candidateYs) {
       paths.push([start, { x: start.x, y }, { x: end.x, y }, end]);
-      paths.push([start, { x: start.x, y }, end]);
     }
     for (const x of candidateXs) paths.push([start, { x, y: start.y }, { x, y: end.y }, end]);
   } else {
     paths.push([start, { x: start.x, y: end.y }, end]);
     for (const y of candidateYs) {
-      paths.push([start, { x: start.x, y }, end]);
       paths.push([start, { x: start.x, y }, { x: end.x, y }, end]);
     }
     for (const x of candidateXs) paths.push([start, { x, y: start.y }, { x, y: end.y }, end]);
