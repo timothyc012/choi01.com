@@ -1,0 +1,232 @@
+name: Meal freshness
+
+on:
+  schedule:
+    - cron: "47 6 * * 1"
+    - cron: "47 10 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify current meal data and weekly menu
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import hmac
+          import json
+          import os
+          import re
+          import sys
+          import time
+          from datetime import date, datetime, timedelta
+          from http.client import HTTPException
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+          from zoneinfo import ZoneInfo
+
+          SITE_BASE = "https://choi01.com/mohemeokji/"
+          DATA_BASE = SITE_BASE + "data/"
+          CURRENT_URL = DATA_BASE + "current.json"
+          MAX_ATTEMPTS = 3
+          REQUEST_TIMEOUT_SECONDS = 15
+          RETRY_DELAYS_SECONDS = (5, 15)
+          SHA256_RE = re.compile(r"[0-9a-f]{64}")
+          DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+          class CheckError(Exception):
+              pass
+
+
+          def expected_week_start():
+              now = datetime.now(ZoneInfo("Europe/Berlin"))
+              today = now.date()
+              monday = today - timedelta(days=today.weekday())
+              # A Sunday dispatch checks the menu for the next day's Monday.
+              if today.weekday() == 6:
+                  monday += timedelta(days=7)
+              return now, monday.isoformat()
+
+
+          def fetch(url, max_bytes):
+              request = Request(
+                  url,
+                  headers={
+                      "User-Agent": "meal-freshness-check/1.0",
+                      "Accept": "*/*",
+                      "Cache-Control": "no-cache",
+                      "Pragma": "no-cache",
+                  },
+              )
+              try:
+                  with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                      status = getattr(response, "status", 200)
+                      if status != 200:
+                          raise CheckError(f"{url}: unexpected HTTP status {status}")
+                      geturl = getattr(response, "geturl", None)
+                      if callable(geturl):
+                          final_url = geturl()
+                          if isinstance(final_url, str) and not final_url.startswith(SITE_BASE):
+                              raise CheckError(f"{url}: redirected outside {SITE_BASE}: {final_url}")
+                      body = response.read(max_bytes + 1)
+              except HTTPError as exc:
+                  raise CheckError(f"{url}: unavailable (HTTP {exc.code})") from exc
+              except (URLError, TimeoutError, OSError, HTTPException) as exc:
+                  reason = getattr(exc, "reason", exc)
+                  raise CheckError(f"{url}: unavailable ({reason})") from exc
+              if len(body) > max_bytes:
+                  raise CheckError(f"{url}: response exceeds {max_bytes} bytes")
+              return body
+
+
+          def require_string(payload, field):
+              value = payload.get(field)
+              if not isinstance(value, str) or not value:
+                  raise CheckError(f"{CURRENT_URL}: {field} must be a non-empty string")
+              return value
+
+
+          def verify_menu(week_start):
+              url = f"{SITE_BASE}menu-{week_start}.html"
+              body = fetch(url, 8 << 20)
+              if b'class="dish' not in body:
+                  raise CheckError(f'{url}: missing class="dish marker')
+              if b"fill-week" not in body:
+                  raise CheckError(f"{url}: missing fill-week marker")
+              if f'data-week="{week_start}"'.encode() not in body:
+                  raise CheckError(f'{url}: missing data-week="{week_start}" marker')
+              return url
+
+
+          def verify(expected_week):
+              current_body = fetch(CURRENT_URL, 1 << 20)
+              try:
+                  current = json.loads(current_body.decode("utf-8"))
+              except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                  raise CheckError(f"{CURRENT_URL}: invalid JSON ({exc})") from exc
+              if not isinstance(current, dict):
+                  raise CheckError(f"{CURRENT_URL}: expected a JSON object")
+
+              week_start = require_string(current, "weekStart")
+              if not DATE_RE.fullmatch(week_start):
+                  raise CheckError(f"weekStart is not YYYY-MM-DD: {week_start!r}")
+              try:
+                  date.fromisoformat(week_start)
+              except ValueError as exc:
+                  raise CheckError(f"weekStart is not a valid date: {week_start!r}") from exc
+              if week_start != expected_week:
+                  raise CheckError(
+                      f"stale data: current.json weekStart is {week_start}, "
+                      f"expected {expected_week} (Europe/Berlin)"
+                  )
+
+              snapshot_id = require_string(current, "snapshotId")
+              if not SHA256_RE.fullmatch(snapshot_id):
+                  raise CheckError(
+                      f"snapshotId must be a 64-character lowercase SHA-256 hex digest: {snapshot_id!r}"
+                  )
+
+              manifest_path = require_string(current, "manifestPath")
+              expected_manifest_path = (
+                  f"snapshots/{week_start}/{snapshot_id}/manifest.json"
+              )
+              if manifest_path != expected_manifest_path:
+                  raise CheckError(
+                      f"manifestPath must be exactly {expected_manifest_path!r}, got {manifest_path!r}"
+                  )
+
+              expected_manifest_sha = require_string(current, "manifestSha256")
+              if not SHA256_RE.fullmatch(expected_manifest_sha):
+                  raise CheckError(
+                      "manifestSha256 must be a 64-character lowercase SHA-256 hex digest"
+                  )
+
+              manifest_url = DATA_BASE + manifest_path
+              manifest_body = fetch(manifest_url, 4 << 20)
+              actual_manifest_sha = hashlib.sha256(manifest_body).hexdigest()
+              if not hmac.compare_digest(actual_manifest_sha, expected_manifest_sha):
+                  raise CheckError(
+                      f"manifest SHA-256 mismatch for {manifest_url}: "
+                      f"expected {expected_manifest_sha}, got {actual_manifest_sha}"
+                  )
+
+              menu_url = verify_menu(week_start)
+              return {
+                  "snapshotId": snapshot_id,
+                  "manifestUrl": manifest_url,
+                  "menuUrl": menu_url,
+              }
+
+
+          def md_escape(value):
+              return str(value).replace("\r", " ").replace("\n", " ").replace("`", "'")
+
+
+          def write_summary(lines):
+              text = "\n".join(lines)
+              print(text)
+              summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as handle:
+                      handle.write(text + "\n")
+
+
+          def main():
+              now, expected_week = expected_week_start()
+              failures = []
+              result = None
+              attempts = 0
+              for attempt in range(1, MAX_ATTEMPTS + 1):
+                  attempts = attempt
+                  try:
+                      result = verify(expected_week)
+                      break
+                  except CheckError as exc:
+                      failures.append(f"attempt {attempt}: {exc}")
+                      if attempt < MAX_ATTEMPTS:
+                          time.sleep(RETRY_DELAYS_SECONDS[attempt - 1])
+
+              lines = [
+                  "## Meal freshness check",
+                  "",
+                  f"- **Result:** {'PASS' if result else 'FAIL'}",
+                  f"- **Europe/Berlin time:** `{now.isoformat(timespec='seconds')}`",
+                  f"- **Expected weekStart:** `{expected_week}`",
+                  f"- **Attempts:** {attempts} of {MAX_ATTEMPTS}",
+              ]
+              if result:
+                  lines.extend(
+                      [
+                          f"- **Snapshot:** `{result['snapshotId']}`",
+                          f"- **Manifest:** {result['manifestUrl']} (SHA-256 verified)",
+                          f"- **Weekly menu:** {result['menuUrl']} "
+                          '(`class="dish` and `fill-week` present)',
+                      ]
+                  )
+                  write_summary(lines)
+                  return 0
+
+              lines.extend(["", "### Failures", ""])
+              lines.extend(f"- {md_escape(failure)}" for failure in failures)
+              write_summary(lines)
+              message = (
+                  f"Meal data stale or unavailable after {attempts} attempt(s): "
+                  f"{failures[-1]}"
+              )
+              annotation = (
+                  message.replace("%", "%25")
+                  .replace("\r", "%0D")
+                  .replace("\n", "%0A")
+              )
+              print(f"::error title=Meal freshness check failed::{annotation}")
+              return 1
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
+          PY

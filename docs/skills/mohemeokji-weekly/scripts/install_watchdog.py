@@ -33,7 +33,14 @@ if args.repo is not None:
 else:
     repo = find_checkout(Path.cwd()) or find_checkout(script.parent)
 
-watch_args = [sys.executable, "-B", str(script), "--watchdog"]
+watch_args = [
+    "/usr/bin/caffeinate",
+    "-i",
+    sys.executable,
+    "-B",
+    str(script),
+    "--watchdog",
+]
 check_args = [sys.executable, "-B", str(script), "--check"]
 if repo is not None:
     watch_args += ["--repo", str(repo)]

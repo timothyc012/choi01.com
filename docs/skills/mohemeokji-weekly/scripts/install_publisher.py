@@ -89,6 +89,8 @@ def build_plist(
     return {
         "Label": LABEL,
         "ProgramArguments": [
+            "/usr/bin/caffeinate",
+            "-i",
             sys.executable,
             "-B",
             str(program_script),

@@ -169,9 +169,11 @@
     <option value="5">5인분</option><option value="6">6인분</option><option value="7">7인분</option><option value="8">8인분</option>
   </select></label>
   <button id="fill-week">빈칸 자동 채우기</button>
+  <label><input id="allow-repeat" type="checkbox" aria-describedby="repeat-status"> 부족한 끼니는 메뉴 반복 허용</label>
+  <small id="repeat-status" aria-live="polite"></small>
   <button id="undo-fill" hidden="">자동 채우기 되돌리기</button>
   <button class="primary" id="shopping-button">주간 장보기</button>
-</div>
+</div><details class="branch-note"><summary>ALDI Nord · 지점 행사 미확인</summary><p>할인 합계에서 제외했어요.</p><a href="https://www.aldi-nord.de/filialen-und-oeffnungszeiten/dortmund/aspeystrasse-75/3182834.html">ALDI Nord 아스페이슈트라세 75 지점 공식 정보</a> · <a href="https://www.aldi-nord.de/prospekte/aldi-aktuell.html">ALDI Nord 공식 전단 안내</a></details>
 <div class="budget-controls">
   <label>주간 장보기 예산 € <input id="weekly-budget" inputmode="decimal" placeholder="예: 80"></label>
   <label><input id="priced-only" type="checkbox"> 가격 확인된 메뉴만</label>
@@ -346,6 +348,14 @@
       if (['again','avoid'].includes(value)) feedback.set(digest,value);
     }
   } catch { storageWarning = '메뉴 선호도를 불러올 수 없어요'; }
+  const cookedKey = 'mohemeokji:44369:cooked:v1';
+  const cooked = new Map();
+  try {
+    const saved = JSON.parse(localStorage.getItem(cookedKey) || '{}');
+    for (const [recipeKey, record] of Object.entries(saved)) {
+      if (record && typeof record.date === 'string' && Number.isFinite(record.timestamp)) cooked.set(recipeKey, record);
+    }
+  } catch { storageWarning = '직접 만들어 본 기록을 불러올 수 없어요'; }
 
   function addFeedback(dish) {
     const group = document.createElement('div');
@@ -359,10 +369,50 @@
       button.setAttribute('aria-pressed',String(feedback.get(dish.dataset.recipeKey)===value));
       group.append(button);
     }
+    const record = cooked.get(dish.dataset.recipeKey);
+    const tried = document.createElement('button');
+    tried.type = 'button';
+    tried.dataset.personalCooked = '';
+    tried.dataset.cookedRecipe = dish.dataset.recipeKey;
+    tried.textContent = '직접 만들어 봤어요';
+    tried.setAttribute('aria-pressed', String(Boolean(record)));
+    if (record) tried.title = '개인 기록 · ' + record.date;
+    group.append(tried);
     const note = document.createElement('small');
     note.textContent = '이 브라우저의 다음 자동 채우기부터 반영돼요.';
-    dish.append(group,note);
+    const personalNote = document.createElement('small');
+    personalNote.textContent = '직접 만들어 봤어요 표시는 이 브라우저에만 저장되는 개인 기록이며 레시피 출처·검증 상태는 바뀌지 않아요.';
+    dish.append(group,note,personalNote);
   }
+
+  function paintCooked(recipeKey) {
+    const record = cooked.get(recipeKey);
+    for (const copy of document.querySelectorAll('[data-personal-cooked]')) {
+      if (copy.dataset.cookedRecipe !== recipeKey) continue;
+      copy.setAttribute('aria-pressed', String(Boolean(record)));
+      copy.title = record ? '개인 기록 · ' + record.date : '';
+    }
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-personal-cooked]');
+    if (!button) return;
+    const recipeKey = button.dataset.cookedRecipe;
+    if (cooked.has(recipeKey)) cooked.delete(recipeKey);
+    else {
+      const now = new Date();
+      cooked.set(recipeKey, {
+        date: now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'),
+        timestamp: now.getTime()
+      });
+    }
+    paintCooked(recipeKey);
+    try { localStorage.setItem(cookedKey, JSON.stringify(Object.fromEntries(cooked))); }
+    catch {
+      storageWarning = '직접 만들어 본 기록을 현재 화면에서만 유지해요';
+      showPlan();
+    }
+  });
 
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-preference]');
@@ -651,6 +701,9 @@
     }
     document.querySelector('#buy-notes').textContent = [...reminders].join(' · ');
     document.querySelector('#fill-week').disabled = count === cells.size;
+    const titles = Object.values(meals).filter(title => recipes.has(title));
+    const repeated = titles.length - new Set(titles).size;
+    document.querySelector('#repeat-status').textContent = '현재 식단 반복 메뉴 ' + repeated + '끼';
     const match = (goal.value !== 'all' || shopFilter.value) && count ? '조건 일치 ' + matchingCount + '/' + count + '끼' : '';
     statusLine.textContent = [count + '/21끼', match, message, storageWarning].filter(Boolean).join(' · ');
     document.dispatchEvent(new Event('meal:plan'));
@@ -1270,8 +1323,9 @@
       automatic.clear();
     }
     const used = new Set(Object.values(meals));
+    const daySections = [...weekly.querySelectorAll('.day')];
     let added = 0;
-    for (const [day, section] of [...weekly.querySelectorAll('.day')].entries()) {
+    for (const [day, section] of daySections.entries()) {
       const usedToday = new Set(moments.map((_, time) => recipes.get(meals[day + '-' + time])?.dataset.main));
       for (const [time, slot] of [...section.querySelectorAll('.slot')].entries()) {
         const key = day + '-' + time;
@@ -1293,6 +1347,48 @@
         added++;
       }
     }
+    let repeated = 0;
+    const allowRepeat = document.querySelector('#allow-repeat').checked;
+    if (allowRepeat) {
+      const uses = new Map();
+      const dayTitles = daySections.map(() => new Set());
+      for (const [key, title] of Object.entries(meals)) {
+        uses.set(title, (uses.get(title) || 0) + 1);
+        dayTitles[Number(key.split('-')[0])].add(title);
+      }
+      for (const [day, section] of daySections.entries()) {
+        const slots = [...section.querySelectorAll('.slot')];
+        for (const [time] of slots.entries()) {
+          const key = day + '-' + time;
+          if (meals[key]) continue;
+          const options = daySections.flatMap(other => {
+            const slot = other.querySelectorAll('.slot')[time];
+            return slot ? [...slot.querySelectorAll('.dish')] : [];
+          }).filter(dish => {
+            if (dish.hidden || !fitsGoal(dish) || feedback.get(dish.dataset.recipeKey) === 'avoid') return false;
+            return [...dish.querySelectorAll('a[href^="#item-"]')].every(link => {
+              const offer = document.querySelector(link.hash);
+              return Boolean(offer && purchaseWindow(offer, day));
+            });
+          });
+          function repeatScore(dish) {
+            const title = dish.dataset.recipe;
+            return (dayTitles[day].has(title) ? -1000 : 0) - (uses.get(title) || 0) * 100
+              + (feedback.get(dish.dataset.recipeKey) === 'again' ? 1 : 0);
+          }
+          const best = limit ? budgetChoice(options, key, repeatScore, limit)
+            : options.sort((a,b) => repeatScore(b) - repeatScore(a))[0];
+          if (!best) continue;
+          const title = best.dataset.recipe;
+          meals[key] = title;
+          automatic.add(key);
+          uses.set(title, (uses.get(title) || 0) + 1);
+          dayTitles[day].add(title);
+          added++;
+          if (uses.get(title) > 1) repeated++;
+        }
+      }
+    }
     planner.open = true;
     if (added) {
       beforeFill = previous;
@@ -1302,7 +1398,8 @@
       meals = previous.meals;
       automatic = previous.automatic;
     }
-    savePlan(added ? added + '끼 추가' : '선택한 조건으로 더 채울 수 없어요');
+    savePlan((added ? added + '끼 추가' : '선택한 조건으로 더 채울 수 없어요')
+      + (allowRepeat ? ' · 반복 ' + repeated + '끼' : ''));
   }
   undoFill.onclick = () => {
     meals = beforeFill.meals;

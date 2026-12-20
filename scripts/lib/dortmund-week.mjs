@@ -389,6 +389,18 @@ function render(offers, branches, report, {slots,needed}) {
       const option = [...find('shop-filter').options].find(option=>option.value===store);
       option.disabled = true;
       option.textContent = store+' · 지점 행사 미확인';
+      if (store === 'ALDI Nord') {
+        const note = doc.createElement('details');
+        note.className = 'branch-note';
+        add(note,'summary','ALDI Nord · 지점 행사 미확인');
+        add(note,'p','할인 합계에서 제외했어요.');
+        const official = add(note,'a','ALDI Nord 아스페이슈트라세 75 지점 공식 정보');
+        official.href = 'https://www.aldi-nord.de/filialen-und-oeffnungszeiten/dortmund/aspeystrasse-75/3182834.html';
+        note.append(' · ');
+        const flyer = add(note,'a','ALDI Nord 공식 전단 안내');
+        flyer.href = 'https://www.aldi-nord.de/prospekte/aldi-aktuell.html';
+        find('plan-actions').after(note);
+      }
       continue;
     }
     const branch = branches.get(report.stores[store].selected);
