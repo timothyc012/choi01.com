@@ -33,6 +33,7 @@ interface PointerInteractionOptions {
   shapesRef: RefObject<CanvasShape[]>;
   selectedRef: RefObject<Set<string>>;
   toolRef: RefObject<CanvasTool>;
+  keyboardSelectRef: RefObject<boolean>;
   penModeRef: RefObject<boolean>;
   activeColorRef: RefObject<CanvasColorKey>;
   drawColorRef: RefObject<CanvasColorKey>;
@@ -89,6 +90,7 @@ export function useCanvasPointerInteractions({
   shapesRef,
   selectedRef,
   toolRef,
+  keyboardSelectRef,
   penModeRef,
   activeColorRef,
   drawColorRef,
@@ -145,6 +147,7 @@ export function useCanvasPointerInteractions({
     shapesRef,
     selectedRef,
     toolRef,
+    keyboardSelectRef,
     penModeRef,
     activeColorRef,
     drawColorRef,

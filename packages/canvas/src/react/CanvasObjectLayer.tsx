@@ -6,7 +6,17 @@ import { CONNECTABLE } from './canvasPointerTypes';
 import { CANVAS_COLORS } from '../core/index.ts';
 import type { CanvasShape } from './InfiniteCanvas';
 import { CANVAS_UI_COLORS } from './theme';
-import { listKindForShape, fontSizeForShape, fontStackForShape, textAlignForShape } from './canvasText';
+import { DEFAULT_TEXT_BOX, listKindForShape, fontSizeForShape, fontStackForShape, textAlignForShape } from './canvasText';
+
+// Keep a comfortable target during editing without saving the extra space.
+function displayBounds(shape: CanvasShape, editingId: string | null) {
+  const box = rawBounds(shape);
+  if (shape.type === 'text' && shape.id === editingId && !shape.manualSize) {
+    box.maxX = Math.max(box.maxX, box.minX + DEFAULT_TEXT_BOX.w);
+    box.maxY = Math.max(box.maxY, box.minY + DEFAULT_TEXT_BOX.h);
+  }
+  return box;
+}
 
 interface Camera { x: number; y: number; z: number }
 const TEXTUAL = new Set(['note', 'card', 'text', 'rect', 'ellipse', 'triangle', 'diamond', 'hexagon', 'star', 'frame', 'arrow']);
@@ -103,7 +113,7 @@ export function CanvasObjectLayer({
             );
           }
           const isSelected = selected.has(s.id);
-          const box = rawBounds(s);
+          const box = displayBounds(s, editingId);
           return (
             <div key={s.id} data-canvas-paint-id={s.id} className="absolute top-0 left-0 origin-top-left" style={layerStyle}>
             <div
@@ -135,12 +145,14 @@ export function CanvasObjectLayer({
           handles. Multi selection: one shared bounding box instead of
           per-shape outlines. */}
       {!selectingArea && selected.size === 1 && visiblePaintOrder.filter(s => s.type !== 'draw' && s.type !== 'arrow' && !s.locked && selected.has(s.id)).map(s => {
-        const box = rawBounds(s);
+        const box = displayBounds(s, editingId);
         return <div key={`selection-${s.id}`} data-canvas-selection-id={s.id} className="absolute top-0 left-0 origin-top-left pointer-events-none" style={{ zIndex: visiblePaintOrder.length + 3, transform: `scale(${camera.z}) translate(${-camera.x}px, ${-camera.y}px)` }}>
           <div className="absolute" style={{ left: box.minX, top: box.minY, width: box.maxX - box.minX, height: box.maxY - box.minY, transform: s.rotation ? `rotate(${s.rotation}rad)` : undefined, transformOrigin: 'center' }}>
                 <div data-canvas-selection-box="true" className="absolute -inset-0.5 pointer-events-none" style={{ outline: `${2 / camera.z}px solid ${CANVAS_UI_COLORS.blue}` }} />
                 <>
-                  {(['nw', 'ne', 'sw', 'se'] as const).map(handle => <div key={handle} data-canvas-resize-handle={handle} onPointerDown={event => onResizeHandleDown(event, s, handle)} className="absolute pointer-events-auto z-20 bg-white border-2 border-blue-600 rounded-sm" style={{ width: 10 / camera.z, height: 10 / camera.z, cursor: `${handle}-resize`, left: handle.includes('w') ? -5 / camera.z : undefined, right: handle.includes('e') ? -5 / camera.z : undefined, top: handle.includes('n') ? -5 / camera.z : undefined, bottom: handle.includes('s') ? -5 / camera.z : undefined }} />)}
+                  {(['nw', 'ne', 'sw', 'se'] as const).map(handle => <div key={handle} data-canvas-resize-handle={handle} onPointerDown={event => onResizeHandleDown(event, s.type === 'text' && s.id === editingId
+                    ? { ...s, w: box.maxX - box.minX, h: box.maxY - box.minY }
+                    : s, handle)} className="absolute pointer-events-auto z-20 bg-white border-2 border-blue-600 rounded-sm" style={{ width: 10 / camera.z, height: 10 / camera.z, cursor: `${handle}-resize`, left: handle.includes('w') ? -5 / camera.z : undefined, right: handle.includes('e') ? -5 / camera.z : undefined, top: handle.includes('n') ? -5 / camera.z : undefined, bottom: handle.includes('s') ? -5 / camera.z : undefined }} />)}
                   <div onPointerDown={event => onRotateHandleDown(event, s)} data-canvas-rotate-handle="shape" title="드래그해서 회전 (Shift로 15도 단위)" className="absolute pointer-events-auto z-20 bg-blue-600 rounded-full" style={rotationStyle} />
                 </>
           </div>
@@ -174,7 +186,7 @@ export function CanvasObjectLayer({
       {dotsEnabled !== false && visiblePaintOrder
         .filter(s => CONNECTABLE.includes(s.type) && (selected.has(s.id) || s.id === hoveredShapeId || s.locked))
         .map(s => {
-          const box = rawBounds(s);
+          const box = displayBounds(s, editingId);
           const w = box.maxX - box.minX;
           const h = box.maxY - box.minY;
           // Touch needs a 40px press target; smaller shapes cap it so the

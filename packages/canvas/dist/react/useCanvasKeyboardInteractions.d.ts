@@ -31,6 +31,7 @@ interface KeyboardInteractionOptions {
     interactionRef: RefObject<Interaction>;
     applyInteraction: (next: Interaction) => void;
     toolRef: RefObject<CanvasTool>;
+    keyboardSelectRef: RefObject<boolean>;
     past: RefObject<CanvasShape[][]>;
     future: RefObject<CanvasShape[][]>;
     textualTypes: readonly CanvasShapeType[];
@@ -56,6 +57,6 @@ interface KeyboardInteractionOptions {
     presentationActionsRef?: RefObject<CanvasPresentationActions | undefined>;
 }
 /** Installs keyboard shortcuts and canvas-level editing/navigation semantics. */
-export declare function useCanvasKeyboardInteractions({ containerRef, editorRef, shapesRef, selectedRef, editingIdRef, interactionRef, applyInteraction, toolRef, past, future, textualTypes, setIsSpaceDown, setEditingId, setShapes, setAnnouncement, commit, deleteSelection, selectNow, onDirty, onToolChange, viewActionsRef, createId, selectionActions, addMindMapChild, addMindMapSibling, presentingRef, presentationActionsRef, }: KeyboardInteractionOptions): void;
+export declare function useCanvasKeyboardInteractions({ containerRef, editorRef, shapesRef, selectedRef, editingIdRef, interactionRef, applyInteraction, toolRef, keyboardSelectRef, past, future, textualTypes, setIsSpaceDown, setEditingId, setShapes, setAnnouncement, commit, deleteSelection, selectNow, onDirty, onToolChange, viewActionsRef, createId, selectionActions, addMindMapChild, addMindMapSibling, presentingRef, presentationActionsRef, }: KeyboardInteractionOptions): void;
 export {};
 //# sourceMappingURL=useCanvasKeyboardInteractions.d.ts.map

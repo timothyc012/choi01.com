@@ -1,4 +1,5 @@
 import React from 'react';
+export { canvasKeyCode } from './keyboardShortcuts';
 import type { CanvasColorKey, CanvasComment, CanvasShape as DocumentCanvasShape, CanvasStrokeWidth, CanvasTool as CoreCanvasTool, OrthogonalVariant } from '../core/index.js';
 import { type CanvasPreferenceOptions } from './useCanvasPreferences';
 /**

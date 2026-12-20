@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { clipboardDataContent } from './canvasClipboardMedia';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
 import type { CanvasShapeType, CanvasTool } from '../core/index.ts';
-import { historyShortcutFromKeyboardEvent, presentationShortcutFromKeyboardEvent, toolShortcutFromKeyboardEvent } from './keyboardShortcuts';
+import { canvasKeyCode, historyShortcutFromKeyboardEvent, presentationShortcutFromKeyboardEvent, toolShortcutFromKeyboardEvent } from './keyboardShortcuts';
 import type { CanvasShape } from './InfiniteCanvas';
 import type { CanvasSelectionActions } from './useCanvasSelectionActions';
 import { shapePlainText } from './canvasGeometry';
@@ -40,6 +40,7 @@ interface KeyboardInteractionOptions {
   interactionRef: RefObject<Interaction>;
   applyInteraction: (next: Interaction) => void;
   toolRef: RefObject<CanvasTool>;
+  keyboardSelectRef: RefObject<boolean>;
   past: RefObject<CanvasShape[][]>;
   future: RefObject<CanvasShape[][]>;
   textualTypes: readonly CanvasShapeType[];
@@ -75,6 +76,7 @@ export function useCanvasKeyboardInteractions({
   interactionRef,
   applyInteraction,
   toolRef,
+  keyboardSelectRef,
   past,
   future,
   textualTypes,
@@ -116,19 +118,30 @@ export function useCanvasKeyboardInteractions({
       && !!t.closest('input, select, button, textarea, option, label, [data-canvas-control]')
     );
 
+    // Only a dedicated board page opts into shortcuts from the page body
+    // and its own toolbar. Embedded canvases keep their local focus scope.
+    const ownsPageTarget = (canvas: HTMLElement | null, target: EventTarget | null) => {
+      const page = canvas?.closest('[data-canvas-page-shortcuts]');
+      return !!page && (target === document.body || (target instanceof HTMLElement
+        && page.contains(target) && target.matches('[data-canvas-tools] button, [data-canvas-pen-palette] button')));
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.isComposing) return;
+      const code = canvasKeyCode(e);
       const canvas = containerRef.current;
       const activeElement = document.activeElement;
       const eventInsideCanvas = e.target instanceof Node && !!canvas?.contains(e.target);
       const focusInsideCanvas = !!canvas && (activeElement === canvas || canvas.contains(activeElement));
-      if (!eventInsideCanvas && !focusInsideCanvas) return;
+      const pageKey = ownsPageTarget(canvas, e.target);
+      if (!eventInsideCanvas && !focusInsideCanvas && !pageKey) return;
       // Frame presentation is read-only: only the presentation keys are
       // handled, and every other shortcut is swallowed. This runs before the
       // interactive-control gate so arrow keys keep stepping while a control
       // bar button still has focus after a click.
       if (presentingRef?.current) {
         // A focused control-bar button keeps its own Space/Enter activation.
-        if (isInteractiveControl(e.target) && (e.code === 'Space' || e.key === 'Enter')) return;
+        if (isInteractiveControl(e.target) && (code === 'Space' || e.key === 'Enter')) return;
         // Tab reaches the control bar; modified keys stay with the browser
         // (find in page, copy, reload). Neither reaches the editor either.
         if (e.key === 'Tab' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -149,8 +162,9 @@ export function useCanvasKeyboardInteractions({
       // Inspector controls own their native keyboard semantics. In particular,
       // arrows must move through a select and Space/Enter must activate a
       // button instead of nudging or changing the canvas tool.
-      if (isInteractiveControl(e.target)) return;
-      if (e.code === 'Space' && !isTypingTarget(e.target)) {
+      if (isInteractiveControl(e.target) && !pageKey) return;
+      if (pageKey && e.target !== document.body && (code === 'Space' || e.key === 'Enter' || e.key === 'Tab' || e.key.startsWith('Arrow'))) return;
+      if (code === 'Space' && !isTypingTarget(e.target)) {
         setIsSpaceDown(true);
         e.preventDefault();
         return;
@@ -196,21 +210,21 @@ export function useCanvasKeyboardInteractions({
         return;
       }
 
-      const mod = e.metaKey || e.ctrlKey;
-      if (mod && e.key.toLowerCase() === 'c') {
+      const mod = !e.altKey && (e.metaKey || e.ctrlKey);
+      if (mod && !e.shiftKey && code === 'KeyC') {
         e.preventDefault();
         selectionActions.copySelected();
         return;
       }
       // Cmd/Ctrl+V is left to the browser: its `paste` event (below) carries
       // screenshots, photos and text from other apps, which a keydown cannot.
-      if (mod && e.key.toLowerCase() === 'v') return;
-      if (mod && e.key.toLowerCase() === 'd') {
+      if (mod && code === 'KeyV') return;
+      if (mod && !e.shiftKey && code === 'KeyD') {
         e.preventDefault();
         selectionActions.duplicateSelected();
         return;
       }
-      if (mod && e.key.toLowerCase() === 'g') {
+      if (mod && code === 'KeyG') {
         e.preventDefault();
         if (e.shiftKey) {
           if (sel.size > 0) {
@@ -226,13 +240,13 @@ export function useCanvasKeyboardInteractions({
       }
 
       // ⇧⌘L toggles the lock on the selection; it must work on locked shapes.
-      if (mod && e.shiftKey && e.code === 'KeyL') {
+      if (mod && e.shiftKey && code === 'KeyL') {
         e.preventDefault();
         if (sel.size > 0) selectionActions.toggleLocked();
         return;
       }
 
-      if (mod && e.key.toLowerCase() === 'a') {
+      if (mod && !e.shiftKey && code === 'KeyA') {
         e.preventDefault();
         selectNow(new Set(shapesRef.current.map(s => s.id)));
         setAnnouncement(`전체 ${shapesRef.current.length}개 선택됨`);
@@ -248,9 +262,9 @@ export function useCanvasKeyboardInteractions({
       // already returned above. The key is only taken when a node was really
       // added; otherwise it falls through to the nudge below like the other
       // Alt+arrows. A held key does not build a chain.
-      if (e.altKey && !e.metaKey && !e.ctrlKey && (e.code === 'ArrowRight' || e.code === 'ArrowDown')) {
+      if (e.altKey && !e.metaKey && !e.ctrlKey && (code === 'ArrowRight' || code === 'ArrowDown')) {
         if (e.repeat) { e.preventDefault(); return; }
-        const added = e.code === 'ArrowRight' ? addMindMapChild() : addMindMapSibling();
+        const added = code === 'ArrowRight' ? addMindMapChild() : addMindMapSibling();
         if (added) { e.preventDefault(); return; }
       }
 
@@ -280,32 +294,32 @@ export function useCanvasKeyboardInteractions({
       }
 
       // Find bar: ⌘F/Ctrl+F, physical key so non-Latin layouts still open it.
-      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.code === 'KeyF') {
+      if (mod && !e.shiftKey && code === 'KeyF') {
         e.preventDefault();
         viewActionsRef?.current?.openFind?.();
         return;
       }
 
       // View keys (physical keys): ⌥1 all, ⌥2 selection, ⌥3 max, ]/[ smart.
-      if (e.altKey && !e.metaKey && !e.ctrlKey && e.code === 'Digit1') {
+      if (e.altKey && !e.metaKey && !e.ctrlKey && code === 'Digit1') {
         e.preventDefault();
         viewActionsRef?.current?.fitAll?.();
         return;
       }
-      if (e.altKey && !e.metaKey && !e.ctrlKey && e.code === 'Digit2') {
+      if (e.altKey && !e.metaKey && !e.ctrlKey && code === 'Digit2') {
         e.preventDefault();
         viewActionsRef?.current?.fitSelection?.();
         return;
       }
-      if (e.altKey && !e.metaKey && !e.ctrlKey && e.code === 'Digit3') {
+      if (e.altKey && !e.metaKey && !e.ctrlKey && code === 'Digit3') {
         e.preventDefault();
         viewActionsRef?.current?.zoomMax?.();
         return;
       }
-      if (!editingIdRef.current && (e.code === 'BracketRight' || e.code === 'BracketLeft')
+      if (!editingIdRef.current && (code === 'BracketRight' || code === 'BracketLeft')
           && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
-        viewActionsRef?.current?.smartZoom?.(e.code === 'BracketRight' ? 1 : -1);
+        viewActionsRef?.current?.smartZoom?.(code === 'BracketRight' ? 1 : -1);
         return;
       }
 
@@ -342,6 +356,8 @@ export function useCanvasKeyboardInteractions({
       const shortcutTool = toolShortcutFromKeyboardEvent(e);
       if (shortcutTool) {
         e.preventDefault();
+        if (pageKey) canvas?.focus({ preventScroll: true });
+        keyboardSelectRef.current = shortcutTool === 'select';
         toolRef.current = shortcutTool;
         onToolChange(shortcutTool);
       }
@@ -349,8 +365,7 @@ export function useCanvasKeyboardInteractions({
 
     const onKeyUp = (e: KeyboardEvent) => {
       const canvas = containerRef.current;
-      if (!canvas || !(document.activeElement === canvas || canvas.contains(document.activeElement))) return;
-      if (e.code === 'Space') setIsSpaceDown(false);
+      if (canvas && canvasKeyCode(e) === 'Space') setIsSpaceDown(false);
     };
 
     const onPaste = (e: ClipboardEvent) => {
@@ -359,9 +374,10 @@ export function useCanvasKeyboardInteractions({
       const activeElement = document.activeElement;
       const focusInsideCanvas = activeElement === canvas || canvas.contains(activeElement);
       const eventInsideCanvas = e.target instanceof Node && canvas.contains(e.target);
-      if (!focusInsideCanvas && !eventInsideCanvas) return;
+      const pagePaste = ownsPageTarget(canvas, e.target);
+      if (!focusInsideCanvas && !eventInsideCanvas && !pagePaste) return;
       // Text editors and inspector fields paste into themselves.
-      if (isTypingTarget(e.target) || isTypingTarget(activeElement) || isInteractiveControl(e.target)) return;
+      if (isTypingTarget(e.target) || isTypingTarget(activeElement) || (!pagePaste && isInteractiveControl(e.target))) return;
       const content = clipboardDataContent(e.clipboardData);
       e.preventDefault();
       void selectionActions.pasteContent(content).then(pasted => {
@@ -379,5 +395,5 @@ export function useCanvasKeyboardInteractions({
     };
   }, [addMindMapChild, addMindMapSibling, commit, containerRef, createId, deleteSelection, editingIdRef, editorRef, future, nudge, onDirty,
     onToolChange, past, selectNow, selectedRef, setAnnouncement, setEditingId, setIsSpaceDown, setShapes,
-    selectionActions, shapesRef, textualTypes, toolRef]);
+    selectionActions, shapesRef, textualTypes, toolRef, keyboardSelectRef]);
 }

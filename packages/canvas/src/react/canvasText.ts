@@ -126,6 +126,7 @@ const DEFAULT_FONT_SIZE: Partial<Record<CanvasShapeType, number>> = {
   note: 14, card: 16, text: 20, rect: 14, ellipse: 14, frame: 13, arrow: 12,
 };
 
+export const DEFAULT_TEXT_BOX = { w: 220, h: 44 } as const;
 const TEXT_BOX_MIN_WIDTH = 24;
 const TEXT_BOX_MIN_HEIGHT = 28;
 export const TEXT_BOX_MAX_WIDTH = 720;
@@ -195,6 +196,8 @@ export function measureTextBoxContent(el: HTMLElement, shape: CanvasShape) {
   // measurement, even though the value is sanitized before persistence.
   probe.innerHTML = sanitizeCanvasHtml(el.innerHTML);
 
+  // Browsers often leave a placeholder <br> after deleting the last letter.
+  const empty = !probe.textContent?.trim();
   if (!probe.hasChildNodes()) {
     probe.innerHTML = '&nbsp;';
   }
@@ -230,7 +233,8 @@ export function measureTextBoxContent(el: HTMLElement, shape: CanvasShape) {
   root.appendChild(probe);
   try {
     const rect = probe.getBoundingClientRect();
-    return fittedTextBoxSizeFromMeasurement(rect.width, rect.height);
+    const fit = fittedTextBoxSizeFromMeasurement(rect.width, rect.height);
+    return empty ? { w: Math.max(DEFAULT_TEXT_BOX.w, fit.w), h: Math.max(DEFAULT_TEXT_BOX.h, fit.h) } : fit;
   } finally {
     probe.remove();
   }

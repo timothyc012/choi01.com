@@ -60,7 +60,10 @@ export function useCanvasTextEditing({
       if (s.type === 'text') {
         // A focus/blur alone must not undo an intentional resize.
         if (s.manualSize && html === shapeHtml(s)) return next;
-        return { ...next, manualSize: undefined, ...measureTextBoxContent(el, s) };
+        const size = measureTextBoxContent(el, s);
+        // A browser's empty-line sentinel must not hide the placeholder.
+        const content = html === '<br>' ? '' : html;
+        return { ...next, html: content, manualSize: undefined, ...size };
       }
       // An arrow's x/y/w/h describe its endpoints, not a text container.
       // Letting the generic auto-height path write `h` would bend a free

@@ -1,5 +1,6 @@
 import React, { forwardRef, useLayoutEffect } from 'react';
 import './styles.css';
+export { canvasKeyCode } from './keyboardShortcuts';
 import canvasCssText from './styles.css?inline';
 
 if (typeof document !== 'undefined' && !document.querySelector('style[data-invoicex-canvas]')) {

@@ -200,6 +200,10 @@ export function useCanvasEditorState({
     if (active && typeof window !== 'undefined') window.getSelection()?.removeAllRanges();
     setPenModeState(active);
   }, []);
+  // An explicit switch to text permits placement by finger after handwriting.
+  useLayoutEffect(() => {
+    if (tool === 'text' && penModeRef.current) setIsPenMode(false);
+  }, [tool, setIsPenMode]);
   // Pen and highlighter keep their own colours and widths, separate from the
   // note/shape colour: a black pen and a yellow highlighter are the expected
   // defaults, while notes still default to the sky-blue sticky. Each tool's

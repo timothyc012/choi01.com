@@ -1,6 +1,7 @@
-export type CanvasShortcutTool = 'select' | 'lasso' | 'draw' | 'text' | 'frame';
+export type CanvasShortcutTool = 'select' | 'lasso' | 'draw' | 'text' | 'frame' | 'hand' | 'eraser' | 'rect';
 export interface CanvasShortcutEvent {
     readonly key: string;
+    readonly isComposing?: boolean;
     readonly code: string;
     readonly altKey?: boolean;
     readonly ctrlKey?: boolean;
@@ -8,6 +9,7 @@ export interface CanvasShortcutEvent {
     readonly shiftKey?: boolean;
 }
 export type CanvasHistoryShortcut = 'undo' | 'redo';
+export declare function canvasKeyCode(event: CanvasShortcutEvent): string;
 /** Resolve history chords from the physical key so non-Latin layouts work. */
 export declare function historyShortcutFromKeyboardEvent(event: CanvasShortcutEvent): CanvasHistoryShortcut | null;
 export declare function toolShortcutFromKeyboardEvent(event: CanvasShortcutEvent): CanvasShortcutTool | null;
