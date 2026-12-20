@@ -1,13 +1,26 @@
 {
   "schemaVersion": 1,
-  "snapshotId": "2189731c0491e1247f3ea4b78f3293b04816acb01599bd24b1b97a1376922383",
-  "csvSha256": "fe5ff62fd5041507a8620bee0e2a8cca53bd1eb0927b98278761af7287b130ad",
+  "snapshotId": "72c252a14e7b432b9e30bed8ee42ab9d45cf8c408cba1fc786188663c9e36af6",
+  "csvSha256": "be7718726dbb738e40518c23d98b6a39af8b10e7378ab89befd5c04bbe183587",
   "recipes": {
+    "786272": {
+      "sourceRecipeId": "786272",
+      "sourceUrl": "https://www.10000recipe.com/recipe/786272",
+      "checkedAt": "2026-12-20T18:29:22.402Z",
+      "htmlSha256": "831052ab514463b7ca8bf51a00806070349af804c231b7c33eb345400a67d72f",
+      "status": "verified",
+      "reviewCount": 26,
+      "ratingValue": 5,
+      "commentCount": 58,
+      "method": "recipe-feedback-v1",
+      "reason": null,
+      "detailSha256": "9546579c5fa8cfb16edb4575ce889fdd56784542c252a2594746bef9de32bab9"
+    },
     "2470429": {
       "sourceRecipeId": "2470429",
       "sourceUrl": "https://www.10000recipe.com/recipe/2470429",
-      "checkedAt": "2026-12-13T21:14:54.809Z",
-      "htmlSha256": "466caf8db4e12e4d1d75a102e0b5423f73a4619793d70042a34813fc6eec7152",
+      "checkedAt": "2026-12-20T18:28:46.871Z",
+      "htmlSha256": "f72b964a3dea24762cd69b7122f2553344201e9b5e609c4fb1e88b0d50d2367c",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 5,
@@ -19,8 +32,8 @@
     "4083232": {
       "sourceRecipeId": "4083232",
       "sourceUrl": "https://www.10000recipe.com/recipe/4083232",
-      "checkedAt": "2026-12-13T21:14:54.642Z",
-      "htmlSha256": "365f2c09c9e657289f366634b9c911050bfbd5b2d57a42e9932e706c69545226",
+      "checkedAt": "2026-12-20T18:28:47.098Z",
+      "htmlSha256": "94e578551120df6d34a5e32396e23971b7f39d3cbef2164d627fbe33a35b8725",
       "status": "verified",
       "reviewCount": 4,
       "ratingValue": 5,
@@ -32,8 +45,8 @@
     "6830500": {
       "sourceRecipeId": "6830500",
       "sourceUrl": "https://www.10000recipe.com/recipe/6830500",
-      "checkedAt": "2026-12-13T21:14:55.358Z",
-      "htmlSha256": "c78b9c8cd031183dc3d73a7fa0cc6d2c7ad97e6383577c655298655b17cd54c9",
+      "checkedAt": "2026-12-20T18:28:47.376Z",
+      "htmlSha256": "92e2f67df637ba7246cb5d52c50e8bd3b98e14e9eaf58eedbab1fd28ec3b1c73",
       "status": "verified",
       "reviewCount": 466,
       "ratingValue": 5,
@@ -45,8 +58,8 @@
     "6831097": {
       "sourceRecipeId": "6831097",
       "sourceUrl": "https://www.10000recipe.com/recipe/6831097",
-      "checkedAt": "2026-12-13T21:14:57.180Z",
-      "htmlSha256": "0085f0337ab7ba4e96398cefb7e0f7f88483a6b1e3ab13237dbc76eb56c8186d",
+      "checkedAt": "2026-12-20T18:28:51.387Z",
+      "htmlSha256": "25283aee7aad22bc713fad8e0f771b5c3bf7c8a88514d33243063197744926d8",
       "status": "verified",
       "reviewCount": 72,
       "ratingValue": 5,
@@ -55,11 +68,24 @@
       "reason": null,
       "detailSha256": "9455b466bc3d81b028e8cc227580d17dba57c1938c94d780db914752b5ab5728"
     },
+    "6831160": {
+      "sourceRecipeId": "6831160",
+      "sourceUrl": "https://www.10000recipe.com/recipe/6831160",
+      "checkedAt": "2026-12-20T18:28:51.292Z",
+      "htmlSha256": "82012351fcf3a5fbe09a4230f81446d06509d77d4c77976d6b113f717a32586d",
+      "status": "verified",
+      "reviewCount": 1,
+      "ratingValue": 3,
+      "commentCount": 2,
+      "method": "recipe-feedback-v1",
+      "reason": null,
+      "detailSha256": "f7c5d4e38c40f517819031a9217e901a1ce52650f45cf1e1fabd49f45d8d3688"
+    },
     "6832918": {
       "sourceRecipeId": "6832918",
       "sourceUrl": "https://www.10000recipe.com/recipe/6832918",
-      "checkedAt": "2026-12-13T21:14:57.099Z",
-      "htmlSha256": "4307b435072806ee6b16a30ed73817b82729f99e8b6a8d994f5440424caeccf3",
+      "checkedAt": "2026-12-20T18:28:51.450Z",
+      "htmlSha256": "722ae8622c7a8c45f40fb0ffd41018152477acd72244496b7a41bd8097df9a35",
       "status": "verified",
       "reviewCount": 3,
       "ratingValue": 5,
@@ -71,8 +97,8 @@
     "6833420": {
       "sourceRecipeId": "6833420",
       "sourceUrl": "https://www.10000recipe.com/recipe/6833420",
-      "checkedAt": "2026-12-13T21:14:57.487Z",
-      "htmlSha256": "f04e93a885c7c04663030254fa665b0e278f253328214e18a6b028ad5e17b678",
+      "checkedAt": "2026-12-20T18:28:53.189Z",
+      "htmlSha256": "4a4e87074696f9184584c9bc1b8622f041df3a8bced3a31daf73ef48a5f018d3",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 4,
@@ -84,8 +110,8 @@
     "6835531": {
       "sourceRecipeId": "6835531",
       "sourceUrl": "https://www.10000recipe.com/recipe/6835531",
-      "checkedAt": "2026-12-13T21:14:59.443Z",
-      "htmlSha256": "e896db76e93070ea5cde0a041e269770c386f5959459281d5d3a913294a4762e",
+      "checkedAt": "2026-12-20T18:28:53.433Z",
+      "htmlSha256": "41ee6747666b21025a4c1878b720e10a4aabdd5026b03ba94d4cd0dbf0233aba",
       "status": "verified",
       "reviewCount": 4,
       "ratingValue": 5,
@@ -94,37 +120,37 @@
       "reason": null,
       "detailSha256": "f843d1a1449940ef4cf026c982c7f0f46745d50bb5a0f560d6ce0c09906c74b3"
     },
-    "6837737": {
-      "sourceRecipeId": "6837737",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6837737",
-      "checkedAt": "2026-12-13T21:14:59.364Z",
-      "htmlSha256": "798d1bbab32b8024fcb04abac36eea793e179a48cc919319104fb550a8f1ac18",
+    "6838708": {
+      "sourceRecipeId": "6838708",
+      "sourceUrl": "https://www.10000recipe.com/recipe/6838708",
+      "checkedAt": "2026-12-20T18:28:53.521Z",
+      "htmlSha256": "7d7caa2ea446c52ef9dd97f90438664ef88f1e1ed448cb092142a8a3115b7f9d",
       "status": "verified",
-      "reviewCount": 23,
+      "reviewCount": 1,
       "ratingValue": 5,
-      "commentCount": 6,
+      "commentCount": 0,
       "method": "recipe-feedback-v1",
       "reason": null,
-      "detailSha256": "2612b50741e4b58f9e8f376feda140cb39b135fb391f636bf9de8c43ba72d845"
+      "detailSha256": "4aa6bc630d25328dafdd8f4b7eaaa5cd752999465cbc5585dd5cc5ecfa767cc9"
     },
-    "6838369": {
-      "sourceRecipeId": "6838369",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6838369",
-      "checkedAt": "2026-12-13T21:14:59.602Z",
-      "htmlSha256": "56ceb8250fc964e2724764f1ef1ec20da555aa608f013a7eef04896ec05e356e",
-      "status": "unverified",
-      "reviewCount": null,
-      "ratingValue": null,
-      "commentCount": null,
+    "6844289": {
+      "sourceRecipeId": "6844289",
+      "sourceUrl": "https://www.10000recipe.com/recipe/6844289",
+      "checkedAt": "2026-12-20T18:28:55.519Z",
+      "htmlSha256": "5d6b30058507ae3e93a348bcc452e74c005ade770eeccfebbb212fb37dad1168",
+      "status": "verified",
+      "reviewCount": 5,
+      "ratingValue": 5,
+      "commentCount": 0,
       "method": "recipe-feedback-v1",
-      "reason": "recipe-entity-missing",
-      "detailSha256": "af3582853a9f4d1aa2c5f375f67e231c7dfe632d0a4de05c248bd1a905725cf1"
+      "reason": null,
+      "detailSha256": "63e3aeec0011620fed89ae4dc67073097e24f1126956ff4c36973b2cd0358ee2"
     },
     "6847969": {
       "sourceRecipeId": "6847969",
       "sourceUrl": "https://www.10000recipe.com/recipe/6847969",
-      "checkedAt": "2026-12-13T21:15:01.451Z",
-      "htmlSha256": "4bd17c35ad1e6f4d10037d08cd2a0dcf53a33a7f0c37f03e13b53beb2ab7a7c1",
+      "checkedAt": "2026-12-20T18:28:56.387Z",
+      "htmlSha256": "2b52d21fea2e67d9d1485af886a510390509457ec201e2a271e5d8930a8ead63",
       "status": "verified",
       "reviewCount": 33,
       "ratingValue": 5,
@@ -136,8 +162,8 @@
     "6853815": {
       "sourceRecipeId": "6853815",
       "sourceUrl": "https://www.10000recipe.com/recipe/6853815",
-      "checkedAt": "2026-12-13T21:15:01.705Z",
-      "htmlSha256": "56f71229436af387280bfce8a596926b834eb4c5c83f8038a8217860ec9b8fdb",
+      "checkedAt": "2026-12-20T18:28:56.952Z",
+      "htmlSha256": "785e69096a1e40a2a6e21df0f1e1a0b6e034996f3746023bcea00e15796d1607",
       "status": "verified",
       "reviewCount": 237,
       "ratingValue": 5,
@@ -149,8 +175,8 @@
     "6859075": {
       "sourceRecipeId": "6859075",
       "sourceUrl": "https://www.10000recipe.com/recipe/6859075",
-      "checkedAt": "2026-12-13T21:15:01.505Z",
-      "htmlSha256": "014fed0ca2c3dd2f514defbc638831737e998f6cf72fddca05c42ebfa83713bd",
+      "checkedAt": "2026-12-20T18:28:58.124Z",
+      "htmlSha256": "ef6f13fd192368ded7add340c3aa89129ce0e1e1c6a7b7cabfe6e5be8ab56f56",
       "status": "verified",
       "reviewCount": 40,
       "ratingValue": 5,
@@ -162,8 +188,8 @@
     "6866942": {
       "sourceRecipeId": "6866942",
       "sourceUrl": "https://www.10000recipe.com/recipe/6866942",
-      "checkedAt": "2026-12-13T21:15:03.294Z",
-      "htmlSha256": "cdbd7d17427d04d757eb9f86ae10883a1406e40efb5eb2e38d0f6d01af2d0c75",
+      "checkedAt": "2026-12-20T18:29:02.565Z",
+      "htmlSha256": "0569c753fcc3bcbd2cd8174283a0c724d5fdea30079d907a4aeb379743b6f3f4",
       "status": "verified",
       "reviewCount": 6,
       "ratingValue": 5,
@@ -172,37 +198,11 @@
       "reason": null,
       "detailSha256": "20713d0dbe1a51d5d46cff8cbfc3d95536335d5ed1c32ab562c376e8d3fac756"
     },
-    "6869220": {
-      "sourceRecipeId": "6869220",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6869220",
-      "checkedAt": "2026-12-13T21:15:04.677Z",
-      "htmlSha256": "c26e126760f208fcd6ba7d9de43e50408e3954ed465c53b2a5ff71df9f9d94e3",
-      "status": "verified",
-      "reviewCount": 265,
-      "ratingValue": 5,
-      "commentCount": 41,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "b637a8d318ed931e992b9f6834f20b541c28d05e102439321e255ef6808106b2"
-    },
-    "6871272": {
-      "sourceRecipeId": "6871272",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6871272",
-      "checkedAt": "2026-12-13T21:15:05.558Z",
-      "htmlSha256": "78203db2fdf484326c60aa8b229be22d34b94fb0ced7bf96d0fa1d92ed9f79a2",
-      "status": "verified",
-      "reviewCount": 29,
-      "ratingValue": 5,
-      "commentCount": 2,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "8f9ddbb914381b675a577a091267915fe5eb2da35450a7b853a698fc754899ba"
-    },
     "6871280": {
       "sourceRecipeId": "6871280",
       "sourceUrl": "https://www.10000recipe.com/recipe/6871280",
-      "checkedAt": "2026-12-13T21:15:05.690Z",
-      "htmlSha256": "54d7ec45e40006ae5096d61219f2e4a0a5276a6ed6e97013f761186ef9712fd3",
+      "checkedAt": "2026-12-20T18:28:58.920Z",
+      "htmlSha256": "94be7a6d8b759add95eba31d03b4cfe9903f8f3d540d800ae68a2d5ff324c839",
       "status": "verified",
       "reviewCount": 4,
       "ratingValue": 5,
@@ -211,24 +211,24 @@
       "reason": null,
       "detailSha256": "7b30460215b8c9b888d2e043c62a78e7865659aa5f8ea00e5f2f565657786ee9"
     },
-    "6872333": {
-      "sourceRecipeId": "6872333",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6872333",
-      "checkedAt": "2026-12-13T21:15:06.799Z",
-      "htmlSha256": "b5b21068a2945e738d088790cbb09d67c57b7c25eb7ebf285d33f119c641c95e",
+    "6872321": {
+      "sourceRecipeId": "6872321",
+      "sourceUrl": "https://www.10000recipe.com/recipe/6872321",
+      "checkedAt": "2026-12-20T18:29:00.229Z",
+      "htmlSha256": "eea4e1c76dd61fe7650ec78dea35a69f8db26d869aa5a1278c0d537db69c2857",
       "status": "verified",
-      "reviewCount": 2,
+      "reviewCount": 6,
       "ratingValue": 5,
-      "commentCount": 1,
+      "commentCount": 4,
       "method": "recipe-feedback-v1",
       "reason": null,
-      "detailSha256": "94d6667ecdc8605d4df90e9d0c7a8aab9b65c44917600ed3d81d242ae9d8de42"
+      "detailSha256": "8754b51997656fbf0ceee75d0aa02483b03b78e9295967cefc621bc8b599901e"
     },
     "6874217": {
       "sourceRecipeId": "6874217",
       "sourceUrl": "https://www.10000recipe.com/recipe/6874217",
-      "checkedAt": "2026-12-13T21:15:07.547Z",
-      "htmlSha256": "561dd170f94a0d5e9fc3db02d2ebcd75e416363bc1b69546238bbd06048b46e9",
+      "checkedAt": "2026-12-20T18:29:01.008Z",
+      "htmlSha256": "132e69a8df79b58ce0656ccc75131c4950c05180d6607bc8435ac280f2c8fbb1",
       "status": "verified",
       "reviewCount": 8,
       "ratingValue": 5,
@@ -240,8 +240,8 @@
     "6875439": {
       "sourceRecipeId": "6875439",
       "sourceUrl": "https://www.10000recipe.com/recipe/6875439",
-      "checkedAt": "2026-12-13T21:15:07.834Z",
-      "htmlSha256": "d45f0adc7700510ff02c7d2ef2f8c731758c73dba79ff7d9c74077250f8a0df7",
+      "checkedAt": "2026-12-20T18:29:02.055Z",
+      "htmlSha256": "76bec5da8fbab88518e6db7bc263a63e838dc4a2ccecc4442dc3968e84a04905",
       "status": "verified",
       "reviewCount": 2,
       "ratingValue": 5,
@@ -250,11 +250,24 @@
       "reason": null,
       "detailSha256": "b05956067a0407e128f1bc8ff478cbe56bb65c5b176a9b27043634c0be48502b"
     },
+    "6879897": {
+      "sourceRecipeId": "6879897",
+      "sourceUrl": "https://www.10000recipe.com/recipe/6879897",
+      "checkedAt": "2026-12-20T18:29:02.868Z",
+      "htmlSha256": "8a1baf8955584f7faebebc0cbd17b80e9e0fbc710d2c07ab2787a41de20df3db",
+      "status": "verified",
+      "reviewCount": 10,
+      "ratingValue": 5,
+      "commentCount": 3,
+      "method": "recipe-feedback-v1",
+      "reason": null,
+      "detailSha256": "9f3af8614d0f1a303716e3c8e357432a5e90907ce5fdc49630e09c1f24f77460"
+    },
     "6880331": {
       "sourceRecipeId": "6880331",
       "sourceUrl": "https://www.10000recipe.com/recipe/6880331",
-      "checkedAt": "2026-12-13T21:15:08.840Z",
-      "htmlSha256": "780a8f4d4fdf84a8204f156160c89f809130624913e775211374c6cf9f3af9b6",
+      "checkedAt": "2026-12-20T18:29:03.880Z",
+      "htmlSha256": "817b74381b2e05679ec6826721d76c6a9dbd229014420e18c672a4e8de6a65e1",
       "status": "verified",
       "reviewCount": 6,
       "ratingValue": 5,
@@ -263,24 +276,11 @@
       "reason": null,
       "detailSha256": "fcfeb2c009d7a8f33e8e83cc25a14137283dc2775a6434e8556ec485019493de"
     },
-    "6880341": {
-      "sourceRecipeId": "6880341",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6880341",
-      "checkedAt": "2026-12-13T21:15:12.025Z",
-      "htmlSha256": "4a66b5cb3d8deb86d538212cb58a6597ef4e096762f249f2e5936c59d01f4a28",
-      "status": "verified",
-      "reviewCount": 433,
-      "ratingValue": 5,
-      "commentCount": 55,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "7cdc7e812e37a268a0ebd7e32341153e8000dde7388e0832eca7d516c35e5948"
-    },
     "6880778": {
       "sourceRecipeId": "6880778",
       "sourceUrl": "https://www.10000recipe.com/recipe/6880778",
-      "checkedAt": "2026-12-13T21:15:11.427Z",
-      "htmlSha256": "3650cbd13249ec12b742bc6440e5fb718cdf09d216ba738d415306164b04730a",
+      "checkedAt": "2026-12-20T18:29:04.664Z",
+      "htmlSha256": "b17430474d2eaebfb81fb2e05e0aec33368b586ea4750e963304ab1cca2e3182",
       "status": "verified",
       "reviewCount": 31,
       "ratingValue": 5,
@@ -289,89 +289,11 @@
       "reason": null,
       "detailSha256": "eea7d8944f259decc84f27232ecd3d5e8e67a40b73ad55fb3239cca28ab4bac2"
     },
-    "6881146": {
-      "sourceRecipeId": "6881146",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6881146",
-      "checkedAt": "2026-12-13T21:15:11.170Z",
-      "htmlSha256": "aff6f49faf4dd39d9ecc0f3ae7cb2c7d56fcb07861a5bbe525f300ee84b86bd5",
-      "status": "verified",
-      "reviewCount": 110,
-      "ratingValue": 5,
-      "commentCount": 13,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "3b46bee265f93b0703ad5bddeb083ed759a2b715c8ea0517d3b2dcf7fe9dc5b8"
-    },
-    "6881286": {
-      "sourceRecipeId": "6881286",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6881286",
-      "checkedAt": "2026-12-13T21:15:15.294Z",
-      "htmlSha256": "e2eb8578fe4559a9fe9b4cacd66389f2b724faa436cc2cedacf6f6d2691af363",
-      "status": "verified",
-      "reviewCount": 274,
-      "ratingValue": 5,
-      "commentCount": 17,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "3f11f05b9c653f0fa4bf6b959f27b9e49ae8218a14ee378b1c01ffcf970e440f"
-    },
-    "6886747": {
-      "sourceRecipeId": "6886747",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6886747",
-      "checkedAt": "2026-12-13T21:15:16.376Z",
-      "htmlSha256": "107e064a8ab7d1c39c2c6c16f94f7a377e0a1cf3b85e1d3857b25b41c08e768a",
-      "status": "verified",
-      "reviewCount": 222,
-      "ratingValue": 5,
-      "commentCount": 22,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "5af5987c7e18c3770695e9e2a7d720b90fbd6921c88780acae04b8b67f6ceea7"
-    },
-    "6888739": {
-      "sourceRecipeId": "6888739",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6888739",
-      "checkedAt": "2026-12-13T21:15:16.491Z",
-      "htmlSha256": "76112fd2e78b2ea2778b02ffc09eb970fd95ec08280c50765e406ad967000874",
-      "status": "verified",
-      "reviewCount": 1,
-      "ratingValue": 5,
-      "commentCount": 0,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "d47edeb8a962775bf0678f25ec00e8ee53de408c779a7fdc9935f62e027b7269"
-    },
-    "6891578": {
-      "sourceRecipeId": "6891578",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6891578",
-      "checkedAt": "2026-12-13T21:15:18.841Z",
-      "htmlSha256": "3e246d54e75136e10f122fe5f07b1fbcbf8faa71fe7779943a09f4bc84e1eb1d",
-      "status": "verified",
-      "reviewCount": 49,
-      "ratingValue": 5,
-      "commentCount": 8,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "4091d771d957e6d5c0a34507766940ac50ab3f99fa580085be1c43e2dd941b91"
-    },
-    "6892112": {
-      "sourceRecipeId": "6892112",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6892112",
-      "checkedAt": "2026-12-13T21:15:19.534Z",
-      "htmlSha256": "2956e54295865abb6a64feb45c71337d255c0b4c307cb586b9e9a3b1ce6d8a92",
-      "status": "verified",
-      "reviewCount": 106,
-      "ratingValue": 5,
-      "commentCount": 12,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "797f05a12e52acc940407632b56053fe98ba7fe4b599ebd2b789f641f10e1e5c"
-    },
     "6892335": {
       "sourceRecipeId": "6892335",
       "sourceUrl": "https://www.10000recipe.com/recipe/6892335",
-      "checkedAt": "2026-12-13T21:15:19.316Z",
-      "htmlSha256": "089c92e814f3ac2d86efd3743f8a1b1b7ae949fc8285e503585b5d69461fb9ac",
+      "checkedAt": "2026-12-20T18:29:04.752Z",
+      "htmlSha256": "9f7e24a875feee315caae109e21a525888128a9bcf0d36e123ab562226c80c70",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 5,
@@ -383,8 +305,8 @@
     "6901019": {
       "sourceRecipeId": "6901019",
       "sourceUrl": "https://www.10000recipe.com/recipe/6901019",
-      "checkedAt": "2026-12-13T21:15:20.858Z",
-      "htmlSha256": "f6cf7eb3952ea2528f88b6e5188c9e2e8739ee97cbdc3ac260d78e5940e71a6e",
+      "checkedAt": "2026-12-20T18:29:05.722Z",
+      "htmlSha256": "c5ca9fca09552d4222b58d4feffc7aa878b429880e54ad6fb27d666c216b5a58",
       "status": "verified",
       "reviewCount": 2,
       "ratingValue": 5,
@@ -396,8 +318,8 @@
     "6901095": {
       "sourceRecipeId": "6901095",
       "sourceUrl": "https://www.10000recipe.com/recipe/6901095",
-      "checkedAt": "2026-12-13T21:15:21.579Z",
-      "htmlSha256": "3c3a7106e7048e41b8c30505326d478444db88655973d45a44400b50d24f70f5",
+      "checkedAt": "2026-12-20T18:29:06.731Z",
+      "htmlSha256": "8249d5da3cc546e49038cdebc3fb73de4bcfdbb86a54b999fccbcac830c474c3",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 3,
@@ -409,10 +331,10 @@
     "6904655": {
       "sourceRecipeId": "6904655",
       "sourceUrl": "https://www.10000recipe.com/recipe/6904655",
-      "checkedAt": "2026-12-13T21:15:22.159Z",
-      "htmlSha256": "cfcf9703277780372ee7eddb70b95ba2babfbb9f8fea360d3e7a3cc287ea23be",
+      "checkedAt": "2026-12-20T18:29:11.426Z",
+      "htmlSha256": "575a353d10cbedb59dea9e96305bad4a51fa6b560921ad25d87a7a12675b780c",
       "status": "verified",
-      "reviewCount": 27,
+      "reviewCount": 28,
       "ratingValue": 5,
       "commentCount": 3,
       "method": "recipe-feedback-v1",
@@ -422,8 +344,8 @@
     "6906563": {
       "sourceRecipeId": "6906563",
       "sourceUrl": "https://www.10000recipe.com/recipe/6906563",
-      "checkedAt": "2026-12-13T21:15:23.269Z",
-      "htmlSha256": "b45f6a284508c3ef248f3e914fe798c2d06e112c13222b26b92d13868caae25f",
+      "checkedAt": "2026-12-20T18:29:07.709Z",
+      "htmlSha256": "507a15f6ce9039ae05f6a4fc970c2c62e1ecf934efb3d7d70b0cca3a18b009eb",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 5,
@@ -435,8 +357,8 @@
     "6913737": {
       "sourceRecipeId": "6913737",
       "sourceUrl": "https://www.10000recipe.com/recipe/6913737",
-      "checkedAt": "2026-12-13T21:15:23.721Z",
-      "htmlSha256": "896815451e6a64f0031e422ae5491cd32c1da245bd527464fb27ee4cfd9202c8",
+      "checkedAt": "2026-12-20T18:29:08.830Z",
+      "htmlSha256": "c4f19a5e11bdd2c38c01e91af51f81601c5f5cfa1ff5eb359d25b3af0542e43b",
       "status": "verified",
       "reviewCount": 56,
       "ratingValue": 5,
@@ -448,8 +370,8 @@
     "6915177": {
       "sourceRecipeId": "6915177",
       "sourceUrl": "https://www.10000recipe.com/recipe/6915177",
-      "checkedAt": "2026-12-13T21:15:24.262Z",
-      "htmlSha256": "8285840198a3f06c70b725b4fbdd8648f0b132668dc60ee95bb46c49550e4c22",
+      "checkedAt": "2026-12-20T18:29:09.892Z",
+      "htmlSha256": "006e28c25e3591d218b6cd69a858e3b04904cc0a6912b70428718c1e54ecf1bc",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 5,
@@ -461,8 +383,8 @@
     "6920141": {
       "sourceRecipeId": "6920141",
       "sourceUrl": "https://www.10000recipe.com/recipe/6920141",
-      "checkedAt": "2026-12-13T21:15:25.328Z",
-      "htmlSha256": "28be08d4f949d4e2f57f3e4ae7527504df2c1e50fd35082fc21444836c30e03f",
+      "checkedAt": "2026-12-20T18:29:11.098Z",
+      "htmlSha256": "563ee472c644ec86906d550246eb3e585e9b8fb3a4e5dc2bb12548a696a0199f",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 5,
@@ -474,8 +396,8 @@
     "6920226": {
       "sourceRecipeId": "6920226",
       "sourceUrl": "https://www.10000recipe.com/recipe/6920226",
-      "checkedAt": "2026-12-13T21:15:25.813Z",
-      "htmlSha256": "f75f6039f2966e7a0c65f5a77dde51682d97a9e595b6e8424726324dcac1b7f1",
+      "checkedAt": "2026-12-20T18:29:12.112Z",
+      "htmlSha256": "6ed5ba701b739412121afeaa160b71bf572a76167cd0b88e89cda24abbe88c59",
       "status": "verified",
       "reviewCount": 17,
       "ratingValue": 5,
@@ -487,8 +409,8 @@
     "6922338": {
       "sourceRecipeId": "6922338",
       "sourceUrl": "https://www.10000recipe.com/recipe/6922338",
-      "checkedAt": "2026-12-13T21:15:26.487Z",
-      "htmlSha256": "103159fbdf70211390a63a942d160b6785abefcc1c14b2d29b8869f10ac4d66f",
+      "checkedAt": "2026-12-20T18:29:14.211Z",
+      "htmlSha256": "02e8a6cfb05f304bd1cd499c30fe06f5201e653b0d727216d2b62e81c4a5bb9a",
       "status": "verified",
       "reviewCount": 5,
       "ratingValue": 5,
@@ -497,24 +419,11 @@
       "reason": null,
       "detailSha256": "7a4e15963da39d0b12c805e4b9b6b2075ef9524f1bbbb193d625e1d5767e2e0a"
     },
-    "6924974": {
-      "sourceRecipeId": "6924974",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6924974",
-      "checkedAt": "2026-12-13T21:15:27.448Z",
-      "htmlSha256": "78931116bcbf298f92838493ff7df5c58c7b67d8a94753e8e2ec866fab874bd9",
-      "status": "verified",
-      "reviewCount": 1,
-      "ratingValue": 5,
-      "commentCount": 0,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "532d1990a92ea3b18dc25ad01c8ac3e0298bd1bc5133d5de6df9928466784fb3"
-    },
     "6932198": {
       "sourceRecipeId": "6932198",
       "sourceUrl": "https://www.10000recipe.com/recipe/6932198",
-      "checkedAt": "2026-12-13T21:15:27.955Z",
-      "htmlSha256": "636df81eec5f0559d5f1ca9fbd31306a170bb873d05cc53b94b89797f513a0d8",
+      "checkedAt": "2026-12-20T18:29:14.770Z",
+      "htmlSha256": "91264b51ffd769bd0e6d3b312930d7d1f1a8fcdf6a3953d30863f0034959f141",
       "status": "verified",
       "reviewCount": 27,
       "ratingValue": 5,
@@ -526,8 +435,8 @@
     "6936631": {
       "sourceRecipeId": "6936631",
       "sourceUrl": "https://www.10000recipe.com/recipe/6936631",
-      "checkedAt": "2026-12-13T21:15:28.602Z",
-      "htmlSha256": "7a7f51200bfa30f9b6a976edf2e68a0f951904051af526d612ad754a8360fd53",
+      "checkedAt": "2026-12-20T18:29:21.044Z",
+      "htmlSha256": "e4ab896b26c903754b196f32bfa3366e11433451179f0375a5f8e9357bdc15f9",
       "status": "verified",
       "reviewCount": 3,
       "ratingValue": 5,
@@ -539,8 +448,8 @@
     "6945122": {
       "sourceRecipeId": "6945122",
       "sourceUrl": "https://www.10000recipe.com/recipe/6945122",
-      "checkedAt": "2026-12-13T21:15:29.768Z",
-      "htmlSha256": "3f5c01a31bc38fa8e626c2c68315b643f2539bf793db3d9d032cb246bbf07088",
+      "checkedAt": "2026-12-20T18:29:17.947Z",
+      "htmlSha256": "9870c0841d21743766e51a4f4319916f52a106c2a4dbf599c1d7c348b7b28f8c",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 5,
@@ -549,37 +458,24 @@
       "reason": null,
       "detailSha256": "9f2e87ae9afc1672e82fcaa9773dcf4679f54af6cf7f1fd4fd8ecf7ff08dc8a8"
     },
-    "6948377": {
-      "sourceRecipeId": "6948377",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6948377",
-      "checkedAt": "2026-12-13T21:15:30.030Z",
-      "htmlSha256": "8ce7b13b2e8e16491ce1f21762d86f2f057263ffa163feb8c19a5b9711430d12",
-      "status": "verified",
-      "reviewCount": 11,
-      "ratingValue": 5,
-      "commentCount": 4,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "c5e6c6e2fd4f68eecc260608ffbf4526f6b02eed147a15a6fcbb08108c7d8c13"
-    },
-    "6959014": {
-      "sourceRecipeId": "6959014",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6959014",
-      "checkedAt": "2026-12-13T21:15:30.579Z",
-      "htmlSha256": "44e2d84c15e1ca5ee9db7abacca88f705f443384078a74f04aa527fba37eb876",
+    "6960046": {
+      "sourceRecipeId": "6960046",
+      "sourceUrl": "https://www.10000recipe.com/recipe/6960046",
+      "checkedAt": "2026-12-20T18:29:18.010Z",
+      "htmlSha256": "1bff027a997de17f546edb1c0891d3e797b6d03c259cdc4be0d89441b5957645",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 5,
       "commentCount": 0,
       "method": "recipe-feedback-v1",
       "reason": null,
-      "detailSha256": "41ac41d3cb0a9528313167f6a43381c2fc6cf21dc4d9f2570b77738f3f04d0a7"
+      "detailSha256": "81469939dc5a944f3839ec6c9b8bb1d3f92e8867aa5b7302147678feb2667cdc"
     },
     "6962887": {
       "sourceRecipeId": "6962887",
       "sourceUrl": "https://www.10000recipe.com/recipe/6962887",
-      "checkedAt": "2026-12-13T21:15:32.121Z",
-      "htmlSha256": "a8a4833e2f873ea61029d008b699d259fcefa4e23cf9101385f237b2d7b589de",
+      "checkedAt": "2026-12-20T18:29:20.183Z",
+      "htmlSha256": "f1c6a97f491ca7919deda422724bd1349ed3d00a269aa505703707924830680c",
       "status": "verified",
       "reviewCount": 7,
       "ratingValue": 5,
@@ -588,84 +484,58 @@
       "reason": null,
       "detailSha256": "2aac2acd55159f246bdae05f2033006753e877f8be53a4558c866d58d0b85c96"
     },
-    "6963204": {
-      "sourceRecipeId": "6963204",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6963204",
-      "checkedAt": "2026-12-13T21:15:32.230Z",
-      "htmlSha256": "85b15e46a14a252baf2768d0b4fa6436d49c95e18feaff4c4a7a190fc0065595",
+    "6966445": {
+      "sourceRecipeId": "6966445",
+      "sourceUrl": "https://www.10000recipe.com/recipe/6966445",
+      "checkedAt": "2026-12-20T18:29:20.020Z",
+      "htmlSha256": "b0b05daae1b86017c7b6559265316172c0975fba0be9b5aa2524e5a2af24921f",
       "status": "verified",
-      "reviewCount": 17,
+      "reviewCount": 7,
       "ratingValue": 5,
       "commentCount": 0,
       "method": "recipe-feedback-v1",
       "reason": null,
-      "detailSha256": "6ebb47c7f34f592bf8ea946c2229e2681e89e033c11e21dafdd1dbd4e08a2a73"
+      "detailSha256": "889dc3023f29fc413dc7d2b8195e0e705c4ea16d73bf44899d6d828962e91ae0"
     },
-    "6983615": {
-      "sourceRecipeId": "6983615",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6983615",
-      "checkedAt": "2026-12-13T21:15:32.674Z",
-      "htmlSha256": "91c3b6f404f505ea0a47eaad5015f9be787110696463ac853ceb56be3be47bae",
-      "status": "verified",
-      "reviewCount": 4,
-      "ratingValue": 5,
-      "commentCount": 0,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "914dc877f77199f66c173f20520bb924233264930fba10b44679cd8bddcb1f5d"
-    },
-    "6990676": {
-      "sourceRecipeId": "6990676",
-      "sourceUrl": "https://www.10000recipe.com/recipe/6990676",
-      "checkedAt": "2026-12-13T21:15:34.502Z",
-      "htmlSha256": "055ac1380b048696e3769a847a2cca54c0330851cc756ddc77d374489d72f11c",
+    "7056011": {
+      "sourceRecipeId": "7056011",
+      "sourceUrl": "https://www.10000recipe.com/recipe/7056011",
+      "checkedAt": "2026-12-20T18:29:21.875Z",
+      "htmlSha256": "34a5acfa8f2497c105cadcfe73417cad30344b3c6bc6ee400c0d3728c541f27a",
       "status": "verified",
       "reviewCount": 1,
       "ratingValue": 5,
       "commentCount": 0,
       "method": "recipe-feedback-v1",
       "reason": null,
-      "detailSha256": "a803e1a7bff133b32fedd40eda1e79ed3de328de55af1849537a790011ea202e"
-    },
-    "7002427": {
-      "sourceRecipeId": "7002427",
-      "sourceUrl": "https://www.10000recipe.com/recipe/7002427",
-      "checkedAt": "2026-12-13T21:15:35.242Z",
-      "htmlSha256": "e5389c070c570bfb9a8e24bba0c8748d6f2417006d78abb45835984817db00a8",
-      "status": "verified",
-      "reviewCount": 26,
-      "ratingValue": 5,
-      "commentCount": 3,
-      "method": "recipe-feedback-v1",
-      "reason": null,
-      "detailSha256": "7bf7578728a8a57591de6831919b5f9cebfda51d2869e4e92a0572ebccb32928"
+      "detailSha256": "c06a95cb6765b9f9fea43a6daa93ea724cb6858244a7d47c8e3ac599347f1f5b"
     }
   },
   "locations": {
-    "44369-aldi-nord-5d8310d17376fd17": {
+    "44369-aldi-nord-10ac6c7709c73c20": {
       "collectedRows": 0,
       "linkedProducts": 0,
       "unmatchedRows": 0
     },
-    "44369-edeka-cc626001925b8e05": {
-      "collectedRows": 74,
-      "linkedProducts": 14,
-      "unmatchedRows": 60
+    "44369-edeka-706935838fcc21d5": {
+      "collectedRows": 92,
+      "linkedProducts": 11,
+      "unmatchedRows": 80
     },
     "44369-lidl-d8f31999c14be277": {
-      "collectedRows": 17,
-      "linkedProducts": 3,
-      "unmatchedRows": 14
+      "collectedRows": 58,
+      "linkedProducts": 8,
+      "unmatchedRows": 50
     },
     "44369-netto-32b0ad1ae3caebe2": {
-      "collectedRows": 103,
-      "linkedProducts": 30,
-      "unmatchedRows": 73
+      "collectedRows": 83,
+      "linkedProducts": 14,
+      "unmatchedRows": 69
     },
-    "44369-rewe-82e5910b0fa3b417": {
-      "collectedRows": 10,
-      "linkedProducts": 3,
-      "unmatchedRows": 7
+    "44369-rewe-729af5485b205f1c": {
+      "collectedRows": 160,
+      "linkedProducts": 11,
+      "unmatchedRows": 149
     }
   }
 }

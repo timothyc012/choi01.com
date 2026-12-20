@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="ko"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>도르트문트 2026-12-21 ~ 2026-12-27 식단 · 모해먹지?</title>
+  <style>
+    @media print { .topbar, .studio-only, #dismiss-recipe { display: none !important; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #202b23; background: #fafaf6; font: 1rem/1.6 system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    main { max-width: 62rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+    a, summary { color: #135c40; text-underline-offset: .2em; }
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.2; margin: .4rem 0; }
+    h2 { border-bottom: 2px solid #47745b; margin: 2rem 0 0; padding-bottom: .3rem; }
+    h3 { margin: 0; font-size: 1rem; }
+    p { margin: .4rem 0; }
+    nav { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.2rem 0; }
+    nav a { padding: .2rem .55rem; background: #e8efe7; border-radius: .3rem; }
+    article { display: grid; grid-template-columns: 3rem 1fr 1fr; gap: .8rem; padding: .9rem 0; border-bottom: 1px solid #d5ded2; }
+    small { display: block; color: #44594c; } summary { cursor: pointer; font-weight: 650; }
+    .note { color: #57461d; } footer { margin-top: 2rem; }
+    @media(max-width: 620px) { article { grid-template-columns: 1fr; gap: .5rem; } article h3 { color: #414e43; } }
+    h4 { margin: 0 0 .45rem; color: #48584b; font-size: .9rem; }
+    .dish { margin: 0 0 .7rem; }
+    .dish small { font-size: .8rem; font-weight: normal; }
+    [hidden] { display: none !important; }
+    .picker { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-top: 1.4rem; }
+    .picker label { display: grid; gap: .3rem; font-weight: 650; }
+    select, button { padding: .6rem .9rem; font: inherit; color: #135c40; background: white; border: 1px solid #9ab5a5; border-radius: .45rem; }
+    button { cursor: pointer; }
+    #quick { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+    #quick button { padding: .35rem .7rem; min-height: 44px; }
+    .picker label, .picker select { max-width: 100%; min-width: 0; }
+    #quick [aria-pressed="true"] { background: #135c40; color: white; }
+    #selection h2 { margin-top: 1.3rem; }
+    #choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin-top: 1.4rem; }
+    #choices h3 { font-size: 1.15rem; }
+    #choices details { border-top: 1px solid #d5ded2; padding-top: .8rem; margin-top: .8rem; }
+    #choices small { font-size: .9rem; }
+    .slot .cuisine:nth-child(4) { grid-column: 2 / -1; }
+    @media(max-width:620px) { .slot .cuisine:nth-child(4) { grid-column: 1; } }
+    #meal-board { background: #fafaf6; padding: .6rem 0; border-block: 1px solid #bdcfc2; margin-top: 1rem; }
+    #board-status { font-weight: normal; font-size: .86rem; }
+    .plan-scroll { overflow-x: auto; margin: .4rem 0; }
+    .plan-grid { display: grid; grid-template-columns: 2.5rem repeat(7, minmax(0, 1fr)); min-width: 46rem; gap: .25rem; text-align: center; align-items: center; font-size: .85rem; }
+    .plan-grid button { align-self: stretch; padding: .25rem; min-height: 2.7rem; font-size: .8rem; line-height: 1.3; }
+    .plan-grid button[draggable=true] { cursor: grab; background: #e8efe7; }
+    .plan-grid button.receiving { color: white; background: #135c40; }
+    .dish summary { cursor: grab; min-height: 2.8rem; }
+    .place-dish { float: right; padding: .25rem .55rem; margin-left: .4rem; font-size: .85rem; }
+    dialog { border: 1px solid #9ab5a5; border-radius: .8rem; width: min(94vw, 26rem); color: inherit; }
+    dialog::backdrop { background: #122c2266; }
+    dialog label { display: grid; gap: .2rem; margin-top: .6rem; }
+    dialog select { min-width: 0; width: 100%; }
+    #place-action { background: #135c40; color: white; }
+    @media(min-width: 760px) and (min-height: 650px) {
+      #meal-board { position: sticky; top: 0; z-index: 1; }
+      html { scroll-padding-top: 20rem; }
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1rem 0; }
+    .primary { background: #135c40; color: white; border-color: #135c40; }
+    button:disabled { opacity: .55; cursor: default; }
+    #shopping-panel { scroll-margin-top: 1rem; }
+    #shopping-items h3 { margin-top: 1.6rem; padding-bottom: .45rem; border-bottom: 2px solid #47745b; }
+    .grocery-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: .75rem; border-bottom: 1px solid #d5ded2; padding: .8rem 0; }
+    .grocery-row label { display: flex; gap: .4rem; align-items: center; min-height: 44px; cursor: pointer; }
+    .grocery-row input { width: 1.2rem; height: 1.2rem; accent-color: #135c40; }
+    .grocery-row summary { font-size: .88rem; font-weight: normal; }
+    @media(max-width: 640px) {
+      .grocery-row { grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+      .grocery-row > div { grid-column: 1 / -1; }
+      .plan-grid { min-width: 0; grid-template-columns: 2.7rem repeat(3,minmax(0,1fr)); }
+      .plan-grid button { min-height: 3rem; }
+      .plan-grid > * { grid-column: var(--col); grid-row: var(--row); }
+      .plan-grid strong { font-size: .78rem; }
+      main { padding-top: 1rem; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white; color: black; font-size: 10pt; line-height: 1.35; }
+      main { padding: 0; }
+      #shopping-panel:not([hidden]) ~ #plan-view, .actions, .handled, .grocery-row label,
+      .grocery-row details, header > a, header h1, header p:last-child { display: none !important; }
+      .grocery-row { break-inside: avoid; padding: .18rem 0; display: flex; }
+      .grocery-row::before { content: "□"; font-size: 14pt; }
+      #shopping-panel { scroll-margin-top: 1rem; }
+    #shopping-items h3 { break-after: avoid; }
+    }
+    .recipe-steps { padding-left: 1.6rem; margin: .5rem 0 1rem; }
+    .recipe-steps li { padding: .3rem .1rem; }
+    .recipe-steps li::marker { color: #135c40; font-weight: 700; }
+    .dish[open] { background: white; padding: 1rem; border-radius: .6rem; }
+    .dish[open] summary { padding-bottom: .5rem; border-bottom: 1px solid #d5ded2; }
+    .dish h5, #selected-recipe h5 { margin: .75rem 0 .25rem; font-size: 1rem; }
+    #selected-recipe { margin-block: .75rem; }
+    #selected-recipe[open] { border-block: 1px solid #d5ded2; padding-block: .7rem; }
+    #selected-recipe summary { font-size: 1.05rem; }
+    #place-dialog { max-height: 90dvh; overflow-y: auto; }
+    #place-dialog form { min-width: 0; }
+    .nutrition { padding: .7rem; background: #edf4ec; border-radius: .45rem; margin-block: .75rem; }
+    .nutrition summary { font-size: .9rem; }
+    .nutrition small { margin-top: .5rem; }
+    .nutrition a { margin-right: .4rem; }
+    .picker { margin-top: .85rem; }
+    #store-alert { color: #725217; }
+    .meal-photo { position: relative; margin: .8rem 0; }
+    .meal-photo > div { background: url("photos/pork-neck-grid.jpg") no-repeat; background-size: 300% 300%; aspect-ratio: 1; border-radius: .8rem; }
+    .meal-photo > .duruchigi { background-image: url("photos/pork-kimchi.jpg"); background-size: cover; background-position: center; }
+    .meal-photo figcaption { position: absolute; bottom: .5rem; right: .6rem; padding: .15rem .5rem; color: white; background: #18251abc; border-radius: .4rem; font-size: .75rem; }
+    .recipe-credit, .source-attribution { margin: .6rem 0; }
+    .recipe-feedback { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+    .recipe-feedback button { padding: .5rem; font-size: .9rem; }
+    .recipe-feedback [aria-pressed="true"] { color: white; background: #135c40; }
+    #weekly-summary { background: #eaf1e6; border-radius: .8rem; padding: 1rem; margin-top: .75rem; }
+    #weekly-summary summary { margin-top: .55rem; }
+    .stock-row { padding-block: .6rem; border-top: 1px solid #c7d7c6; }
+    .stock-row strong { display: block; margin-bottom: .35rem; }
+    .stock-row button { font-size: .9rem; margin: .2rem .4rem .2rem 0; }
+    #cook-mode { width: min(94vw, 36rem); max-height: 90dvh; overflow-y: auto; }
+    #cook-text { font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.55; margin: 1rem 0; }
+    #cook-progress { color: #135c40; font-weight: 700; }
+    #duration { font: inherit; width: 4.5rem; padding: .35rem; }
+    #countdown { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+    #cook-mode .actions { align-items: center; }
+    #portion-count { padding-block: .6rem; }
+    .budget-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    .budget-controls input:not([type=checkbox]), .price-edit input {
+      font: inherit; border: 1px solid #9ab5a5; background: white; border-radius: .45rem;
+      width: 6rem; padding: .5rem; color: inherit;
+    }
+    .budget-controls input[type=checkbox] { width: 1.15rem; height: 1.15rem; vertical-align: middle; }
+    .budget-message { font-weight: 650; color: #15583b; }
+    .budget-message.over { color: #993e1c; }
+    .grocery-row .price-edit { font-size: .9rem; }
+    @media print { .grocery-row .price-edit { display: none !important; } }
+  </style>
+  <link rel="stylesheet" href="meal-studio.css" media="screen">
+  <script defer="" src="meal-studio.js"></script>
+</head>
+<body><div class="topbar"><div class="top-inner">
+  <button type="button" class="brand" data-view="week"><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20"></path><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="m4 8 16-4"></path><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"></path></svg></span>모해먹지?</button>
+  <nav aria-label="주요 메뉴" class="top-tabs"><button type="button" data-view="week"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>주간 식단</button><button type="button" data-view="browse"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>할인 메뉴</button><button type="button" data-view="shop"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>장보기</button><button type="button" data-view="recipes"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg>레시피</button></nav>
+  <span class="location"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Dortmund · 44369</span>
+</div></div>
+<main>
+<header>
+<h1>이번 주, 뭐 해 먹지?</h1>
+<p><strong>식단 2026-12-21 ~ 2026-12-27</strong> · 44369 Dortmund · <span id="header-count">2인분</span></p>
+<p>전단 확인일 2026-12-20 · 품목별 행사 기간은 전단 가격에서 확인하세요.</p>
+<p>원문을 대조한 메뉴에는 저자와 후기 확인일을 표시해요. 조리 시간은 밥을 지어둔 경우의 예상치예요. 재료량은 선택 인원에 맞춰 환산해요. 양념과 가열 시간은 조리량에 맞춰 조절하세요.</p></header>
+<section id="shopping-panel" hidden="">
+  <h2>주간 장보기</h2>
+  <p id="shopping-status" role="status" tabindex="-1"></p>
+  <p id="cart-price"></p>
+  <p class="budget-message" id="cart-budget" hidden=""></p>
+  <small>가격이 없는 품목은 일주일에 구매할 전체 금액을 입력하세요. 필요량이 달라지면 다시 계산합니다.</small>
+  <p id="list-reminders" class="note"></p>
+  <div class="actions">
+    <button id="back-to-plan">식단으로 돌아가기</button>
+    <button class="primary" id="print-list">살 것만 인쇄 / PDF</button>
+  </div>
+  <p id="shopping-warning" role="status"></p>
+  <small>굵은 글씨는 주간 사용량이에요. 1큰술은 15ml, 1작은술은 5ml로 합산해요. 전단 가격은 판매 단위 기준이에요. 집에 있거나 카트에 담은 품목은 인쇄에서 빠져요. 식단을 바꿔 필요한 양이 달라지면 다시 체크하세요.</small>
+  <div id="shopping-items"></div>
+</section>
+<div id="plan-view">
+<div class="actions" id="plan-actions" hidden="">
+  <label>주간 인원 <select id="portion-count">
+    <option value="1">1인분</option><option value="2" selected="">2인분</option><option value="3">3인분</option><option value="4">4인분</option>
+    <option value="5">5인분</option><option value="6">6인분</option><option value="7">7인분</option><option value="8">8인분</option>
+  </select></label>
+  <button id="fill-week">빈칸 자동 채우기</button>
+  <button id="undo-fill" hidden="">자동 채우기 되돌리기</button>
+  <button class="primary" id="shopping-button">주간 장보기</button>
+</div>
+<div class="budget-controls">
+  <label>주간 장보기 예산 € <input id="weekly-budget" inputmode="decimal" placeholder="예: 80"></label>
+  <label><input id="priced-only" type="checkbox"> 가격 확인된 메뉴만</label>
+  <button id="rebudget" class="primary" type="button">예산에 맞춰 짜기</button>
+</div>
+<small>직접 고른 끼니는 유지하고 자동으로 채운 칸과 빈칸을 다시 짜요. 집에 있는 재료는 제외하고 카트 금액은 포함해요.</small>
+<p role="status" id="budget-status" class="budget-message" hidden=""></p>
+<details id="meal-board" hidden="" data-week="2026-12-21">
+  <summary>내 주간 식단표　<span id="board-status" role="status"></span></summary>
+  <small>메뉴를 끌어 놓거나 ‘담기’를 누르세요. 채운 칸을 누르면 조리법을 보거나 메뉴를 바꿀 수 있어요.</small>
+  <div class="plan-scroll"><div class="plan-grid"></div></div>
+  <small id="buy-notes" class="note"></small>
+</details>
+<section id="weekly-summary" hidden="">
+  <strong id="weekly-price" aria-live="polite"></strong>
+  <p id="weekly-nutrients"></p>
+  <small>일반 전단가 기준 · 보유품과 카트에 담은 품목 제외 · 미산정 재료는 소계에서 빠져요. 지점 및 행사일을 확인하세요.</small>
+  <details><summary id="stock-title"></summary>
+    <small>예상 잔량으로 만들 수 있는 메뉴예요. 해당 재료의 추가 구매비는 €0이며 다른 재료는 필요할 수 있어요.</small>
+    <div id="leftovers"></div>
+  </details>
+</section>
+<dialog id="cook-mode" aria-labelledby="cook-title">
+  <h3 id="cook-title"></h3>
+  <p id="cook-progress"></p><p id="cook-text" aria-live="polite"></p>
+  <details><summary>전체 재료와 분량</summary><p id="cook-measures"></p></details>
+  <div class="actions">
+    <label>타이머 <input id="duration" type="number" min="1" max="180" value="1"> 분</label>
+    <strong id="countdown" role="timer"></strong>
+    <button id="toggle-clock">시작</button><button id="reset-clock">초기화</button>
+  </div>
+  <small>단계를 바꾸면 타이머가 초기화돼요.</small>
+  <div class="actions"><button id="previous-step">이전</button><button id="next-step" class="primary">다음 단계</button><button id="end-cooking">닫기</button></div>
+</dialog>
+<dialog id="place-dialog" aria-labelledby="place-heading">
+  <form>
+    <div class="dialog-top"><h3 id="place-heading">식단표에 담기</h3><button type="button" id="dismiss-recipe" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+    <label>메뉴<select id="place-name" required=""><option value="">메뉴 선택</option></select></label>
+    <details id="selected-recipe" hidden=""><summary>재료 및 조리법 보기</summary><div></div></details>
+    <label>요일<select id="place-day"></select></label>
+    <label>끼니<select id="place-time"></select></label>
+    <p id="place-current"></p>
+    <button id="place-action" type="submit">담기</button>
+    <button id="remove-meal" type="button">원래 칸 비우기</button>
+    <button id="cancel-meal" type="button">취소</button>
+  </form>
+</dialog>
+<div id="chooser" hidden="">
+  <div class="picker"><label>장볼 마트
+    <select id="shop-filter">
+      <option value="">전체 마트</option>
+      <option>Netto</option><option>REWE</option><option>EDEKA</option><option>Lidl</option><option disabled="">ALDI Nord · 지점 행사 미확인</option>
+    </select>
+  </label><label>할인 주재료
+    <select id="main-ingredient"><option value="500" selected="">양송이 · EDEKA</option><option value="415">닭가슴살 · Lidl</option><option value="95">브로콜리 · Netto</option><option value="321">혼합 다짐육 · EDEKA</option><option value="513">바나나 · Netto</option><option value="320">돼지안심 · EDEKA</option><option value="92">방울토마토 · Netto</option><option value="301">소 다짐육 · REWE</option><option value="218">생연어 · Netto</option><option value="501">감자 · EDEKA</option><option value="98">사과 · Netto</option><option value="96">당근 · Netto</option><option value="417">해동 연어 · Lidl</option><option value="88">딸기 · Netto</option><option value="329">아보카도 · EDEKA</option><option value="508">칠면조 가슴살 · Lidl</option><option value="502">사과 · EDEKA</option><option value="506">닭가슴살 · Netto</option><option value="324">당근 · EDEKA</option><option value="509">생연어 · REWE</option><option value="418">오렌지 · Lidl</option><option value="week">일주일 식단 전체</option></select>
+  </label>
+  <button type="button" id="week-button">요일별 메뉴 보기</button></div>
+  <div class="picker">
+    <label>식단 조건
+      <select id="meal-goal">
+        <option value="all">전체 메뉴</option>
+        <option value="estimated">영양 추정값 있는 메뉴</option>
+        <option value="variety">영양 고려 · 단백질 식품과 채소</option>
+        <option value="light">체중 관리 참고 · 채소와 찜·삶기·구이</option>
+      </select>
+    </label>
+  </div>
+  <small id="goal-note">필터는 재료와 조리법 기준이에요. 모든 재료를 환산할 수 있는 메뉴에만 1인분 추정값을 표시해요.</small>
+  <p id="store-alert" hidden="">해당 체인의 전단 가격입니다. 선택 지점 적용 여부는 매장에서 확인하세요.</p>
+  <div id="quick" aria-label="자주 찾는 주재료"><button value="500">양송이 · EDEKA</button><button value="415">닭가슴살 · Lidl</button><button value="95">브로콜리 · Netto</button><button value="321">혼합 다짐육 · EDEKA</button><button value="513">바나나 · Netto</button><button value="320">돼지안심 · EDEKA</button><button value="92">방울토마토 · Netto</button><button value="301">소 다짐육 · REWE</button><button value="218">생연어 · Netto</button><button value="501">감자 · EDEKA</button></div>
+  <div id="selection">
+    <h2 id="chosen-title"></h2>
+    <p id="chosen-price"></p>
+    <a href="#offers">지점과 공식 전단 보기</a>
+    <div id="choices"></div>
+  </div>
+</div>
+<div id="weekly">
+<label hidden="" id="weekly-filter">재료 조건 <select id="ingredient-filter"><option value="all">전체 메뉴</option><option value="only">행사 재료만</option><option value="basic">양념 추가까지</option></select></label>
+<span id="match-count" aria-live="polite"></span>
+<nav aria-label="요일 바로가기"><a href="#day-2026-12-21">월</a><a href="#day-2026-12-22">화</a><a href="#day-2026-12-23">수</a><a href="#day-2026-12-24">목</a><a href="#day-2026-12-25">금</a><a href="#day-2026-12-26">토</a><a href="#day-2026-12-27">일</a><a href="#offers">전단 가격</a></nav>
+
+
+
+
+
+
+
+<section class="day" id="day-2026-12-21"><h2>12월 21일 월요일</h2><article class="slot"><h3>아침</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="500" data-recipe-key="185a6a99de0262c1811e096af61279a07580e6a57b18a3dfd338fcaca25f32bf" data-photo="185a6a99de0262c1811e096af61279a07580e6a57b18a3dfd338fcaca25f32bf" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>양송이 달걀죽 <small>EDEKA · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-500">양송이 120g</a></p><p><b>별도 준비</b>　밥 1½공기, 달걀 2개, 참기름 5ml, 소금 1g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>잘게 썬 버섯을 참기름에 볶고 밥과 물 600ml를 넣어 끓여요.</li><li>밥알이 풀어지면 달걀을 풀어 넣고 익혀요.</li></ol></details><details class="dish" data-main="415" data-recipe-key="db20d0f69c34a1e46274ef6054089d8deb356e9fca4df0b00b848f025c017beb" data-photo="db20d0f69c34a1e46274ef6054089d8deb356e9fca4df0b00b848f025c017beb" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>닭가슴살 배추죽 <small>Lidl · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 120g</a></p><p><b>별도 준비</b>　밥 1공기, 참기름 5ml, 국간장 10ml, 배추 150g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>잘게 썬 닭고기를 참기름에 볶고 물 600ml와 밥을 넣어 끓여요.</li><li>배추를 잘게 썰어 넣고 닭이 익으면 국간장으로 마무리해요.</li></ol></details><details class="dish" data-main="95" data-recipe-key="254126a43867472f04aff66ea7ed8ae35e5e3b163c30dac90324b89cd40c2964" data-photo="254126a43867472f04aff66ea7ed8ae35e5e3b163c30dac90324b89cd40c2964" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>브로콜리 두부 달걀찜 <small>Netto · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 150g</a> · <a href="#item-96">당근 ½개</a></p><p><b>별도 준비</b>　달걀 3개, 두부 150g, 소금 1g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 작은 송이로 나눈 뒤 줄기의 단단한 껍질을 벗겨 얇게 썰어요.</li><li>브로콜리를 잘게 자르고 당근과 두부를 다져요.</li><li>달걀과 물 100ml를 풀어 건더기를 넣고 내열 그릇에 담아요.</li><li>김이 오른 찜기에 올려 중약불로 12~15분, 가운데가 흔들리지 않을 때까지 쪄요.</li></ol></details><details class="dish" data-main="321" data-recipe-key="e3df12f4d256d02711d3b63ed898c88b15213f99526b67aab02996197220fec2" data-photo="e3df12f4d256d02711d3b63ed898c88b15213f99526b67aab02996197220fec2" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>다짐육 당근 소보로밥 <small>EDEKA · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-321">혼합 다짐육 150g</a> · <a href="#item-324">당근 ½개</a></p><p><b>별도 준비</b>　밥 2공기, 달걀 2개, 간장 15ml, 설탕 5g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다짐육과 다진 당근을 간장과 설탕에 바짝 볶아 익혀요.</li><li>달걀도 따로 잘게 볶아 밥에 나란히 얹어요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="513" data-recipe-key="6b1ac1372e25932021fa5f9212b13d62efbf716a711ecadef95a824f1d5dc832" data-photo="6b1ac1372e25932021fa5f9212b13d62efbf716a711ecadef95a824f1d5dc832" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>따뜻한 바나나 우유 세몰리나죽 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-513">바나나 1개</a></p><p><b>별도 준비</b>　세몰리나 50g, 소금 1g, 우유 450ml, 딸기 100g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>바나나는 반으로 나눠 절반은 으깨고 절반은 동그랗게 썰어요. 딸기는 꼭지를 떼고 네 조각으로 잘라요.</li><li>우유를 데워 세몰리나를 가늘게 흩뿌리며 저어요.</li><li>걸쭉해지면 바나나 반을 으깨 섞고 나머지 바나나와 딸기를 얹어요.</li></ol></details></div></article><article class="slot"><h3>점심</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="320" data-recipe-key="99a8dd0409cc93bdadab543c654f268928c1be0a3cbbf157e93950288c832b20" data-photo="99a8dd0409cc93bdadab543c654f268928c1be0a3cbbf157e93950288c832b20" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>돼지안심 양배추 덮밥 <small>EDEKA · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-320">돼지안심 250g</a> · <a href="#item-324">당근 ½개</a></p><p><b>별도 준비</b>　밥 2공기, 간장 15ml, 생강 3g, 식용유 10ml, 양배추 200g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 가늘게 썰어 볶다가 채 썬 양배추와 당근을 더해요.</li><li>생강과 간장을 넣고 고기 속까지 익혀 밥에 올려요.</li></ol></details><details class="dish" data-main="415" data-recipe-key="d1f3644fac26ecf4fe76bd65513ca0752082d8a1e2f1c9b8b7e4ad1d975427d6" data-photo="d1f3644fac26ecf4fe76bd65513ca0752082d8a1e2f1c9b8b7e4ad1d975427d6" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>닭가슴살 양상추 쌈밥 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 250g</a></p><p><b>별도 준비</b>　밥 2공기, 쌈장 30g, 식용유 10ml, 양상추 ½개, 빨간 파프리카 100g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 필요한 만큼 덜어 두꺼운 부분을 가로로 갈라요. 나머지 팩은 이번 조리분과 분리해요.</li><li>닭을 얇게 저며 중불에서 양면을 구워 속까지 익혀요.</li><li>양상추를 한 장씩 씻어 물기를 빼고 파프리카를 채 썰어요.</li><li>밥과 닭, 채소를 나눠 얹고 쌈장을 조금씩 올려요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="92" data-recipe-key="22fb57073e63f07c149f6a1d34d8f6c14ad35b5c83a5bc3bd87d9b649ba30775" data-photo="22fb57073e63f07c149f6a1d34d8f6c14ad35b5c83a5bc3bd87d9b649ba30775" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>토마토 치즈 멜트 <small>Netto · 12분</small></summary><p><b>할인 재료</b>　<a href="#item-92">방울토마토 150g</a></p><p><b>별도 준비</b>　식빵 4장, 식용유 10ml, 치즈 4장</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>토마토는 씻고 물기를 닦아요. 빵이 젖지 않도록 토마토에서 흘러나온 즙은 덜어내요.</li><li>토마토를 반 갈라 팬에 볶아 물기를 날려요.</li><li>빵 사이에 치즈와 토마토를 넣고 약불에서 앞뒤로 눌러 구워요.</li></ol></details><details class="dish" data-main="301" data-recipe-key="428341536bfc193457c7a3937390697a20d05ad09996c8dfd06e74c62b99cbf5" data-photo="428341536bfc193457c7a3937390697a20d05ad09996c8dfd06e74c62b99cbf5" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21"><summary>소고기 치즈 파프리카 보트 <small>REWE · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 200g</a></p><p><b>별도 준비</b>　후추 0.5g, 빨간 파프리카 180g, 치즈 60g, 토마토소스 100g</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다짐육을 완전히 볶아 소스와 섞어요.</li><li>세로로 자른 파프리카에 채우고 치즈를 얹어 200℃에서 부드럽게 구워요.</li></ol></details><details class="dish" data-main="95" data-recipe-key="f2fbcce9e2ae531873110e4ff835480d43a812a6b1f37a13e418f2cde55cbb4c" data-photo="f2fbcce9e2ae531873110e4ff835480d43a812a6b1f37a13e418f2cde55cbb4c" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>브로콜리 후무스 랩 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 200g</a> · <a href="#item-96">당근 ½개</a></p><p><b>별도 준비</b>　후무스 120g, 토르티야 2장, 로마토마토 100g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 작은 송이로 나눈 뒤 줄기의 단단한 껍질을 벗겨 얇게 썰어요.</li><li>브로콜리를 데쳐 물기를 빼고 잘게 다져요.</li><li>당근을 가늘게 썰고 토마토의 물기 많은 씨 부분은 덜어내요.</li><li>데운 토르티야에 후무스를 바르고 채소를 넣어 단단히 말아요.</li></ol></details><details class="dish" data-main="320" data-recipe-key="dd0f95d1444d8643f69a72f16ab479bedce14dad752d80be1085a9c72c61d42c" data-photo="dd0f95d1444d8643f69a72f16ab479bedce14dad752d80be1085a9c72c61d42c" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>안심 커틀릿과 레몬 슬로 <small>EDEKA · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-320">돼지안심 280g</a></p><p><b>별도 준비</b>　빵가루 60g, 밀가루 30g, 달걀 1개, 식용유 10ml, 마요네즈 30g, 양배추 200g, 레몬 ½개</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 두드려 밀가루·달걀·빵가루를 입혀 속까지 튀겨요.</li><li>채 썬 양배추를 레몬즙과 마요네즈에 버무려 곁들여요.</li></ol></details><details class="dish" data-main="415" data-recipe-key="ad84e67e4b2fd2aa8a48a1a110cbecc7f8866645aca7d04771eed2a26f9db20c" data-photo="ad84e67e4b2fd2aa8a48a1a110cbecc7f8866645aca7d04771eed2a26f9db20c" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>치킨 레몬버터 스파게티 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 220g</a></p><p><b>별도 준비</b>　스파게티 180g, 마늘 6g, 후추 0.5g, 레몬 ½개, 버터 25g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>마늘과 닭을 버터에 볶아 완전히 익힌 뒤 삶은 면과 면수를 섞어요.</li><li>불을 끄고 레몬즙을 더해요.</li></ol></details></div></article><article class="slot"><h3>저녁</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="500" data-recipe-key="eabec636f6ca4f7aa4a4a4beca95b13a36578bd8305d14c92c54bfccf7d6fbb4" data-photo="eabec636f6ca4f7aa4a4a4beca95b13a36578bd8305d14c92c54bfccf7d6fbb4" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>버섯 들깨수제비 <small>EDEKA · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-500">양송이 200g</a> · <a href="#item-501">감자 1개</a></p><p><b>별도 준비</b>　밀가루 160g, 들깻가루 3큰술, 육수 750ml, 국간장 10ml</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>밀가루에 물 약 90ml를 조금씩 섞어 반죽해요.</li><li>육수에 감자와 버섯을 끓이다 반죽을 얇게 떼어 넣고 속까지 익으면 들깻가루를 풀어요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="415" data-recipe-key="7d4e386508cac607c98006522c98ee2ba4f096cbef137699c7573bafaa011c99" data-photo="7d4e386508cac607c98006522c98ee2ba4f096cbef137699c7573bafaa011c99" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>닭가슴살 페스토 펜네 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 240g</a></p><p><b>별도 준비</b>　식용유 10ml, 소금 2g, 파스타 180g, 페스토 3큰술, 토마토 150g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 필요한 만큼 덜어 두꺼운 부분을 가로로 갈라요. 나머지 팩은 이번 조리분과 분리해요.</li><li>면을 삶고 면수를 반 컵 덜어요.</li><li>작게 썬 닭을 중불에 완전히 익히고 토마토를 넣어 살짝 볶아요.</li><li>불을 끄고 면과 페스토를 넣어 면수로 농도를 맞춰요.</li></ol></details><details class="dish" data-main="218" data-recipe-key="6890be59eda020c2288f93a87e9396e429bff527970738b18bdb60d273c8cedf" data-photo="6890be59eda020c2288f93a87e9396e429bff527970738b18bdb60d273c8cedf" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21" data-purchase-deadline="2026-12-21"><summary>연어 파피요트 <small>Netto · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-218">생연어 300g</a> · <a href="#item-95">브로콜리 200g</a> · <a href="#item-96">당근 1개</a></p><p><b>별도 준비</b>　레몬 ½개, 버터 15g</p><p class="purchase-deadline note">구매 마감 12월 21일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>종이호일에 연어와 얇게 썬 채소를 놓고 레몬과 버터를 올려 봉해요.</li><li>200℃ 오븐에서 생선 속과 채소가 익도록 구워 봉지를 열어요.</li></ol></details><details class="dish" data-main="301" data-recipe-key="fed88fefb81425c2a0f7b92c354b9c50f7aba9a3b2c4d19f98833ef758b1d7c1" data-photo="fed88fefb81425c2a0f7b92c354b9c50f7aba9a3b2c4d19f98833ef758b1d7c1" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-21"><summary>토마토 미트로프 <small>REWE · 50분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 350g</a></p><p><b>별도 준비</b>　달걀 1개, 빵가루 3큰술, 소금 1g, 후추 0.5g, 양파 ½개, 토마토소스 150g</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다진 양파와 고기, 달걀, 빵가루를 치대 낮은 덩어리로 빚어요.</li><li>소스를 펴 바르고 190℃ 오븐에서 중심까지 완전히 익혀요.</li></ol></details></div></article></section><section class="day" id="day-2026-12-22"><h2>12월 22일 화요일</h2><article class="slot"><h3>아침</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="501" data-recipe-key="984a613f3a8f6cb040d20928172f7023f649df4cf15df8da670c984dd8a7c851" data-photo="984a613f3a8f6cb040d20928172f7023f649df4cf15df8da670c984dd8a7c851" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>감자채 햄볶음과 밥 <small>EDEKA · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 2개</a></p><p><b>별도 준비</b>　익힌 햄 80g, 바스마티쌀 150g (지어둔 밥 2공기), 가염버터 10g</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>팬에 가염버터를 녹이고 가늘게 채 썬 감자를 볶아요.</li><li>감자가 익으면 햄채를 더해 가장자리를 노릇하게 익히고 밥과 내요.</li></ol></details><details class="dish" data-main="301" data-recipe-key="9f9bda6631b1b2dd4cd439874d99d8b6926991d2529279192b5f1ad30ff25fec" data-photo="9f9bda6631b1b2dd4cd439874d99d8b6926991d2529279192b5f1ad30ff25fec" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22"><summary>소고기 파프리카 달걀밥 <small>REWE · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 150g</a></p><p><b>별도 준비</b>　달걀 2개, 밥 2공기, 간장 15ml, 참기름 5ml, 빨간 파프리카 100g</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>고기를 뭉치지 않게 풀어 볶고 다진 파프리카를 넣어요.</li><li>고기가 완전히 익으면 간장으로 간하고 달걀을 부어 저어요.</li><li>달걀이 익으면 밥 위에 올려 참기름을 둘러요.</li></ol></details><details class="dish" data-main="96" data-recipe-key="b19a834af3790b21396de25da20e709a89ca039782479c0fd14a8767cdb3c37e" data-photo="b19a834af3790b21396de25da20e709a89ca039782479c0fd14a8767cdb3c37e" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>당근 감자 달걀범벅 <small>Netto · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-96">당근 100g</a></p><p><b>별도 준비</b>　달걀 3개, 참기름 5ml, 소금 1g, 감자 300g</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자와 당근은 작게 깍둑썰어 부드럽게 삶아요.</li><li>달걀도 완숙으로 삶아 껍질을 벗겨요.</li><li>따뜻할 때 함께 굵게 으깨 참기름과 소금을 섞어요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="98" data-recipe-key="1c6d99ff5f6dbb1c40a194b2457497c45bae5110aabb09b66aa03e368dbed08d" data-photo="1c6d99ff5f6dbb1c40a194b2457497c45bae5110aabb09b66aa03e368dbed08d" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>사과 시나몬 오트밀 <small>Netto · 10분</small></summary><p><b>할인 재료</b>　<a href="#item-98">사과 1개</a></p><p><b>별도 준비</b>　오트밀 90g, 우유 400ml, 계피 1g</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>사과 반은 잘게 썰어 오트밀·우유와 함께 부드럽게 끓이고, 나머지는 얇게 썰어 계피와 함께 올려요.</li></ol></details><details class="dish" data-main="500" data-recipe-key="8dda29392ee3e978fa29c0a3a7b69e5c22b4dfbf3083916102a4735773ef9594" data-photo="8dda29392ee3e978fa29c0a3a7b69e5c22b4dfbf3083916102a4735773ef9594" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>버섯 감자 해시와 달걀 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-500">양송이 150g</a> · <a href="#item-501">감자 350g</a></p><p><b>별도 준비</b>　달걀 2개, 식용유 10ml, 소금 1g, 후추 0.5g, 양파 ½개</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>작게 썬 감자를 팬에 물 조금과 함께 덮어 익힌 뒤 버섯과 양파를 넣어 노릇하게 볶아요.</li><li>가운데 자리를 내 달걀을 깨 넣고 덮어 익혀요.</li></ol></details></div></article><article class="slot"><h3>점심</h3><div class="cuisine"><h4>양식</h4><details class="dish" data-main="501" data-recipe-key="dccb28e97f9372e7a228e61b763d47129578c23c268587c63b485c75670a0e71" data-photo="dccb28e97f9372e7a228e61b763d47129578c23c268587c63b485c75670a0e71" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>그리스식 감자·양젖치즈 샐러드 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 400g</a></p><p><b>별도 준비</b>　올리브유 10ml, 후추 0.5g, 양젖치즈 100g, 오이 ½개, 방울토마토 120g, 레몬 ½개</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자를 한입 크기로 삶아 따뜻할 때 레몬즙과 기름을 섞어요.</li><li>한김 식으면 오이와 토마토를 넣고 양젖치즈를 손으로 부숴 올려요.</li></ol></details><details class="dish" data-main="417" data-recipe-key="91802bcdb513e793f9cbcd74fc352411e6f0af0d6155d48c6ef30107da25b1c8" data-photo="91802bcdb513e793f9cbcd74fc352411e6f0af0d6155d48c6ef30107da25b1c8" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>연어 오렌지 샐러드 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-417">해동 연어 260g</a></p><p><b>별도 준비</b>　식용유 10ml, 머스터드 10g, 식초 10ml, 오렌지 1개, 양상추 ½개</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>해동 연어는 가시를 확인하고 물기를 충분히 닦아요. 두꺼운 등 쪽과 얇은 배 쪽을 나눠 익힘을 맞춰요.</li><li>연어를 껍질부터 팬에 올려 앞뒤로 속까지 익히고 가시와 껍질을 제거해요.</li><li>오렌지 반은 즙을 내 머스터드와 식초에 섞어요.</li><li>남은 과육과 양상추에 연어를 올려 소스를 뿌려요.</li></ol></details></div><div class="cuisine"><h4>한식</h4><details class="dish" data-main="95" data-recipe-key="1acd23e271485fac45fe8394ab01ba0eee04ba37bc5cbc75469ea660f404a0ad" data-photo="1acd23e271485fac45fe8394ab01ba0eee04ba37bc5cbc75469ea660f404a0ad" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>브로콜리 두부 비빔밥 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 250g</a> · <a href="#item-96">당근 ½개</a></p><p><b>별도 준비</b>　두부 200g, 고추장 20g, 참기름 5ml, 바스마티쌀 150g (지어둔 밥 2공기)</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>브로콜리는 데쳐 잘게 자르고 당근은 채 썰어요.</li><li>두부를 으깨 팬에서 수분을 날린 뒤 밥에 모두 얹고 양념에 비벼요.</li></ol></details><details class="dish" data-main="320" data-recipe-key="97ff4c1b25d1b9d454de9833171f3b8a2699c29d996f3501e8f8cddd6b122f70" data-photo="97ff4c1b25d1b9d454de9833171f3b8a2699c29d996f3501e8f8cddd6b122f70" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>돼지안심 겨자냉채 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-320">돼지안심 250g</a> · <a href="#item-324">당근 ½개</a></p><p><b>별도 준비</b>　연겨자 5g, 간장 15ml, 설탕 5g, 밥 2공기, 양배추 150g, 레몬 ½개</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 가늘게 썰어 끓는 물에 완전히 익혀 건져요.</li><li>채 썬 채소에 레몬즙과 겨자로 만든 간장 소스를 넣고 고기와 버무려요.</li></ol></details></div></article><article class="slot"><h3>저녁</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="321" data-recipe-key="baa43702c7132075d720a4063d52e9698d8c9c8dc3e385ce762a43bdfefac9ba" data-photo="baa43702c7132075d720a4063d52e9698d8c9c8dc3e385ce762a43bdfefac9ba" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>다짐육 양배추쌈 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-321">혼합 다짐육 250g</a> · <a href="#item-324">당근 ½개</a></p><p><b>별도 준비</b>　밥 2공기, 된장 20g, 마늘 6g, 참기름 5ml, 양배추 350g</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>양배추 잎을 부드럽게 찌고 다짐육과 잘게 썬 당근을 완전히 볶아요.</li><li>된장과 마늘을 넣고 밥과 함께 싸 먹어요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="95" data-recipe-key="3e2f307931af093d82a19e0c1b7d78345eb00d108e41ad271a24b5c3d6b2c1e3" data-photo="3e2f307931af093d82a19e0c1b7d78345eb00d108e41ad271a24b5c3d6b2c1e3" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22" data-purchase-deadline="2026-12-22"><summary>브로콜리 감자 그라탱 <small>Netto · 40분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 250g</a></p><p><b>별도 준비</b>　우유 180ml, 버터 1큰술, 밀가루 1큰술, 소금 1g, 감자 400g, 치즈 3장</p><p class="purchase-deadline note">구매 마감 12월 22일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>감자는 얇게 썰어 삶고 브로콜리도 데쳐요.</li><li>버터에 밀가루를 볶고 우유를 나눠 부어 소스를 만들어요.</li><li>채소에 소스와 치즈를 얹어 200℃에서 노릇해질 때까지 구워요.</li></ol></details><details class="dish" data-main="301" data-recipe-key="ce09d5a61e18c57d30aa8720e92dfb53822b6e6659b66b698a624aeeb57623c4" data-photo="ce09d5a61e18c57d30aa8720e92dfb53822b6e6659b66b698a624aeeb57623c4" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-22"><summary>소고기 양파 라구 펜네 <small>REWE · 35분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 220g</a></p><p><b>별도 준비</b>　펜네 180g, 올리브유 10ml, 후추 0.5g, 양파 1개, 토마토소스 300g</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다진 양파와 소고기를 갈색이 나도록 볶아요.</li><li>토마토소스를 넣어 15분 졸인 뒤 삶은 펜네와 섞어요.</li></ol></details></div></article></section><section class="day" id="day-2026-12-23"><h2>12월 23일 수요일</h2><article class="slot"><h3>아침</h3><div class="cuisine"><h4>양식</h4><details class="dish" data-main="88" data-recipe-key="c731a70535c6789d87929429ad8a6128f9c1209bb203d8398453c1cd87ae1bfe" data-photo="c731a70535c6789d87929429ad8a6128f9c1209bb203d8398453c1cd87ae1bfe" data-kind="more" data-purchase-from="2026-12-23" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>딸기 쿼크 브뢰첸 <small>Netto · 10분</small></summary><p><b>할인 재료</b>　<a href="#item-88">딸기 120g</a></p><p><b>별도 준비</b>　바게트롤 2개, 쿼크 150g</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>딸기는 씻어 물기를 닦고 꼭지를 떼어 3mm 두께로 썰어요.</li><li>롤을 포장 안내대로 구워 반 가르고 쿼크를 두껍게 발라요.</li><li>얇게 썬 딸기를 겹쳐 올려요.</li></ol></details><details class="dish" data-main="329" data-recipe-key="018413b26500a5c3fdbd5b0fd42bd2f01ff841bdcc28d7561441328640ca831f" data-photo="018413b26500a5c3fdbd5b0fd42bd2f01ff841bdcc28d7561441328640ca831f" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>아보카도 레몬 토스트 <small>EDEKA · 10분</small></summary><p><b>할인 재료</b>　<a href="#item-329">아보카도 1개</a></p><p><b>별도 준비</b>　통밀빵 4장, 달걀 2개, 후추 0.5g, 레몬 ½개</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀은 끓는 물에 10~12분 익혀 찬물에 식힌 뒤 껍질을 벗기고 둥글게 썰어요.</li><li>아보카도는 씨를 빼고 과육을 떠요. 빵은 마른 팬에 중불로 앞뒤 1분씩 구워요.</li><li>아보카도를 레몬즙에 으깨 구운 빵에 바르고 삶은 달걀을 썰어 올려요.</li></ol></details><details class="dish" data-main="95" data-recipe-key="c19479413e09c9760f9ad1a8b69b2af30e0df760a5022c3294a945efab0ce58b" data-photo="c19479413e09c9760f9ad1a8b69b2af30e0df760a5022c3294a945efab0ce58b" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>브로콜리 당근 오믈렛 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 150g</a> · <a href="#item-96">당근 ½개</a></p><p><b>별도 준비</b>　달걀 4개, 소금 1g, 빵 2장, 버터 15g</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 끓는 물에 1분 데친 뒤 물기를 털고 당근은 작은 주사위 모양으로 썰어요.</li><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>잘게 다진 채소를 버터에 볶다가 달걀물을 붓고 약불로 익혀 반 접어 빵과 내요.</li></ol></details><details class="dish" data-main="502" data-recipe-key="3a11a75caafef3bf61768c270410d02840a3b0be9a721122d870beb693c5115a" data-photo="3a11a75caafef3bf61768c270410d02840a3b0be9a721122d870beb693c5115a" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>사과 쿼크 포켓파이 <small>EDEKA · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-502">사과 1개</a></p><p><b>별도 준비</b>　퍼프페이스트리 1장, 쿼크 100g</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>반죽은 차가울 때 펼치고 오븐은 포장지에 적힌 온도로 예열해요.</li><li>잘게 썬 사과를 물 한 숟갈과 볶아 식혀요.</li><li>반죽 네모에 쿼크와 사과를 조금씩 얹어 접고 포크로 봉한 뒤 포장대로 구워요.</li></ol></details><details class="dish" data-main="88" data-recipe-key="1edbfe29ff164f3ea5a296c92ac225a1df1051fc1bd0f389938509d26ae66286" data-photo="1edbfe29ff164f3ea5a296c92ac225a1df1051fc1bd0f389938509d26ae66286" data-kind="more" data-purchase-from="2026-12-23" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>베리 요거트 크레이프롤 <small>Netto · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-88">딸기 150g</a></p><p><b>별도 준비</b>　밀가루 80g, 달걀 1개, 과일 요거트 150g, 우유 180ml, 버터 10g</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>우유·밀가루·달걀로 묽은 반죽을 만들어 버터 두른 팬에 얇게 부쳐요.</li><li>식힌 뒤 요거트와 딸기를 얹어 말아요.</li></ol></details></div><div class="cuisine"><h4>한식</h4><details class="dish" data-main="508" data-recipe-key="0ab537deca94de5c512d55b79d36324c0a15ac7ba8255e16f016a79998bfbdf5" data-photo="0ab537deca94de5c512d55b79d36324c0a15ac7ba8255e16f016a79998bfbdf5" data-kind="more" data-purchase-from="2026-12-23" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>칠면조 누룽지탕 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-508">칠면조 가슴살 150g</a></p><p><b>별도 준비</b>　누룽지 120g, 국간장 10ml, 마늘 6g, 당근 ½개, 양파 ¼개</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조와 채소를 잘게 썰어 물 700ml에 끓여요.</li><li>고기가 속까지 익으면 누룽지를 넣고 원하는 만큼 부드럽게 끓여요.</li></ol></details></div></article><article class="slot"><h3>점심</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="508" data-recipe-key="23a839fc950be4366df42b45e73ade286dff39ea29c494e4298b9b6f3073e1ed" data-photo="23a839fc950be4366df42b45e73ade286dff39ea29c494e4298b9b6f3073e1ed" data-kind="more" data-purchase-from="2026-12-23" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>칠면조 고추장불고기 쌈밥 <small>Lidl · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-508">칠면조 가슴살 250g</a></p><p><b>별도 준비</b>　쌈채소 100g, 고추장 20g, 간장 15ml, 마늘 6g, 식용유 10ml, 양파 ½개, 오이 ½개, 바스마티쌀 150g (지어둔 밥 2공기)</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조와 양파를 고추장·간장·마늘에 버무려 팬에서 속까지 익혀요.</li><li>오이를 길게 썰어 밥·고기와 함께 쌈채소에 올려요.</li></ol></details><details class="dish" data-main="506" data-recipe-key="62c1b45fc96e323646ef3712b68e9855f48a9bdfe50645686e99548185f81359" data-photo="62c1b45fc96e323646ef3712b68e9855f48a9bdfe50645686e99548185f81359" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>닭가슴살 초계국수 <small>Netto · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-506">닭가슴살 220g</a></p><p><b>별도 준비</b>　소면 180g, 식초 10ml, 연겨자 5g, 간장 15ml, 육수 500ml, 레몬 ½개, 배추 100g</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 완전히 삶아 찢고 배추를 가늘게 썰어요.</li><li>삶아 헹군 소면에 얹고 레몬즙과 겨자, 식초, 간장으로 간한 육수를 부어요.</li></ol></details><details class="dish" data-main="501" data-recipe-key="7892e0464740c64b5f46e795b4adac8a9a5ce2eeb237ef371f4ab43aa9be7a5d" data-photo="7892e0464740c64b5f46e795b4adac8a9a5ce2eeb237ef371f4ab43aa9be7a5d" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>감자 당근 고추장짜글이 <small>EDEKA · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 400g</a> · <a href="#item-324">당근 ½개</a></p><p><b>별도 준비</b>　고추장 20g, 대파 ½대, 밥 2공기, 혼합 다짐육 150g</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자와 당근을 1cm 크기로 깍둑썰어요.</li><li>다짐육을 냄비에서 볶아 기름이 나오면 채소와 고추장을 섞어요.</li><li>물 350ml를 붓고 중불에서 감자가 으깨질 때까지 끓인 뒤 대파를 넣어요.</li></ol></details><details class="dish" data-main="301" data-recipe-key="6d45f72ba1a2a45053d726f988629b3836daf50459e9b64b9d873485215706cc" data-photo="6d45f72ba1a2a45053d726f988629b3836daf50459e9b64b9d873485215706cc" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23"><summary>소고기 양상추 비빔국수 <small>REWE · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 200g</a></p><p><b>별도 준비</b>　소면 180g, 고추장 20g, 식초 15ml, 참기름 5ml, 양상추 ½개</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>다짐육을 중불에서 잘게 부숴 완전히 익혀요.</li><li>소면을 삶아 찬물에 헹구고 양상추를 가늘게 썰어요.</li><li>양념장에 면과 양상추를 버무린 다음 고기를 올려요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="501" data-recipe-key="c8819fe196159078c53e8d2d9e0565765f55eec30c60930323cf70e3cc184ec9" data-photo="c8819fe196159078c53e8d2d9e0565765f55eec30c60930323cf70e3cc184ec9" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>따뜻한 감자 달걀 샐러드 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 400g</a></p><p><b>별도 준비</b>　달걀 3개, 머스터드 10g, 올리브유 10ml, 소금 1g, 오이 ½개, 레몬 ½개</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자와 달걀을 각각 삶아 먹기 좋게 잘라요.</li><li>따뜻한 감자에 레몬즙·머스터드·올리브유를 먼저 섞고 달걀과 얇게 썬 오이를 넣어요.</li></ol></details></div></article><article class="slot"><h3>저녁</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="415" data-recipe-key="cc7a633aef2e7c1f1f219052a3afdcd56f050d5a155e5c4ea105cddb05fd9371" data-photo="cc7a633aef2e7c1f1f219052a3afdcd56f050d5a155e5c4ea105cddb05fd9371" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>고추장 닭가슴살 채소볶음 <small>Lidl · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 280g</a></p><p><b>별도 준비</b>　밥 2공기, 고추장 20g, 간장 15ml, 식용유 10ml, 마늘 6g, 빨간 파프리카 120g, 양파 ½개</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 결 반대로 얇게 썰어 볶고 채소를 넣어요.</li><li>양념을 물에 풀어 부은 뒤 속까지 익혀 밥과 내요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="500" data-recipe-key="e3992ab151d9e249351de19069bdb637aacc799b6a6f640b83f2544e8dee8f49" data-photo="e3992ab151d9e249351de19069bdb637aacc799b6a6f640b83f2544e8dee8f49" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>양송이 리소토 <small>EDEKA · 35분</small></summary><p><b>할인 재료</b>　<a href="#item-500">양송이 250g</a></p><p><b>별도 준비</b>　쌀 150g, 육수 650ml, 식용유 10ml, 후추 0.5g, 양파 ½개, 치즈 1장</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>팬에 양송이를 구워 덜고 양파와 생쌀을 볶아요.</li><li>육수를 조금씩 부어 저으며 익힌 뒤 양송이와 잘게 찢은 치즈를 섞어요.</li></ol></details><details class="dish" data-main="92" data-recipe-key="650f66e8ae49edc3676ab08a2a6ecc484d2e6d0eb616ba0d8cee0e1249007b71" data-photo="650f66e8ae49edc3676ab08a2a6ecc484d2e6d0eb616ba0d8cee0e1249007b71" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>토마토 렌틸 스튜 <small>Netto · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-92">방울토마토 250g</a> · <a href="#item-96">당근 1개</a></p><p><b>별도 준비</b>　빨간 렌틸콩 140g, 육수 600ml, 올리브유 10ml, 소금 1g, 양파 ½개</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양파와 당근을 잘게 썰어 볶고 반 가른 토마토를 넣어 으깨요.</li><li>씻은 렌틸콩과 육수를 부어 콩이 부드러워질 때까지 끓여요.</li></ol></details></div></article></section><section class="day" id="day-2026-12-24"><h2>12월 24일 목요일</h2><article class="slot"><h3>아침</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="500" data-recipe-key="b637a43ad04ba29a39d14a85a4691aa656ea3c89da913f81af83cc28cf9aaa3f" data-photo="b637a43ad04ba29a39d14a85a4691aa656ea3c89da913f81af83cc28cf9aaa3f" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>버섯 메밀전병 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-500">양송이 180g</a> · <a href="#item-324">당근 ½개</a></p><p><b>별도 준비</b>　메밀가루 100g, 김치 80g, 식용유 10ml, 양파 ½개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>버섯·당근·양파와 물기를 짠 김치를 다져 볶아요.</li><li>묽은 메밀 반죽을 얇게 부쳐 속을 넣고 돌돌 말아 먹기 좋게 잘라요.</li></ol></details><details class="dish" data-main="500" data-recipe-key="a5db606f5421b3ea4684c5e80f1fb7db2faa39f4350c3dd2adf60c559554f4d8" data-photo="a5db606f5421b3ea4684c5e80f1fb7db2faa39f4350c3dd2adf60c559554f4d8" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>버섯 감자 들깨탕과 밥 <small>EDEKA · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-500">양송이 150g</a> · <a href="#item-501">감자 1개</a></p><p><b>별도 준비</b>　들깻가루 3큰술, 국간장 10ml, 마늘 6g, 바스마티쌀 150g (지어둔 밥 2공기)</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>감자를 얇게 썰어 물 600ml에 먼저 끓여요.</li><li>버섯을 넣고 감자가 익으면 들깻가루를 물에 풀어 넣고 간해요.</li></ol></details><details class="dish" data-main="415" data-recipe-key="7418ef33876f83f7ee6e64a4fa18c5064d358aede0da29d0b069f267d5bd4958" data-photo="7418ef33876f83f7ee6e64a4fa18c5064d358aede0da29d0b069f267d5bd4958" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>닭가슴살 참깨죽 <small>Lidl · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 150g</a></p><p><b>별도 준비</b>　밥 1½공기, 참깨 10g, 참기름 5ml, 소금 1g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 필요한 만큼 덜어 두꺼운 부분을 가로로 갈라요. 나머지 팩은 이번 조리분과 분리해요.</li><li>닭을 잘게 다져 참기름에 볶아요.</li><li>밥과 물 650ml를 붓고 중약불에서 저어가며 닭과 밥알을 푹 익혀요.</li><li>갈아둔 참깨를 섞고 소금으로 간해요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="513" data-recipe-key="321eb5391d4db9e3660fdc34224f0d9d72b2458e64f9c15dd2763d6bbfb4f027" data-photo="321eb5391d4db9e3660fdc34224f0d9d72b2458e64f9c15dd2763d6bbfb4f027" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>바나나 오트 팬케이크 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-513">바나나 2개</a></p><p><b>별도 준비</b>　달걀 2개, 오트밀 80g, 식용유 10ml</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>잘 익은 바나나를 으깨 달걀과 오트밀을 섞어요.</li><li>작은 원 모양으로 반죽을 떠서 약불에 양면을 구워요.</li></ol></details><details class="dish" data-main="301" data-recipe-key="014a074d1398af468c39c0ab2281bfbbede55edbca3f065e449a1256ff4a2bc4" data-photo="014a074d1398af468c39c0ab2281bfbbede55edbca3f065e449a1256ff4a2bc4" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24"><summary>소고기 치즈 브렉퍼스트 머핀 <small>REWE · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 150g</a></p><p><b>별도 준비</b>　잉글리시 머핀 2개, 소금 1g, 후추 0.5g, 치즈 2장, 양파 ¼개</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>다짐육에 소금과 후추를 섞어 얇은 패티를 만들어 완전히 익혀요.</li><li>치즈와 구운 양파를 더해 데운 머핀에 끼워요.</li></ol></details><details class="dish" data-main="96" data-recipe-key="1a66b12fcb0561727f9ba688724778bb2c409bd519a2056d1954ca3f0c340b82" data-photo="1a66b12fcb0561727f9ba688724778bb2c409bd519a2056d1954ca3f0c340b82" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>당근 사과 오트죽 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-96">당근 100g</a></p><p><b>별도 준비</b>　오트밀 90g, 사과 1개, 우유 400ml, 계피 1g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>당근과 사과를 곱게 갈아요.</li><li>냄비에 오트밀과 우유를 넣고 채소와 과일을 섞어요.</li><li>약불에서 바닥을 저으면서 부드럽게 끓이고 계피를 뿌려요.</li></ol></details></div></article><article class="slot"><h3>점심</h3><div class="cuisine"><h4>양식</h4><details class="dish" data-main="508" data-recipe-key="70d1dfc97397ad5eaf1e8a046f2259e315c781c958a253b25b25b8d48c7c392c" data-photo="70d1dfc97397ad5eaf1e8a046f2259e315c781c958a253b25b25b8d48c7c392c" data-kind="more" data-purchase-from="2026-12-23" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>칠면조 커틀릿 바게트롤 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-508">칠면조 가슴살 220g</a></p><p><b>별도 준비</b>　밀가루 30g, 달걀 1개, 빵가루 60g, 식용유 10ml, 바게트롤 2개, 오이 ½개, 크림치즈 40g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조 조각에 밀가루·달걀·빵가루를 차례로 입혀 속까지 바삭하게 익혀요.</li><li>구운 롤에 크림치즈를 바르고 오이와 고기를 끼워요.</li></ol></details><details class="dish" data-main="500" data-recipe-key="26312da96a9a981260d3015d2d76375616b6a8869d3f040c9910c2f0918e9c56" data-photo="26312da96a9a981260d3015d2d76375616b6a8869d3f040c9910c2f0918e9c56" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>레몬 버섯 스파게티 <small>EDEKA · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-500">양송이 250g</a></p><p><b>별도 준비</b>　마늘 6g, 올리브유 10ml, 소금 1g, 레몬 ½개, 스파게티 200g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>면을 삶는 동안 버섯을 센 불에 노릇하게 볶아요.</li><li>마늘과 면, 면수 조금을 넣어 섞고 불을 끈 뒤 레몬즙을 더해요.</li></ol></details></div><div class="cuisine"><h4>한식</h4><details class="dish" data-main="95" data-recipe-key="80fd94d4320d6f12b8ccffbc0f6d7dd36605395b4a1f06337619d512fc58ea9c" data-photo="80fd94d4320d6f12b8ccffbc0f6d7dd36605395b4a1f06337619d512fc58ea9c" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>브로콜리 참깨 두부면 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 250g</a></p><p><b>별도 준비</b>　두부면 300g, 참깨 2큰술, 간장 15ml, 식초 10ml, 오이 ½개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>브로콜리를 데쳐 잘게 썰고 오이를 채 썰어요.</li><li>참깨·간장·식초에 물을 섞어 소스를 만들고 두부면과 채소를 버무려요.</li></ol></details></div></article><article class="slot"><h3>저녁</h3><div class="cuisine"><h4>양식</h4><details class="dish" data-main="320" data-recipe-key="cf8104b15aef3f1e77fc9bb65dcb7ebba16690e0cef60cde105ddcb1c49bcc8c" data-photo="cf8104b15aef3f1e77fc9bb65dcb7ebba16690e0cef60cde105ddcb1c49bcc8c" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>돼지안심 버터 메달리온 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-320">돼지안심 320g</a></p><p><b>별도 준비</b>　소금 1g, 후추 0.5g, 브로콜리 250g, 버터 20g, 레몬 ½개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 동그랗게 잘라 버터에 양면을 지지고 속까지 익혀요.</li><li>데친 브로콜리를 곁들여 레몬즙을 짜요.</li></ol></details><details class="dish" data-main="506" data-recipe-key="b264a2e656b5f393acdc4079028cad47809c6abc7f4c6c1d346bf00deb90a078" data-photo="b264a2e656b5f393acdc4079028cad47809c6abc7f4c6c1d346bf00deb90a078" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>닭가슴살 치즈 토마토찜 <small>Netto · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-506">닭가슴살 300g</a></p><p><b>별도 준비</b>　올리브유 10ml, 후추 0.5g, 토마토소스 250g, 치즈 60g, 양파 ½개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 양면에 지지고 채 썬 양파와 소스를 넣어요.</li><li>덮어 속까지 익힌 후 치즈를 올려 녹여요.</li></ol></details></div><div class="cuisine"><h4>한식</h4><details class="dish" data-main="417" data-recipe-key="b0b56ab0f7b37cce1fb588ff0058f7bc73bd3ad6515cb7f466f8e124f5305af0" data-photo="b0b56ab0f7b37cce1fb588ff0058f7bc73bd3ad6515cb7f466f8e124f5305af0" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>연어 간장구이 덮밥 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-417">해동 연어 300g</a></p><p><b>별도 준비</b>　밥 2공기, 간장 20ml, 맛술 15ml, 생강 3g, 양상추 ¼개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>해동 연어는 가시를 확인하고 물기를 충분히 닦아요. 두꺼운 등 쪽과 얇은 배 쪽을 나눠 익힘을 맞춰요.</li><li>연어를 두 조각으로 나눠 중불에서 속까지 구워요.</li><li>간장·맛술·생강과 물 두 숟갈을 넣고 약불로 소스를 끼얹어요.</li><li>밥에 채 썬 양상추와 가시를 제거한 연어를 올려요.</li></ol></details></div></article></section><section class="day" id="day-2026-12-25"><h2>12월 25일 금요일</h2><article class="slot"><h3>아침</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="324" data-recipe-key="d47502af4b858f2bb49b85b0c7f9cd80beaeb34828ac7fcd679792482e655ddb" data-photo="d47502af4b858f2bb49b85b0c7f9cd80beaeb34828ac7fcd679792482e655ddb" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>당근 아보카도 김밥 <small>EDEKA · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-324">당근 1개</a> · <a href="#item-329">아보카도 1개</a></p><p><b>별도 준비</b>　밥 2공기, 김 3장, 참기름 5ml, 소금 1g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>당근을 가늘게 채 썰어 소금에 볶아요.</li><li>김에 참기름으로 간한 밥을 펴고 당근과 아보카도를 올려 말아요.</li></ol></details><details class="dish" data-main="96" data-recipe-key="493468e5dd41bc8c5f791be1f46c558c262a5bea34c18f02acab9e649a05ec68" data-photo="493468e5dd41bc8c5f791be1f46c558c262a5bea34c18f02acab9e649a05ec68" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>당근 달걀말이와 밥 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-96">당근 ½개</a></p><p><b>별도 준비</b>　달걀 4개, 식용유 10ml, 소금 1g, 양파 ¼개, 바스마티쌀 150g (지어둔 밥 2공기)</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>곱게 다진 채소를 달걀물에 섞어요.</li><li>팬에 얇게 붓고 가장자리부터 말아가며 익혀 도톰하게 썰어요.</li></ol></details><details class="dish" data-main="509" data-recipe-key="9675c1b66c004684de3fc7428334e5c3aa4f7ad77eb0dc4c319e27d65e182872" data-photo="9675c1b66c004684de3fc7428334e5c3aa4f7ad77eb0dc4c319e27d65e182872" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-25"><summary>연어 김가루 주먹밥 <small>REWE · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-509">생연어 180g</a></p><p><b>별도 준비</b>　밥 2공기, 김 1장, 참기름 5ml, 소금 1g, 오이 ½개</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>연어를 속까지 구워 껍질과 가시를 제거한 뒤 굵게 부숴요.</li><li>잘게 썬 오이와 밥·김·참기름에 섞어 한입 크기로 뭉쳐요.</li></ol></details><details class="dish" data-main="415" data-recipe-key="727bb3666d1a19e25378f359d8a4e0bde3a670c10ca8d9d32e50bc4ff8be632a" data-photo="727bb3666d1a19e25378f359d8a4e0bde3a670c10ca8d9d32e50bc4ff8be632a" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>닭가슴살 부추 달걀찜 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 120g</a></p><p><b>별도 준비</b>　달걀 4개, 부추 30g, 소금 1g, 밥 2공기, 양파 ¼개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 작게 썰어 완전히 익혀요.</li><li>다진 양파와 부추, 달걀물에 섞어 뚜껑을 덮고 중약불에 부드럽게 쪄요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="98" data-recipe-key="7a46c6256d34ff80196b8de19d377bb750b0e8f76676ca46fd58f8f1cd689ea2" data-photo="7a46c6256d34ff80196b8de19d377bb750b0e8f76676ca46fd58f8f1cd689ea2" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>사과 프렌치토스트 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-98">사과 1개</a></p><p><b>별도 준비</b>　식빵 4장, 달걀 2개, 우유 100ml, 계피 1g, 레몬 ¼개, 가염버터 10g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>우유와 달걀은 흰자가 보이지 않도록 풀어 식빵이 들어가는 넓은 그릇에 담아요.</li><li>얇게 썬 사과에 레몬즙을 뿌리고 버터에 구워요.</li><li>빵을 달걀·우유에 적셔 양면을 익힌 뒤 사과와 계피를 올려요.</li></ol></details><details class="dish" data-main="500" data-recipe-key="6b10ab83fd1ba343e06c32d8b74e33cd14e97c00482a3cf0fc007daa2e9ae7a8" data-photo="6b10ab83fd1ba343e06c32d8b74e33cd14e97c00482a3cf0fc007daa2e9ae7a8" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>양송이 햄 에그인어홀 <small>EDEKA · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-500">양송이 80g</a></p><p><b>별도 준비</b>　달걀 2개, 후추 0.5g, 바게트롤 2개, 익힌 햄 40g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>구운 롤의 가운데를 파고 잘게 다져 볶은 버섯과 햄을 담아요.</li><li>달걀을 하나씩 깨 넣어 오븐에서 흰자와 노른자가 익도록 구워요.</li></ol></details></div></article><article class="slot"><h3>점심</h3><div class="cuisine"><h4>양식</h4><details class="dish" data-main="508" data-recipe-key="c5c6e927d2e4ddaac59ea623e673ab6224ebb9bbc6bb7a24be666e0534e1659a" data-photo="c5c6e927d2e4ddaac59ea623e673ab6224ebb9bbc6bb7a24be666e0534e1659a" data-kind="more" data-purchase-from="2026-12-23" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>칠면조 오이 쿼크 피타 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-508">칠면조 가슴살 250g</a></p><p><b>별도 준비</b>　피타빵 2개, 마늘 6g, 식용유 10ml, 소금 1g, 오이 ½개, 레몬 ½개, 쿼크 100g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>칠면조 가슴살은 굵은 조각만 길이 방향으로 반 갈라 두께를 맞춰요. 양념하기 전에 표면의 물기를 닦아요.</li><li>칠면조를 한입 크기로 썰어 완전히 구워요.</li><li>쿼크에 다진 오이·레몬즙·마늘을 섞고 따뜻한 피타에 고기와 소스를 채워요.</li></ol></details><details class="dish" data-main="92" data-recipe-key="ec5cd48c90ce059c72b1d7d014662b73007bf6dca81b23ebac15b053e035a10d" data-photo="ec5cd48c90ce059c72b1d7d014662b73007bf6dca81b23ebac15b053e035a10d" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>토마토 모차렐라 판차넬라 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-92">방울토마토 250g</a></p><p><b>별도 준비</b>　올리브유 10ml, 식초 10ml, 소금 1g, 바게트롤 2개, 오이 ½개, 모차렐라 125g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>토마토는 반으로 자르고 오이는 한입 크기로 썰어요. 모차렐라는 체에 받쳐 물기를 빼요.</li><li>빵을 뜯어 바삭하게 구워요.</li><li>토마토와 오이에 소금·식초·기름을 먼저 섞고 빵과 찢은 치즈를 넣어 잠시 적셔요.</li></ol></details><details class="dish" data-main="329" data-recipe-key="3f11e59a51d627eff6d6016c5c46e5364fabfc30a8f0340da1677409ec334fe3" data-photo="3f11e59a51d627eff6d6016c5c46e5364fabfc30a8f0340da1677409ec334fe3" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>오렌지 아보카도 치킨 샐러드 <small>EDEKA · 40분</small></summary><p><b>할인 재료</b>　<a href="#item-329">아보카도 1개</a></p><p><b>별도 준비</b>　올리브유 10ml, 소금 1g, 후추 0.5g, 오렌지 1개, 닭다리 450g, 양배추 120g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>양배추를 가늘게 채 썰어 찬물에 5분 담갔다 건져 물기를 빼요. 아보카도는 먹기 직전에 잘라요.</li><li>닭다리를 속까지 구워 살을 발라요.</li><li>채 썬 양배추에 아보카도와 오렌지, 닭살을 올리고 오렌지즙과 기름을 섞어 뿌려요.</li></ol></details><details class="dish" data-main="218" data-recipe-key="4489ba2b8cb6cd0d4d68b4defbcf84cd9afc8fad3a3a648260e27935fc4651f2" data-photo="4489ba2b8cb6cd0d4d68b4defbcf84cd9afc8fad3a3a648260e27935fc4651f2" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>연어와 완두콩 으깬 감자 <small>Netto · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-218">생연어 300g</a></p><p><b>별도 준비</b>　냉동 완두콩 100g, 식용유 10ml, 소금 1g, 감자 350g, 우유 60ml, 레몬 ½개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>감자와 완두콩을 삶아 우유와 으깨요.</li><li>껍질 쪽부터 팬에서 속까지 구운 연어를 올리고 레몬을 짜요.</li></ol></details><details class="dish" data-main="301" data-recipe-key="8972ce330a5d1b2104ff43d77579e027517c7725430319b7dbe21f62c80d8290" data-photo="8972ce330a5d1b2104ff43d77579e027517c7725430319b7dbe21f62c80d8290" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-25"><summary>파프리카 소고기 토르티야랩 <small>REWE · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 200g</a></p><p><b>별도 준비</b>　토르티야 2장, 식용유 10ml, 파프리카가루 3g, 빨간 파프리카 100g, 샐러드 채소 60g, 치즈 40g</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>소고기를 파프리카가루와 볶아 익히고 채 썬 파프리카를 넣어요.</li><li>데운 토르티야에 치즈와 샐러드 채소를 놓고 속을 넣어 말아요.</li></ol></details></div></article><article class="slot"><h3>저녁</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="320" data-recipe-key="0f2157535d546d260b85f6cdd7a21a1681f86a2e8db6d9dbb54dbdfad07cbbdf" data-photo="0f2157535d546d260b85f6cdd7a21a1681f86a2e8db6d9dbb54dbdfad07cbbdf" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>돼지안심 장조림과 밥 <small>EDEKA · 45분</small></summary><p><b>할인 재료</b>　<a href="#item-320">돼지안심 350g</a> · <a href="#item-324">당근 1개</a></p><p><b>별도 준비</b>　밥 2공기, 간장 3큰술, 마늘 6g, 설탕 5g, 삶은 달걀 2개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>돼지안심의 은색 막 아래로 칼을 눕혀 밀어내고 물기를 닦아요. 두께가 일정해야 한 번에 익어요.</li><li>안심을 덩어리로 삶아 결대로 찢어요.</li><li>당근과 달걀을 넣고 삶은 물 한 컵에 간장과 설탕을 섞어 자작하게 조려요.</li></ol></details><details class="dish" data-main="500" data-recipe-key="332779c948c24fcd804d7f0b1384fade0a405be3ebf01ec5714632d708ed9fef" data-photo="332779c948c24fcd804d7f0b1384fade0a405be3ebf01ec5714632d708ed9fef" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>버섯 두부 된장찌개 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-500">양송이 150g</a> · <a href="#item-501">감자 1개</a></p><p><b>별도 준비</b>　두부 200g, 된장 2큰술, 육수 500ml, 양파 ½개, 바스마티쌀 150g (지어둔 밥 2공기)</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>된장 푼 육수에 깍둑썬 감자를 넣고 끓여요.</li><li>감자가 거의 익으면 양파와 버섯, 두부를 넣고 조금 더 끓여요.</li></ol></details><details class="dish" data-main="218" data-recipe-key="48814b393e8483df39cbc25076dabe25db66f2577384e95711b9600dd626686f" data-photo="48814b393e8483df39cbc25076dabe25db66f2577384e95711b9600dd626686f" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>연어 무조림 <small>Netto · 35분</small></summary><p><b>할인 재료</b>　<a href="#item-218">생연어 300g</a></p><p><b>별도 준비</b>　무 250g, 간장 15ml, 고춧가루 5g, 마늘 6g, 양파 ½개, 바스마티쌀 150g (지어둔 밥 2공기)</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>무를 얇게 썰어 냄비 바닥에 깔고 양념물에 먼저 익혀요.</li><li>연어와 양파를 올려 국물을 끼얹으며 생선 속까지 조려요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="301" data-recipe-key="fa577b48098b4aec19b960f8ee9022a1a0dc8359c14a34221169290dcf650d4c" data-photo="fa577b48098b4aec19b960f8ee9022a1a0dc8359c14a34221169290dcf650d4c" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-25"><summary>토마토 소고기 라자냐풍 파스타 <small>REWE · 40분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 250g</a></p><p><b>별도 준비</b>　모차렐라 100g, 마늘 6g, 소금 1g, 토마토 350g, 파스타 180g</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>오븐은 미리 예열하고, 중간에 한 번 색을 확인해요.</li><li>다짐육과 마늘을 볶다가 토마토를 넣어 으깨고 12분간 졸여요.</li><li>삶은 짧은 면을 소스와 섞어 내열 그릇에 담아요.</li><li>치즈를 올려 200℃에서 노릇해질 때까지 구워요.</li></ol></details></div></article></section><section class="day" id="day-2026-12-26"><h2>12월 26일 토요일</h2><article class="slot"><h3>아침</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="501" data-recipe-key="3c73ab177a8d32779d7e65a8d0462e6dbeb6b79a47f9ba1fc490f532f2b733a0" data-photo="3c73ab177a8d32779d7e65a8d0462e6dbeb6b79a47f9ba1fc490f532f2b733a0" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>감자 양파채 국밥 <small>EDEKA · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 250g</a> · <a href="#item-324">당근 ½개</a></p><p><b>별도 준비</b>　밥 2공기, 양파 ½개, 국간장 10ml, 육수 600ml</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자를 가는 채로 썰어 헹구고 당근과 양파도 같은 굵기로 썰어요.</li><li>끓는 육수에 넣어 중불에서 8분 익혀요.</li><li>국간장으로 간해 밥에 부어요.</li></ol></details><details class="dish" data-main="95" data-recipe-key="618c410da063e79089c788bf65c2f0fc0b00c5003dd39e2a56a7adb56853e9cc" data-photo="618c410da063e79089c788bf65c2f0fc0b00c5003dd39e2a56a7adb56853e9cc" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>브로콜리 달걀찜과 밥 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 120g</a> · <a href="#item-96">당근 ¼개</a></p><p><b>별도 준비</b>　달걀 4개, 소금 1g, 바스마티쌀 150g (지어둔 밥 2공기)</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>채소를 잘게 다져 달걀·물 150ml·소금과 섞어요.</li><li>내열 그릇에 담아 가운데까지 익도록 중약불에 쪄요.</li></ol></details><details class="dish" data-main="501" data-recipe-key="38b52257c9bdbc9b7743ac6bb41ee13b326e25fb6a109bb81f36ec7bf98cdeeb" data-photo="38b52257c9bdbc9b7743ac6bb41ee13b326e25fb6a109bb81f36ec7bf98cdeeb" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>감자채 달걀둥지와 오이 <small>EDEKA · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 350g</a></p><p><b>별도 준비</b>　달걀 2개, 식용유 10ml, 소금 1g, 참깨 5g, 오이 ½개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>물기를 짠 감자채를 팬에 둥지처럼 두 덩이로 놓아요.</li><li>가운데 달걀을 하나씩 깨서 덮어 익히고 참깨를 뿌린 오이를 곁들여요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="88" data-recipe-key="b7a32cf4b9c4379f400ddcccd20d8995de077881dff81da460a01c0eaf85bf04" data-photo="b7a32cf4b9c4379f400ddcccd20d8995de077881dff81da460a01c0eaf85bf04" data-kind="more" data-purchase-from="2026-12-23" data-purchase-through="2026-12-23" data-purchase-deadline="2026-12-23"><summary>딸기 바나나 요거트볼 <small>Netto · 5분</small></summary><p><b>할인 재료</b>　<a href="#item-88">딸기 200g</a></p><p><b>별도 준비</b>　플레인 요거트 300g, 오트밀 60g, 바나나 1개</p><p class="purchase-deadline note">구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>요거트를 두 그릇에 나눠요.</li><li>딸기와 바나나를 썰어 올리고 오트밀을 뿌려 먹어요.</li></ol></details><details class="dish" data-main="418" data-recipe-key="33e66180bbbf66cedafbec1b8719d8cff38ab4ff1337bc879e8a2ff494c70582" data-photo="33e66180bbbf66cedafbec1b8719d8cff38ab4ff1337bc879e8a2ff494c70582" data-kind="more" data-purchase-from="2026-12-23" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>오렌지 리코타 프렌치토스트 <small>Lidl · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-418">오렌지 1개</a></p><p><b>별도 준비</b>　식빵 4장, 달걀 2개, 우유 80ml, 리코타 100g, 버터 10g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀물에 우유와 오렌지즙 한 숟갈을 섞어요.</li><li>빵을 적셔 버터를 녹인 팬에서 약불로 양면을 익혀요.</li><li>리코타와 남은 오렌지 과육을 얹어요.</li></ol></details></div></article><article class="slot"><h3>점심</h3><div class="cuisine"><h4>양식</h4><details class="dish" data-main="415" data-recipe-key="575e34d5870644f38bac5d419a88f41400f364f2b60d0b15a0149070ff416d39" data-photo="575e34d5870644f38bac5d419a88f41400f364f2b60d0b15a0149070ff416d39" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>레몬 치킨 샐러드 볼 <small>Lidl · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 250g</a></p><p><b>별도 준비</b>　올리브유 10ml, 소금 1g, 후추 0.5g, 빵 2장, 샐러드 채소 125g, 레몬 ½개, 방울토마토 100g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 얇게 펴서 간하고 완전히 구워 썰어요.</li><li>채소와 토마토에 레몬즙과 기름을 섞어 닭과 빵을 올려요.</li></ol></details><details class="dish" data-main="95" data-recipe-key="ed3ecea0586729d4972c4006c227804359e11348e913ac01114a1f49abce9d68" data-photo="ed3ecea0586729d4972c4006c227804359e11348e913ac01114a1f49abce9d68" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>브로콜리 치즈수프 <small>Netto · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 350g</a></p><p><b>별도 준비</b>　감자 1개, 슬라이스 치즈 3장, 우유 200ml, 바게트롤 2개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>감자와 브로콜리를 잘게 썰어 물 350ml에 부드럽게 삶고 으깨요.</li><li>우유로 농도를 맞추고 약불에서 치즈를 녹여 빵과 내요.</li></ol></details><details class="dish" data-main="509" data-recipe-key="90f30dda540c3b6ed5a0c3cd81e997db25b50af2916f4c2f9c2ac46ecab0f285" data-photo="90f30dda540c3b6ed5a0c3cd81e997db25b50af2916f4c2f9c2ac46ecab0f285" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-26"><summary>연어 오이 크림치즈롤 <small>REWE · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-509">생연어 200g</a></p><p><b>별도 준비</b>　오이 ½개, 크림치즈 70g, 바게트롤 2개</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>연어를 구워 속까지 익힌 뒤 껍질과 가시를 제거하고 굵게 나눠요.</li><li>구운 롤에 크림치즈를 바르고 오이 슬라이스와 연어를 올려요.</li></ol></details><details class="dish" data-main="415" data-recipe-key="73b306e01f671d15a626f48383054e35187fd9b27aaf7b055fa216bdca08dab2" data-photo="73b306e01f671d15a626f48383054e35187fd9b27aaf7b055fa216bdca08dab2" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>닭가슴살 시저 샌드 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 220g</a></p><p><b>별도 준비</b>　바게트롤 2개, 시저드레싱 30ml, 식용유 10ml, 양상추 ½개, 토마토 120g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 필요한 만큼 덜어 두꺼운 부분을 가로로 갈라요. 나머지 팩은 이번 조리분과 분리해요.</li><li>닭을 얇게 펴 중불에서 완전히 구운 뒤 결 반대로 썰어요.</li><li>양상추에 드레싱을 가볍게 버무려요.</li><li>데운 롤에 양상추와 토마토, 닭을 끼워요.</li></ol></details></div><div class="cuisine"><h4>한식</h4><details class="dish" data-main="501" data-recipe-key="b7042633b341a066bbf90ed9ae56493be74da35258b19a5a1cf6e87778374b5d" data-photo="b7042633b341a066bbf90ed9ae56493be74da35258b19a5a1cf6e87778374b5d" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>감자옹심이 양송이국 <small>EDEKA · 35분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 500g</a> · <a href="#item-500">양송이 150g</a></p><p><b>별도 준비</b>　감자전분 30g, 육수 700ml, 국간장 10ml</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자를 곱게 갈아 물기를 짜고 전분을 조금 넣어 작은 경단을 빚어요.</li><li>끓는 버섯 육수에 넣어 속까지 익히고 국간장으로 간해요.</li></ol></details><details class="dish" data-main="218" data-recipe-key="f3f2679ec5d609c5bba67f80996f263ec912f79bcd91acf763c0c09916a5e029" data-photo="f3f2679ec5d609c5bba67f80996f263ec912f79bcd91acf763c0c09916a5e029" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>연어 부추전과 오이무침 <small>Netto · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-218">생연어 220g</a></p><p><b>별도 준비</b>　부추 60g, 달걀 1개, 밀가루 4큰술, 식용유 10ml, 간장 15ml, 식초 10ml, 오이 1개, 양파 ¼개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>껍질과 가시를 제거한 연어를 작게 다져 부추·달걀·밀가루와 섞어 납작하게 부쳐 속까지 익혀요.</li><li>오이와 양파는 간장·식초에 무쳐요.</li></ol></details><details class="dish" data-main="500" data-recipe-key="9acf9622c6d15b9eb18ddd8e71cae10d7ee41d74b57f2d73429fa9312bcada7f" data-photo="9acf9622c6d15b9eb18ddd8e71cae10d7ee41d74b57f2d73429fa9312bcada7f" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>당근 양송이 잡채덮밥 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-324">당근 1개</a> · <a href="#item-500">양송이 150g</a></p><p><b>별도 준비</b>　당면 80g, 간장 15ml, 설탕 5g, 참기름 5ml, 양파 ½개, 바스마티쌀 150g (지어둔 밥 2공기)</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>면은 끓는 물에 넣고 처음 1분 동안 풀어 주면서 포장 조리 시간을 기준으로 익혀요.</li><li>양송이는 밑동의 마른 부분만 잘라내고 표면을 닦아요. 볶거나 구울 때는 물기가 남지 않게 해요.</li><li>불린 당면을 삶는 동안 채소를 가늘게 썰어 볶아요.</li><li>당면과 간장·설탕을 넣고 볶아 참기름을 두른 뒤 밥에 얹어요.</li></ol></details></div></article><article class="slot"><h3>저녁</h3><div class="cuisine"><h4>양식</h4><details class="dish" data-main="501" data-recipe-key="f484fb49c0a69fdb762234b4012e24299c2a5d36390eb886345edc16d8a8a64e" data-photo="f484fb49c0a69fdb762234b4012e24299c2a5d36390eb886345edc16d8a8a64e" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>감자 양파 토르티야 <small>EDEKA · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 350g</a></p><p><b>별도 준비</b>　달걀 5개, 올리브유 10ml, 소금 1g, 양파 1개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>달걀은 그릇에 깨서 노른자와 흰자의 경계가 보이지 않을 때까지 젓고 굵은 알끈을 건져요.</li><li>얇게 썬 감자와 양파를 뚜껑 덮은 팬에서 부드럽게 익혀요.</li><li>달걀물을 붓고 약불에 익힌 뒤 접시를 대고 뒤집어 반대쪽도 익혀요.</li></ol></details></div><div class="cuisine"><h4>한식</h4><details class="dish" data-main="95" data-recipe-key="8419dcf1cecf576d7c31a6fd01aea4f23578eaebbcc19732a1a9c28f6ac67500" data-photo="8419dcf1cecf576d7c31a6fd01aea4f23578eaebbcc19732a1a9c28f6ac67500" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>브로콜리 다짐육 완자탕 <small>Netto · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 250g</a> · <a href="#item-96">당근 ½개</a></p><p><b>별도 준비</b>　전분 1큰술, 육수 700ml, 국간장 10ml, 밥 2공기, 혼합 다짐육 250g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>고기와 전분을 치대 작게 빚고 끓는 육수에 넣어요.</li><li>당근과 브로콜리를 넣고 완자 속까지 익혀 간해요.</li></ol></details><details class="dish" data-main="301" data-recipe-key="1e162cd009209a8212b4e82a5ea3a3e541e4c269e127355b8e8fc6490f0ba9e5" data-photo="1e162cd009209a8212b4e82a5ea3a3e541e4c269e127355b8e8fc6490f0ba9e5" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-26"><summary>소고기 고추장 두부짜글이 <small>REWE · 30분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 220g</a></p><p><b>별도 준비</b>　두부 300g, 고추장 25g, 대파 ½대, 마늘 6g, 밥 2공기, 빨간 파프리카 100g</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>냄비에 다짐육과 마늘을 볶다가 물 300ml에 고추장을 풀어 부어요.</li><li>깍둑썬 두부와 파프리카를 넣고 중불로 자작하게 졸여요.</li><li>고기가 다 익으면 대파를 얹어 밥과 내요.</li></ol></details></div></article></section><section class="day" id="day-2026-12-27"><h2>12월 27일 일요일</h2><article class="slot"><h3>아침</h3><div class="cuisine"><h4>양식</h4><details class="dish" data-main="98" data-recipe-key="e2123813ca9939a9e20f32b9d0d749dfe77262c2e6cad6f029ac56cb87ba7030" data-photo="e2123813ca9939a9e20f32b9d0d749dfe77262c2e6cad6f029ac56cb87ba7030" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>사과 치즈 오픈롤 <small>Netto · 12분</small></summary><p><b>할인 재료</b>　<a href="#item-98">사과 1개</a></p><p><b>별도 준비</b>　바게트롤 2개, 치즈 2장, 버터 10g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>사과는 씨를 제거한 뒤 껍질째 2mm 두께로 썰어요. 빵 위에 겹쳐 놓을 수 있도록 작은 조각으로 나눠요.</li><li>롤을 갈라 버터를 얇게 바르고 사과채와 치즈를 올려요.</li><li>그릴이나 덮은 팬에서 치즈가 녹을 때까지 데워요.</li></ol></details><details class="dish" data-main="513" data-recipe-key="6e500fe445e6c4db0a775c32cb7db49bc94c68d520d935ae772bb095c322e9fd" data-photo="6e500fe445e6c4db0a775c32cb7db49bc94c68d520d935ae772bb095c322e9fd" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>바나나 포도 뮤즐리 <small>Netto · 5분</small></summary><p><b>할인 재료</b>　<a href="#item-513">바나나 1개</a></p><p><b>별도 준비</b>　뮤즐리 100g, 우유 300ml, 포도 150g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>과일은 씻어서 물기를 닦고 씨나 심을 제거해요. 두 그릇에 곡물과 과일을 절반씩 나눠 준비해요.</li><li>바나나를 썰고 포도를 반 갈라요.</li><li>뮤즐리를 두 그릇에 나누고 우유를 부은 뒤 과일을 올려요.</li></ol></details><details class="dish" data-main="501" data-recipe-key="65d35b6962019fc2c4f7dea7b1ee97b5ad1d73c699f683a27c140d4df083ce52" data-photo="65d35b6962019fc2c4f7dea7b1ee97b5ad1d73c699f683a27c140d4df083ce52" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>사과 감자 뢰스티와 쿼크 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 350g</a> · <a href="#item-502">사과 ½개</a></p><p><b>별도 준비</b>　식용유 10ml, 소금 1g, 쿼크 100g, 레몬 ¼개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자와 사과를 굵게 갈아 물기를 짜고 두 장으로 눌러 앞뒤로 구워요.</li><li>쿼크에 레몬즙과 소금을 섞어 얹어요.</li></ol></details></div><div class="cuisine"><h4>한식</h4><details class="dish" data-main="501" data-recipe-key="f0176604d6dabc69b698cf2b43e14d45107167e289027c2d2ca269a2523d5304" data-photo="f0176604d6dabc69b698cf2b43e14d45107167e289027c2d2ca269a2523d5304" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>감자 양파 된장국과 밥 <small>EDEKA · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 2개</a></p><p><b>별도 준비</b>　된장 1½큰술, 두부 150g, 육수 650ml, 양파 ½개, 바스마티쌀 150g (지어둔 밥 2공기)</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>육수에 된장을 풀고 작게 썬 감자와 양파를 넣어요.</li><li>감자가 부드러워지면 두부를 넣어 한소끔 끓이고 밥과 내요.</li></ol></details><details class="dish" data-main="95" data-recipe-key="990a4fd9311c225a29c5332e4a7418785b4124cab1825d3713900afe81a4c4d1" data-photo="990a4fd9311c225a29c5332e4a7418785b4124cab1825d3713900afe81a4c4d1" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>브로콜리 감자 깨죽 <small>Netto · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-95">브로콜리 180g</a></p><p><b>별도 준비</b>　밥 1공기, 참깨 2큰술, 소금 1g, 감자 1개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>처음에는 센 불로 끓이고, 끓어오르면 중약불로 줄여요.</li><li>브로콜리는 송이를 비슷한 크기로 나누고 줄기는 겉껍질을 벗겨 송이보다 얇게 썰어요.</li><li>작게 썬 감자와 밥을 물 600ml에 푹 끓여요.</li><li>다진 브로콜리를 넣어 익히고 마지막에 간 참깨를 풀어 고소하게 만들어요.</li></ol></details><details class="dish" data-main="301" data-recipe-key="8eba45fa48eded011bdfd1ebd47926e0c18af1e13a49ae4eef1d50e4497e8ace" data-photo="8eba45fa48eded011bdfd1ebd47926e0c18af1e13a49ae4eef1d50e4497e8ace" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-26"><summary>소고기 고추장 주먹밥 <small>REWE · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-301">소 다짐육 120g</a></p><p><b>별도 준비</b>　밥 2공기, 고추장 20g, 참기름 5ml, 김 1장, 양파 ¼개</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>양파와 고기를 다져 물기가 사라질 때까지 볶고 고추장을 섞어요.</li><li>밥과 뭉쳐 김가루를 입혀요.</li></ol></details></div></article><article class="slot"><h3>점심</h3><div class="cuisine"><h4>한식</h4><details class="dish" data-main="321" data-recipe-key="b064edd30839124014a159bd11150afe5600fc2041824e4e40c8945339167f30" data-photo="b064edd30839124014a159bd11150afe5600fc2041824e4e40c8945339167f30" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>다짐육 볶음 고추장 파스타 <small>EDEKA · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-321">혼합 다짐육 200g</a></p><p><b>별도 준비</b>　고추장 20g, 간장 15ml, 참기름 5ml, 파스타 180g, 양배추 150g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>채소 손질을 먼저 끝내고 고기는 조리 직전에 꺼내요. 고기에서 나온 여분의 물기를 닦아요.</li><li>잘게 썬 양배추와 고기를 볶아 완전히 익혀요.</li><li>고추장을 면수로 풀고 삶은 면에 섞어 참기름을 둘러요.</li></ol></details><details class="dish" data-main="415" data-recipe-key="da4a4e5f4062d07f68e00adb4d39a763c64726589eb7c87bcd0dec1c2f77cfaf" data-photo="da4a4e5f4062d07f68e00adb4d39a763c64726589eb7c87bcd0dec1c2f77cfaf" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>닭가슴살 겨자 냉채 <small>Lidl · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-415">닭가슴살 250g</a></p><p><b>별도 준비</b>　오이 ½개, 연겨자 5g, 간장 15ml, 설탕 5g, 밥 2공기, 빨간 파프리카 120g, 레몬 ½개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>닭가슴살은 두꺼운 끝을 가로로 갈라 두께를 맞추고 생닭을 자른 도구는 채소용과 구분해요.</li><li>닭을 삶아 찢고 파프리카와 오이를 가늘게 썰어요.</li><li>레몬즙과 연겨자·간장·설탕을 섞어 먹기 직전에 버무려요.</li></ol></details><details class="dish" data-main="501" data-recipe-key="a4e2f926e6ebbb598569372c19320b6079abdb8671718fc93daa01518f007997" data-photo="a4e2f926e6ebbb598569372c19320b6079abdb8671718fc93daa01518f007997" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>김치 감자전과 두부구이 <small>EDEKA · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 400g</a></p><p><b>별도 준비</b>　김치 100g, 두부 200g, 전분 2큰술, 식용유 10ml, 양파 ½개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>감자는 흙을 씻고 껍질을 정리해요. 익는 시간을 맞추기 위해 조각 두께를 고르게 맞춰요.</li><li>감자와 양파를 가늘게 채 썰어 다진 김치·전분과 섞고 얇게 부쳐요.</li><li>두부는 물기를 닦아 같은 팬에 노릇하게 구워 곁들여요.</li></ol></details><details class="dish" data-main="509" data-recipe-key="d2ea3de827faf6d5db04db65e6d02638c0eeabedad473807744f659ef688354a" data-photo="d2ea3de827faf6d5db04db65e6d02638c0eeabedad473807744f659ef688354a" data-kind="more" data-cooking="steam-boil-roast" data-purchase-from="2026-12-21" data-purchase-through="2026-12-26"><summary>연어 간장 비빔국수 <small>REWE · 25분</small></summary><p><b>할인 재료</b>　<a href="#item-509">생연어 220g</a></p><p><b>별도 준비</b>　소면 180g, 간장 15ml, 식초 10ml, 참기름 5ml, 참깨 5g, 오이 ½개, 당근 ½개</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>연어를 속까지 구워 껍질과 가시를 제거해요.</li><li>차게 헹군 소면에 채소채와 간장·식초·참기름을 섞은 뒤 연어살을 얹어요.</li></ol></details><details class="dish" data-main="417" data-recipe-key="a4e9f3d640661f03f1eba62f296a17464ea310f4eb001941ebeaed2e6b54268f" data-photo="a4e9f3d640661f03f1eba62f296a17464ea310f4eb001941ebeaed2e6b54268f" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>연어 김치볶음밥 <small>Lidl · 20분</small></summary><p><b>할인 재료</b>　<a href="#item-417">해동 연어 200g</a></p><p><b>별도 준비</b>　김치 150g, 밥 2공기, 식용유 10ml, 김 1장</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>해동 연어는 가시를 확인하고 물기를 충분히 닦아요. 두꺼운 등 쪽과 얇은 배 쪽을 나눠 익힘을 맞춰요.</li><li>연어는 팬에 구워 껍질과 가시를 제거해요.</li><li>다진 김치를 볶고 밥을 넣어 고슬고슬하게 풀어요.</li><li>완전히 익힌 연어를 굵게 부숴 섞고 김을 올려요.</li></ol></details></div><div class="cuisine"><h4>양식</h4><details class="dish" data-main="96" data-recipe-key="587db5f9a849405187858739c0e5ade33e707c13b5546243863674483f2cd600" data-photo="587db5f9a849405187858739c0e5ade33e707c13b5546243863674483f2cd600" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>오렌지 당근 쿠스쿠스 <small>Netto · 15분</small></summary><p><b>할인 재료</b>　<a href="#item-85">오렌지 1개</a> · <a href="#item-96">당근 1개</a></p><p><b>별도 준비</b>　쿠스쿠스 150g, 익힌 병아리콩 200g, 올리브유 10ml, 소금 1g, 오이 ½개</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>병아리콩은 물기를 빼고 당근과 오이는 콩보다 작게 깍둑썰어요. 오렌지는 반으로 잘라 씨를 빼요.</li><li>쿠스쿠스를 포장 안내대로 불려요.</li><li>오렌지 반은 즙을 내고 반은 썰어 잘게 썬 채소·콩과 섞은 뒤 오렌지즙과 올리브유로 간해요.</li></ol></details></div></article><article class="slot"><h3>저녁</h3><div class="cuisine"><h4>양식</h4><details class="dish" data-main="501" data-recipe-key="c81f620ec8d611c65bac1e81ecaede1f711f227180e485314ec75e5952c1c1dc" data-photo="c81f620ec8d611c65bac1e81ecaede1f711f227180e485314ec75e5952c1c1dc" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>감자 뇨키와 토마토 콩피 <small>EDEKA · 45분</small></summary><p><b>할인 재료</b>　<a href="#item-501">감자 450g</a></p><p><b>별도 준비</b>　밀가루 120g, 올리브유 20ml, 마늘 6g, 소금 2g, 로마토마토 300g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>푹 삶은 감자를 으깨 밀가루와 소금을 넣고 짧게 반죽해 작은 조각으로 잘라요.</li><li>토마토와 마늘은 기름에 약불로 뭉근히 익혀요.</li><li>끓는 물에 뇨키가 뜨면 1분 더 삶아 건져 소스에 섞어요.</li></ol></details><details class="dish" data-main="218" data-recipe-key="24e530af8d5b3e8cbbc7064c5398c6880e57ccc921ae970329fe71fa18bc0629" data-photo="24e530af8d5b3e8cbbc7064c5398c6880e57ccc921ae970329fe71fa18bc0629" data-kind="more" data-purchase-from="2026-12-21" data-purchase-through="2026-12-24" data-purchase-deadline="2026-12-24"><summary>연어 시금치 웰링턴 <small>Netto · 40분</small></summary><p><b>할인 재료</b>　<a href="#item-218">생연어 300g</a></p><p><b>별도 준비</b>　시금치 120g, 소금 1g, 후추 0.5g, 퍼프페이스트리 1장, 크림치즈 70g</p><p class="purchase-deadline note">구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요.</p><h5>만드는 순서 · 2인분</h5><ol class="recipe-steps"><li>중불에서 시작해 재료가 팬에 붙으면 불을 조금 줄여요.</li><li>연어는 잔가시를 핀셋으로 빼고 물기를 닦아요. 껍질을 살려 굽는 경우에는 껍질 쪽을 먼저 익혀요.</li><li>시금치를 볶아 물기를 꼭 짜고 크림치즈와 섞어요.</li><li>물기를 닦고 껍질·가시를 제거한 연어 위에 얹어 반죽으로 감싸고, 포장 권장 온도에서 바닥과 생선 속까지 익혀요.</li></ol></details></div></article></section></div>
+<section id="offers"><h2>도르트문트 전단 가격</h2><h3 id="netto">Netto</h3><p><a href="https://www.netto-online.de/filialen/dortmund/rahmer-str-8/6039">Rahmer Str. 8, 44369 Dortmund</a> · 일부수집</p><ul><li id="item-92" data-purchase-deadline="2026-12-24" data-pack="500" data-start="0" data-end="3" data-notice="Minipflaumentomaten 12월 21일~12월 24일 행사"><span lang="de">Minipflaumentomaten</span> · 500 g당 €1.69 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://wochenprospekt.netto-online.de/hz52_hasb/page/2?storeid=6039">전단 2쪽</a></li><li id="item-88" data-purchase-deadline="2026-12-23" data-pack="250" data-start="2" data-end="2" data-notice="Erdbeeren 12월 23일~12월 23일 행사"><span lang="de">Erdbeeren</span> · 250 g당 €2.39 · 12월 23일~12월 23일 · 구매 마감 12월 23일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://wochenprospekt.netto-online.de/hz52_hasb/page/7?storeid=6039">전단 7쪽</a></li><li id="item-513" data-purchase-deadline="2026-12-24" data-start="0" data-end="3" data-notice="Bio Bananen 12월 21일~12월 24일 행사"><span lang="de">Bio Bananen</span> · 1 kg당 €1.79 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://wochenprospekt.netto-online.de/hz52_hasb/page/8?storeid=6039">전단 8쪽</a></li><li id="item-96" data-purchase-deadline="2026-12-24" data-pack="1000" data-start="0" data-end="3" data-notice="Bio Möhren 12월 21일~12월 24일 행사"><span lang="de">Bio Möhren</span> · 1 kg당 €1.49 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://wochenprospekt.netto-online.de/hz52_hasb/page/9?storeid=6039">전단 9쪽</a></li><li id="item-95" data-purchase-deadline="2026-12-24" data-pack="500" data-start="0" data-end="3" data-notice="Brokkoli 12월 21일~12월 24일 행사"><span lang="de">Brokkoli</span> · 500 g당 €1.29 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://wochenprospekt.netto-online.de/hz52_hasb/page/9?storeid=6039">전단 9쪽</a></li><li id="item-98" data-purchase-deadline="2026-12-24" data-pack="1000" data-start="0" data-end="3" data-notice="Apfel rot 12월 21일~12월 24일 행사"><span lang="de">Apfel rot</span> · 1 kg당 €1.79 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://wochenprospekt.netto-online.de/hz52_hasb/page/10?storeid=6039">전단 10쪽</a></li><li id="item-85" data-purchase-deadline="2026-12-24" data-pack="1500" data-start="0" data-end="3" data-notice="Orangen 12월 21일~12월 24일 행사"><span lang="de">Orangen</span> · 1.5 kg당 €2.99 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://wochenprospekt.netto-online.de/hz52_hasb/page/10?storeid=6039">전단 10쪽</a></li><li id="item-506" data-purchase-deadline="2026-12-24" data-pack="600" data-start="0" data-end="3" data-notice="Hähnchen-Brustfilet 12월 21일~12월 24일 행사"><span lang="de">Hähnchen-Brustfilet</span> · 600 g당 €5.19 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://wochenprospekt.netto-online.de/hz52_hasb/page/15?storeid=6039">전단 15쪽</a></li><li id="item-218" data-purchase-deadline="2026-12-24" data-start="0" data-end="3" data-notice="Lachsfilet 12월 21일~12월 24일 행사"><span lang="de">Lachsfilet</span> · 300 g당 €5.19 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://wochenprospekt.netto-online.de/hz52_hasb/page/24?storeid=6039">전단 24쪽</a></li></ul><h3 id="lidl">Lidl</h3><p><a href="https://www.lidl.de/s/de-DE/filialen/dortmund/huckarder-allee-27/">Huckarder Allee 27, 44369 Dortmund</a> · 일부수집</p><ul><li id="item-415" data-purchase-deadline="2026-12-24" data-pack="600" data-start="0" data-end="3" data-notice="METZGERFRISCH Frische Hähnchen-Brustfilets 12월 21일~12월 24일 행사"><span lang="de">METZGERFRISCH Frische Hähnchen-Brustfilets</span> · 600 g당 €4.99 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://www.lidl.de/l/prospekte/aktionsprospekt-21-12-2026-26-12-2026-806163/view/flyer/page/13?_ab=1&amp;lf=HHZ">전단 13쪽</a></li><li id="item-417" data-purchase-deadline="2026-12-24" data-pack="1000" data-approx="true" data-start="0" data-end="3" data-notice="Norwegische Lachsseite 12월 21일~12월 24일 행사"><span lang="de">Norwegische Lachsseite</span> · 1 kg당 €12.99 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · 한 팩 약 1 kg · 실중량 기준 · <a href="https://www.lidl.de/l/prospekte/aktionsprospekt-21-12-2026-26-12-2026-806163/view/flyer/page/13?_ab=1&amp;lf=HHZ">전단 13쪽</a></li><li id="item-418" data-purchase-deadline="2026-12-24" data-pack="2000" data-start="2" data-end="3" data-notice="Orangen 12월 23일~12월 24일 행사"><span lang="de">Orangen</span> · 2 kg당 €1.88 · 12월 23일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://www.lidl.de/l/prospekte/aktionsprospekt-21-12-2026-26-12-2026-806163/view/flyer/page/52?_ab=1&amp;lf=HHZ">전단 52쪽</a></li><li id="item-508" data-purchase-deadline="2026-12-24" data-pack="1000" data-start="2" data-end="3" data-notice="METZGERFRISCH Frisches Puten-Brustfilet 12월 23일~12월 24일 행사"><span lang="de">METZGERFRISCH Frisches Puten-Brustfilet</span> · 1 kg당 €7.99 · 12월 23일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://www.lidl.de/l/prospekte/aktionsprospekt-21-12-2026-26-12-2026-806163/view/flyer/page/53?_ab=1&amp;lf=HHZ">전단 53쪽</a></li></ul><h3 id="rewe">REWE</h3><p><a href="https://www.rewe.de/angebote/dortmund/1762800/rewe-varziner-str-7-17/">Varziner Str. 7 - 17, 44369 Dortmund</a> · 일부수집</p><ul><li id="item-509" data-pack="250"><span lang="de">Deutsche See Lachsfilet</span> · 250 g당 €4.99 · 12월 21일~12월 26일 · <a href="https://www.rewe.de/angebote/dortmund/1762800/rewe-varziner-str-7-17/#8437260">가격 근거</a></li><li id="item-301" data-sale="weight"><span lang="de">Frisches Rindergehacktes</span> · 100 g당 €1.22 · 12월 21일~12월 26일 · <a href="https://www.rewe.de/angebote/dortmund/1762800/rewe-varziner-str-7-17/#3449041">가격 근거</a></li></ul><h3 id="edeka">EDEKA</h3><p><a href="https://edeka-nuesken.de/dortmund-rossbachstrasse/">Roßbachstraße 21-23, 44369 Dortmund</a> · 일부수집</p><ul><li id="item-329" data-purchase-deadline="2026-12-24" data-start="0" data-end="3" data-notice="Avocados „Hass“ 12월 21일~12월 24일 행사"><span lang="de">Avocados „Hass“</span> · Stück당 €1.99 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://blaetterkatalog.edeka.de/RHEINRUHR/2249/blaetterkatalog/pdf/complete.pdf#page=2">전단 2쪽</a></li><li id="item-502" data-purchase-deadline="2026-12-24" data-pack="1000" data-start="0" data-end="3" data-notice="Tafeläpfel Pink Lady „Cripps Pink“ 12월 21일~12월 24일 행사"><span lang="de">Tafeläpfel Pink Lady „Cripps Pink“</span> · 1 kg당 €2.99 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://blaetterkatalog.edeka.de/RHEINRUHR/2249/blaetterkatalog/pdf/complete.pdf#page=2">전단 2쪽</a></li><li id="item-324" data-purchase-deadline="2026-12-24" data-pack="1000" data-start="0" data-end="3" data-notice="Bio-Möhren 12월 21일~12월 24일 행사"><span lang="de">Bio-Möhren</span> · 1 kg당 €1.49 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://blaetterkatalog.edeka.de/RHEINRUHR/2249/blaetterkatalog/pdf/complete.pdf#page=3">전단 3쪽</a></li><li id="item-500" data-purchase-deadline="2026-12-24" data-start="0" data-end="3" data-notice="Champignons weiß 12월 21일~12월 24일 행사"><span lang="de">Champignons weiß</span> · 100 g당 €0.69 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://blaetterkatalog.edeka.de/RHEINRUHR/2249/blaetterkatalog/pdf/complete.pdf#page=3">전단 3쪽</a></li><li id="item-501" data-purchase-deadline="2026-12-24" data-pack="1000" data-start="0" data-end="3" data-notice="Kartoffeln Drillinge 12월 21일~12월 24일 행사"><span lang="de">Kartoffeln Drillinge</span> · 1 kg당 €1.99 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://blaetterkatalog.edeka.de/RHEINRUHR/2249/blaetterkatalog/pdf/complete.pdf#page=3">전단 3쪽</a></li><li id="item-321" data-purchase-deadline="2026-12-24" data-start="0" data-end="3" data-notice="Gemischtes Hackfleisch 12월 21일~12월 24일 행사"><span lang="de">Gemischtes Hackfleisch</span> · 100 g당 €0.88 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://blaetterkatalog.edeka.de/RHEINRUHR/2249/blaetterkatalog/pdf/complete.pdf#page=5">전단 5쪽</a></li><li id="item-320" data-purchase-deadline="2026-12-24" data-start="0" data-end="3" data-notice="Deutsches Schweinefilet 12월 21일~12월 24일 행사"><span lang="de">Deutsches Schweinefilet</span> · 100 g당 €0.89 · 12월 21일~12월 24일 · 구매 마감 12월 24일 · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요 · <a href="https://blaetterkatalog.edeka.de/RHEINRUHR/2249/blaetterkatalog/pdf/complete.pdf#page=6">전단 6쪽</a></li></ul></section><footer><a href="/mohemeokji/?view=planner">이전 식단표와 장보기 열기</a></footer></div></main>
+<script>
+  const picker = document.querySelector('#main-ingredient');
+  const weekly = document.querySelector('#weekly');
+  const choices = document.querySelector('#choices');
+  const dishes = [...weekly.querySelectorAll('.dish')];
+
+  const planner = document.querySelector('#meal-board');
+  const statusLine = document.querySelector('#board-status');
+  const weekKey = 'mohemeokji:44369:' + planner.dataset.week;
+  const moments = ['아침', '점심', '저녁'];
+  const dayLabels = [...weekly.querySelectorAll('.day h2')].map(h => h.textContent);
+  const recipes = new Map();
+  const dialog = document.querySelector('#place-dialog');
+  const dayChoice = document.querySelector('#place-day');
+  const timeChoice = document.querySelector('#place-time');
+  const cells = new Map();
+  let selected = null;
+  let dragged = null;
+  let meals = {};
+  let storageWarning = '';
+  const shortDate = date => Number(date.slice(5, 7)) + '월 ' + Number(date.slice(8)) + '일';
+  const dayDate = day => new Date(Date.parse(planner.dataset.week) + day * 86400000).toISOString().slice(0, 10);
+  function purchaseWindow(offer, day) {
+    const start = Number(offer.dataset.start || 0);
+    const end = Number(offer.dataset.end ?? 6);
+    const last = Math.min(day, end, 5);
+    return start <= last ? {start, end, last} : null;
+  }
+
+  for (const dish of dishes) {
+    const title = dish.querySelector('summary').firstChild.textContent.trim();
+    recipes.set(title, dish);
+    dish.dataset.recipe = title;
+    const source = document.getElementById('item-' + dish.dataset.main);
+    if (source.dataset.unverified) {
+      dish.querySelector('small').append(' · 지점 적용 미확인');
+    }
+    dish.draggable = true;
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'place-dish';
+    add.textContent = '담기';
+    add.setAttribute('aria-label', title + ' 식단표에 담기');
+    dish.querySelector('summary').prepend(add);
+  }
+
+  const goal = document.querySelector('#meal-goal');
+  const shopFilter = document.querySelector('#shop-filter');
+  const flyerOnly = new Set([...document.querySelectorAll('#offers [data-unverified]')].map(offerStore));
+  function offerStore(offer) {
+    return offer.closest('ul').previousElementSibling.previousElementSibling.textContent;
+  }
+  function inStore(id) {
+    return !shopFilter.value || offerStore(document.getElementById('item-' + id)) === shopFilter.value;
+  }
+  function fitsGoal(dish) {
+    if (!inStore(dish.dataset.main)) return false;
+    if (goal.value === 'all') return true;
+    if (goal.value === 'estimated') return Boolean(dish.querySelector('.nutrition'));
+    const ingredients = [...dish.querySelectorAll(':scope > p')].map(p => p.textContent).join(' ');
+    const hasProtein = /목살|닭|소고기|돼지|다짐육|칠면조|연어|생선|참치|오리[가고]|달걀|두부|렌틸|병아리콩/.test(ingredients);
+    const hasVegetable = /양송이|버섯|당근|브로콜리|오이|양파|토마토|배추|양상추|파프리카|샐러드 채소|시금치|애호박|부추|단호박|쌈채소/.test(ingredients);
+    if (!hasProtein || !hasVegetable) return false;
+    return goal.value === 'variety' || dish.dataset.cooking === 'steam-boil-roast';
+  }
+
+  const servingSelect = document.querySelector('#portion-count');
+  try {
+    const savedCount = localStorage.getItem(weekKey + ':portions');
+    if ([...servingSelect.options].some(option => option.value === savedCount)) servingSelect.value = savedCount;
+  } catch { storageWarning = '인원 설정을 불러올 수 없어요'; }
+  const portions = () => Number(servingSelect.value);
+  const pretty = value => String(Number(value.toFixed(3)));
+  const euro = cents => '€' + (cents / 100).toFixed(2);
+  const nutrientTotals = new Map();
+  const recipeBase = new Map();
+  const feedbackKey = 'mohemeokji:44369:preferences:v1';
+  const feedback = new Map();
+  try {
+    const saved = JSON.parse(localStorage.getItem(feedbackKey) || '{}');
+    for (const [digest, value] of Object.entries(saved)) {
+      if (['again','avoid'].includes(value)) feedback.set(digest,value);
+    }
+  } catch { storageWarning = '메뉴 선호도를 불러올 수 없어요'; }
+
+  function addFeedback(dish) {
+    const group = document.createElement('div');
+    group.className = 'recipe-feedback';
+    for (const [value,text] of [['again','다시 먹고 싶어요'],['avoid','자동 추천에서 빼기']]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.preference = value;
+      button.dataset.forRecipe = dish.dataset.recipeKey;
+      button.textContent = text;
+      button.setAttribute('aria-pressed',String(feedback.get(dish.dataset.recipeKey)===value));
+      group.append(button);
+    }
+    const note = document.createElement('small');
+    note.textContent = '이 브라우저의 다음 자동 채우기부터 반영돼요.';
+    dish.append(group,note);
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-preference]');
+    if (!button) return;
+    const {forRecipe,preference} = button.dataset;
+    if (feedback.get(forRecipe)===preference) feedback.delete(forRecipe);
+    else feedback.set(forRecipe,preference);
+    for (const copy of document.querySelectorAll('[data-for-recipe]')) {
+      if (copy.dataset.forRecipe === forRecipe) copy.setAttribute('aria-pressed',String(feedback.get(forRecipe)===copy.dataset.preference));
+    }
+    try { localStorage.setItem(feedbackKey,JSON.stringify(Object.fromEntries(feedback))); }
+    catch {
+      storageWarning = '메뉴 선호도를 현재 화면에서만 유지해요';
+      showPlan();
+    }
+  });
+  for (const [title, dish] of recipes) {
+    const ingredients = [...dish.querySelectorAll('a[href^="#item-"]')].map(link => link.textContent);
+    const extra = [...dish.querySelectorAll('p b')].find(label => label.textContent === '별도 준비');
+    const pantry = extra ? extra.parentElement.textContent.slice(6).split(', ') : [];
+    const steps = [...dish.querySelectorAll('.recipe-steps li')].map(li => li.textContent);
+    const metadata = dish.querySelector('summary small').textContent;
+    recipeBase.set(title, {ingredients, pantry, steps, extra, metadata});
+    const cookButton = document.createElement('button');
+    cookButton.type = 'button';
+    cookButton.dataset.cook = title;
+    cookButton.className = 'primary';
+    cookButton.textContent = '단계별 요리 시작';
+    const source = document.createElement('small');
+    source.className = 'recipe-credit';
+    source.textContent = dish.dataset.cooked
+      ? 'AI 작성 · 직접 조리 기록 ' + dish.dataset.cooked
+      : 'AI 작성 · 실제 조리 미검증 · 전단 링크는 상품 가격의 출처예요.';
+    dish.querySelector('summary').after(cookButton);
+    if (!dish.dataset.sourceId) cookButton.before(source);
+    addFeedback(dish);
+    const picture = Number(dish.dataset.legacyPhoto ?? -1);
+    const photo = dish.dataset.photo;
+    const custom = photo === dish.dataset.recipeKey && /^[a-f0-9]{64}$/.test(photo);
+    if (custom || picture >= 0) {
+      const figure = document.createElement('figure');
+      figure.className = 'meal-photo';
+      const image = document.createElement('div');
+      image.role = 'img';
+      image.setAttribute('aria-label', title + ' AI 조리 예시');
+      if (custom) {
+        image.style.backgroundImage = 'url("photos/' + photo + '.jpg")';
+        image.style.backgroundSize = 'cover';
+      } else if (picture === 0) image.className = 'duruchigi';
+      else image.style.backgroundPosition = ((picture - 1) % 3 * 50) + '% ' + (Math.floor((picture - 1) / 3) * 50) + '%';
+      const caption = document.createElement('figcaption');
+      caption.textContent = 'AI 조리 예시';
+      figure.append(image, caption);
+      cookButton.before(figure);
+    }
+  }
+
+  function adjustMeasure(text) {
+    if (portions() === 2) return text;
+    return text.replace(/(\d+(?:\.\d+)?)?([½¼⅓]?) *(ml|mL|L|g|큰술|작은술|공기|개|캔|장|팩|컵|대|마리|숟갈)/g,
+      (match, whole, fraction, unit) => {
+        if (!whole && !fraction) return match;
+        const amount = Number(whole || 0) + ({'½':0.5,'¼':0.25,'⅓':1/3}[fraction] || 0);
+        return pretty(amount * portions() / 2) + unit;
+      });
+  }
+  function scaleRecipes() {
+    for (const [title, dish] of recipes) {
+      const base = recipeBase.get(title);
+      dish.querySelector('summary small').textContent = adjustMeasure(base.metadata);
+      dish.querySelectorAll('a[href^="#item-"]').forEach((link,i) => {
+        link.textContent = adjustMeasure(base.ingredients[i]);
+      });
+      if (base.extra) base.extra.parentElement.replaceChildren(base.extra, '　' + base.pantry.map(adjustMeasure).join(', '));
+      dish.querySelectorAll('.recipe-steps li').forEach((li,i) => {
+        li.textContent = adjustMeasure(base.steps[i]);
+      });
+      dish.querySelector('h5').textContent = '만드는 순서 · ' + portions() + '인분';
+    }
+    document.querySelector('#header-count').textContent = portions() + '인분';
+  }
+  servingSelect.onchange = () => {
+    try { localStorage.setItem(weekKey + ':portions', servingSelect.value); }
+    catch { storageWarning = '인원을 이 화면에서만 유지해요'; }
+    scaleRecipes();
+    showIngredient();
+    showPlan('주간 인원 변경 · 필요한 양을 다시 확인하세요');
+  };
+
+  const cookDialog = document.querySelector('#cook-mode');
+  const duration = document.querySelector('#duration');
+  const clock = document.querySelector('#countdown');
+  const toggleClock = document.querySelector('#toggle-clock');
+  let activeDish;
+  let stepIndex = 0;
+  let countdown;
+  let deadline = 0;
+  let seconds = 0;
+  function paintTime() {
+    clock.textContent = seconds ? Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0') : '시간 종료';
+    toggleClock.textContent = deadline ? '일시정지' : seconds ? '시작' : '다시 시작';
+  }
+  function pauseClock() {
+    clearInterval(countdown);
+    deadline = 0;
+    paintTime();
+  }
+  function resetClock() {
+    duration.value = Math.max(1, Math.min(180, Math.round(Number(duration.value) || 1)));
+    seconds = Number(duration.value) * 60;
+    pauseClock();
+  }
+  toggleClock.onclick = () => {
+    if (deadline) return pauseClock();
+    if (!seconds) resetClock();
+    deadline = Date.now() + seconds * 1000;
+    paintTime();
+    countdown = setInterval(() => {
+      seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      if (!seconds) pauseClock();
+      else paintTime();
+    }, 250);
+  };
+  duration.onchange = resetClock;
+  document.querySelector('#reset-clock').onclick = resetClock;
+  function showStep() {
+    const base = recipeBase.get(activeDish);
+    const text = adjustMeasure(base.steps[stepIndex]);
+    document.querySelector('#cook-title').textContent = activeDish + ' · ' + portions() + '인분';
+    document.querySelector('#cook-progress').textContent = (stepIndex + 1) + ' / ' + base.steps.length + '단계';
+    document.querySelector('#cook-text').textContent = text;
+    document.querySelector('#cook-measures').textContent = [...base.ingredients,...base.pantry].map(adjustMeasure).join(' · ');
+    document.querySelector('#previous-step').disabled = stepIndex === 0;
+    document.querySelector('#next-step').textContent = stepIndex + 1 === base.steps.length ? '요리 완료' : '다음 단계';
+    duration.value = text.match(/(\d+)분/)?.[1] || 1;
+    resetClock();
+    cookDialog.scrollTop = 0;
+  }
+  document.addEventListener('click', event => {
+    const start = event.target.closest('[data-cook]');
+    if (!start) return;
+    activeDish = start.dataset.cook;
+    stepIndex = 0;
+    showStep();
+    cookDialog.showModal();
+  });
+  document.querySelector('#previous-step').onclick = () => { if (stepIndex) { stepIndex--; showStep(); } };
+  document.querySelector('#next-step').onclick = () => {
+    if (stepIndex + 1 === recipeBase.get(activeDish).steps.length) cookDialog.close();
+    else { stepIndex++; showStep(); }
+  };
+  document.querySelector('#end-cooking').onclick = () => cookDialog.close();
+  cookDialog.addEventListener('close', pauseClock);
+
+  // The sale denominator may differ from the actual package weight.
+  function quote(item) {
+    if (!item.offer || item.unknown || item.amounts.size !== 1 || item.name.includes('뼈 제거 후')) return null;
+    const offer = item.offer;
+    if (!offer || item.slots.some(slot => !purchaseWindow(offer, Number(slot.split('-')[0])))) return null;
+    const [unit, needed] = [...item.amounts][0];
+    const price = offer.textContent.replace(/(\d),(\d)/g,'$1.$2').replace(/Liter당/gi,'l당').match(/· ([\d.]+) *(kg|g|ml|l|개|Stück)당 €(\d+\.\d+)/);
+    if (!price) return null;
+    const base = Number(price[1]) * (['kg','l'].includes(price[2]) ? 1000 : 1);
+    const measure = {kg:'g',g:'g',l:'ml',ml:'ml',개:'개',Stück:'개'}[price[2]];
+    if (measure !== unit) return null;
+    const cents = Math.round(Number(price[3]) * 100);
+    const size = Number(offer.dataset.pack || base);
+    const loose = offer.dataset.sale === 'weight';
+    if (!loose && !offer.dataset.pack) return null;
+    const packs = loose ? 0 : Math.ceil(needed/size);
+    const purchase = loose ? needed : packs * size;
+    return {cents: Math.round(purchase * cents / base), left:purchase-needed, unit, packs, purchase};
+  }
+  function quantityLabel(item) {
+    const parts = [...item.amounts].map(([unit,amount]) => pretty(amount) + unit);
+    if (item.unknown) parts.push('수량 확인');
+    return parts.join(' + ');
+  }
+  function itemCheck(item) {
+    const signature = JSON.stringify([quantityLabel(item),item.slots.length]);
+    const state = checks[item.key];
+    const checked = state?.signature === signature && ['home','cart'].includes(state.value) ? state.value : '';
+    return {signature, checked};
+  }
+  function updateWeekSummary() {
+    const items = weeklyItems();
+    showBudget(items);
+    const leftovers = new Map();
+    let cents = 0, quoted = 0, missing = 0;
+    for (const item of items) {
+      const {checked} = itemCheck(item);
+      if (checked === 'home') continue;
+      const price = quote(item);
+      const cost = manualPrices.get(priceKey(item)) ?? price?.cents;
+      if (cost == null) { if (!checked) missing++; continue; }
+      if (!checked) { cents += cost; quoted++; }
+      if (price?.left > 0) leftovers.set(item.offer.id, {item, ...price});
+    }
+    const selectedTitles = Object.values(meals);
+    const totals = [0,0,0,0];
+    let covered = 0;
+    for (const title of selectedTitles) {
+      if (!nutrientTotals.has(title)) continue;
+      covered++;
+      nutrientTotals.get(title).forEach((value,i) => totals[i] += value);
+    }
+    const cost = quoted || !missing ? euro(cents) : '산출 대기';
+    const info = '추가 구매 예상 소계 ' + cost + ' · 미산정 ' + missing + '품목';
+    document.querySelector('#weekly-price').textContent = info;
+    document.querySelector('#cart-price').textContent = info;
+    document.querySelector('#weekly-nutrients').textContent = covered
+      ? '계산 가능 ' + covered + '/' + selectedTitles.length + '끼 · 1인 1끼 평균 ' + Math.round(totals[0]/covered)
+        + ' kcal · 단백질 ' + pretty(totals[1]/covered) + 'g · 식이섬유 ' + pretty(totals[2]/covered)
+        + 'g · 나트륨 ' + Math.round(totals[3]/covered) + 'mg'
+      : '선택한 메뉴 중 영양 추정 가능 0/' + selectedTitles.length + '끼';
+    const list = document.querySelector('#leftovers');
+    list.replaceChildren();
+    for (const [id, stock] of leftovers) {
+      const row = document.createElement('div');
+      row.className = 'stock-row';
+      const label = document.createElement('strong');
+      label.textContent = stock.item.name + ' 약 ' + pretty(stock.left) + stock.unit + ' 남음 · ' + stock.item.store;
+      row.append(label);
+      const candidates = [];
+      for (const dish of dishes) {
+        if (selectedTitles.includes(dish.dataset.recipe) || !fitsGoal(dish)) continue;
+        const link = dish.querySelector('a[href="#' + id + '"]');
+        if (!link || link.textContent.includes('뼈 제거 후')) continue;
+        const {name, quantity} = readIngredient(link.textContent);
+        if (id === 'item-224' && name !== stock.item.name) continue;
+        if (quantity?.unit === stock.unit && quantity.amount <= stock.left) {
+          candidates.push({dish,amount:quantity.amount});
+        }
+      }
+      candidates.sort((a,b) => b.amount - a.amount);
+      for (const {dish,amount} of candidates.slice(0,3)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = dish.dataset.recipe + ' · ' + pretty(amount) + stock.unit;
+        button.onclick = () => {
+          const firstDay = Math.max(...[...dish.querySelectorAll('a[href^="#item-"]')].map(a => Number(document.querySelector(a.hash).dataset.start || 0)));
+          const empty = [...cells.keys()].find(slot => !meals[slot] && Number(slot[0]) >= firstDay);
+          choose({title:dish.dataset.recipe}, empty || firstDay + '-0');
+        };
+        row.append(button);
+      }
+      list.append(row);
+    }
+    document.querySelector('#stock-title').textContent = '남을 재료와 추천 메뉴 · ' + leftovers.size + '품목';
+    document.querySelector('#weekly-summary').hidden = !selectedTitles.length;
+  }
+
+  function showPlan(message = '') {
+    updateWeekSummary();
+    let count = 0;
+    let matchingCount = 0;
+    const reminders = new Set();
+    for (const [key, cell] of cells) {
+      const title = meals[key];
+      const filled = recipes.has(title);
+      if (filled) {
+        count++;
+        const recipe = recipes.get(title);
+        if (fitsGoal(recipe)) matchingCount++;
+        const day = Number(key.split('-')[0]);
+        for (const link of recipe.querySelectorAll('a[href^="#item-"]')) {
+          const offer = document.querySelector(link.hash);
+          if (!offer) continue;
+          const window = purchaseWindow(offer, day);
+          if (!window) {
+            if (offer.dataset.notice) reminders.add(offer.dataset.notice);
+          } else if (offer.dataset.purchaseDeadline && dayDate(day) > offer.dataset.purchaseDeadline) {
+            const deadline = '구매 마감 ' + shortDate(offer.dataset.purchaseDeadline);
+            if (![...reminders].some(r => r === deadline || r.startsWith(deadline + ' ·'))) {
+              reminders.add(deadline + ' · 유통기한·보관 상태를 확인한 뒤 후속 식사를 계획하세요');
+            }
+          }
+        }
+        if (day === 6 && ![...reminders].some(r => r.startsWith('구매 마감 '))) {
+          reminders.add('일요일 재료는 토요일까지 구매');
+        }
+      }
+      cell.textContent = filled ? title : '+';
+      cell.draggable = filled;
+      cell.setAttribute('aria-label', cell.dataset.label + ' ' + (filled ? title + ' 변경' : '메뉴 선택'));
+    }
+    document.querySelector('#buy-notes').textContent = [...reminders].join(' · ');
+    document.querySelector('#fill-week').disabled = count === cells.size;
+    const match = (goal.value !== 'all' || shopFilter.value) && count ? '조건 일치 ' + matchingCount + '/' + count + '끼' : '';
+    statusLine.textContent = [count + '/21끼', match, message, storageWarning].filter(Boolean).join(' · ');
+    document.dispatchEvent(new Event('meal:plan'));
+  }
+
+  function proposedPlacement(source, target) {
+    const plan = {...meals};
+    if (source.from && source.from !== target) {
+      if (plan[target]) plan[source.from] = plan[target];
+      else delete plan[source.from];
+    }
+    if (source.title) plan[target] = source.title;
+    else delete plan[target];
+    return plan;
+  }
+
+  function place(source, target) {
+    if (source.from === target) return;
+    meals = proposedPlacement(source, target);
+    undoFill.hidden = true;
+    automatic.delete(target);
+    if (source.from) automatic.delete(source.from);
+    if (source.title) planner.open = true;
+    savePlan(cells.get(target).dataset.label + (source.title ? '에 담았어요' : ' 비웠어요'));
+  }
+
+  function savePlan(message) {
+    try {
+      localStorage.setItem(weekKey, JSON.stringify(meals));
+      storageWarning = '';
+      storeBudget();
+    } catch {
+      storageWarning = '저장 불가 · 이 화면에서만 유지';
+    }
+    showPlan(message);
+  }
+
+  function updateDestination() {
+    const key = dayChoice.value + '-' + timeChoice.value;
+    const existing = meals[key];
+    const moving = selected.from && selected.title === document.querySelector('#place-name').value;
+    const action = moving ? (selected.from === key ? '확인' : existing ? '서로 바꾸기' : '이동') : existing ? '교체' : '담기';
+    document.querySelector('#place-action').textContent = action;
+    document.querySelector('#place-current').textContent = existing ? '현재 메뉴 · ' + existing : '빈칸';
+  }
+
+  function choose(source, key) {
+    selected = source;
+    const [day, time] = key.split('-');
+    dayChoice.value = day;
+    timeChoice.value = time;
+    const titlePicker = document.querySelector('#place-name');
+    for (const option of titlePicker.options) {
+      if (option.value) option.disabled = !source.from && !fitsGoal(recipes.get(option.value));
+    }
+    titlePicker.value = source.title || '';
+    titlePicker.disabled = false;
+    document.querySelector('#remove-meal').hidden = !source.from;
+    document.querySelector('#place-heading').textContent = source.from ? '메뉴 교체 또는 이동' : '식단표에 담기';
+    dialog.classList.toggle('empty-slot', !source.title);
+    updateDestination();
+    showSelectedRecipe();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  const grid = planner.querySelector('.plan-grid');
+  function heading(text) {
+    const label = document.createElement('strong');
+    label.textContent = text;
+    grid.append(label);
+  }
+  heading('');
+  dayLabels.forEach((day, i) => {
+    dayChoice.add(new Option(day, i));
+    heading(day.replace(/^\d+월 /, '').replace('일 ', ' ').replace('요일', ''));
+  });
+  moments.forEach((moment, time) => {
+    timeChoice.add(new Option(moment, time));
+    heading(moment);
+    dayLabels.forEach((day, i) => {
+      const key = i + '-' + time;
+      const cell = document.createElement('button');
+      cell.dataset.slot = key;
+      cell.dataset.label = day + ' ' + moment;
+      cell.addEventListener('click', () => choose({title: meals[key], from: meals[key] ? key : null}, key));
+      cells.set(key, cell);
+      grid.append(cell);
+    });
+  });
+  for (const title of [...recipes.keys()].sort((a,b) => a.localeCompare(b, 'ko'))) {
+    document.querySelector('#place-name').add(new Option(title, title));
+  }
+  function showSelectedRecipe() {
+    const preview = document.querySelector('#selected-recipe');
+    const recipe = recipes.get(document.querySelector('#place-name').value);
+    preview.hidden = !recipe;
+    preview.open = Boolean(recipe);
+    const body = preview.querySelector('div');
+    body.replaceChildren();
+    dialog.classList.toggle('empty-slot', !recipe);
+    if (!recipe) {
+      document.querySelector('#place-heading').textContent = '식단표에 담기';
+      return;
+    }
+    for (const element of recipe.children) {
+      if (element.tagName !== 'SUMMARY') body.append(element.cloneNode(true));
+    }
+    for (const link of body.querySelectorAll('a[href^="#item-"]')) {
+      const offer = document.querySelector(link.hash);
+      const text = document.createElement('span');
+      text.textContent = link.textContent;
+      text.title = offer.textContent;
+      link.replaceWith(text);
+    }
+    document.dispatchEvent(new CustomEvent('meal:detail', {detail:recipe}));
+  }
+  document.querySelector('#place-name').onchange = () => {
+    updateDestination();
+    showSelectedRecipe();
+  };
+  dayChoice.onchange = timeChoice.onchange = updateDestination;
+  dialog.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const title = document.querySelector('#place-name').value;
+    if (!recipes.has(title)) return;
+    const target = dayChoice.value + '-' + timeChoice.value;
+    place({title, from:title === selected.title ? selected.from : null}, target);
+    document.dispatchEvent(new Event('meal:placed'));
+    dialog.close();
+  };
+  document.querySelector('#remove-meal').onclick = () => {
+    place({title:null}, selected.from);
+    dialog.close();
+  };
+  document.querySelector('#cancel-meal').onclick = () => dialog.close();
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.place-dish');
+    if (!button) return;
+    event.preventDefault();
+    const title = button.closest('.dish').dataset.recipe;
+    const dish = recipes.get(title);
+    const day = dayLabels.indexOf(dish.closest('.day').querySelector('h2').textContent);
+    const time = moments.indexOf(dish.closest('.slot').querySelector('h3').textContent);
+    choose({title}, day + '-' + time);
+  });
+
+  document.addEventListener('dragstart', event => {
+    const source = event.target.closest('[data-slot], .dish');
+    if (!source || event.target.closest('a')) return;
+    const from = source.dataset.slot;
+    const title = from ? meals[from] : source.dataset.recipe;
+    if (!recipes.has(title)) return;
+    dragged = {title, from};
+    event.dataTransfer.setData('text/plain', title);
+    event.dataTransfer.effectAllowed = from ? 'move' : 'copy';
+    planner.open = true;
+  });
+  grid.addEventListener('dragover', event => {
+    const cell = event.target.closest('[data-slot]');
+    if (!dragged || !cell) return;
+    event.preventDefault();
+    cell.classList.add('receiving');
+  });
+  grid.addEventListener('dragleave', event => event.target.classList.remove('receiving'));
+  grid.addEventListener('drop', event => {
+    const cell = event.target.closest('[data-slot]');
+    if (!dragged || !cell) return;
+    event.preventDefault();
+    cell.classList.remove('receiving');
+    place(dragged, cell.dataset.slot);
+    dragged = null;
+  });
+  document.addEventListener('dragend', () => {
+    dragged = null;
+    grid.querySelectorAll('.receiving').forEach(cell => cell.classList.remove('receiving'));
+  });
+  try {
+    const saved = JSON.parse(localStorage.getItem(weekKey) || '{}');
+    const unavailable = [];
+    for (const key of cells.keys()) {
+      if (recipes.has(saved?.[key])) meals[key] = saved[key];
+      else if (typeof saved?.[key] === 'string' && saved[key]) unavailable.push(saved[key]);
+    }
+    if (unavailable.length) {
+      storageWarning = '행사 확인이 안 된 메뉴 ' + unavailable.length + '끼는 비웠어요. 이전 메뉴: ' + unavailable.join(', ');
+      localStorage.setItem(weekKey + ':before-offer-change', JSON.stringify(saved));
+    }
+  } catch {
+    storageWarning = '저장한 식단을 불러올 수 없어요';
+  }
+  planner.hidden = false;
+  planner.open = true;
+  [...grid.children].forEach((el, index) => {
+    el.style.setProperty('--row', index % 8 + 1);
+    el.style.setProperty('--col', Math.floor(index / 8) + 1);
+  });
+  document.querySelector('#plan-actions').hidden = false;
+  // Quantities refer to the recipe, while the flyer describes sale units.
+  function readIngredient(text) {
+    const clean = text.replace('삶은 달걀', '달걀').replace(' 약 ', ' ')
+      .replace(/ \(지어둔 밥.*\)/, '').replace(/\d+(?:\.\d+)?장[ (]+(\d+(?:\.\d+)?)g\)?$/, '$1g');
+    if (clean.includes('뼈 제거 후')) return {name: clean.split(' ')[0] + ' (뼈 제거 후)', quantity: {amount:parseFloat(clean.split(' ')[1]), unit:'g'}};
+    const parts = clean.match(/^(.+?) (\d*(?:\.\d+)?)([½¼⅓]?)(g|ml|공기|큰술|작은술|개|캔|장|컵|팩|대|마리)$/);
+    if (!parts) return {name: clean, quantity: null};
+    const [, name, whole, fraction, unit] = parts;
+    const amount = Number(whole) + ({'½':0.5,'¼':0.25,'⅓':1/3}[fraction] || 0);
+    if (unit === '큰술' || unit === '작은술') {
+      return {name, quantity: {amount: amount * (unit === '큰술' ? 15 : 5), unit:'ml'}};
+    }
+    return {name, quantity: {amount, unit}};
+  }
+
+  const nutrientReference = {
+    "닭가슴살": [171077, "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw", 120.0, 22.5, 0.0, 45.0],
+    "브로콜리": [170379, "Broccoli, raw", 34.0, 2.82, 2.6, 33.0],
+    "당근": [170393, "Carrots, raw", 41.0, 0.93, 2.8, 69.0],
+    "양파": [170000, "Onions, raw", 40.0, 1.1, 1.7, 4.0],
+    "감자": [170026, "Potatoes, flesh and skin, raw", 77.0, 2.05, 2.1, 6.0],
+    "마늘": [169230, "Garlic, raw", 149.0, 6.36, 2.1, 17.0],
+    "양송이": [169251, "Mushrooms, white, raw", 22.0, 3.09, 1.0, 5.0],
+    "소금": [173468, "Salt, table", 0.0, 0.0, 0.0, 38758.0],
+    "후추": [170931, "Spices, pepper, black", 251.0, 10.39, 25.3, 20.0],
+    "간장": [174277, "Soy sauce made from soy and wheat (shoyu)", 53.0, 8.14, 0.8, 5493.0],
+    "설탕": [169655, "Sugars, granulated", 387.0, 0.0, 0.0, 1.0],
+    "식초": [172237, "Vinegar, distilled", 18.0, 0.0, 0.0, 2.0],
+    "식용유": [172336, "Oil, canola", 884.0, 0.0, 0.0, 0.0],
+    "올리브유": [171413, "Oil, olive, salad or cooking", 884.0, 0.0, 0.0, 2.0],
+    "참기름": [171016, "Oil, sesame, salad or cooking", 884.0, 0.0, 0.0, 0.0],
+    "빨간 파프리카": [170108, "Peppers, sweet, red, raw", 26.0, 0.99, 2.1, 4.0],
+    "오이": [168409, "Cucumber, with peel, raw", 15.0, 0.65, 0.5, 2.0],
+    "배추": [169979, "Cabbage, chinese (pe-tsai), raw", 16.0, 1.2, 1.2, 9.0],
+    "양배추": [169975, "Cabbage, raw", 25.0, 1.28, 2.5, 18.0],
+    "달걀": [171287, "Egg, whole, raw, fresh", 143.0, 12.56, 0.0, 142.0],
+    "바스마티쌀": [169756, "Rice, white, long-grain, regular, raw, unenriched", 365.0, 7.13, 1.3, 5.0],
+    "사과": [171688, "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)", 52.0, 0.26, 2.4, 1.0],
+    "오트밀": [173904, "Cereals, oats, regular and quick, not fortified, dry", 379.0, 13.15, 10.1, 6.0],
+    "계피": [171320, "Spices, cinnamon, ground", 247.0, 3.99, 53.1, 10.0],
+    "우유": [172217, "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D", 61.0, 3.15, 0.0, 43.0],
+    "플레인 요거트": [171284, "Yogurt, plain, whole milk", 61.0, 3.47, 0.0, 46.0],
+    "딸기": [167762, "Strawberries, raw", 32.0, 0.67, 2.0, 1.0],
+    "바나나": [173944, "Bananas, raw", 89.0, 1.09, 2.6, 1.0],
+    "레몬": [167746, "Lemons, raw, without peel", 29.0, 1.1, 2.8, 2.0],
+    "아보카도": [171705, "Avocados, raw, all commercial varieties", 160.0, 2.0, 6.7, 7.0],
+    "통밀빵": [172688, "Bread, whole-wheat, commercially prepared", 252.0, 12.45, 6.0, 455.0],
+    "참깨": [170150, "Seeds, sesame seeds, whole, dried", 573.0, 17.73, 11.8, 11.0],
+    "생강": [169231, "Ginger root, raw", 80.0, 1.82, 2.0, 13.0],
+    "소 다짐육": [174030, "Beef, ground, 90% lean meat / 10% fat, raw", 176.0, 20.0, 0.0, 66.0],
+    "돼지안심": [168312, "Pork, fresh, loin, tenderloin, separable lean and fat, raw", 120.0, 20.65, 0.0, 52.0],
+    "가염버터": [173410, "Butter, salted", 717.0, 0.85, 0.0, 643.0],
+    "방울토마토": [170457, "Tomatoes, red, ripe, raw, year round average", 18.0, 0.88, 1.2, 5.0],
+    "모차렐라": [170845, "Cheese, mozzarella, whole milk", 299.0, 22.17, 0.0, 486.0],
+    "파스타": [168927, "Pasta, dry, unenriched", 371.0, 13.04, 3.2, 6.0],
+    "스파게티": [168927, "Pasta, dry, unenriched", 371.0, 13.04, 3.2, 6.0],
+    "짧은 파스타": [168927, "Pasta, dry, unenriched", 371.0, 13.04, 3.2, 6.0],
+    "펜네": [168927, "Pasta, dry, unenriched", 371.0, 13.04, 3.2, 6.0],
+    "단호박": [170489, "Squash, winter, all varieties, raw", 34.0, 0.95, 1.5, 4.0],
+    "익힌 병아리콩": [173757, "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt", 164.0, 8.86, 7.6, 7.0],
+    "쿠스쿠스": [169699, "Couscous, dry", 376.0, 12.76, 5.0, 10.0],
+    "오렌지": [169097, "Oranges, raw, all commercial varieties", 47.0, 0.94, 2.4, 0.0],
+    "칠면조": [174515, "Turkey, retail parts, breast, meat only, raw", 114.0, 23.34, 0.0, 74.0],
+    "칠면조 가슴살": [174515, "Turkey, retail parts, breast, meat only, raw", 114.0, 23.34, 0.0, 74.0],
+    "생연어": [175167, "Fish, salmon, Atlantic, farmed, raw", 208.0, 20.42, 0.0, 59.0],
+    "냉동 완두콩": [170016, "Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)", 77.0, 5.22, 4.5, 108.0],
+    "오레가노": [171328, "Spices, oregano, dried", 265.0, 9.0, 42.5, 25.0],
+    "식빵": [174924, "Bread, white, commercially prepared (includes soft bread crumbs)", 266.0, 8.85, 2.7, 490.0],
+    "파프리카가루": [171329, "Spices, paprika", 282.0, 14.14, 34.9, 68.0],
+    "해동 연어": [175167, "Fish, salmon, Atlantic, farmed, raw", 208.0, 20.42, 0.0, 59.0],
+    "로마토마토": [170457, "Tomatoes, red, ripe, raw, year round average", 18.0, 0.88, 1.2, 5.0],
+    "토마토": [170457, "Tomatoes, red, ripe, raw, year round average", 18.0, 0.88, 1.2, 5.0]
+  };
+  // USDA SR Legacy, per 100 g: FDC id, food description, kcal, protein, fiber, sodium.
+  const pieceGrams = {달걀:50, 양파:150, 감자:150, 당근:80, 오이:250, 사과:180,
+    바나나:120, 오렌지:130, 아보카도:130, 레몬:60, 식빵:30, 통밀빵:30};
+  const densities = {우유:1.03, 식용유:0.92, 올리브유:0.91, 참기름:0.92, 식초:1, 간장:1.16};
+  function showNutrition(dish) {
+    const values = [0,0,0,0];
+    const sources = [];
+    const ingredients = [...dish.querySelectorAll('a[href^="#item-"]')].map(a => a.textContent);
+    for (const label of dish.querySelectorAll('p b')) {
+      if (label.textContent === '별도 준비') ingredients.push(...label.parentElement.textContent.slice(6).split(', '));
+    }
+    for (const ingredient of ingredients) {
+      const {name, quantity} = readIngredient(ingredient);
+      const food = nutrientReference[name];
+      if (!food || !quantity) return;
+      const factor = {g:1, ml:densities[name], 개:pieceGrams[name], 장:pieceGrams[name]}[quantity.unit];
+      if (!factor) return;
+      const grams = quantity.amount * factor;
+      const link = document.createElement('a');
+      link.textContent = name + ' ' + Number(grams.toFixed(1)) + 'g · ' + food[1];
+      link.href = 'https://fdc.nal.usda.gov/food-details/' + food[0] + '/nutrients';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      sources.push(link);
+      for (let i=0; i<values.length; i++) values[i] += grams * food[i+2] / 200;
+    }
+    const [kcal,protein,fiber,sodium] = values;
+    const panel = document.createElement('div');
+    panel.className = 'nutrition';
+    const stats = document.createElement('strong');
+    stats.textContent = '1인분 추정 · ' + Math.round(kcal) + ' kcal · 단백질 ' + protein.toFixed(1)
+      + 'g · 식이섬유 ' + fiber.toFixed(1) + 'g · 나트륨 ' + Math.round(sodium) + 'mg';
+    const basis = document.createElement('details');
+    const heading = document.createElement('summary');
+    heading.textContent = '환산량과 USDA 기준 식품';
+    const assumptions = document.createElement('small');
+    assumptions.textContent = '2인분 재료를 유사한 USDA 일반 식품에 대응하고 전량을 반씩 먹는다고 가정했어요. 개당 무게, 제품별 지방·염분, 버리는 국물과 기름에 따라 달라져요.';
+    basis.append(heading, assumptions);
+    for (const link of sources) {
+      const line = document.createElement('small');
+      line.append(link);
+      basis.append(line);
+    }
+    nutrientTotals.set(dish.dataset.recipe, values);
+    panel.append(stats,basis);
+    dish.append(panel);
+  }
+  for (const dish of dishes) showNutrition(dish);
+  scaleRecipes();
+
+  function weeklyItems(plan = meals) {
+    const items = new Map();
+    function include(text, offer, slot) {
+      const {name, quantity} = readIngredient(text);
+      const store = offer ? offerStore(offer) : '기타 식재료와 양념';
+      const product = offer?.querySelector('[lang=de]').textContent;
+      const variant = name.includes('뼈 제거 후') || offer?.id === 'item-224' ? name : '';
+      const key = JSON.stringify([store, product || name, offer?.id, variant]);
+      if (!items.has(key)) {
+        items.set(key, {key, store, name, offer, amounts:new Map(), unknown:false, slots:[]});
+      }
+      const item = items.get(key);
+      item.slots.push(slot);
+      if (quantity) {
+        const {unit, amount} = quantity;
+        item.amounts.set(unit, (item.amounts.get(unit) || 0) + amount);
+      } else {
+        item.unknown = true;
+      }
+    }
+    // A restored plan and a newly filled plan can have different insertion orders.
+    for (const slot of cells.keys()) {
+      const recipe = recipes.get(plan[slot]);
+      if (!recipe) continue;
+      for (const link of recipe.querySelectorAll('a[href^="#item-"]')) {
+        include(link.textContent, document.querySelector(link.hash), slot);
+      }
+      for (const label of recipe.querySelectorAll('p b')) {
+        if (label.textContent !== '별도 준비') continue;
+        const extras = label.parentElement.textContent.slice(label.textContent.length).trim();
+        for (const text of extras.split(', ')) {
+          if (!/^물 [0-9¼½⅓]/.test(text)) include(text, null, slot);
+        }
+      }
+    }
+    return [...items.values()].sort((a,b) => a.name.localeCompare(b.name, 'ko'));
+  }
+
+  const listKey = weekKey + ':groceries';
+  const checklist = document.querySelector('#shopping-items');
+  const listStatus = document.querySelector('#shopping-status');
+  const printList = document.querySelector('#print-list');
+  let checks = {};
+  try {
+    const stored = JSON.parse(localStorage.getItem(listKey));
+    if (stored && typeof stored === 'object' && !Array.isArray(stored)) checks = stored;
+  } catch {
+    storageWarning = '장보기 기록을 불러올 수 없어요';
+  }
+
+  // Track the full grocery budget separately from the remaining checkout list.
+  const budgetInput = document.querySelector('#weekly-budget');
+  const budgetKey = weekKey + ':budget-v1';
+  const strictBudget = document.querySelector('#priced-only');
+  let automatic = new Set();
+  const manualPrices = new Map();
+  function moneyInput(value) {
+    const text = value.trim().replace(',', '.');
+    if (!/^\d{1,6}(?:\.\d{1,2})?$/.test(text)) return null;
+    return Math.round(Number(text) * 100);
+  }
+  try {
+    const stored = JSON.parse(localStorage.getItem(budgetKey) || '{}');
+    if (Number.isSafeInteger(stored.limit) && stored.limit > 0) budgetInput.value = String(stored.limit / 100);
+    strictBudget.checked = stored.strict === true;
+    for (const [slot, title] of Object.entries(stored.automatic || {})) {
+      if (meals[slot] === title && cells.has(slot)) automatic.add(slot);
+    }
+    for (const [key, value] of Object.entries(stored.prices || {})) {
+      if (Number.isSafeInteger(value) && value >= 0) manualPrices.set(key, value);
+    }
+  } catch { storageWarning = '예산 설정을 불러올 수 없어요'; }
+
+  function storeBudget() {
+    try {
+      localStorage.setItem(budgetKey, JSON.stringify({
+        limit:moneyInput(budgetInput.value), strict:strictBudget.checked,
+        automatic:Object.fromEntries([...automatic].map(slot => [slot, meals[slot]])),
+        prices:Object.fromEntries(manualPrices)
+      }));
+    } catch { storageWarning = '예산 설정을 이 화면에서만 유지해요'; }
+  }
+  const priceKey = item => JSON.stringify([item.key, quantityLabel(item)]);
+  function weeklyCost(items) {
+    let cents = 0, missing = 0, confirmed = 0;
+    for (const item of items) {
+      if (itemCheck(item).checked === 'home') continue;
+      const price = manualPrices.get(priceKey(item)) ?? quote(item)?.cents;
+      if (price == null) missing++;
+      else { cents += price; confirmed++; }
+    }
+    return {cents, missing, confirmed};
+  }
+  function showBudget(items) {
+    const limit = moneyInput(budgetInput.value);
+    const cost = weeklyCost(items);
+    const count = Object.keys(meals).length;
+    const valid = limit !== null && limit > 0;
+    const invalid = budgetInput.value.trim() && !valid;
+    const message = [];
+    if (invalid) message.push('예산은 0보다 큰 금액으로 소수 둘째 자리까지 입력하세요.');
+    if (valid) {
+      message.push('예산 ' + euro(limit), '카트 포함 예상 소계 ' + euro(cost.cents));
+      if (cost.cents > limit) message.push(euro(cost.cents-limit) + ' 초과');
+      if (cost.missing) message.push('가격 미입력 ' + cost.missing + '품목 · 예산 충족 미확인');
+      if (count < 21) message.push('빈칸 ' + (21-count) + '끼');
+      if (count === 21 && !cost.missing && cost.cents <= limit) message.push('예상 잔액 ' + euro(limit-cost.cents));
+    }
+    for (const id of ['budget-status','cart-budget']) {
+      const field = document.getElementById(id);
+      field.hidden = !message.length;
+      field.textContent = message.join(' · ');
+      field.classList.toggle('over', Boolean(invalid || (valid && cost.cents > limit)));
+    }
+    budgetInput.setAttribute('aria-invalid', String(Boolean(invalid)));
+    document.querySelector('#rebudget').disabled = !valid;
+    strictBudget.disabled = !valid;
+  }
+  function priceEditor(item) {
+    const label = document.createElement('label');
+    label.className = 'price-edit';
+    const input = document.createElement('input');
+    const key = priceKey(item);
+    input.inputMode = 'decimal';
+    input.placeholder = '금액';
+    input.setAttribute('aria-label', item.name + ' 주간 구매 총액 유로');
+    if (manualPrices.has(key)) input.value = (manualPrices.get(key)/100).toFixed(2);
+    input.oninput = () => input.setCustomValidity('');
+    input.onchange = () => {
+      const cents = moneyInput(input.value);
+      if (!input.value.trim()) manualPrices.delete(key);
+      else if (cents !== null) manualPrices.set(key, cents);
+      else {
+        input.setCustomValidity('0 이상의 금액을 소수 둘째 자리까지 입력하세요.');
+        input.reportValidity();
+        return;
+      }
+      storeBudget();
+      updateWeekSummary();
+    };
+    label.append('구매 총액 € ',input);
+    return label;
+  }
+  budgetInput.oninput = () => showBudget(weeklyItems());
+  budgetInput.onchange = strictBudget.onchange = () => {
+    storeBudget();
+    showPlan();
+  };
+
+  function budgetChoice(options, key, score, limit) {
+    const current = weeklyCost(weeklyItems());
+    const perMeal = (limit-current.cents) / Math.max(1,21-Object.keys(meals).length);
+    const choices = [];
+    for (const dish of options) {
+      const trial = {...meals,[key]:dish.dataset.recipe};
+      const items = weeklyItems(trial);
+      const cost = weeklyCost(items);
+      if (cost.cents > limit || (strictBudget.checked && cost.missing)) continue;
+      // Do not reward a recipe for a wholly unknown basket.
+      const hasPrice = items.some(item => item.slots.includes(key) &&
+        (itemCheck(item).checked === 'home' || manualPrices.has(priceKey(item)) || quote(item)));
+      if (!hasPrice) continue;
+      const increase = cost.cents - current.cents;
+      const excess = Math.max(0, increase - perMeal);
+      choices.push({dish, missing:cost.missing, increase, excess, preference:score(dish)});
+    }
+    choices.sort((a,b) => a.excess-b.excess || a.missing-b.missing ||
+      b.preference-a.preference || a.increase-b.increase);
+    return choices[0]?.dish;
+  }
+
+  function saveChecks() {
+    try {
+      localStorage.setItem(listKey, JSON.stringify(checks));
+    } catch {
+      storageWarning = '장보기 체크를 이 화면에서만 유지해요.';
+      document.querySelector('#shopping-warning').textContent = storageWarning;
+    }
+  }
+
+  function drawList() {
+    updateWeekSummary();
+    const items = weeklyItems();
+    const groups = new Map();
+    checklist.replaceChildren();
+    let remaining = 0;
+    for (const item of items) {
+      const amount = quantityLabel(item);
+      const {signature, checked} = itemCheck(item);
+      if (!checked) remaining++;
+      const group = checked === 'home' ? '집에 있음' : checked === 'cart' ? '담은 품목' : item.store;
+      if (!groups.has(group)) {
+        const section = document.createElement('section');
+        const heading = document.createElement('h3');
+        heading.textContent = group;
+        section.append(heading);
+        const shopHeading = document.getElementById(group.toLowerCase().replaceAll(' ', '-'));
+        if (shopHeading) section.append(shopHeading.nextElementSibling.cloneNode(true));
+        if (checked) section.className = 'handled';
+        groups.set(group, section);
+      }
+      const row = document.createElement('div');
+      row.className = 'grocery-row';
+      const description = document.createElement('div');
+      const heading = document.createElement('strong');
+      heading.textContent = item.name + ' · ' + amount;
+      description.append(heading);
+      if (item.offer) {
+        const offer = document.createElement('small');
+        offer.textContent = item.offer.textContent;
+        description.append(offer);
+        const price = quote(item);
+        if (price && !checked) {
+          const note = document.createElement('small');
+          const purchase = price.packs ? price.packs + '팩' : pretty(price.purchase) + price.unit;
+          note.textContent = '구매 예상 ' + purchase + ' · ' + euro(price.cents)
+            + (price.left ? ' · 약 ' + pretty(price.left) + price.unit + ' 남음' : '');
+          if (item.offer?.dataset.approx) note.textContent += ' · 약 ' + pretty(price.purchase) + price.unit + ' 기준, 실중량에 따라 달라요';
+          description.append(note);
+        }
+      }
+      if (checked !== 'home' && !quote(item)) description.append(priceEditor(item));
+      const uses = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = item.slots.length + '끼에 사용';
+      uses.append(summary);
+      for (const slot of item.slots) {
+        const entry = document.createElement('small');
+        entry.textContent = cells.get(slot).dataset.label + ' · ' + meals[slot];
+        uses.append(entry);
+      }
+      description.append(uses);
+      row.append(description);
+      for (const [value, text] of [['home','집에 있음'], ['cart','카트에 담음']]) {
+        if (checked && checked !== value) continue;
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.checked = checked === value;
+        box.setAttribute('aria-label', item.name + ' ' + text);
+        box.onchange = () => {
+          if (box.checked) checks[item.key] = {value, signature};
+          else delete checks[item.key];
+          saveChecks();
+          const next = row.nextElementSibling?.querySelector('input')?.getAttribute('aria-label');
+          drawList();
+          const focus = [...checklist.querySelectorAll('input')].find(input => input.getAttribute('aria-label') === next);
+          (focus || listStatus).focus({preventScroll:true});
+        };
+        label.append(box, text);
+        row.append(label);
+      }
+      groups.get(group).append(row);
+    }
+    for (const [name, group] of groups) {
+      if (!group.className && name !== '기타 식재료와 양념') checklist.append(group);
+    }
+    for (const name of ['기타 식재료와 양념', '집에 있음', '담은 품목']) {
+      if (groups.has(name)) checklist.append(groups.get(name));
+    }
+    listStatus.textContent = items.length
+      ? Object.keys(meals).length + '끼 · 전체 ' + items.length + '품목 중 ' + remaining + '품목 남음'
+      : '식단표에 메뉴를 담으면 일주일 장보기 목록이 만들어져요.';
+    printList.disabled = remaining === 0;
+    document.querySelector('#list-reminders').textContent = document.querySelector('#buy-notes').textContent;
+  }
+
+  const panel = document.querySelector('#shopping-panel');
+  const planView = document.querySelector('#plan-view');
+  function openShopping(open) {
+    panel.hidden = !open;
+    planView.hidden = open;
+    if (open) drawList();
+    document.dispatchEvent(new CustomEvent('meal:shopping', {detail:open}));
+    const target = open ? listStatus : document.querySelector('#shopping-button');
+    target.focus();
+    target.scrollIntoView?.({block:'start'});
+  }
+  document.querySelector('#shopping-button').onclick = () => openShopping(true);
+  document.querySelector('#back-to-plan').onclick = () => openShopping(false);
+  printList.onclick = () => window.print();
+
+  let beforeFill;
+  const undoFill = document.querySelector('#undo-fill');
+  document.querySelector('#fill-week').onclick = () => fillWeek(false);
+  document.querySelector('#rebudget').onclick = () => fillWeek(true);
+  function fillWeek(replan) {
+    const limit = moneyInput(budgetInput.value);
+    if (budgetInput.value.trim() && !limit) {
+      budgetInput.focus();
+      return;
+    }
+    const previous = {meals:{...meals}, automatic:new Set(automatic)};
+    if (replan) {
+      for (const key of automatic) delete meals[key];
+      automatic.clear();
+    }
+    const used = new Set(Object.values(meals));
+    let added = 0;
+    for (const [day, section] of [...weekly.querySelectorAll('.day')].entries()) {
+      const usedToday = new Set(moments.map((_, time) => recipes.get(meals[day + '-' + time])?.dataset.main));
+      for (const [time, slot] of [...section.querySelectorAll('.slot')].entries()) {
+        const key = day + '-' + time;
+        if (meals[key]) continue;
+        const options = [...slot.querySelectorAll('.dish')].filter(dish => !dish.hidden && !used.has(dish.dataset.recipe) && feedback.get(dish.dataset.recipeKey)!=='avoid');
+        const preferred = (day + time) % 2 ? '양식' : '한식';
+        function score(dish) {
+          const cuisine = dish.closest('.cuisine').querySelector('h4').textContent;
+          const preference = feedback.get(dish.dataset.recipeKey)==='again' ? 16 : 0;
+          return preference + (dish.dataset.sourceId ? 8 : 0) + (usedToday.has(dish.dataset.main) ? 0 : 4) + (cuisine === preferred ? 2 : 0) + (dish.dataset.kind === 'more' ? 0 : 1);
+        }
+        const best = limit ? budgetChoice(options, key, score, limit)
+          : options.sort((a,b) => score(b) - score(a))[0];
+        if (!best) continue;
+        meals[key] = best.dataset.recipe;
+        automatic.add(key);
+        usedToday.add(best.dataset.main);
+        used.add(best.dataset.recipe);
+        added++;
+      }
+    }
+    planner.open = true;
+    if (added) {
+      beforeFill = previous;
+      undoFill.hidden = false;
+    }
+    if (!added && replan) {
+      meals = previous.meals;
+      automatic = previous.automatic;
+    }
+    savePlan(added ? added + '끼 추가' : '선택한 조건으로 더 채울 수 없어요');
+  }
+  undoFill.onclick = () => {
+    meals = beforeFill.meals;
+    automatic = beforeFill.automatic;
+    undoFill.hidden = true;
+    savePlan('자동 채우기를 되돌렸어요');
+  };
+
+  showPlan();
+
+  function showIngredient() {
+    if (picker.value !== 'week' && !inStore(picker.value)) {
+      const first = dishes.find(fitsGoal);
+      picker.value = first?.dataset.main || 'week';
+    }
+    const id = picker.value;
+    document.querySelector('#store-alert').hidden = !flyerOnly.has(shopFilter.value);
+    const weekMode = id === 'week';
+    if (!weekMode && filter.value !== 'all') {
+      filter.value = 'all';
+      filterWeek();
+    }
+    for (const option of picker.options) {
+      if (option.value === 'week') continue;
+      option.hidden = !inStore(option.value);
+      option.disabled = option.hidden;
+      const total = dishes.filter(dish => dish.dataset.main === option.value && fitsGoal(dish)).length;
+      option.textContent = option.textContent.split(' (')[0] + ' (' + total + ')';
+    }
+    weekly.hidden = !weekMode;
+    document.querySelector('#selection').hidden = weekMode;
+    document.querySelector('#week-button').hidden = weekMode;
+    for (const button of document.querySelectorAll('#quick button')) {
+      button.hidden = !inStore(button.value);
+      button.setAttribute('aria-pressed', String(button.value === id));
+    }
+    choices.replaceChildren();
+    if (weekMode) return;
+
+    const matching = dishes.filter(dish => dish.dataset.main === id && fitsGoal(dish));
+    const title = picker.selectedOptions[0].textContent.split(' (')[0].split(' · ')[0];
+    document.querySelector('#chosen-title').textContent = title + ' · 메뉴 ' + matching.length + '가지';
+    const offer = document.getElementById('item-' + id);
+    const store = offerStore(offer);
+    const notice = flyerOnly.has(store) ? ' · 전단가, 지점 적용 미확인' : '';
+    document.querySelector('#chosen-price').textContent = store + notice + ' · ' + offer.textContent;
+    if (!matching.length) {
+      choices.textContent = '이 주재료에서 조건에 맞는 메뉴가 없어요. 식단 조건이나 주재료를 바꿔 보세요.';
+    }
+    const groups = new Map();
+    for (const dish of matching) {
+      const cuisine = dish.closest('.cuisine').querySelector('h4').textContent;
+      if (!groups.has(cuisine)) {
+        const group = document.createElement('section');
+        const heading = document.createElement('h3');
+        heading.textContent = cuisine;
+        group.append(heading);
+        choices.append(group);
+        groups.set(cuisine, group);
+      }
+      const copy = dish.cloneNode(true);
+      copy.hidden = false;
+      const extras = [...copy.querySelectorAll('p b')].find(label => label.textContent === '별도 준비');
+      const info = copy.querySelector('small');
+      if (extras?.textContent === '별도 준비' && !info.textContent.includes('별도 준비')) {
+        info.append(' · ' + extras.parentElement.textContent);
+      }
+      groups.get(cuisine).append(copy);
+    }
+    document.dispatchEvent(new Event('meal:choices'));
+  }
+
+  for (const button of document.querySelectorAll('#quick button')) {
+    button.addEventListener('click', () => {
+      picker.value = button.value;
+      showIngredient();
+    });
+  }
+  picker.addEventListener('change', showIngredient);
+  document.querySelector('#week-button').addEventListener('click', () => {
+    picker.value = 'week';
+    showIngredient();
+    picker.focus();
+  });
+  const filter = document.querySelector('#ingredient-filter');
+  function filterWeek() {
+    for (const dish of dishes) {
+      dish.hidden = !fitsGoal(dish) || filter.value === 'only' && dish.dataset.kind !== 'only'
+        || filter.value === 'basic' && dish.dataset.kind === 'more';
+    }
+    for (const group of weekly.querySelectorAll('.cuisine, .slot, .day')) {
+      group.hidden = !group.querySelector('.dish:not([hidden])');
+    }
+    for (const link of weekly.querySelectorAll('nav a[href^="#day-"]')) {
+      link.hidden = document.querySelector(link.hash).hidden;
+    }
+    document.querySelector('#match-count').textContent = dishes.filter(dish => !dish.hidden).length + '개 메뉴';
+  }
+  document.querySelector('#weekly-filter').hidden = false;
+  filter.addEventListener('change', filterWeek);
+  shopFilter.onchange = goal.onchange = () => {
+    filterWeek();
+    showIngredient();
+    showPlan();
+  };
+  filterWeek();
+  if (location.hash.startsWith('#day-')) picker.value = 'week';
+  document.querySelector('#chooser').hidden = false;
+  showIngredient();
+</script>
+
+</body></html>
