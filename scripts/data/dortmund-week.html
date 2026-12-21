@@ -701,7 +701,7 @@
     }
     document.querySelector('#buy-notes').textContent = [...reminders].join(' · ');
     document.querySelector('#fill-week').disabled = count === cells.size;
-    const titles = Object.values(meals).filter(title => recipes.has(title));
+    const titles = Object.values(meals).filter(title => recipes.has(title)).map(title => recipes.get(title).dataset.recipeKey || title);
     const repeated = titles.length - new Set(titles).size;
     document.querySelector('#repeat-status').textContent = '현재 식단 반복 메뉴 ' + repeated + '끼';
     const match = (goal.value !== 'all' || shopFilter.value) && count ? '조건 일치 ' + matchingCount + '/' + count + '끼' : '';
@@ -1322,7 +1322,7 @@
       for (const key of automatic) delete meals[key];
       automatic.clear();
     }
-    const used = new Set(Object.values(meals));
+    const used = new Set(Object.values(meals).map(title => recipes.get(title)?.dataset.recipeKey || title));
     const daySections = [...weekly.querySelectorAll('.day')];
     let added = 0;
     for (const [day, section] of daySections.entries()) {
@@ -1330,7 +1330,7 @@
       for (const [time, slot] of [...section.querySelectorAll('.slot')].entries()) {
         const key = day + '-' + time;
         if (meals[key]) continue;
-        const options = [...slot.querySelectorAll('.dish')].filter(dish => !dish.hidden && !used.has(dish.dataset.recipe) && feedback.get(dish.dataset.recipeKey)!=='avoid');
+        const options = [...slot.querySelectorAll('.dish')].filter(dish => !dish.hidden && !(shopFilter.value === '' && dish.dataset.alternative === 'true') && !used.has(dish.dataset.recipeKey || dish.dataset.recipe) && feedback.get(dish.dataset.recipeKey)!=='avoid');
         const preferred = (day + time) % 2 ? '양식' : '한식';
         function score(dish) {
           const cuisine = dish.closest('.cuisine').querySelector('h4').textContent;
@@ -1343,7 +1343,7 @@
         meals[key] = best.dataset.recipe;
         automatic.add(key);
         usedToday.add(best.dataset.main);
-        used.add(best.dataset.recipe);
+        used.add(best.dataset.recipeKey || best.dataset.recipe);
         added++;
       }
     }
@@ -1353,8 +1353,9 @@
       const uses = new Map();
       const dayTitles = daySections.map(() => new Set());
       for (const [key, title] of Object.entries(meals)) {
-        uses.set(title, (uses.get(title) || 0) + 1);
-        dayTitles[Number(key.split('-')[0])].add(title);
+        const identity = recipes.get(title)?.dataset.recipeKey || title;
+        uses.set(identity, (uses.get(identity) || 0) + 1);
+        dayTitles[Number(key.split('-')[0])].add(identity);
       }
       for (const [day, section] of daySections.entries()) {
         const slots = [...section.querySelectorAll('.slot')];
@@ -1365,14 +1366,14 @@
             const slot = other.querySelectorAll('.slot')[time];
             return slot ? [...slot.querySelectorAll('.dish')] : [];
           }).filter(dish => {
-            if (dish.hidden || !fitsGoal(dish) || feedback.get(dish.dataset.recipeKey) === 'avoid') return false;
+            if (dish.hidden || !fitsGoal(dish) || (shopFilter.value === '' && dish.dataset.alternative === 'true') || feedback.get(dish.dataset.recipeKey) === 'avoid') return false;
             return [...dish.querySelectorAll('a[href^="#item-"]')].every(link => {
               const offer = document.querySelector(link.hash);
               return Boolean(offer && purchaseWindow(offer, day));
             });
           });
           function repeatScore(dish) {
-            const title = dish.dataset.recipe;
+            const title = dish.dataset.recipeKey || dish.dataset.recipe;
             return (dayTitles[day].has(title) ? -1000 : 0) - (uses.get(title) || 0) * 100
               + (feedback.get(dish.dataset.recipeKey) === 'again' ? 1 : 0);
           }
@@ -1380,12 +1381,13 @@
             : options.sort((a,b) => repeatScore(b) - repeatScore(a))[0];
           if (!best) continue;
           const title = best.dataset.recipe;
+          const identity = best.dataset.recipeKey || title;
           meals[key] = title;
           automatic.add(key);
-          uses.set(title, (uses.get(title) || 0) + 1);
-          dayTitles[day].add(title);
+          uses.set(identity, (uses.get(identity) || 0) + 1);
+          dayTitles[day].add(identity);
           added++;
-          if (uses.get(title) > 1) repeated++;
+          if (uses.get(identity) > 1) repeated++;
         }
       }
     }
