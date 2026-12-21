@@ -8,6 +8,7 @@ import products from '../../data/mohemeokji/dortmund-products.json' with {type:'
 import legacy from '../../data/mohemeokji/legacy-photo-keys.json' with {type:'json'};
 import recipes from '../../data/mohemeokji/dortmund-recipes.json' with {type:'json'};
 import {createProductCatalog, matchProduct, freshVariantConflict} from './dortmund-match.mjs';
+import {linkFlyerRecipes} from './flyer-recipes.mjs';
 
 export const stores = ['Netto', 'Lidl', 'ALDI Nord', 'REWE', 'EDEKA'];
 const moments = ['아침','점심','저녁'];
@@ -382,7 +383,7 @@ function plan(offers, report, sourced) {
   return {slots,needed};
 }
 
-function render(offers, branches, report, {slots,needed}, catalog) {
+function render(offers, branches, report, {slots,needed}, catalog, rows) {
   const doc = new JSDOM(template).window.document;
   const find = id => doc.getElementById(id);
   function add(parent,tag,text) {
@@ -534,11 +535,14 @@ function render(offers, branches, report, {slots,needed}, catalog) {
       add(item,'a',page ? '전단 '+page+'쪽' : '가격 근거').href = row.출처.split(/\s+;\s+/)[0];
     }
   }
+  linkFlyerRecipes(doc,catalog,report.week,rows);
   const flyer = doc.createElement('div');
   flyer.id = 'flyer-catalog';
   flyer.hidden = true;
   flyer.textContent = JSON.stringify(catalog);
-  doc.body.append(flyer);
+  const inline = [...doc.body.querySelectorAll('script')].find(script => !script.src);
+  if (inline) inline.before(flyer);
+  else doc.body.append(flyer);
   return '<!doctype html>\n'+doc.documentElement.outerHTML+'\n';
 }
 
@@ -554,13 +558,13 @@ export function prepareDortmundInputs(csv, coverage, week) {
   const offers = matchOffers(rows,branches,report);
   const catalog = buildFlyerCatalog(rows, offers, report, week);
   report.collected = [...offers.values()].map(row=>row.수집시각.slice(0,10)).sort().at(-1) || '미확인';
-  return {offers,branches,report,catalog};
+  return {offers,branches,report,catalog,rows};
 }
 
 export function compileDortmundWeek(csv, coverage, week, sourced=[]) {
-  const {offers,branches,report,catalog} = prepareDortmundInputs(csv, coverage, week);
+  const {offers,branches,report,catalog,rows} = prepareDortmundInputs(csv, coverage, week);
   const result = plan(offers,report,sourced);
   report.cookTested = report.recipeAudit.filter(row => row.status === 'tested').length;
   report.complete = !report.missingCuisine.length && stores.every(store=>!report.stores[store].gaps.length);
-  return {html:render(offers,branches,report,result,catalog),report};
+  return {html:render(offers,branches,report,result,catalog,rows),report};
 }
