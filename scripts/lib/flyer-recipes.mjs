@@ -44,8 +44,13 @@ const validTemplate = template => {
   };
 };
 
-const buildTemplates = source => {
-  const valid = Array.isArray(source) ? source.map(validTemplate).filter(Boolean) : [];
+export const buildTemplates = source => {
+  if (!Array.isArray(source)) throw new Error('Recipe templates must be a list');
+  const valid = source.map((template, index) => {
+    const checked = validTemplate(template);
+    if (!checked) throw new Error(`Invalid recipe template ${index}`);
+    return checked;
+  });
   const counts = new Map();
   for (const template of valid) {
     for (const name of template.names) counts.set(name, (counts.get(name) || 0) + 1);
@@ -225,11 +230,10 @@ const makeRecipe = (ingredient, template) => {
   return { ...content, digest: sha256(JSON.stringify(content)) };
 };
 
-const uniqueTitle = (base, store, titles) => {
-  const suffixed = `${base} · ${store}`;
-  let title = suffixed;
+const uniqueTitle = (base, titles) => {
+  let title = base;
   let counter = 2;
-  while (titles.has(title)) title = `${suffixed} ${counter++}`;
+  while (titles.has(title)) title = `${base} ${counter++}`;
   titles.add(title);
   return title;
 };
@@ -297,21 +301,30 @@ const createGuideItem = (doc, row, main, evidence, week) => {
 };
 
 export function linkFlyerRecipes(doc, catalog, week, rows) {
-  if (!doc || !Array.isArray(catalog)) return catalog;
+  if (!doc || !Array.isArray(catalog)) return { linked: 0, unlinked: [] };
   const weeklyMains = collectWeeklyMains(doc);
   const titles = collectMenuTitles(doc);
   const ids = new Set();
   for (const el of doc.querySelectorAll('[id]')) if (el.id) ids.add(el.id);
   const allocated = new Set();
   const rawRows = Array.isArray(rows) ? rows : [];
+  const needsGuide = row => row && typeof row === 'object' && !(row.main && weeklyMains.has(String(row.main)));
 
+  // Products sharing one dish in one store are told apart by product name, then pack; a counter only if both match.
+  const guides = [];
+  const shared = new Map();
   for (const row of catalog) {
-    if (!row || typeof row !== 'object') continue;
-    if (row.main && weeklyMains.has(String(row.main))) continue;
-    const ingredient = nfc(row.name);
-    const template = templatesByName.get(ingredient);
+    if (!needsGuide(row)) continue;
+    const template = templatesByName.get(nfc(row.name));
     if (!template) continue;
+    const recipe = makeRecipe(nfc(row.name), template);
+    const base = `${recipe.title} · ${clip(row.store, 80)}`;
+    const named = `${base} · ${clip(row.de, 120)}`;
+    for (const key of [base, named]) shared.set(key, (shared.get(key) || 0) + 1);
+    guides.push({ row, recipe, base, named });
+  }
 
+  for (const { row, recipe, base, named } of guides) {
     let main = '';
     let existing = null;
     if (row.main && !allocated.has(row.main)) {
@@ -327,8 +340,8 @@ export function linkFlyerRecipes(doc, catalog, week, rows) {
       allocated.add(main);
     }
 
-    const recipe = makeRecipe(ingredient, template);
-    const title = uniqueTitle(recipe.title, clip(row.store, 80), titles);
+    const packed = shared.get(named) > 1 && clip(row.unit, 40) ? `${named} · ${clip(row.unit, 40)}` : named;
+    const title = uniqueTitle(shared.get(base) > 1 ? packed : base, titles);
     if (!existing) {
       const matches = rawRows.filter(raw => raw && typeof raw === 'object' && rawMatches(row, raw));
       const evidence = matches.length === 1 ? autoEvidence(row, matches[0]) : null;
@@ -346,5 +359,8 @@ export function linkFlyerRecipes(doc, catalog, week, rows) {
       digest: recipe.digest,
     };
   }
-  return catalog;
+  return {
+    linked: guides.filter(({ row }) => row.guide).length,
+    unlinked: catalog.filter(row => needsGuide(row) && !row.guide).map(row => `${row.store} ${row.de}`),
+  };
 }

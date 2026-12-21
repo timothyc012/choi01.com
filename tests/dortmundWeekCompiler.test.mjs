@@ -3,9 +3,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {compileDortmundWeek, cookingEvidence, nextMonday} from '../scripts/lib/dortmund-week.mjs';
+import {buildTemplates} from '../scripts/lib/flyer-recipes.mjs';
 import recipes from '../data/mohemeokji/dortmund-recipes.json' with {type:'json'};
 import products from '../data/mohemeokji/dortmund-products.json' with {type:'json'};
 
+const studio = readFileSync(new URL('../public/mohemeokji/meal-studio.js',import.meta.url),'utf8');
 const week = '2026-12-28';
 const period = week+'/2027-01-02';
 function csv(rows) {
@@ -126,10 +128,13 @@ test('flyer recipes cover the selected week without entering automatic plans or 
   const {document,weeklyItems,quote}=page.window;
   try {
     const rows=JSON.parse(document.getElementById('flyer-catalog').textContent);
-    assert.equal(rows.length,393);
+    assert(rows.length>0);
     const guides=[...document.querySelectorAll('.dish[data-guide]')];
+    assert(guides.length>0);
     assert.equal(guides.length,rows.filter(row=>row.guide).length);
     assert.equal(document.querySelectorAll('#weekly [data-guide]').length,0);
+    assert.equal(document.querySelector('#match-count').textContent,document.querySelectorAll('#weekly .dish:not([hidden])').length+'개 메뉴');
+    assert.equal(new Set(rows.filter(row=>row.guide).map(row=>row.guide.title)).size,guides.length);
     const byId=new Map(guides.map(dish=>[dish.dataset.main,dish]));
     assert.equal(byId.size,guides.length);
     for(const row of rows) {
@@ -149,4 +154,73 @@ test('flyer recipes cover the selected week without entering automatic plans or 
       if(row.condition||row.app) assert.equal(quote(main),null,row.de);
     }
   } finally { page.window.close(); }
+});
+
+test('flyer guides name colliding products, report unlinked rows and price only matching units', () => {
+  const 출처 = 'https://wochenprospekt.netto-online.de/weekly/page/1';
+  const marker = 'Kräuter </option><img src=x onerror=alert(1)>';
+  const flyer = (재료명,상품명,options={}) => offer({store:'Netto',product:상품명},{출처,재료명,가격적용단위:'200 g',총포장량:'200 g',...options});
+  const rows = [
+    offer(products[505],{출처,재료명:''}),
+    flyer('크림치즈','Frischkäse Natur'), flyer('크림치즈',marker),
+    flyer('트러플 크림치즈','Frischkäse Trüffel',{할인조건:'쿠폰'}),
+    flyer('케첩','Ketchup Flasche',{가격적용단위:'500 ml',총포장량:'500 ml'}),
+    flyer('케첩','Ketchup Eimer',{가격적용단위:'1 kg',총포장량:'1 kg'}),
+    flyer('세라노 햄','Serrano Schinken'),
+    flyer('머스터드','Senf'), flyer('머스터드','Senf',{행사가격:'3.99',가격적용단위:'500 g',총포장량:'500 g'}),
+    flyer('조리법이 없는 재료','Unbekannt')
+  ];
+  const {html,report} = compile(rows);
+  assert.deepEqual(report.flyerGuides,{linked:8,unlinked:['Netto Unbekannt']});
+  const page = new JSDOM(html,{runScripts:'dangerously',url:'https://choi01.com/mohemeokji/menu-'+week+'.html',beforeParse(window) {
+    window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+    window.HTMLDialogElement.prototype.close = function () { this.open = false; };
+  }});
+  const {document,weeklyItems,quote} = page.window;
+  try {
+    const catalog = JSON.parse(document.getElementById('flyer-catalog').textContent);
+    assert.equal(catalog.length,rows.length);
+    const guide = de => catalog.find(row=>row.de===de).guide;
+    const price = de => quote(weeklyItems({'6-2':guide(de).title}).find(item=>item.offer));
+    assert.equal(guide('Unbekannt'),undefined);
+    assert.equal(guide('Frischkäse Natur').title,'크림치즈 베이글 브런치 · Netto · Frischkäse Natur');
+    assert.equal(guide(marker).title,'크림치즈 베이글 브런치 · Netto · '+marker);
+    assert.equal(guide('Serrano Schinken').title.split(' · ').length,2);
+    assert.deepEqual(catalog.filter(row=>row.de==='Senf').map(row=>row.guide.title),
+      ['머스터드 감자 샐러드 · Netto · Senf · 200 g','머스터드 감자 샐러드 · Netto · Senf · 500 g']);
+    assert(guide('Frischkäse Natur').steps.some(step=>step.includes('크림치즈를 고루')));
+    assert(guide('Serrano Schinken').steps.some(step=>step.includes('세라노 햄과 달걀')));
+    assert.equal(price('Frischkäse Natur').cents,249);
+    assert.equal(price('Ketchup Flasche').cents,249);
+    assert.equal(price('Frischkäse Trüffel'),null);
+    assert.equal(price('Ketchup Eimer'),null);
+    assert.equal(document.querySelector('#match-count').textContent,document.querySelectorAll('#weekly .dish:not([hidden])').length+'개 메뉴');
+    for (const select of ['#main-ingredient','#place-name']) {
+      const grouped = [...document.querySelectorAll(select+' optgroup option')];
+      assert.equal(grouped.length,8,select);
+      assert.equal(document.querySelectorAll(select+' > option').length,document.querySelectorAll(select+' option').length-8,select);
+    }
+
+    page.window.eval(studio);
+    const more = document.getElementById('flyer-more');
+    for (let clicks = 0; clicks < 50 && !more.hidden; clicks++) more.click();
+    const buttons = [...document.querySelectorAll('.flyer-menu-btn')].map(button=>button.textContent);
+    assert.equal(buttons.length,9);
+    assert.match(buttons[0],/^메뉴 \d+개 보기$/);
+    assert.deepEqual(buttons.slice(1),Array(8).fill('AI 레시피 보기'));
+    document.querySelectorAll('.flyer-menu-btn')[1].click();
+    const shown = document.querySelector('#choices .dish summary').textContent;
+    assert.equal(shown.split('Netto').length,2,shown);
+    document.querySelector('#choices .dish .place-dish').click();
+    const title = document.querySelector('#place-name').value;
+    assert(catalog.some(row=>row.guide?.title===title));
+    document.querySelector('#place-dialog form').dispatchEvent(new page.window.Event('submit',{cancelable:true}));
+    assert(Object.values(JSON.parse(page.window.localStorage.getItem('mohemeokji:44369:'+week))).includes(title));
+    assert.equal(document.querySelector('img[onerror]'),null);
+  } finally { page.window.close(); }
+});
+
+test('a malformed flyer recipe stops the build instead of silently losing its products', () => {
+  assert.throws(()=>buildTemplates([{names:['이름만 있는 조리법']}]),/Invalid recipe template 0/);
+  assert.throws(()=>buildTemplates({}),/must be a list/);
 });

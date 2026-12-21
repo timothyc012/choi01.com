@@ -309,6 +309,8 @@
 
     const guides = document.createElement('div');
     guides.hidden = true;
+    const guideOptions = document.createElement('optgroup');
+    guideOptions.label = 'AI 조리법 · 전단 상품';
     const weekStart = Date.parse(planner.dataset.week);
 
     for (const row of rows) {
@@ -318,7 +320,7 @@
       const option = document.createElement('option');
       option.value = row.main;
       option.textContent = row.name + ' · ' + row.store + ' · ' + row.de;
-      picker.insertBefore(option, picker.lastElementChild);
+      guideOptions.append(option);
 
       const offset = Math.round((Date.parse(row.from) - weekStart) / 86400000);
       const startDay = Number.isFinite(offset) ? Math.max(0, Math.min(6, offset)) : 0;
@@ -351,7 +353,7 @@
       const summary = document.createElement('summary');
       summary.append(document.createTextNode(guide.title + ' '));
       const meta = document.createElement('small');
-      meta.textContent = row.store + ' · ' + guide.minutes + '분';
+      meta.textContent = guide.minutes + '분';
       summary.append(meta);
       dish.append(summary);
 
@@ -392,6 +394,7 @@
       dishes.push(dish);
     }
 
+    if (guideOptions.children.length) picker.insertBefore(guideOptions, picker.lastElementChild);
     document.body.append(guides);
   })();
   for (const dish of dishes) {
@@ -895,9 +898,14 @@
       grid.append(cell);
     });
   });
+  const guideTitles = document.createElement('optgroup');
+  guideTitles.label = 'AI 조리법 · 전단 상품';
   for (const title of [...recipes.keys()].sort((a,b) => a.localeCompare(b, 'ko'))) {
-    document.querySelector('#place-name').add(new Option(title, title));
+    const option = new Option(title, title);
+    if (recipes.get(title).dataset.guide) guideTitles.append(option);
+    else document.querySelector('#place-name').add(option);
   }
+  if (guideTitles.children.length) document.querySelector('#place-name').append(guideTitles);
   function showSelectedRecipe() {
     const preview = document.querySelector('#selected-recipe');
     const recipe = recipes.get(document.querySelector('#place-name').value);
@@ -1604,7 +1612,7 @@
     for (const link of weekly.querySelectorAll('nav a[href^="#day-"]')) {
       link.hidden = document.querySelector(link.hash).hidden;
     }
-    document.querySelector('#match-count').textContent = dishes.filter(dish => !dish.hidden).length + '개 메뉴';
+    document.querySelector('#match-count').textContent = weekly.querySelectorAll('.dish:not([hidden])').length + '개 메뉴';
   }
   document.querySelector('#weekly-filter').hidden = false;
   filter.addEventListener('change', filterWeek);
