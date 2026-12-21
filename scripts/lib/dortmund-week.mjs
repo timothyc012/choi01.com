@@ -535,7 +535,7 @@ function render(offers, branches, report, {slots,needed}, catalog, rows) {
       add(item,'a',page ? '전단 '+page+'쪽' : '가격 근거').href = row.출처.split(/\s+;\s+/)[0];
     }
   }
-  linkFlyerRecipes(doc,catalog,report.week,rows);
+  report.flyerGuides = linkFlyerRecipes(doc,catalog,report.week,rows);
   const flyer = doc.createElement('div');
   flyer.id = 'flyer-catalog';
   flyer.hidden = true;

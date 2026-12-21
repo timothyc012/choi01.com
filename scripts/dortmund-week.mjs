@@ -182,6 +182,7 @@ const sourceReady = !values.backup && report.sourceMenus>0 && report.ontology.mo
 report.status = !report.complete ? 'incomplete' : sourceReady ? 'verification-required' : 'source-review-required';
 save(join(output,'preflight.json'),report);
 for (const [store,info] of Object.entries(report.stores)) console.log(store,info.menus+' menus',21-info.gaps.length+'/21');
+console.log('Flyer guides:',report.flyerGuides.linked,'linked,',report.flyerGuides.unlinked.length,'unlinked');
 console.log('Review rows:',report.review.length,'Preview:',join(preview,target));
 
 const partialStores = report.complete ? [] : Object.keys(report.stores).filter(store=>!report.stores[store].gaps.length);
