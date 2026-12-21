@@ -293,6 +293,107 @@
     return start <= last ? {start, end, last} : null;
   }
 
+  (() => {
+    const catalog = document.getElementById('flyer-catalog');
+    if (!catalog) return;
+    const raw = catalog.textContent.trim();
+    if (!raw) return;
+
+    let rows;
+    try {
+      rows = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    if (!Array.isArray(rows)) return;
+
+    const guides = document.createElement('div');
+    guides.hidden = true;
+    const weekStart = Date.parse(planner.dataset.week);
+
+    for (const row of rows) {
+      if (!row || !row.guide) continue;
+      const guide = row.guide;
+
+      const option = document.createElement('option');
+      option.value = row.main;
+      option.textContent = row.name + ' · ' + row.store + ' · ' + row.de;
+      picker.insertBefore(option, picker.lastElementChild);
+
+      const offset = Math.round((Date.parse(row.from) - weekStart) / 86400000);
+      const startDay = Number.isFinite(offset) ? Math.max(0, Math.min(6, offset)) : 0;
+
+      const day = document.createElement('section');
+      day.className = 'day';
+      const dayHeading = document.createElement('h2');
+      dayHeading.textContent = dayLabels[startDay] ?? dayLabels[0] ?? '';
+      day.append(dayHeading);
+
+      const slot = document.createElement('section');
+      slot.className = 'slot';
+      const mealHeading = document.createElement('h3');
+      mealHeading.textContent = guide.meal;
+      slot.append(mealHeading);
+
+      const cuisine = document.createElement('section');
+      cuisine.className = 'cuisine';
+      const cuisineHeading = document.createElement('h4');
+      cuisineHeading.textContent = guide.cuisine;
+      cuisine.append(cuisineHeading);
+
+      const dish = document.createElement('details');
+      dish.className = 'dish';
+      dish.dataset.main = row.main;
+      dish.dataset.kind = 'more';
+      dish.dataset.recipeKey = guide.digest;
+      dish.dataset.guide = 'true';
+
+      const summary = document.createElement('summary');
+      summary.append(document.createTextNode(guide.title + ' '));
+      const meta = document.createElement('small');
+      meta.textContent = row.store + ' · ' + guide.minutes + '분';
+      summary.append(meta);
+      dish.append(summary);
+
+      const offerLine = document.createElement('p');
+      const offerLabel = document.createElement('b');
+      offerLabel.textContent = '할인 재료';
+      const offerLink = document.createElement('a');
+      offerLink.href = '#item-' + row.main;
+      offerLink.textContent = row.name + ' ' + guide.amount;
+      offerLine.append(offerLabel, document.createTextNode('\u3000'), offerLink);
+      dish.append(offerLine);
+
+      const extraLine = document.createElement('p');
+      const extraLabel = document.createElement('b');
+      extraLabel.textContent = '별도 준비';
+      const extras = Array.isArray(guide.extras) ? guide.extras : [];
+      extraLine.append(extraLabel, document.createTextNode('\u3000' + extras.join(', ')));
+      dish.append(extraLine);
+
+      const stepsHeading = document.createElement('h5');
+      stepsHeading.textContent = '만드는 순서 · 2인분';
+      dish.append(stepsHeading);
+
+      const steps = document.createElement('ol');
+      steps.className = 'recipe-steps';
+      const stepList = Array.isArray(guide.steps) ? guide.steps : [];
+      for (const step of stepList) {
+        const item = document.createElement('li');
+        item.textContent = step;
+        steps.append(item);
+      }
+      dish.append(steps);
+
+      cuisine.append(dish);
+      slot.append(cuisine);
+      day.append(slot);
+      guides.append(day);
+      dishes.push(dish);
+    }
+
+    document.body.append(guides);
+  })();
   for (const dish of dishes) {
     const title = dish.querySelector('summary').firstChild.textContent.trim();
     recipes.set(title, dish);
@@ -1424,11 +1525,16 @@
       filter.value = 'all';
       filterWeek();
     }
+    const counts = new Map();
+    for (const dish of dishes) {
+      if (!fitsGoal(dish)) continue;
+      counts.set(dish.dataset.main, (counts.get(dish.dataset.main) || 0) + 1);
+    }
     for (const option of picker.options) {
       if (option.value === 'week') continue;
       option.hidden = !inStore(option.value);
       option.disabled = option.hidden;
-      const total = dishes.filter(dish => dish.dataset.main === option.value && fitsGoal(dish)).length;
+      const total = counts.get(option.value) || 0;
       option.textContent = option.textContent.split(' (')[0] + ' (' + total + ')';
     }
     weekly.hidden = !weekMode;

@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
@@ -116,4 +117,36 @@ test('quick buttons cover all main ingredients and equivalent meats retain their
   assert.equal(alt.querySelector('a[href="#item-320"]'),null);
   assert.match(doc.querySelector('#item-505').textContent,/€6\.99/);
   assert(doc.querySelector('.dish[data-main="320"][data-recipe-key="'+alt.dataset.recipeKey+'"]'));
+});
+
+test('flyer recipes cover the selected week without entering automatic plans or charging conditional prices', () => {
+  const page = new JSDOM(readFileSync(new URL('../public/mohemeokji/menu-2026-12-21.html',import.meta.url),'utf8'),{
+    runScripts:'dangerously',url:'https://choi01.com/mohemeokji/menu-2026-12-21.html'
+  });
+  const {document,weeklyItems,quote}=page.window;
+  try {
+    const rows=JSON.parse(document.getElementById('flyer-catalog').textContent);
+    assert.equal(rows.length,393);
+    const guides=[...document.querySelectorAll('.dish[data-guide]')];
+    assert.equal(guides.length,rows.filter(row=>row.guide).length);
+    assert.equal(document.querySelectorAll('#weekly [data-guide]').length,0);
+    const byId=new Map(guides.map(dish=>[dish.dataset.main,dish]));
+    assert.equal(byId.size,guides.length);
+    for(const row of rows) {
+      if(!row.guide) {
+        assert(document.querySelector('#weekly .dish[data-main="'+row.main+'"]'),row.de);
+        continue;
+      }
+      const dish=byId.get(row.main);
+      assert.equal(dish.dataset.recipe,row.guide.title);
+      assert(dish.querySelectorAll('.recipe-steps li').length>=3);
+      assert(!dish.textContent.includes('@'));
+      const items=weeklyItems({'6-2':row.guide.title});
+      assert(items.every(i=>!i.unknown),row.de);
+      const main=items.find(i=>i.offer);
+      assert.equal(main.store,row.store);
+      assert.equal(main.offer.querySelector('span').textContent,row.de);
+      if(row.condition||row.app) assert.equal(quote(main),null,row.de);
+    }
+  } finally { page.window.close(); }
 });

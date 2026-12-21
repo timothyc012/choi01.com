@@ -850,7 +850,8 @@ function flyerCategory(text) {
     const foot = node('div', 'flyer-card-foot');
     const action = node('div', 'flyer-action');
     if (links.count > 0) {
-      const actionButton = node('button', 'flyer-menu-btn', `메뉴 ${links.count}개 보기`);
+      const info = links;
+      const actionButton = node('button', 'flyer-menu-btn', info.guideOnly ? 'AI 레시피 보기' : `메뉴 ${links.count}개 보기`);
       actionButton.type = 'button';
       actionButton.addEventListener('click', () => openMenus(row.main));
       action.append(actionButton);
@@ -921,16 +922,21 @@ function flyerCategory(text) {
     const storeRows = activeStore ? rows.filter(row => row.store === activeStore) : rows;
     const statuses = new Map(rows.map(row => [row.index, statusOf(row, today)]));
     const allDishes = currentDishes();
+    const dishesByMain = new Map();
+    for (const dish of allDishes) {
+      if (!dish || !dish.dataset || typeof dish.dataset.main !== 'string') continue;
+      if (!dishesByMain.has(dish.dataset.main)) dishesByMain.set(dish.dataset.main, []);
+      dishesByMain.get(dish.dataset.main).push(dish);
+    }
     const canCheckGoal = typeof fitsGoal === 'function';
     const linkInfo = new Map();
     let linkedProducts = 0;
 
     for (const row of storeRows) {
-      const info = { count: 0, excluded: 0 };
+      const info = { count: 0, excluded: 0, guideOnly: false };
       if (row.main) {
-        const base = allDishes.filter(dish => (
-          dish && dish.dataset && typeof dish.dataset.main === 'string' && dish.dataset.main === row.main
-        ));
+        const base = dishesByMain.get(row.main) || [];
+        info.guideOnly = base.length > 0 && base.every(dish => dish.dataset.guide === 'true');
         const matchingCount = canCheckGoal ? base.filter(dish => Boolean(fitsGoal(dish))).length : 0;
         info.count = matchingCount;
         info.excluded = base.length - matchingCount;
@@ -972,6 +978,9 @@ function flyerCategory(text) {
       const aLinked = linkInfo.get(a.index).count > 0 ? 0 : 1;
       const bLinked = linkInfo.get(b.index).count > 0 ? 0 : 1;
       if (aLinked !== bLinked) return aLinked - bLinked;
+      const aGuide = linkInfo.get(a.index).guideOnly ? 1 : 0;
+      const bGuide = linkInfo.get(b.index).guideOnly ? 1 : 0;
+      if (aGuide !== bGuide) return aGuide - bGuide;
       return a.index - b.index;
     });
 
