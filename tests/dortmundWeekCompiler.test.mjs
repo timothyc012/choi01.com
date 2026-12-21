@@ -85,3 +85,35 @@ test('a cook record is invalidated when recipe contents change', () => {
   recipe.steps[0]+=' 변경';
   assert.equal(cookingEvidence(recipe).status,'changed');
 });
+
+test('flyer browsing keeps conditional rows separate from purchasable ingredients', () => {
+  const 출처 = 'https://wochenprospekt.netto-online.de/weekly/page/1';
+  const marker = 'New </div><img src=x onerror=alert(1)> product';
+  const rows = [
+    offer(products[505],{출처}),offer(products[95],{출처}),
+    offer(products[95],{출처,상품명:marker}),
+    offer(products[98],{출처,할인조건:'쿠폰',앱가격:'0.49'}),
+    offer(products[95],{출처:'https://wochenprospekt.netto-online.de.invalid/weekly',상품명:'wrong host'}),
+    offer(products[95],{출처,지점:'OTHER',지점ID:'B',상품명:'other branch'})
+  ];
+  const doc = new JSDOM(compile(rows).html).window.document;
+  const catalog = JSON.parse(doc.querySelector('#flyer-catalog').textContent);
+  assert.deepEqual(catalog.map(row=>row.de), rows.slice(0,4).map(row=>row.상품명));
+  assert.deepEqual(catalog.map(row=>row.main),['505','95','','']);
+  assert.equal(catalog[3].app,49);
+  assert.equal(doc.querySelector('#item-98,img[onerror]'),null);
+});
+
+test('quick buttons cover all main ingredients and equivalent meats retain their own offer', () => {
+  const all = new JSDOM(compile(Object.values(products).map(p=>offer(p))).html).window.document;
+  const ids = [...all.querySelectorAll('#main-ingredient option')].map(o=>o.value).filter(id=>id!=='week');
+  assert(ids.length>10);
+  assert.deepEqual([...all.querySelectorAll('#quick button')].map(b=>b.value),ids);
+  const rows = [offer(products[505],{행사가격:'6.99'}),offer(products[320],{행사가격:'8.99'})];
+  const doc = new JSDOM(compile(rows).html).window.document;
+  const alt = doc.querySelector('.dish[data-alternative][data-main="505"]');
+  assert(alt?.querySelector('a[href="#item-505"]'));
+  assert.equal(alt.querySelector('a[href="#item-320"]'),null);
+  assert.match(doc.querySelector('#item-505').textContent,/€6\.99/);
+  assert(doc.querySelector('.dish[data-main="320"][data-recipe-key="'+alt.dataset.recipeKey+'"]'));
+});

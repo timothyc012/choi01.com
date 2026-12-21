@@ -119,6 +119,70 @@ function matchOffers(rows, branches, report) {
   return matched;
 }
 
+const flyerHosts = {Netto:['wochenprospekt.netto-online.de'],Lidl:['www.lidl.de'],REWE:['www.rewe.de'],
+  EDEKA:['blaetterkatalog.edeka.de'],'ALDI Nord':['www.aldi-nord.de','magazine.aldi-nord.de']};
+const clip = (value, max) => String(value ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,max);
+const isoDay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  Number.isFinite(Date.parse(value)) && iso(new Date(value)) === value;
+const relevant = (value, max) => {
+  const text = clip(value, max);
+  return text && !['없음','none','unconditional'].includes(text.toLowerCase()) ? text : '';
+};
+
+function buildFlyerCatalog(rows, offers, report, week) {
+  const mains = new Map();
+  for (const [id, offer] of offers) {
+    mains.set([offer.체인, branchKey(offer), offer.상품명, offer.출처, offer.행사기간, offer.행사가격].join('\u0000'), id);
+  }
+  const catalog = [];
+  for (const row of rows) {
+    if (row.우편번호 !== '44369' || !stores.includes(row.체인)) continue;
+    const selected = report.stores[row.체인]?.selected;
+    if (!selected || branchKey(row) !== selected) continue;
+    if (!['공식','공식확인'].includes(row.출처등급) || row.확인상태 !== '공식확인') continue;
+    const product = clip(row.상품명, 120);
+    if (!product) continue;
+    let period;
+    try { period = parsePeriod(row.행사기간); } catch { continue; }
+    if (!period || !isoDay(period.validFrom) || !isoDay(period.validThrough) ||
+        period.validFrom > period.validThrough || period.validThrough < week || period.validFrom > offset(week,6)) continue;
+    const first = String(row.출처 ?? '').split(/\s+;\s+/)[0].trim();
+    if (!first || /[\s\\]/.test(first)) continue;
+    let url;
+    try { url = new URL(first); } catch { continue; }
+    if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+        !flyerHosts[row.체인].includes(url.hostname)) continue;
+    const price = cents(row.행사가격), app = cents(row.앱가격), conditions = [];
+    const discountCondition = relevant(row.할인조건, 100);
+    if (discountCondition) conditions.push(discountCondition);
+    if (Number.parseFloat(row.최소구매수량) > 1) conditions.push('최소구매수량 ' + clip(row.최소구매수량, 20));
+    const limit = relevant(row.구매한도, 80);
+    if (limit) conditions.push('구매한도 ' + limit);
+    const deposit = relevant(row.보증금, 40);
+    if (deposit) conditions.push('보증금 ' + deposit);
+    const variant = relevant(row.변형정보, 80);
+    if (variant) conditions.push('변형정보 ' + variant);
+    const key = [row.체인, branchKey(row), row.상품명, row.출처, row.행사기간, row.행사가격].join('\u0000');
+    catalog.push({
+      store: row.체인,
+      branch: clip(row.지점, 80),
+      name: clip(row.재료명, 120) || product,
+      de: product,
+      category: clip(row.카테고리, 60),
+      price: Number.isInteger(price) ? price : null,
+      app: Number.isInteger(app) ? app : null,
+      unit: clip(row.가격적용단위, 40),
+      discount: clip(row.할인율, 40),
+      from: period.validFrom,
+      through: period.validThrough,
+      condition: clip(conditions.join(' · '), 240),
+      url: clip(url.href, 500),
+      main: mains.get(key) || '',
+    });
+  }
+  return catalog;
+}
+
 function purchaseWindow(offer, week, day) {
   const through = minDate(offset(week,day), offer.validThrough, offset(week,5));
   return offer.validFrom <= through ? {from:offer.validFrom, through} : null;
@@ -223,6 +287,7 @@ function plan(offers, report, sourced) {
     existing.add(recipe.title);
     return true;
   });
+  const work = [];
   for (const recipe of [...additions, ...recipes]) {
     if (titles.has(recipe.title) || !recipe.ingredients.some(i=>i.product===recipe.main) ||
         recipe.ingredients.some(i=>!products[i.product]) || !moments.includes(recipe.meal) ||
@@ -232,7 +297,37 @@ function plan(offers, report, sourced) {
     titles.add(recipe.title);
     const evidence = cookingEvidence(recipe);
     report.recipeAudit.push({...evidence, source:recipe.source || null});
-    const dish = (!additions.includes(recipe) && rebind(recipe, offers, allocated)) || recipe;
+    work.push({recipe, evidence});
+  }
+  const variantFamilies = [['320','505'], ['301','416','504','507']];
+  const allAvailable = Object.keys(products).every(id => offers.has(String(id)));
+  const placed = [];
+  const originalCount = work.length;
+  for (let index = 0; index <= work.length; index++) {
+    if (index === originalCount && !allAvailable) {
+      for (const base of placed) {
+        const family = variantFamilies.find(f => f.includes(base.recipe.main));
+        if (!family) continue;
+        for (const store of stores) {
+          if (store === base.store || !report.stores[store]?.selected) continue;
+          const main = family.find(id => offers.get(id)?.체인 === store);
+          if (!main || !offers.has(main)) continue;
+          const variant = {
+            ...base.recipe,
+            main,
+            title: base.recipe.title + ' · ' + store,
+            ingredients: base.recipe.ingredients.map(item => item.product === base.recipe.main ? {...item, product:main} : item),
+            extras: [...base.recipe.extras],
+          };
+          if (titles.has(variant.title)) continue;
+          titles.add(variant.title);
+          work.push({recipe:base.recipe, dish:variant, evidence:base.evidence, variant:true});
+        }
+      }
+    }
+    if (index >= work.length) break;
+    const {recipe, evidence, variant} = work[index];
+    const dish = work[index].dish || ((!additions.includes(recipe) && rebind(recipe, offers, allocated)) || recipe);
     const main = offers.get(dish.main);
     if (!main) continue;
     let choices = slots.map((slot,i)=>({day:i,group:slot[moments.indexOf(dish.meal)]}))
@@ -266,12 +361,14 @@ function plan(offers, report, sourced) {
     if (early) deadlines.push(window.through);
     const kind = extras.length > dish.extras.length ? 'more' : dish.kind;
     group.push({...dish,evidence,store:main.체인,sale,kind,extras,
+      ...(variant ? {alternative:true} : {}),
       purchase:{from:window.from,through:window.through,deadline:window.through,early},
       earlyDeadlines:[...new Set(deadlines)].sort()});
     const key = main.체인 + '|' + dish.meal;
     allocated.set(key, (allocated.get(key) || 0) + 1);
     report.stores[main.체인].menus++;
     if (recipe.source) report.sourceMenus++;
+    if (!variant && !additions.includes(recipe) && !recipe.source) placed.push({recipe, store:main.체인, evidence});
   }
   slots.forEach((day,i)=>day.forEach((slot,j)=>{
     for (const store of stores) {
@@ -285,7 +382,7 @@ function plan(offers, report, sourced) {
   return {slots,needed};
 }
 
-function render(offers, branches, report, {slots,needed}) {
+function render(offers, branches, report, {slots,needed}, catalog) {
   const doc = new JSDOM(template).window.document;
   const find = id => doc.getElementById(id);
   function add(parent,tag,text) {
@@ -331,6 +428,7 @@ function render(offers, branches, report, {slots,needed}) {
         const picture = legacy.indexOf(dish.evidence.digest);
         if (!dish.source && picture >= 0) card.dataset.legacyPhoto = picture;
         card.dataset.kind = dish.kind;
+        if (dish.alternative) card.dataset.alternative = 'true';
         if (dish.cooking) card.dataset.cooking = dish.cooking;
         if (dish.evidence.status === 'tested') card.dataset.cooked = dish.evidence.date;
         const summary = add(card,'summary',dish.title+' ');
@@ -380,7 +478,7 @@ function render(offers, branches, report, {slots,needed}) {
     option.value = id;
     option.textContent = name;
     picker.lastElementChild.before(option);
-    if (find('quick').childElementCount<10) add(find('quick'),'button',name).value = id;
+    add(find('quick'),'button',name).value = id;
   }
   picker.firstElementChild.setAttribute('selected','');
   for (const store of stores) {
@@ -436,6 +534,11 @@ function render(offers, branches, report, {slots,needed}) {
       add(item,'a',page ? '전단 '+page+'쪽' : '가격 근거').href = row.출처.split(/\s+;\s+/)[0];
     }
   }
+  const flyer = doc.createElement('div');
+  flyer.id = 'flyer-catalog';
+  flyer.hidden = true;
+  flyer.textContent = JSON.stringify(catalog);
+  doc.body.append(flyer);
   return '<!doctype html>\n'+doc.documentElement.outerHTML+'\n';
 }
 
@@ -449,14 +552,15 @@ export function prepareDortmundInputs(csv, coverage, week) {
     if (url.protocol!=='https:' || url.username || url.password) throw new Error('Invalid store link');
   }
   const offers = matchOffers(rows,branches,report);
+  const catalog = buildFlyerCatalog(rows, offers, report, week);
   report.collected = [...offers.values()].map(row=>row.수집시각.slice(0,10)).sort().at(-1) || '미확인';
-  return {offers,branches,report};
+  return {offers,branches,report,catalog};
 }
 
 export function compileDortmundWeek(csv, coverage, week, sourced=[]) {
-  const {offers,branches,report} = prepareDortmundInputs(csv, coverage, week);
+  const {offers,branches,report,catalog} = prepareDortmundInputs(csv, coverage, week);
   const result = plan(offers,report,sourced);
   report.cookTested = report.recipeAudit.filter(row => row.status === 'tested').length;
   report.complete = !report.missingCuisine.length && stores.every(store=>!report.stores[store].gaps.length);
-  return {html:render(offers,branches,report,result),report};
+  return {html:render(offers,branches,report,result,catalog),report};
 }
