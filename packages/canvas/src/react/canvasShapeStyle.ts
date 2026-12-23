@@ -186,14 +186,14 @@ export function rawStrokePath(points: readonly (readonly [number, number])[]): s
 
 /**
  * Raw pen ink that carries real stylus pressure. Width follows the pen, not
- * the speed: `simulatePressure` is off, and `streamline` is 0 so no sample is
- * moved (the library still skips samples within about one stroke width of the
- * start). `smoothing` only thins out near-duplicate outline vertices.
- * `size` is scaled so a typical writing pressure (~0.5) keeps the nominal
- * width; a light touch draws about 0.6×, a firm press about 1.4×.
+ * the speed: `simulatePressure` is off, and `streamline` is 0 because
+ * `steadySamples` already removed the tremor without trailing behind the pen.
+ * `smoothing` only thins out near-duplicate outline vertices.
+ * Like a ballpoint, pressure changes the width only a little: pressure 0.5
+ * keeps the nominal width, 0.1 draws 0.84× and 0.9 draws 1.16×.
  */
 export function pressureStrokeOptions(strokeWidth: number) {
-  return { size: strokeWidth, thinning: 0.6, smoothing: 0.2, streamline: 0, simulatePressure: false, last: true };
+  return { size: strokeWidth, thinning: 0.2, smoothing: 0.2, streamline: 0, simulatePressure: false, last: true };
 }
 
 export function hasUsablePressures(shape: CanvasShape): boolean {
@@ -204,6 +204,40 @@ export function hasUsablePressures(shape: CanvasShape): boolean {
     && Array.isArray(shape.points)
     && shape.pressures.length === shape.points.length
     && shape.points.length >= 2;
+}
+
+/** Farthest (page units) that `steadySamples` may move a pen sample. */
+const STEADY_LIMIT = 0.5;
+
+/**
+ * Take hand tremor and pixel rounding out of pen samples. Each sample moves to
+ * a 5-point quadratic fit (Savitzky-Golay), which keeps curves their size; the
+ * limit keeps corners sharp. The end points stay where the pen was.
+ */
+function steadySamples(points: readonly (readonly [number, number])[]): (readonly [number, number])[] {
+  const last = points.length - 1;
+  return points.map((point, index) => {
+    if (index === 0 || index === last) return point;
+    const wide = index > 1 && index < last - 1;
+    const fit = (axis: 0 | 1) => {
+      const near = points[index - 1][axis] + points[index + 1][axis];
+      return wide
+        ? (17 * point[axis] + 12 * near - 3 * (points[index - 2][axis] + points[index + 2][axis])) / 35
+        : (2 * point[axis] + near) / 4;
+    };
+    const dx = fit(0) - point[0];
+    const dy = fit(1) - point[1];
+    const scale = Math.min(1, STEADY_LIMIT / (Math.hypot(dx, dy) || 1));
+    return [point[0] + dx * scale, point[1] + dy * scale] as const;
+  });
+}
+
+/** Average each pressure with up to three neighbours on either side. */
+function steadyPressures(pressures: readonly number[]): number[] {
+  return pressures.map((_, index) => {
+    const near = pressures.slice(Math.max(0, index - 3), index + 4);
+    return near.reduce((sum, value) => sum + value, 0) / near.length;
+  });
 }
 
 /**
@@ -255,7 +289,7 @@ export function pressureOutlinePoints(
   pressures: readonly number[],
   strokeWidth: number,
 ): number[][] {
-  return getStroke(fillBetweenSamples(points, pressures, strokeWidth), pressureStrokeOptions(strokeWidth));
+  return getStroke(fillBetweenSamples(steadySamples(points), steadyPressures(pressures), strokeWidth), pressureStrokeOptions(strokeWidth));
 }
 
 function outlineToPath(outline: number[][]): string {
