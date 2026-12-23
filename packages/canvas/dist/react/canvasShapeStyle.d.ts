@@ -54,8 +54,9 @@ export declare function shapeOutlinePath(s: CanvasShape): string;
 export declare function rawStrokePath(points: readonly (readonly [number, number])[]): string;
 /**
  * Raw pen ink that carries real stylus pressure. Width follows the pen, not
- * the speed: `simulatePressure` is off, and streamline/smoothing stay low so
- * the outline does not trail behind the samples the way smoothed ink does.
+ * the speed: `simulatePressure` is off, and `streamline` is 0 so no sample is
+ * moved (the library still skips samples within about one stroke width of the
+ * start). `smoothing` only thins out near-duplicate outline vertices.
  * `size` is scaled so a typical writing pressure (~0.5) keeps the nominal
  * width; a light touch draws about 0.6×, a firm press about 1.4×.
  */

@@ -186,13 +186,14 @@ export function rawStrokePath(points: readonly (readonly [number, number])[]): s
 
 /**
  * Raw pen ink that carries real stylus pressure. Width follows the pen, not
- * the speed: `simulatePressure` is off, and streamline/smoothing stay low so
- * the outline does not trail behind the samples the way smoothed ink does.
+ * the speed: `simulatePressure` is off, and `streamline` is 0 so no sample is
+ * moved (the library still skips samples within about one stroke width of the
+ * start). `smoothing` only thins out near-duplicate outline vertices.
  * `size` is scaled so a typical writing pressure (~0.5) keeps the nominal
  * width; a light touch draws about 0.6×, a firm press about 1.4×.
  */
 export function pressureStrokeOptions(strokeWidth: number) {
-  return { size: strokeWidth, thinning: 0.6, smoothing: 0.35, streamline: 0.18, simulatePressure: false, last: true };
+  return { size: strokeWidth, thinning: 0.6, smoothing: 0.2, streamline: 0, simulatePressure: false, last: true };
 }
 
 export function hasUsablePressures(shape: CanvasShape): boolean {
@@ -205,12 +206,56 @@ export function hasUsablePressures(shape: CanvasShape): boolean {
     && shape.points.length >= 2;
 }
 
+/**
+ * Fill the gaps between samples with a centripetal Catmull-Rom curve. It passes
+ * through every sample, so the midpoint curves of `outlineToPath` no longer cut
+ * the corners between sparse tablet samples. Drawing only; never stored.
+ * Callers pass at least one point and one pressure per point.
+ */
+function fillBetweenSamples(
+  points: readonly (readonly [number, number])[],
+  pressures: readonly number[],
+  strokeWidth: number,
+): number[][] {
+  const spacing = Math.min(1, strokeWidth / 4);
+  const out: number[][] = [[points[0][0], points[0][1], pressures[0]]];
+  // Square-root spacing is what keeps the curve from looping at sharp corners.
+  const gap = (a: readonly [number, number], b: readonly [number, number]) =>
+    Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])) || 1e-6;
+  for (let index = 0; index < points.length - 1; index += 1) {
+    const from = points[index];
+    const to = points[index + 1];
+    const before = points[index - 1];
+    const after = points[index + 2];
+    // At most 8 steps per gap, so fast strokes on a zoomed-out board stay small.
+    const steps = Math.min(8, Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / spacing)));
+    const span = gap(from, to);
+    const tangent = (axis: 0 | 1, a: readonly [number, number], b: readonly [number, number], c: readonly [number, number]) => {
+      const ab = gap(a, b);
+      const bc = gap(b, c);
+      return ((b[axis] - a[axis]) / ab - (c[axis] - a[axis]) / (ab + bc) + (c[axis] - b[axis]) / bc) * span;
+    };
+    const at = (axis: 0 | 1, t: number) => {
+      const chord = to[axis] - from[axis];
+      const start = before ? tangent(axis, before, from, to) : chord;
+      const end = after ? tangent(axis, from, to, after) : chord;
+      return from[axis] + t * (start + t * (3 * chord - 2 * start - end + t * (start + end - 2 * chord)));
+    };
+    for (let step = 1; step < steps; step += 1) {
+      const t = step / steps;
+      out.push([at(0, t), at(1, t), pressures[index] + (pressures[index + 1] - pressures[index]) * t]);
+    }
+    out.push([to[0], to[1], pressures[index + 1]]);
+  }
+  return out;
+}
+
 export function pressureOutlinePoints(
   points: readonly (readonly [number, number])[],
   pressures: readonly number[],
   strokeWidth: number,
 ): number[][] {
-  return getStroke(points.map(([x, y], index) => [x, y, pressures[index]]), pressureStrokeOptions(strokeWidth));
+  return getStroke(fillBetweenSamples(points, pressures, strokeWidth), pressureStrokeOptions(strokeWidth));
 }
 
 function outlineToPath(outline: number[][]): string {
@@ -219,11 +264,11 @@ function outlineToPath(outline: number[][]): string {
     return outline.reduce((path, [x, y], index) => path + (index === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`), '') + ' Z';
   }
   const [first, control, next] = outline;
-  let path = `M ${first[0]} ${first[1]} Q ${control[0]} ${control[1]} ${(control[0] + next[0]) / 2} ${(control[1] + next[1]) / 2} T `;
+  let path = `M ${first[0]} ${first[1]} Q ${control[0]} ${control[1]} ${roundMid(control[0], next[0])} ${roundMid(control[1], next[1])} T `;
   for (let index = 2; index < outline.length - 1; index += 1) {
     const point = outline[index];
     const following = outline[index + 1];
-    path += `${(point[0] + following[0]) / 2} ${(point[1] + following[1]) / 2} `;
+    path += `${roundMid(point[0], following[0])} ${roundMid(point[1], following[1])} `;
   }
   return `${path}Z`;
 }
