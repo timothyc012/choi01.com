@@ -188,12 +188,13 @@ export function rawStrokePath(points: readonly (readonly [number, number])[]): s
  * Raw pen ink that carries real stylus pressure. Width follows the pen, not
  * the speed: `simulatePressure` is off, and `streamline` is 0 because
  * `steadySamples` already removed the tremor without trailing behind the pen.
- * `smoothing` only thins out near-duplicate outline vertices.
+ * `smoothing` thins out outline vertices, which keeps the path about as
+ * small as it was before the gaps between samples were filled.
  * Like a ballpoint, pressure changes the width only a little: pressure 0.5
  * keeps the nominal width, 0.1 draws 0.84× and 0.9 draws 1.16×.
  */
 export function pressureStrokeOptions(strokeWidth: number) {
-  return { size: strokeWidth, thinning: 0.2, smoothing: 0.2, streamline: 0, simulatePressure: false, last: true };
+  return { size: strokeWidth, thinning: 0.2, smoothing: 0.3, streamline: 0, simulatePressure: false, last: true };
 }
 
 export function hasUsablePressures(shape: CanvasShape): boolean {
@@ -251,7 +252,7 @@ function fillBetweenSamples(
   pressures: readonly number[],
   strokeWidth: number,
 ): number[][] {
-  const spacing = Math.min(1, strokeWidth / 4);
+  const spacing = Math.min(1.5, strokeWidth / 3);
   const out: number[][] = [[points[0][0], points[0][1], pressures[0]]];
   // Square-root spacing is what keeps the curve from looping at sharp corners.
   const gap = (a: readonly [number, number], b: readonly [number, number]) =>
@@ -261,8 +262,8 @@ function fillBetweenSamples(
     const to = points[index + 1];
     const before = points[index - 1];
     const after = points[index + 2];
-    // At most 8 steps per gap, so fast strokes on a zoomed-out board stay small.
-    const steps = Math.min(8, Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / spacing)));
+    // At most 6 steps per gap, so fast strokes on a zoomed-out board stay small.
+    const steps = Math.min(6, Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / spacing)));
     const span = gap(from, to);
     const tangent = (axis: 0 | 1, a: readonly [number, number], b: readonly [number, number], c: readonly [number, number]) => {
       const ab = gap(a, b);

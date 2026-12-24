@@ -559,7 +559,7 @@ function wa(t) {
   return `${n} L ${r[0]} ${r[1]}`;
 }
 function rl(t) {
-  return { size: t, thinning: 0.2, smoothing: 0.2, streamline: 0, simulatePressure: !1, last: !0 };
+  return { size: t, thinning: 0.2, smoothing: 0.3, streamline: 0, simulatePressure: !1, last: !0 };
 }
 function ka(t) {
   return t.type === "draw" && t.inkStyle === "raw" && (t.drawMode ?? "pen") === "pen" && Array.isArray(t.pressures) && Array.isArray(t.points) && t.pressures.length === t.points.length && t.points.length >= 2;
@@ -583,9 +583,9 @@ function al(t) {
   });
 }
 function sl(t, e, n) {
-  const r = Math.min(1, n / 4), o = [[t[0][0], t[0][1], e[0]]], i = (a, s) => Math.sqrt(Math.hypot(s[0] - a[0], s[1] - a[1])) || 1e-6;
+  const r = Math.min(1.5, n / 3), o = [[t[0][0], t[0][1], e[0]]], i = (a, s) => Math.sqrt(Math.hypot(s[0] - a[0], s[1] - a[1])) || 1e-6;
   for (let a = 0; a < t.length - 1; a += 1) {
-    const s = t[a], f = t[a + 1], m = t[a - 1], c = t[a + 2], b = Math.min(8, Math.max(1, Math.ceil(Math.hypot(f[0] - s[0], f[1] - s[1]) / r))), u = i(s, f), y = (v, d, x, l) => {
+    const s = t[a], f = t[a + 1], m = t[a - 1], c = t[a + 2], b = Math.min(6, Math.max(1, Math.ceil(Math.hypot(f[0] - s[0], f[1] - s[1]) / r))), u = i(s, f), y = (v, d, x, l) => {
       const p = i(d, x), w = i(x, l);
       return ((x[v] - d[v]) / p - (l[v] - d[v]) / (p + w) + (l[v] - x[v]) / w) * u;
     }, g = (v, d) => {

@@ -68,7 +68,8 @@ test('Oxide keeps ink fully opaque while drawing and rebuilds only the growing s
   vm.runInContext(renderer.slice(start, end), c);
   vm.runInContext(`const done={id:'done',points:[{x:0,y:0},{x:1,y:1}]},live={id:'live',points:[{x:0,y:0}]};
     for(let i=0;i<3;i++){inkRendering(done);live.points.push({x:i,y:i});inkRendering(live)}
-    done.points=done.points.map(p=>({x:p.x+5,y:p.y}));inkRendering(done);`, c);
-  assert.deepEqual([...c.built], ['done', 'live', 'live', 'live', 'done']);
+    done.points=done.points.map(p=>({x:p.x+5,y:p.y}));inkRendering(done);
+    cam.zoom=2;inkRendering(done);const dot={id:'dot',points:[{x:0,y:0}]};inkRendering(dot);cam.zoom=3;inkRendering(dot);`, c);
+  assert.deepEqual([...c.built], ['done', 'live', 'live', 'live', 'done', 'dot', 'dot']);
   assert.match(renderer, /if\(draft\)drawElement\(ctx,draft,!inkPointer\)/);
 });

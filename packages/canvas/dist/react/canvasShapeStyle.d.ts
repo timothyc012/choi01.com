@@ -56,7 +56,8 @@ export declare function rawStrokePath(points: readonly (readonly [number, number
  * Raw pen ink that carries real stylus pressure. Width follows the pen, not
  * the speed: `simulatePressure` is off, and `streamline` is 0 because
  * `steadySamples` already removed the tremor without trailing behind the pen.
- * `smoothing` only thins out near-duplicate outline vertices.
+ * `smoothing` thins out outline vertices, which keeps the path about as
+ * small as it was before the gaps between samples were filled.
  * Like a ballpoint, pressure changes the width only a little: pressure 0.5
  * keeps the nominal width, 0.1 draws 0.84× and 0.9 draws 1.16×.
  */

@@ -80,9 +80,10 @@ function drawGrid(ctx,w,h){const step=32*cam.zoom;if(step<8)return;ctx.fillStyle
 function polygonPoints(el){const raw=window.__oxideClassicGeometry.polygonPoints(el.shape,el.w,el.h);return raw?raw.split(' ').map(p=>{const [x,y]=p.split(',').map(Number);return [x+el.x,y+el.y]}):null}
 // Every pointer move repaints the board, so finished strokes must not be rebuilt.
 // Point arrays are replaced when edited; only the stroke being drawn grows in place.
+// Zoom changes the geometry of a single-point dot only, so pinch-zoom reuses the rest.
 const inkCache=new WeakMap();
 function inkRendering(el){
-  const key=[el.points?.length,el.width,el.kind,el.inkStyle,cam.zoom].join('|'),cached=el.points&&inkCache.get(el.points);
+  const key=[el.points?.length,el.width,el.kind,el.inkStyle,el.points?.length===1?cam.zoom:0].join('|'),cached=el.points&&inkCache.get(el.points);
   if(cached?.key===key)return cached.ink;
   const ink=window.__oxideClassicGeometry.pressureStrokeRendering(el,cam.zoom);
   if(el.points)inkCache.set(el.points,{key,ink});
