@@ -341,7 +341,7 @@ export function useCanvasPointerDown({
         // Real stylus pressure shapes raw pen ink. Mouse, touch and the
         // highlighter keep an even width, as does smoothed ink.
         ...(e.pointerType === 'pen' && e.pressure > 0 && drawInkStyle === 'raw' && activeTool === 'draw'
-          ? { pressures: [Math.min(1, e.pressure)] }
+          ? { pressures: [Math.min(1, e.pressure)], inkScale: Math.min(100, Math.max(0.01, camera.z)) }
           : {}),
       };
       // The stroke stays out of React state until the pen lifts: every

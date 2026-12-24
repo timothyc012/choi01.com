@@ -166,7 +166,7 @@ function drawStroke(
     return;
   }
   if (hasUsablePressures(shape)) {
-    const outline = pressureOutlinePoints(points, shape.pressures!, strokeWidth);
+    const outline = pressureOutlinePoints(points, shape.pressures!, strokeWidth, shape.inkScale);
     if (outline.length > 0) {
       context.beginPath();
       const [firstX, firstY] = screenPoint([outline[0][0], outline[0][1]], camera);

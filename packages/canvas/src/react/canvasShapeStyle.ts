@@ -207,7 +207,7 @@ export function hasUsablePressures(shape: CanvasShape): boolean {
     && shape.points.length >= 2;
 }
 
-/** Farthest (page units) that `steadySamples` may move a pen sample. */
+/** Farthest (screen pixels at the zoom the stroke was drawn at) that `steadySamples` may move a pen sample. */
 const STEADY_LIMIT = 0.5;
 
 /**
@@ -215,7 +215,8 @@ const STEADY_LIMIT = 0.5;
  * a 5-point quadratic fit (Savitzky-Golay), which keeps curves their size; the
  * limit keeps corners sharp. The end points stay where the pen was.
  */
-function steadySamples(points: readonly (readonly [number, number])[]): (readonly [number, number])[] {
+function steadySamples(points: readonly (readonly [number, number])[], inkScale: number): (readonly [number, number])[] {
+  const limit = STEADY_LIMIT / inkScale;
   const last = points.length - 1;
   return points.map((point, index) => {
     if (index === 0 || index === last) return point;
@@ -228,7 +229,7 @@ function steadySamples(points: readonly (readonly [number, number])[]): (readonl
     };
     const dx = fit(0) - point[0];
     const dy = fit(1) - point[1];
-    const scale = Math.min(1, STEADY_LIMIT / (Math.hypot(dx, dy) || 1));
+    const scale = Math.min(1, limit / (Math.hypot(dx, dy) || 1));
     return [point[0] + dx * scale, point[1] + dy * scale] as const;
   });
 }
@@ -289,8 +290,10 @@ export function pressureOutlinePoints(
   points: readonly (readonly [number, number])[],
   pressures: readonly number[],
   strokeWidth: number,
+  /** Board zoom while drawing; strokes saved without one count as 100%. */
+  inkScale = 1,
 ): number[][] {
-  return getStroke(fillBetweenSamples(steadySamples(points), steadyPressures(pressures), strokeWidth), pressureStrokeOptions(strokeWidth));
+  return getStroke(fillBetweenSamples(steadySamples(points, inkScale), steadyPressures(pressures), strokeWidth), pressureStrokeOptions(strokeWidth));
 }
 
 function outlineToPath(outline: number[][]): string {
@@ -312,8 +315,9 @@ export function pressureStrokePath(
   points: readonly (readonly [number, number])[],
   pressures: readonly number[],
   strokeWidth: number,
+  inkScale?: number,
 ): string {
-  return outlineToPath(pressureOutlinePoints(points, pressures, strokeWidth));
+  return outlineToPath(pressureOutlinePoints(points, pressures, strokeWidth, inkScale));
 }
 
 /** Midpoint rounded to 1/1000 so long strokes do not bloat the SVG path. */
@@ -366,7 +370,7 @@ export function strokeRendering(s: CanvasShape, zoom = 1): StrokeRendering {
   const isRaw = s.inkStyle === 'raw';
   const isDot = points.length > 0 && (points.length === 1 || (isRaw && points.every(([x, y]) => x === points[0][0] && y === points[0][1])));
   if (!isDot && hasUsablePressures(s)) {
-    return { d: pressureStrokePath(points, s.pressures!, width), filled: true, width, opacity };
+    return { d: pressureStrokePath(points, s.pressures!, width, s.inkScale), filled: true, width, opacity };
   }
   const rendering = {
     d: isDot ? freehandOutlinePath([points[0]], width, mode)

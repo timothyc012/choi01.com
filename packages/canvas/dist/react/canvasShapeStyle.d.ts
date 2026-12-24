@@ -70,8 +70,10 @@ export declare function pressureStrokeOptions(strokeWidth: number): {
     last: boolean;
 };
 export declare function hasUsablePressures(shape: CanvasShape): boolean;
-export declare function pressureOutlinePoints(points: readonly (readonly [number, number])[], pressures: readonly number[], strokeWidth: number): number[][];
-export declare function pressureStrokePath(points: readonly (readonly [number, number])[], pressures: readonly number[], strokeWidth: number): string;
+export declare function pressureOutlinePoints(points: readonly (readonly [number, number])[], pressures: readonly number[], strokeWidth: number, 
+/** Board zoom while drawing; strokes saved without one count as 100%. */
+inkScale?: number): number[][];
+export declare function pressureStrokePath(points: readonly (readonly [number, number])[], pressures: readonly number[], strokeWidth: number, inkScale?: number): string;
 interface StrokeRendering {
     d: string;
     filled: boolean;

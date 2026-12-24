@@ -134,7 +134,7 @@
       ['x','y','w','h'].forEach(key => finite(el[key], `element ${index}.${key}`));
     }
     if (el.kind === 'connector') ['x1','y1','x2','y2'].forEach(key => finite(el[key], `element ${index}.${key}`));
-    ['width','size','fontSize','rotation','labelOffset','bend'].forEach(key => { if (el[key] != null) finite(el[key], `element ${index}.${key}`); });
+    ['width','size','fontSize','rotation','labelOffset','bend','inkScale'].forEach(key => { if (el[key] != null) finite(el[key], `element ${index}.${key}`); });
     ['text','html','title','fileName','color','fill','stroke','textColor','label','connStyle','lineStyle','startId','endId','startDecoration','endDecoration','groupId','parentId','noteKind','category','cardStyle','fontFamily','textAlign','inkStyle','orthogonalVariant'].forEach(key => {
       if (el[key] != null) string(el[key], `element ${index}.${key}`);
     });
@@ -239,7 +239,7 @@
     if(element.kind==='frame')return compact({...common,kind:'frame',title:element.title||'',color:element.color,fill:element.fill,stroke:element.stroke,textColor:element.textColor,width:element.width,lineStyle:element.lineStyle,fontSize:element.fontSize,fontFamily:element.fontFamily,textAlign:element.textAlign});
     if(element.kind==='image' && element._mermaidSource!==undefined)return compact({...common,kind:'mermaid',source:element._mermaidSource,color:element.color,fill:element.fill,textColor:element.textColor,cardStyle:element.cardStyle});
     if(element.kind==='image')return compact({...common,kind:'image',url:element.url,fileName:element.name||''});
-    if(element.kind==='stroke'||element.kind==='highlight')return compact({...common,kind:element.kind,points:element.points||[],color:element.color,fill:element.fill,stroke:element.stroke,textColor:element.textColor,width:element.width,lineStyle:element.lineStyle,inkStyle:element.inkStyle});
+    if(element.kind==='stroke'||element.kind==='highlight')return compact({...common,kind:element.kind,points:element.points||[],color:element.color,fill:element.fill,stroke:element.stroke,textColor:element.textColor,width:element.width,lineStyle:element.lineStyle,inkStyle:element.inkStyle,inkScale:element.inkScale>=0.01&&element.inkScale<=100?element.inkScale:undefined});
     if(element.kind==='connector')return compact({...common,kind:'connector',x1:element.x1,y1:element.y1,x2:element.x2,y2:element.y2,startId:element.startId,endId:element.endId,startAnchor:element.startAnchor,endAnchor:element.endAnchor,connStyle:element.connStyle,startDecoration:element.startDecoration,endDecoration:element.endDecoration,labelOffset:element.labelOffset,legacyGeometry:element.legacyGeometry,bend:element.bend,orthogonalVariant:element.orthogonalVariant,orthogonalWaypoints:element.orthogonalWaypoints,label:element.label,color:element.color,fill:element.fill,stroke:element.stroke,textColor:element.textColor,width:element.width,lineStyle:element.lineStyle});
     throw new TypeError(`Unsupported renderer element ${element.kind}`);
   }

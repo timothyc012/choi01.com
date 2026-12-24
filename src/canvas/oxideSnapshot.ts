@@ -29,7 +29,7 @@ export type OxideNoteBlock = Readonly<{ type: OxideNoteBlockType; text?: string;
 export type OxideNote = Common & Readonly<{ kind: 'note'; noteKind: 'note' | 'card'; text?: string; html?: string; blocks?: readonly OxideNoteBlock[]; category?: string; cardStyle?: 'solid' | 'glass'; color?: string; fill?: string; textColor?: string; fontSize?: number; fontFamily?: string; textAlign?: 'left' | 'center' | 'right' }>;
 export type OxideFrame = Common & Style & Readonly<{ kind: 'frame'; title?: string }>;
 export type OxideImage = Common & Readonly<{ kind: 'image'; url: string; fileName?: string }>;
-export type OxideStroke = Common & Style & Readonly<{ kind: 'stroke' | 'highlight'; points: readonly Readonly<{ x: number; y: number; pressure?: number }>[]; inkStyle?: 'raw' | 'smoothed' }>;
+export type OxideStroke = Common & Style & Readonly<{ kind: 'stroke' | 'highlight'; points: readonly Readonly<{ x: number; y: number; pressure?: number }>[]; inkStyle?: 'raw' | 'smoothed'; /** Board zoom while the stroke was drawn; see `inkScale` in the canvas model. */ inkScale?: number }>;
 export type OxideConnector = Common & Style & Readonly<{ kind: 'connector'; x1: number; y1: number; x2: number; y2: number; startId?: string; endId?: string; startAnchor?: Readonly<{ x: number; y: number }>; endAnchor?: Readonly<{ x: number; y: number }>; connStyle?: 'straight' | 'curved' | 'elbow'; bend?: number; legacyGeometry?: boolean; orthogonalVariant?: 'elbow' | 'reverse' | 'u' | 'zigzag'; orthogonalWaypoints?: readonly Readonly<{ x: number; y: number }>[]; startDecoration?: 'none' | 'arrow' | 'triangle' | 'circle' | 'diamond'; endDecoration?: 'none' | 'arrow' | 'triangle' | 'circle' | 'diamond'; label?: string; labelOffset?: number }>;
 export type OxideMermaid = Common & Readonly<{ kind: 'mermaid'; source: string; color?: string; fill?: string; textColor?: string; cardStyle?: 'solid' | 'glass' }>;
 export type OxideElement = OxideMermaid | OxideShape | OxideText | OxideNote | OxideFrame | OxideImage | OxideStroke | OxideConnector;
@@ -98,11 +98,13 @@ function parseElement(value: unknown, path: string): OxideElement {
   if (kind === 'frame') { keys(input, [...COMMON, ...STYLE, 'kind', 'title'], path); const style = parseStyle(input, path); if (style.lineStyle === 'dashed') bad(`${path}.lineStyle is not renderable on frames.`); return { ...common, kind, ...style, title: optStr(input.title, `${path}.title`, MAX_TEXT) }; }
   if (kind === 'image') { keys(input, [...COMMON, 'kind', 'url', 'fileName'], path); const url = str(input.url, `${path}.url`, MAX_IMAGE); if (!raster(url)) bad(`${path}.url must be an embedded PNG, JPEG, or WebP.`); return { ...common, kind, url, fileName: optStr(input.fileName, `${path}.fileName`, MAX_SHORT) }; }
   if (kind === 'stroke' || kind === 'highlight') {
-    keys(input, [...COMMON, ...STYLE, 'kind', 'points', 'inkStyle'], path);
+    keys(input, [...COMMON, ...STYLE, 'kind', 'points', 'inkStyle', 'inkScale'], path);
     if (!Array.isArray(input.points) || input.points.length > MAX_POINTS) bad(`${path}.points must be bounded.`);
     const points = input.points.map((point, index) => { const item = obj(point, `${path}.points[${index}] must be an object.`); keys(item, ['x', 'y', 'pressure'], `${path}.points[${index}]`); const pressure = fraction(item.pressure, `${path}.points[${index}].pressure`); return { x: num(item.x, `${path}.points[${index}].x`), y: num(item.y, `${path}.points[${index}].y`), ...(pressure === undefined ? {} : { pressure }) }; });
     const style = parseStyle(input, path); if (style.lineStyle === 'dashed') bad(`${path}.lineStyle is not renderable on ink.`);
-    return { ...common, kind, ...style, points, inkStyle: optOne(input.inkStyle, new Set(['raw', 'smoothed']), `${path}.inkStyle`) as OxideStroke['inkStyle'] };
+    const inkScale = input.inkScale === undefined ? undefined : num(input.inkScale, `${path}.inkScale`);
+    if (inkScale !== undefined && (inkScale < 0.01 || inkScale > 100)) bad(`${path}.inkScale must be within [0.01, 100].`);
+    return { ...common, kind, ...style, points, inkStyle: optOne(input.inkStyle, new Set(['raw', 'smoothed']), `${path}.inkStyle`) as OxideStroke['inkStyle'], ...(inkScale === undefined ? {} : { inkScale }) };
   }
   if (kind === 'connector') {
     keys(input, [...COMMON, ...STYLE, 'kind', 'x1', 'y1', 'x2', 'y2', 'startId', 'endId', 'startAnchor', 'endAnchor', 'connStyle', 'bend', 'legacyGeometry', 'orthogonalVariant', 'orthogonalWaypoints', 'startDecoration', 'endDecoration', 'label', 'labelOffset'], path);

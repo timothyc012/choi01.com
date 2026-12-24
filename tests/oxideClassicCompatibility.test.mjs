@@ -62,6 +62,20 @@ test('the Oxide basic pen draws through sparse pen samples at a corner', () => {
   }
 });
 
+test('Oxide steadies a stroke by the zoom it was drawn at', () => {
+  const c = harness();
+  // The corner above written at 400% zoom: a quarter the size on the page.
+  const d = inkScale => vm.runInContext(`window.__oxideClassicGeometry.pressureStrokeRendering({kind:'stroke',width:1,inkStyle:'raw',inkScale:${inkScale},points:[[0,0],[6,0],[12,0],[18,0],[24,0],[24,6],[24,12],[24,18],[24,24]].map(([x,y],i)=>({x:x/4,y:y/4,pressure:i%2?.46:.54}))}).d`, c);
+  const offCorner = path => {
+    const edge = [...path.matchAll(/(-?[\d.]+(?:e-?\d+)?) (-?[\d.]+(?:e-?\d+)?)/g)].map(m => [+m[1], +m[2]]);
+    return Math.abs(Math.min(...edge.map(p => Math.hypot(p[0] - 6, p[1]))) - 0.5) * 4;
+  };
+  assert.ok(offCorner(d(4)) < 0.75, `screen pixels off the corner: ${offCorner(d(4))}`);
+  assert.ok(offCorner(d('undefined')) > 1, 'a stroke without its zoom keeps the page-based steadying');
+  assert.match(renderer, /tool==='pen'&&e\.pointerType==='pen'\?\{inkScale:/);
+  assert.match(renderer, /el\.inkStyle,el\.inkScale,/);
+});
+
 test('Oxide keeps ink fully opaque while drawing and rebuilds only the growing stroke', () => {
   const start = renderer.indexOf('const inkCache='), end = renderer.indexOf('function shapePath(');
   const c = vm.createContext({ WeakMap, cam: { zoom: 1 }, built: [], window: { __oxideClassicGeometry: { pressureStrokeRendering: el => { c.built.push(el.id); return { d: 'M 0 0' }; } } } });

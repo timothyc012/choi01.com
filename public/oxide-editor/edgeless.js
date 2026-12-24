@@ -83,7 +83,7 @@ function polygonPoints(el){const raw=window.__oxideClassicGeometry.polygonPoints
 // Zoom changes the geometry of a single-point dot only, so pinch-zoom reuses the rest.
 const inkCache=new WeakMap();
 function inkRendering(el){
-  const key=[el.points?.length,el.width,el.kind,el.inkStyle,el.points?.length===1?cam.zoom:0].join('|'),cached=el.points&&inkCache.get(el.points);
+  const key=[el.points?.length,el.width,el.kind,el.inkStyle,el.inkScale,el.points?.length===1?cam.zoom:0].join('|'),cached=el.points&&inkCache.get(el.points);
   if(cached?.key===key)return cached.ink;
   const ink=window.__oxideClassicGeometry.pressureStrokeRendering(el,cam.zoom);
   if(el.points)inkCache.set(el.points,{key,ink});
@@ -606,7 +606,7 @@ function setupCanvas(){
     const inkTool=tool==='pen'||tool==='highlighter';
     if(inkTool)inkPointer={id:e.pointerId,type:e.pointerType,undo:undoStack.slice(),redo:redoStack.slice()};
     snapshot();drawing=true;
-    if(inkTool)draft={kind:tool==='pen'?'stroke':'highlight',color:penColor.value,width:Number(penWidth.value),...(tool==='pen'?{inkStyle:'raw'}:{}),points:[{...wp,...(e.pointerType==='pen'&&e.pressure>0&&e.pressure<=1?{pressure:e.pressure}:{})}]};
+    if(inkTool)draft={kind:tool==='pen'?'stroke':'highlight',color:penColor.value,width:Number(penWidth.value),...(tool==='pen'?{inkStyle:'raw'}:{}),...(tool==='pen'&&e.pointerType==='pen'?{inkScale:Math.min(100,Math.max(0.01,cam.zoom))}:{}),points:[{...wp,...(e.pointerType==='pen'&&e.pressure>0&&e.pressure<=1?{pressure:e.pressure}:{})}]};
     else if(tool==='eraser'){dragMode='erase';dragStart={wp};eraseAt(wp)}
     else if(['rect','ellipse','diamond','triangle','roundedRect','hexagon','star'].includes(tool))draft={kind:'shape',shape:tool,x:wp.x,y:wp.y,w:0,h:0,ox:wp.x,oy:wp.y,color:penColor.value,fill:fillColor.value,width:Number(penWidth.value)};
     else if(tool==='frame')draft={kind:'frame',x:wp.x,y:wp.y,w:0,h:0,ox:wp.x,oy:wp.y,title:'Frame'};
