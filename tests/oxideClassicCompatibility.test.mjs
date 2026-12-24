@@ -47,7 +47,29 @@ test('hardware pressure produces variable-width geometry while constant pressure
   assert.equal(value.variable.filled, true);
   assert.equal(value.constant.filled, false);
   assert.deepEqual(value.constant, value.legacy);
-  const coordinates = [...value.variable.d.matchAll(/[ML] ([\d.-]+) ([\d.-]+)/g)].map(m=>[+m[1],+m[2]]);
+  const coordinates = [...value.variable.d.matchAll(/(-?[\d.]+(?:e-?\d+)?) (-?[\d.]+(?:e-?\d+)?)/g)].map(m=>[+m[1],+m[2]]);
   const spread = (lo, hi) => {const ys=coordinates.filter(([x])=>x>lo&&x<hi).map(([,y])=>y); return Math.max(...ys)-Math.min(...ys)};
   assert.ok(spread(130, 180) > spread(20, 70) * 1.2);
+});
+
+test('the Oxide basic pen draws through sparse pen samples at a corner', () => {
+  const c = harness();
+  const d = vm.runInContext(`window.__oxideClassicGeometry.pressureStrokeRendering({kind:'stroke',width:4,inkStyle:'raw',points:[[0,0],[6,0],[12,0],[18,0],[24,0],[24,6],[24,12],[24,18],[24,24]].map(([x,y],i)=>({x,y,pressure:i%2?.46:.54}))}).d`, c);
+  const edge = [...d.matchAll(/(-?[\d.]+(?:e-?\d+)?) (-?[\d.]+(?:e-?\d+)?)/g)].map(m => [+m[1], +m[2]]);
+  for (const [x, y] of [[18,0],[24,0],[24,6]]) {
+    const nearest = Math.min(...edge.map(p => Math.hypot(p[0] - x, p[1] - y)));
+    assert.ok(Math.abs(nearest - 2) < 0.65, `ink is off the sample ${x},${y}: ${nearest}`);
+  }
+});
+
+test('Oxide keeps ink fully opaque while drawing and rebuilds only the growing stroke', () => {
+  const start = renderer.indexOf('const inkCache='), end = renderer.indexOf('function shapePath(');
+  const c = vm.createContext({ WeakMap, cam: { zoom: 1 }, built: [], window: { __oxideClassicGeometry: { pressureStrokeRendering: el => { c.built.push(el.id); return { d: 'M 0 0' }; } } } });
+  vm.runInContext(renderer.slice(start, end), c);
+  vm.runInContext(`const done={id:'done',points:[{x:0,y:0},{x:1,y:1}]},live={id:'live',points:[{x:0,y:0}]};
+    for(let i=0;i<3;i++){inkRendering(done);live.points.push({x:i,y:i});inkRendering(live)}
+    done.points=done.points.map(p=>({x:p.x+5,y:p.y}));inkRendering(done);
+    cam.zoom=2;inkRendering(done);const dot={id:'dot',points:[{x:0,y:0}]};inkRendering(dot);cam.zoom=3;inkRendering(dot);`, c);
+  assert.deepEqual([...c.built], ['done', 'live', 'live', 'live', 'done', 'dot', 'dot']);
+  assert.match(renderer, /if\(draft\)drawElement\(ctx,draft,!inkPointer\)/);
 });
