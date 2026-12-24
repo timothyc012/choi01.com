@@ -221,6 +221,12 @@ export interface CanvasDrawShape extends CanvasShapeBase {
    * and ignored by older readers, which keep drawing the stroke at even width.
    */
   readonly pressures?: readonly number[];
+  /**
+   * Board zoom while the stroke was drawn. Pen ink is steadied by half a
+   * screen pixel at that zoom, so writing zoomed in is not smoothed more.
+   * Absent on older strokes, which are steadied as if drawn at 100%.
+   */
+  readonly inkScale?: number;
 }
 
 export interface CanvasImageShape extends CanvasShapeBase {

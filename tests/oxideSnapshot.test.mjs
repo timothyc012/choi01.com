@@ -168,6 +168,14 @@ describe('canvas-v1 migration', () => {
   });
 });
 
+it('round trips the zoom a stroke was drawn at and rejects an unusable one', () => {
+  const stroke = {id:'ink',kind:'stroke',x:0,y:0,w:10,h:1,points:[{x:0,y:0,pressure:0.1},{x:10,y:1,pressure:0.9}]};
+  const snapshot = inkScale => ({ version:'oxide-canvas-v1', camera:{x:0,y:0,zoom:1}, elements:[{...stroke,inkScale}] });
+  assert.equal(parseOxideSnapshot(snapshot(4)).elements[0].inkScale, 4);
+  assert.equal('inkScale' in parseOxideSnapshot({ ...snapshot(1), elements:[stroke] }).elements[0], false);
+  for (const inkScale of [0, 101, '4', null]) assert.throws(() => parseOxideSnapshot(snapshot(inkScale)), OxideSnapshotValidationError);
+});
+
 it('round trips bounded optional ink pressure and rejects invalid pressure', () => {
   const snapshot = { version:'oxide-canvas-v1', camera:{x:0,y:0,zoom:1}, elements:[{id:'ink',kind:'stroke',x:0,y:0,w:10,h:1,points:[{x:0,y:0,pressure:0.1},{x:10,y:1,pressure:0.9}]}] };
   assert.deepEqual(parseOxideSnapshot(JSON.parse(JSON.stringify(snapshot))).elements[0].points, snapshot.elements[0].points);

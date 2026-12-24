@@ -7,8 +7,10 @@ const OBJECT_SNAP_KEY = 'chois_canvas_object_snap';
 const SHOW_GRID_KEY = 'chois_canvas_show_grid';
 const SHOW_MINIMAP_KEY = 'chois_canvas_show_minimap';
 const ERASER_KEY = 'chois_canvas_eraser';
-const HOLD_TO_SHAPE_KEY = 'chois_canvas_hold_to_shape';
-const FAST_PEN_INPUT_KEY = 'chois_canvas_fast_pen_input';
+// The `_v2` keys start fresh: the old keys were written on every visit, so
+// they hold the previous defaults (shape on, fast pen off), not a choice.
+const HOLD_TO_SHAPE_KEY = 'chois_canvas_hold_to_shape_v2';
+const FAST_PEN_INPUT_KEY = 'chois_canvas_fast_pen_input_v2';
 
 function readEraserSettings(): CanvasEraserSettings {
   try {
@@ -71,9 +73,9 @@ export function useCanvasPreferences(options: CanvasPreferenceOptions) {
   useEffect(() => savePreference(OBJECT_SNAP_KEY, String(objectSnapEnabled)), [objectSnapEnabled]);
   useEffect(() => savePreference(SHOW_GRID_KEY, String(showGrid)), [showGrid]);
   useEffect(() => savePreference(SHOW_MINIMAP_KEY, String(showMinimap)), [showMinimap]);
-  const [holdToShape, setHoldToShape] = useState(() => readPreference(HOLD_TO_SHAPE_KEY) !== 'false');
+  const [holdToShape, setHoldToShape] = useState(() => readPreference(HOLD_TO_SHAPE_KEY) === 'true');
   useEffect(() => savePreference(HOLD_TO_SHAPE_KEY, String(holdToShape)), [holdToShape]);
-  const [localFastPenInput, setLocalFastPenInput] = useState(() => readPreference(FAST_PEN_INPUT_KEY) === 'true');
+  const [localFastPenInput, setLocalFastPenInput] = useState(() => readPreference(FAST_PEN_INPUT_KEY) !== 'false');
   const fastPenInput = options.fastPenInput ?? localFastPenInput;
   useEffect(() => savePreference(FAST_PEN_INPUT_KEY, String(fastPenInput)), [fastPenInput]);
   const [eraserSettings, setEraserSettings] = useState<CanvasEraserSettings>(readEraserSettings);

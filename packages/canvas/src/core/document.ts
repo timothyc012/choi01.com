@@ -184,6 +184,7 @@ function parseShape(input: unknown): CanvasShape {
       drawMode: readOptionalDrawMode(input),
       inkStyle: readOptionalInkStyle(input),
       pressures: readOptionalPressures(input, points.length),
+      inkScale: readOptionalInkScale(input),
     };
   }
   rejectUnexpectedPressures(input, type);
@@ -531,6 +532,12 @@ function readOptionalPressures(input: Record<string, unknown>, pointCount: numbe
   const valid = value.every(pressure =>
     typeof pressure === 'number' && Number.isFinite(pressure) && pressure >= 0 && pressure <= 1);
   return valid ? value.slice() as number[] : undefined;
+}
+
+/** Like pressure, a bad zoom is dropped and the stroke stays. */
+function readOptionalInkScale(input: Record<string, unknown>): number | undefined {
+  const value = input.inkScale;
+  return typeof value === 'number' && value >= 0.01 && value <= 100 ? value : undefined;
 }
 
 function rejectUnexpectedPressures(input: Record<string, unknown>, type: string): void {

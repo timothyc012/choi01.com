@@ -17,7 +17,7 @@ export function pressureStrokeRendering(element, zoom = 1) {
   if (max - min < 0.05) return fallback();
   // The basic pen shares Classic's exact ink: the line runs through the samples.
   if (mode === 'pen' && element.inkStyle === 'raw') {
-    return strokeRendering({ type: 'draw', points: points.map(p => [p.x, p.y]), pressures: points.map(p => p.pressure), strokeWidth: width, drawMode: mode, inkStyle: 'raw' }, zoom);
+    return strokeRendering({ type: 'draw', points: points.map(p => [p.x, p.y]), pressures: points.map(p => p.pressure), strokeWidth: width, drawMode: mode, inkStyle: 'raw', inkScale: element.inkScale >= 0.01 && element.inkScale <= 100 ? element.inkScale : undefined }, zoom);
   }
   const outline = getStroke(points.map(p => [p.x, p.y, p.pressure]), {
     size: mode === 'highlighter' ? width * 2.5 : width,
