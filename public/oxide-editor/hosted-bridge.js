@@ -149,6 +149,7 @@
     }
     if (el.kind === 'connector' && el.lineStyle != null && !['solid','dashed'].includes(el.lineStyle)) bad(`element ${index}.lineStyle is unsupported`);
     if (el.inkStyle != null && !['raw','smoothed'].includes(el.inkStyle)) bad(`element ${index}.inkStyle is unsupported`);
+    if (el.inkScale != null && !(el.inkScale >= 0.01 && el.inkScale <= 100)) bad(`element ${index}.inkScale must be within [0.01, 100]`);
     if (el.orthogonalVariant != null && !['elbow','reverse','u','zigzag'].includes(el.orthogonalVariant)) bad(`element ${index}.orthogonalVariant is unsupported`);
     if (el.orthogonalWaypoints != null) { if (!Array.isArray(el.orthogonalWaypoints) || el.orthogonalWaypoints.length > 1000) bad(`element ${index}.orthogonalWaypoints must be a bounded array`); el.orthogonalWaypoints.forEach((p,i) => { if (!p || typeof p !== 'object') bad(`element ${index}.orthogonalWaypoints.${i} must be a point`); finite(p.x, 'waypoint.x'); finite(p.y, 'waypoint.y'); }); }
     for (const key of ['startAnchor','endAnchor']) if (el[key] != null) {

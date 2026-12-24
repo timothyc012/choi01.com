@@ -72,6 +72,7 @@ test('Oxide steadies a stroke by the zoom it was drawn at', () => {
   };
   assert.ok(offCorner(d(4)) < 0.75, `screen pixels off the corner: ${offCorner(d(4))}`);
   assert.ok(offCorner(d('undefined')) > 1, 'a stroke without its zoom keeps the page-based steadying');
+  for (const bad of [0, -4, 'null', 1e9]) assert.equal(d(bad), d('undefined'), `an unusable zoom (${bad}) counts as none`);
   assert.match(renderer, /tool==='pen'&&e\.pointerType==='pen'\?\{inkScale:/);
   assert.match(renderer, /el\.inkStyle,el\.inkScale,/);
 });
